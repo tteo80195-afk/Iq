@@ -21,12 +21,22 @@ for (const s of SCEN) for (const t of [FWD(s), ONLY(s, xs), ...HARD.map(f => f(s
 for (const gen of [genArbitrary, genAbstract, genNegation]) for (let k = 0; k < 2000; k++) { const t = gen(xs); if (!goodRule(t)) { ok(false, 'IQ generatorius: ' + t.rule + ' ' + t.cards); break; } }
 
 // AQ: uždavinių atsakymai perskaičiuojami nepriklausomai
-eval(block(src('aq.js'), 'const PUZZLES', 'function number'));
-const pairs = n => n * (n - 1) / 2, squares = n => Array.from({ length: n }, (_, i) => (i + 1) ** 2).reduce((a, b) => a + b, 0);
-const snail = (h, up, down) => { let d = 0, y = 0; for (;;) { d++; y += up; if (y >= h) return d; y -= down; } };
-const half = days => days - 1;
-const want = [[pairs(6), pairs(10)], [(110 - 100) / 2, (12 - 10) / 2], [half(30), 12 - 2], [snail(10, 3, 2), snail(12, 4, 3)], [100 / 10 + 1, (6 - 1) * 4], [squares(3), squares(5)]];
-PUZZLES.forEach((p, i) => ok(p.a === want[i][0] && p.a2 === want[i][1], 'AQ uždavinys ' + (i + 1) + ': ' + [p.a, p.a2] + ' ≠ ' + want[i]));
+eval(block(src('aq.js'), '  // kiekvienas lygis – uždavinių šeima', '  function number'));
+{
+  const r = n => Math.floor(Math.random() * n);
+  const pairs = n => { let c = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) c++; return c; };
+  const snail = (h, up, down) => { let d = 0, y = 0; for (;;) { d++; y += up; if (y >= h) return d; y -= down; } };
+  const squares = (a, b) => { let c = 0; for (let k = 1; k <= Math.min(a, b); k++) for (let i = 0; i + k <= a; i++) for (let j = 0; j + k <= b; j++) c++; return c; };
+  const want = [([n, m]) => [pairs(n), pairs(m)], ([k, , e]) => [k, e], ([d, h]) => [d - 1, h - 2], ([h, u, w, h2, u2, w2]) => [snail(h, u, w), snail(h2, u2, w2)], ([, gaps, parts, min]) => [gaps + 1, (parts - 1) * min], ([a, b, c, d]) => [squares(a, b), squares(c, d)]];
+  PUZZLES.forEach((mk, i) => {
+    const seen = new Set();
+    for (let k = 0; k < 3000; k++) { const p = mk(r), w = want[i](p.nums); seen.add(p.q); if (p.a !== w[0] || p.a2 !== w[1] || !(p.a > 0 && p.a2 > 0) || /undefined|NaN/.test(p.q + p.m + p.q2)) { ok(false, 'AQ uždavinys ' + (i + 1) + ': ' + [p.nums, p.a, p.a2, w].join(' / ')); break; } }
+    ok(seen.size >= 30, 'AQ uždavinys ' + (i + 1) + ': per mažai variantų (' + seen.size + ')');
+  });
+  eval(block(src('aq.js'), '  const FIX = ', '  async function runGrowth'));
+  ok(FIX.length >= 60 && FIX.every(f => f.length === 4), 'AQ frazių bankas');
+  ok(FIX.every(f => /(?<![\p{L}])dar(?![\p{L}])|kol kas/iu.test(f[1]) && /[\p{L}](siu|šiu|sim|šim)(?![\p{L}])/u.test(f[1]) && !/niekada|visada/i.test(f[1])), 'AQ pavyzdinės frazės netenkina savo taisyklių');
+}
 
 // CQ: apribojimų pavyzdžiai tenkina savo taisykles (daug atsitiktinių variantų)
 eval(block(src('cq.js'), 'const low', '// Idėjų'));

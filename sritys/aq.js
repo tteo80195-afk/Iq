@@ -4,20 +4,99 @@
   const PM = id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/';
 
   /* ---------- 1. Jeigu–tai: signalo ir atsako pratimas ---------- */
-  const PLANS = [
-    ['grįžęs namo atsisėsiu ant sofos', 'apsiausiu sportinius batelius'],
-    ['ranka sieks telefono dirbant', 'apversiu jį ir tęsiu dar 5 minutes'],
-    ['norėsiu atidėti sunkią užduotį', 'padarysiu tik pirmą 2 minučių žingsnį'],
-    ['kažkas sukritikuos mano darbą', 'paklausiu, ką konkrečiai keisti'],
-    ['vakare užsinorėsiu „dar vienos serijos“', 'išjungsiu ekraną ir pasiimsiu knygą'],
-    ['praleisiu vieną treniruotę', 'rytoj padarysiu trumpą, bet padarysiu'],
-    ['pajusiu, kad pykstu', 'tris kartus lėtai iškvėpsiu'],
-    ['įstrigsiu ties uždaviniu 10 minučių', 'užrašysiu, ko tiksliai nežinau']
-  ];
-  const OTHER = ['suskambės durų skambutis', 'pradės lyti', 'draugas atsiųs nuotrauką', 'pamatysiu reklamą', 'baigsis kava'];
+  const PLANS = `
+grįžęs namo atsisėsiu ant sofos|apsiausiu sportinius batelius
+ranka sieks telefono dirbant|apversiu jį ir tęsiu dar 5 minutes
+norėsiu atidėti sunkią užduotį|padarysiu tik pirmą 2 minučių žingsnį
+kažkas sukritikuos mano darbą|paklausiu, ką konkrečiai keisti
+vakare užsinorėsiu „dar vienos serijos“|išjungsiu ekraną ir pasiimsiu knygą
+praleisiu vieną treniruotę|rytoj padarysiu trumpą, bet padarysiu
+pajusiu, kad pykstu|tris kartus lėtai iškvėpsiu
+įstrigsiu ties uždaviniu 10 minučių|užrašysiu, ko tiksliai nežinau
+suskambės rytinis žadintuvas|iškart atitrauksiu užuolaidas
+baigsiu pietus darbe|išeisiu dešimčiai minučių į lauką
+atidarysiu nešiojamąjį kompiuterį ryte|pirmiausia parašysiu dienos užduotį
+užsinorėsiu saldumyno vien iš nuobodulio|išgersiu stiklinę vandens ir palauksiu
+susirinkime nedrįsiu paklausti|užsirašysiu klausimą ir užduosiu jį pirmas
+pamatysiu neplautą puodelį|išplausiu jį iš karto
+gausiu nemalonų laišką|atsakymą rašysiu tik po pusvalandžio
+atsigulsiu su telefonu rankoje|padėsiu jį kitame kambaryje
+pradėsiu galvoti „vis tiek nepavyks“|pasakysiu sau „pabandysiu vieną žingsnį“
+grįšiu iš darbo pervargęs|dvidešimt minučių pagulėsiu be ekrano
+lis, kai ketinau pasivaikščioti|pasimankštinsiu namie prie atviro lango
+draugas pakvies į vakarėlį prieš egzaminą|pasiūlysiu susitikti po egzamino
+baigsiu vieną darbo dalį|pažymėsiu ją sąraše
+nesuprasiu pastraipos vadovėlyje|perskaitysiu ją balsu ir rasiu neaiškų žodį
+sugalvosiu pirkti neplanuotą daiktą|įsirašysiu jį į sąrašą ir grįšiu rytoj
+kas nors pertrauks mane dirbant|pasižymėsiu, kur sustojau
+suklysiu grodamas|pakartosiu tik tą taktą lėtai
+pavėluosiu atsikelti|padarysiu trumpąją rytinės rutinos versiją
+pajusiu nuobodulį mokydamasis|pakeisiu būdą: užsiversiu knygą ir papasakosiu
+vaikas išlies sultis|įkvėpsiu ir paduosiu šluostę
+eidamas miegoti vis suksiu tą patį rūpestį|užsirašysiu jį ant lapelio rytdienai
+susėsiu vakarieniauti|telefoną paliksiu prieškambaryje
+man pasiūlys papildomą darbą|pasakysiu, kad atsakysiu rytoj
+pamatysiu laiptus šalia lifto|lipsiu bent du aukštus
+baigsis kalbų pamokėlė programėlėje|pasakysiu garsiai tris naujus žodžius
+pirmadienį įsijungsiu darbo paštą|pirma išrinksiu tris svarbiausius laiškus
+kolega paprašys pagalbos, kai skubu|pasiūlysiu konkretų vėlesnį laiką
+pajusiu įtampą pečiuose|atsistosiu ir minutę pasirąžysiu
+nepavyks receptas|užrašysiu, ką kitą kartą keisti
+gausiu prastą įvertinimą|peržiūrėsiu dvi didžiausias klaidas
+norėsiu viską mesti vakare|nuspręsiu tik ryte
+pasiimsiu pinigus iš bankomato|dalį iškart atidėsiu taupymui
+išgirsiu save sakant „neturiu laiko“|paklausiu savęs, kam jį skyriau šiandien
+ateis šeštadienio rytas|paskambinsiu artimajam
+rankos sieks naujienų srauto lovoje|atsikelsiu ir nusiprausiu
+prieš pokalbį telefonu suspaus pilvą|užsirašysiu pirmą sakinį
+baigsiu treniruotę|įrašysiu ją į kalendorių
+pamatysiu, kad stalas užverstas|sutvarkysiu penkis daiktus
+atsidarysiu ilgą dokumentą|perskaitysiu pirmą puslapį ir užsirašysiu klausimą
+pritrūks motyvacijos bėgti|apsiausiu batus ir nueisiu iki kampo`.split('\n').filter(Boolean).map(l => l.split('|'));
+  const OTHER = `
+suskambės durų skambutis
+pradės lyti
+draugas atsiųs nuotrauką
+pamatysiu reklamą
+baigsis kava
+pro langą pralėks paukštis
+kaimynas įsijungs gręžtuvą
+atvažiuos šiukšliavežė
+ims loti kieme šuo
+užges lauko žibintas
+paštininkas atneš laikraštį
+radijas paleis seną dainą
+pakvips kepama duona
+nukris nuo medžio lapas
+autobusas pavažiuos pro šalį
+parašys bankas apie naują paslaugą
+katė užšoks ant palangės
+virtuvėje supypsės orkaitė
+už sienos kas nors nusijuoks
+dangumi praskris lėktuvas
+išsikraus pelės baterija
+nusvirs gėlės žiedas
+kolega atsineš naują puodelį
+lifte pakvips kvepalais
+televizorius praneš orų prognozę
+prie namo sustos kurjeris
+pasirodys vaivorykštė
+suskambės bažnyčios varpai
+monitoriuje atsiras atnaujinimo langas
+kieme vaikai žais kamuoliu
+šaldytuvas ims ūžti
+pūstelės vėjas pro orlaidę
+kažkas praeis su skėčiu
+ekrane iššoks nuolaidų pasiūlymas
+nuskambės svetimas telefonas
+saulė užlįs už debesies
+ant stalo suvirpės šaukštelis
+parduotuvė atsiųs lojalumo žinutę
+už lango sužydės alyvos
+laiptinėje trinktels durys`.split('\n').filter(Boolean);
   async function runIfThen(x) {
     const L = x.level, n = [1, 2, 3, 3, 4, 4][L - 1], trials = [6, 8, 9, 12, 12, 14][L - 1], irrelevant = L >= 4;
-    const plans = x.sample(PLANS, n);
+    const plans = x.draw('planai' + L, PLANS, n);
     await new Promise(res => {
       x.clear(); x.p('Įsimink šiuos planus:', 'sr-q');
       x.add(x.el('ul', null, plans.map(p => x.el('li', { html: `<b>Jei</b> ${x.esc(p[0])}, <b>tai</b> ${x.esc(p[1])}.` }))));
@@ -29,7 +108,7 @@
     const opts = x.shuffle(plans.concat(spare).map(p => p[1])); if (irrelevant) opts.push('Planas netaikomas');
     let cues = []; while (cues.length < trials) cues = cues.concat(x.shuffle(plans));
     cues = cues.slice(0, irrelevant ? trials - 4 : trials).map(p => [p[0], p[1]]);
-    if (irrelevant) x.sample(OTHER, 4).forEach(c => cues.push([c, 'Planas netaikomas']));
+    if (irrelevant) x.draw('pasaliniai' + L, OTHER, 4).forEach(c => cues.push([c, 'Planas netaikomas']));
     cues = x.shuffle(cues);
     let score = 0; const times = [];
     for (let i = 0; i < cues.length; i++) {
@@ -75,19 +154,76 @@
   }
 
   /* ---------- 3. Augimo nuostata: frazės perrašymas ---------- */
-  const FIX = [
-    ['Man matematika neina.', 'Šito dar nemoku – pabandysiu kitą būdą ir paklausiu, kur stringu.', 'Aš matematikos genijus!', 'Vieni tam gimę, o aš ne.'],
-    ['Nemoku kalbėti viešai.', 'Dar nedrąsu; repetuosiu trumpą įžangą ir paprašysiu pastabų.', 'Viskas bus tobula, nereikia ruoštis.', 'Toks mano charakteris.'],
-    ['Vėl klaida – esu negabus.', 'Klaida rodo, ką dar patikrinti kitą kartą.', 'Klaidos visai nesvarbios.', 'Protingi žmonės neklysta.'],
-    ['Niekada neišmoksiu kalbos.', 'Kol kas moku mažai; kasdien po 10 minučių kartosiu žodžius.', 'Kalbą išmoksiu per savaitę vien noru.', 'Po tam tikro amžiaus jau nebeverta.'],
-    ['Kitiems sekasi lengvai, o man ne.', 'Nežinau, kiek jie įdėjo; pasiklausiu, kaip mokėsi.', 'Aš už juos geresnis.', 'Vadinasi, man neduota.'],
-    ['Šitas darbas man per sunkus.', 'Kol kas sunkus; suskaidysiu ir paprašysiu pagalbos su pirma dalimi.', 'Nieko nėra sunkaus, tik tinginiai skundžiasi.', 'Geriau net nepradėti.'],
-    ['Aš ne techniškas žmogus.', 'Šios programos dar nepažįstu; išbandysiu vieną funkciją.', 'Technika man paklūsta savaime.', 'Toks gimiau.'],
-    ['Po šito atsiliepimo nebeverta stengtis.', 'Atsiliepime yra bent vienas dalykas, kurį galiu pataisyti.', 'Jie tiesiog nieko neišmano.', 'Jie teisūs – esu beviltiškas.']
-  ];
+  const FIX = `
+Man matematika neina.|Šito dar nemoku – pabandysiu kitą būdą ir paklausiu, kur stringu.|Aš matematikos genijus!|Vieni tam gimę, o aš ne.
+Nemoku kalbėti viešai.|Dar nedrąsu; repetuosiu trumpą įžangą ir paprašysiu pastabų.|Viskas bus tobula, nereikia ruoštis.|Toks mano charakteris.
+Vėl klaida – esu negabus.|Dar nepavyko; pažiūrėsiu, kurioje vietoje suklydau.|Klaidos visai nesvarbios.|Protingi žmonės neklysta.
+Niekada neišmoksiu kalbos.|Kol kas moku mažai; kasdien po 10 minučių kartosiu žodžius.|Kalbą išmoksiu per savaitę vien noru.|Po tam tikro amžiaus jau nebeverta.
+Kitiems sekasi lengvai, o man ne.|Dar nežinau, kiek jie įdėjo; pasiklausiu, kaip mokėsi.|Aš už juos geresnis.|Vadinasi, man neduota.
+Šitas darbas man per sunkus.|Kol kas sunkus; suskaidysiu ir paprašysiu pagalbos su pirma dalimi.|Nieko nėra sunkaus, tik tinginiai skundžiasi.|Geriau net nepradėti.
+Aš ne techniškas žmogus.|Šios programos dar nepažįstu; išbandysiu vieną funkciją.|Technika man paklūsta savaime.|Toks gimiau.
+Po šito atsiliepimo nebeverta stengtis.|Dar yra ką taisyti; pradėsiu nuo vienos pastabos.|Jie tiesiog nieko neišmano.|Jie teisūs – esu beviltiškas.
+Nemoku gaminti.|Dar nemoku; šią savaitę išvirsiu vieną paprastą sriubą.|Esu gimęs virėjas.|Virtuvė ne man.
+Piešti man niekada neišeis.|Kol kas piešiu nedrąsiai; kasdien nupaišysiu vieną daiktą.|Po rytojaus būsiu dailininkas.|Talento neturiu, ir viskas.
+Vairuoti aš turbūt neišmoksiu.|Stovėjimas dar nesiseka; paprašysiu instruktoriaus parodyti lėčiau.|Vairuoju puikiai, kiti kalti.|Kai kam tiesiog neduota.
+Mano atmintis beviltiška.|Vardų dar neįsimenu; pakartosiu juos balsu susipažindamas.|Mano atmintis tobula.|Su amžiumi nieko nepakeisi.
+Aš visada viską sugadinu.|Šįkart dar nepavyko; užsirašysiu, ką kitą kartą patikrinsiu.|Niekada nieko nesugadinu.|Man tiesiog nesiseka gyvenime.
+Sportas ne mano sritis.|Dar neturiu ištvermės; pradėsiu nuo trumpų pasivaikščiojimų.|Rytoj nubėgsiu maratoną.|Mano kūnas tam netinka.
+Nesugebu susikaupti.|Kol kas išsiblaškau; išbandysiu penkiolika minučių be telefono.|Galiu dirbti bet kokiame triukšme.|Tokia jau mano galva.
+Šitos formulės man nesuprantamos.|Dar nesuprantu; išspręsiu lengvesnį pavyzdį ir grįšiu.|Formulės man nė motais.|Matematikai gimsta kitokie.
+Nemoku tvarkyti pinigų.|Kol kas neseku išlaidų; vieną savaitę jas užsirašysiu.|Pinigai patys susitvarkys.|Taupyti gali tik kiti.
+Man per vėlu keisti profesiją.|Dar nežinau, ko reikia; paklausiu žmogaus, kuris persikvalifikavo.|Bet kurią profesiją įvaldysiu per mėnesį.|Traukinys seniai nuvažiavo.
+Nemoku pasakyti „ne“.|Dar sunku atsisakyti; pasiruošiu vieną frazę ir ją išbandysiu.|Nuo šiol viskam sakysiu „ne“.|Visada būsiu toks, kuriuo naudojasi.
+Groti instrumentu man neduota.|Kūrinys dar neskamba; pakartosiu sunkų taktą lėtu tempu.|Grosiu scenoje jau kitą savaitę.|Muzikantais gimstama.
+Aš prastas organizatorius.|Kol kas pamirštu smulkmenas; susidarysiu kontrolinį sąrašą.|Viską laikau galvoje be klaidų.|Tvarka ne mano prigimtis.
+Rašyti sklandžiai nemoku.|Tekstas dar stringa; parašysiu juodraštį ir rytoj pataisysiu.|Kiekvienas mano sakinys šedevras.|Rašytoju reikia gimti.
+Su tuo vadovu susikalbėti neįmanoma.|Dar neradom bendro tono; prieš pokalbį užsirašysiu vieną aiškų klausimą.|Jis mane netrukus dievins.|Jis toks, ir nieko nepadarysi.
+Egzaminų neišlaikau.|Šio dar neišlaikiau; spręsiu praėjusių metų užduotis.|Išlaikysiu nesimokęs.|Man egzaminai prakeikti.
+Aš drovus, todėl draugų neturėsiu.|Kol kas nedrąsu; šią savaitę pasisveikinsiu su vienu nauju žmogumi.|Visi iškart mane pamils.|Drovūs lieka vieni.
+Nesuprantu šito telefono.|Nustatymų dar neperpratau; paprašysiu anūkės parodyti ir pats pakartosiu.|Telefonus išmanau geriausiai.|Senam šuniui naujų triukų neišmokysi.
+Mano sodas vis tiek nudžiūsta.|Dar nežinau priežasties; patikrinsiu dirvą ir laistymo laiką.|Augalai prie manęs veši savaime.|Neturiu „žalios rankos“.
+Ši programavimo klaida neįveikiama.|Klaidos dar neradau; spausdinsiu tarpinius rezultatus po vieną.|Kodas pats pasitaisys.|Aš ne programuotojo tipo.
+Nemoku ilsėtis.|Kol kas ilsiuosi su telefonu; išbandysiu pusvalandį be jo.|Poilsio man nereikia.|Toks mano likimas – lėkti.
+Vaikai manęs neklauso ir neklausys.|Dar neradau tinkamo būdo; duosiu vieną aiškų prašymą ir išklausysiu.|Nuo šiandien jie klausys vieno žvilgsnio.|Esu niekam tikęs tėvas.
+Angliškai niekada neprakalbėsiu.|Dar kalbu lėtai; kas vakarą garsiai papasakosiu savo dieną.|Po filmo prabilsiu laisvai.|Kalbos man nelimpa.
+Mano pristatymas buvo katastrofa.|Dar yra ką gerinti; paklausiu kolegos, kuri dalis buvo neaiški.|Pristatymas buvo nepriekaištingas.|Daugiau niekada nekalbėsiu prie žmonių.
+Neturiu valios.|Įprotis dar trapus; pasidėsiu priminimą matomoje vietoje ir pradėsiu nuo mažo.|Mano valia geležinė.|Valią arba turi, arba ne.
+Siūti man per sudėtinga.|Siūlė dar kreiva; pasimokysiu ant nereikalingos medžiagos.|Pasiūsiu vestuvinę suknelę iš pirmo karto.|Mano rankos ne toms smulkmenoms.
+Nepritampu naujame kolektyve.|Dar nepažįstu žmonių; pakviesiu vieną kolegą pietų.|Jau visi mane laiko geriausiu draugu.|Niekur niekada nepritapsiu.
+Negaliu išmokti šachmatų.|Kombinacijų dar nematau; spręsiu po du uždavinius per dieną.|Po savaitės nugalėsiu meistrą.|Šachmatai tik protingiems.
+Remontas ne mano jėgoms.|Plytelių dar nesu klijavęs; pasižiūrėsiu pamoką ir išbandysiu kampą.|Išklijuosiu visą namą per vakarą.|Tam reikia „auksinių rankų“.
+Nesugebu anksti keltis.|Kol kas sunku; gultis eisiu penkiolika minučių anksčiau.|Rytoj kelsiuosi penktą ir būsiu žvalus.|Aš pelėda, ir tiek.
+Man nesiseka darbo pokalbiuose.|Atsakymai dar padriki; repetuosiu tris dažnus klausimus.|Mane priims iškart be klausimų.|Darbdaviams aš niekada netiksiu.
+Skaityti storas knygas neįstengiu.|Dėmesys dar trumpas; skaitysiu po dešimt puslapių.|Perskaitysiu tris tomus per naktį.|Aš ne skaitytojas.
+Šito žaidimo taisyklių niekaip neperprantu.|Dar painioju ėjimus; sužaisiu bandomąją partiją ir klausiu.|Taisyklės man aiškios be skaitymo.|Žaidimai ne mano protui.
+Negaliu nustoti atidėlioti.|Dar atidedu; įsijungsiu laikmatį penkioms minutėms ir pradėsiu.|Nuo rytojaus nieko nebeatidėsiu.|Aš tinginys iš prigimties.
+Fotografuoti nemoku.|Kadrai dar neryškūs; pasimokysiu vieno dalyko – šviesos.|Mano nuotraukos vertos parodos.|Meninės akies neturiu.
+Su komandos programa nesusitvarkau.|Funkcijų dar nežinau; kasdien išmėginsiu po vieną.|Viską moku geriau už kūrėjus.|Naujovės ne man.
+Sunkius pokalbius visada sugadinu.|Dar sunku išlikti ramiam; pasiruošiu pirmą sakinį ir pauzę.|Kiekvieną ginčą laimėsiu.|Kalbėtis aš nemoku ir nemokėsiu.
+Nėra prasmės taupyti, kai uždirbu mažai.|Kol kas suma maža; atidėsiu nors nedidelę dalį ir seksiu.|Greitai praturtėsiu.|Tokiems kaip aš pinigai nesilaiko.
+Nemoku prašyti pagalbos.|Dar nejauku; paprašysiu vienos konkrečios smulkmenos.|Man niekada nereikia pagalbos.|Prašo tik silpni.
+Po nesėkmės nebeprisiverčiu.|Šiandien dar sunku; rytoj sugrįšiu prie lengviausios dalies.|Nesėkmės manęs visai neliečia.|Vadinasi, neverta.
+Nemoku įsiklausyti, kai kiti kalba.|Dar pertraukiu; palauksiu, kol pašnekovas baigs sakinį.|Aš puikiausias klausytojas.|Toks jau mano būdas.
+Orientuotis be navigacijos man neįmanoma.|Kelio dar neįsimenu; kartą pereisiu jį žiūrėdamas į gatvių pavadinimus.|Aš niekur nepasiklystu.|Krypties jausmo arba yra, arba nėra.
+Siuvimo mašina man per gudri.|Siūlo dar neįveriu; pakartosiu pagal instrukciją lėtai.|Mašina pati viską padarys.|Technika prieš mane nusiteikusi.
+Negaliu įsiminti formulių.|Dar maišau jas; užrašysiu ant kortelių ir pasitikrinsiu rytoj.|Įsimenu viską iš pirmo žvilgsnio.|Mano galva skylėta.
+Su popieriais niekada nesusitvarkau.|Kol kas jie krūvoje; šiandien sutvarkysiu vieną aplanką.|Biurokratija man juokų darbas.|Aš tam netinkamas.
+Šokti nemoku ir nėra ko bandyti.|Ritmo dar nepagaunu; pakartosiu pagrindinį žingsnį be muzikos.|Šoksiu geriau už mokytoją.|Medinis gimiau.
+Negaliu pripažinti klaidos kitiems.|Dar nejauku; pasakysiu vienu sakiniu, ką padarysiu kitaip.|Aš klaidų nedarau.|Pripažinti klaidą – gėda.
+Matavimai ir brėžiniai ne man.|Mastelio dar nesuprantu; perbraižysiu vieną sieną ir pasitikrinsiu.|Brėžiu iš akies be klaidų.|Inžinieriaus gyslelės neturiu.
+Mokytis sulaukus šešiasdešimties per sunku.|Dar sekasi lėtai; kartosiu dažniau ir po mažiau.|Išmoksiu greičiau už visus jaunus.|Mano amžiuje jau viskas.
+Šio uždavinio aš neįveiksiu.|Dar neradau kelio; nusibraižysiu brėžinį ir pabandysiu mažesnį atvejį.|Įveiksiu jį nė neskaitęs.|Sunkūs uždaviniai ne man.
+Negaliu įprasti gerti pakankamai vandens.|Kol kas pamirštu; pasistatysiu stiklinę ant darbo stalo.|Nuo šiol gersiu tiksliai pagal laikrodį.|Įpročių pakeisti neįmanoma.
+Kiti tėvai viską spėja, o aš ne.|Dar nesuderinau dienos; surašysiu, ką galiu perleisti kitiems.|Aš spėju daugiau už visus.|Esu prastesnis už juos.
+Mano anketos niekas neatsako.|Atsakymų dar nėra; pataisysiu aprašymą ir paprašysiu jį peržiūrėti.|Rytoj sulauksiu šimto pasiūlymų.|Manęs niekam nereikia.
+Plaukti suaugęs neišmoksiu.|Dar nesilaikau vandenyje; užsirašysiu pas trenerį į pradinę grupę.|Perplauksiu ežerą jau šiandien.|Vaikystėje neišmokau – viskas.
+Megzti man nervų neužtenka.|Akys dar krenta; numegsiu trumpą juostelę ir tik tada šaliką.|Megztinį baigsiu per vakarą.|Tam reikia kitokio būdo žmogaus.
+Kalbėti telefonu su įstaigomis bijau.|Dar neramu; užsirašysiu klausimus ir paskambinsiu rytą.|Skambučiai man vieni juokai.|Aš tokių dalykų negaliu.
+Negaliu išlaikyti tvarkos.|Sistema dar neveikia; kas vakarą padėsiu į vietą penkis daiktus.|Namai blizgės amžinai.|Netvarka – mano prigimtis.
+Šis kursas man per greitas.|Tempo dar nespėju; peržiūrėsiu įrašą ir paklausiu vieno neaiškaus dalyko.|Galiu praleisti pusę paskaitų.|Aš tiesiog per lėtas žmogus.`.split('\n').filter(Boolean).map(l => l.split('|'));
   async function runGrowth(x) {
     const L = x.level, n = [3, 4, 6, 4, 5, 6][L - 1], typed = L >= 4;
-    const items = x.sample(FIX, n); let score = 0;
+    const items = x.draw('frazes' + L, FIX, n); let score = 0;
     for (let i = 0; i < n; i++) {
       const [fixed, good, hype, fatal] = items[i];
       if (!typed) {
@@ -115,22 +251,70 @@
   }
 
   /* ---------- 4. Tikslo skaidymas ir stebėjimas ---------- */
-  const GOALS = [
-    ['Išmokti 20 naujų žodžių', ['Susirašyti 20 žodžių', 'Pasidaryti korteles', 'Pirmą kartą pereiti korteles', 'Kitą dieną pasitikrinti', 'Pakartoti tik neišmoktus']],
-    ['Paruošti vakarienę svečiams', ['Nuspręsti, ką gaminti', 'Surašyti pirkinius', 'Nupirkti produktus', 'Paruošti ir supjaustyti', 'Pagaminti', 'Patiekti į stalą']],
-    ['Išsiųsti darbo paraišką', ['Rasti skelbimą', 'Perskaityti reikalavimus', 'Pritaikyti gyvenimo aprašymą', 'Parašyti lydraštį', 'Patikrinti klaidas', 'Išsiųsti']],
-    ['Nudažyti kambarį', ['Išmatuoti sienas', 'Nupirkti dažų', 'Uždengti baldus ir grindis', 'Nugruntuoti sienas', 'Nudažyti sienas', 'Nuimti uždangalus']],
-    ['Sutvarkyti telefono nuotraukas', ['Surinkti visas į vieną vietą', 'Ištrinti dublikatus', 'Suskirstyti pagal metus', 'Atsirinkti geriausias', 'Padaryti atsarginę kopiją']],
-    ['Pasiruošti egzaminui', ['Sužinoti temas ir datą', 'Padalyti temas į dienas', 'Mokytis pagal planą', 'Spręsti bandomąjį testą', 'Pakartoti silpnas vietas', 'Išsimiegoti ir laikyti']]
-  ];
-  const JUNK = ['Peržiūrėti socialinius tinklus', 'Palaukti įkvėpimo', 'Visiems papasakoti, kad beveik padaryta', 'Nusipirkti naują telefoną'];
+  // eilutė: tikslas|žingsnis|žingsnis…
+  const GOALS = `
+Išmokti 20 naujų žodžių|Susirašyti 20 žodžių|Pasidaryti korteles|Pirmą kartą pereiti korteles|Kitą dieną pasitikrinti|Pakartoti tik neišmoktus
+Paruošti vakarienę svečiams|Nuspręsti, ką gaminti|Surašyti pirkinius|Nupirkti produktus|Paruošti ir supjaustyti|Pagaminti|Patiekti į stalą
+Išsiųsti darbo paraišką|Rasti skelbimą|Perskaityti reikalavimus|Pritaikyti gyvenimo aprašymą|Parašyti lydraštį|Patikrinti klaidas|Išsiųsti
+Nudažyti kambarį|Išmatuoti sienas|Nupirkti dažų|Uždengti baldus ir grindis|Nugruntuoti sienas|Nudažyti sienas|Nuimti uždangalus
+Sutvarkyti telefono nuotraukas|Surinkti visas į vieną vietą|Ištrinti dublikatus|Suskirstyti pagal metus|Atsirinkti geriausias|Padaryti atsarginę kopiją
+Pasiruošti egzaminui|Sužinoti temas ir datą|Padalyti temas į dienas|Mokytis pagal planą|Spręsti bandomąjį testą|Pakartoti silpnas vietas|Išsimiegoti ir laikyti
+Suorganizuoti išvyką prie ežero|Sutarti datą su draugais|Išsirinkti vietą|Pasirūpinti transportu|Susidaryti daiktų sąrašą|Susikrauti daiktus
+Pasodinti prieskonius ant palangės|Išsirinkti, ką auginti|Įsigyti vazonų ir žemių|Pripilti žemių|Pasėti sėklas|Palaistyti ir pastatyti šviesoje
+Sutvarkyti drabužių spintą|Išimti visus drabužius|Išvalyti lentynas|Atrinkti nenešiojamus|Sudėti likusius pagal rūšį|Atiduoti atrinktus
+Parašyti referatą|Pasirinkti temą|Surasti šaltinių|Sudaryti planą|Parašyti juodraštį|Pataisyti ir sutvarkyti šaltinių sąrašą|Įteikti
+Surengti vaiko gimtadienį|Sutarti datą ir vietą|Sudaryti svečių sąrašą|Išsiųsti kvietimus|Nupirkti vaišių|Papuošti kambarį|Pasitikti svečius
+Įsirengti darbo kampą namie|Išsirinkti vietą|Išmatuoti ją|Įsigyti stalą ir kėdę|Pastatyti baldus|Sureguliuoti apšvietimą
+Iškepti pyragą|Susirasti receptą|Patikrinti, ko trūksta|Įkaitinti orkaitę|Užmaišyti tešlą|Kepti|Atvėsinti ir pjaustyti
+Pakeisti gyvenamosios vietos adresą įstaigose|Surašyti, kam pranešti|Pasiruošti dokumentus|Užpildyti prašymus|Pateikti juos|Patikrinti, ar pakeista
+Sutaisyti praleistą dviračio padangą|Nuimti ratą|Išimti kamerą|Rasti skylę|Užklijuoti lopą|Sudėti ir pripūsti
+Perskaityti knygą klubui|Gauti knygą|Padalyti puslapius į dienas|Skaityti pagal planą|Pasižymėti įdomias vietas|Pasiruošti du klausimus
+Sukurti šeimos albumą|Surinkti nuotraukas|Atrinkti geriausias|Sudėlioti pagal laiką|Parašyti prierašus|Atspausdinti
+Susitvarkyti elektroninį paštą|Ištrinti reklamas|Atsisakyti nereikalingų prenumeratų|Sukurti kelis aplankus|Perkelti svarbius laiškus|Atsakyti į laukiančius
+Pasiruošti žygiui|Pasirinkti maršrutą|Patikrinti orų prognozę|Susidėti vandens ir užkandžių|Apsiauti patogią avalynę|Pranešti artimiesiems, kur eini
+Išmokti vieną dainą gitara|Rasti akordus|Išmokti kiekvieną akordą|Lėtai keisti akordus|Sujungti su ritmu|Sugroti visą dainą
+Padėti senelei susitvarkyti vaistų dėžutę su vaistininke|Surinkti visus vaistus|Surašyti jų pavadinimus|Nusinešti sąrašą vaistininkei|Sudėti pagal jos patarimus|Nustatyti priminimą
+Parduoti nebereikalingą daiktą|Nuvalyti daiktą|Nufotografuoti|Sužinoti panašių kainas|Parašyti skelbimą|Sutarti su pirkėju
+Paruošti pristatymą darbe|Išsiaiškinti, kas klausys|Užrašyti pagrindinę mintį|Sudėlioti skaidrių planą|Padaryti skaidres|Surepetuoti balsu
+Suplanuoti savaitės pietus|Peržiūrėti, kas yra šaldytuve|Išsirinkti penkis patiekalus|Surašyti trūkstamus produktus|Apsipirkti|Paruošti dalį iš anksto`.split('\n').filter(Boolean).map(l => { const a = l.split('|'); return [a[0], a.slice(1)]; });
+  const JUNK = `
+Peržiūrėti socialinius tinklus
+Palaukti įkvėpimo
+Visiems papasakoti, kad beveik padaryta
+Nusipirkti naują telefoną
+Pažiūrėti dar vieną serialo seriją
+Pergalvoti visą gyvenimo tikslą
+Perstatyti darbo stalą trečią kartą
+Išsirinkti gražiausią sąsiuvinio viršelį
+Skaityti komentarus po straipsniu
+Atidėti iki kito pirmadienio
+Dar kartą pasitikrinti paštą
+Sugalvoti, kodėl tai neįmanoma
+Pažiūrėti, ką veikia pažįstami
+Užsisakyti motyvuojantį plakatą
+Savaitę rinktis tobulą programėlę
+Išplauti visus langus vietoj to
+Pasiskųsti, kad nėra laiko
+Perrašyti planą kitomis spalvomis
+Pažaisti „tik vieną“ žaidimą
+Laukti, kol atsiras ūpas
+Lyginti save su kitais
+Ieškoti naujausių nuolaidų
+Išsirūšiuoti senas kojines
+Įsivaizduoti, kaip visi girs
+Apmąstyti, ką veiksi po metų
+Stebėti orų prognozę visai savaitei
+Persiųsti draugui juokingą vaizdelį
+Parašyti ilgą pažadą sau
+Pasverti, ar verta apskritai pradėti
+Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
   async function runSteps(x) {
     const L = x.level;
     if (L === 6) return ownGoal(x);
-    const picks = x.sample(GOALS, L >= 3 ? 2 : 1); let score = 0, total = 0;
+    const picks = x.draw('tikslai' + L, GOALS, L >= 3 ? 2 : 1); let score = 0, total = 0;
     for (const [goal, steps0] of picks) {
       const steps = L === 1 ? steps0.slice(0, 4) : L === 2 ? steps0.slice(0, 5) : steps0;
-      const junk = x.sample(JUNK, L >= 5 ? 3 : L >= 4 ? 2 : 0);
+      const junk = x.draw('pasalinis' + L, JUNK, L >= 5 ? 3 : L >= 4 ? 2 : 0);
       await new Promise(res => {
         x.clear(); x.p('Tikslas: ' + x.esc(goal), 'sr-q'); x.p('Bakstelėk žingsnius iš eilės, nuo pirmo. Kas nepadeda tikslui – neimk.', 'note');
         const done = x.el('ol'); let at = 0, errors = 0; const bar = x.el('div', { class: 'aq-bar', 'aria-hidden': 'true' }, x.el('i'));
@@ -171,13 +355,24 @@
   }
 
   /* ---------- 5. Pirma pabandyk: uždavinys prieš paaiškinimą ---------- */
+  // kiekvienas lygis – uždavinių šeima: skaičiai ir aplinkybės kaskart kiti (r(n) grąžina 0…n−1)
+  const pick = (r, a) => a[r(a.length)];
+  const snailDay = (h, up, down) => Math.ceil((h - up) / (up - down)) + 1;
+  const squareCount = (a, b) => Array.from({ length: Math.min(a, b) }, (_, i) => (a - i) * (b - i)).reduce((s, v) => s + v, 0);
   const PUZZLES = [
-    { q: 'Kambaryje 6 žmonės, kiekvienas su kiekvienu vieną kartą pasisveikina rankos paspaudimu. Kiek paspaudimų?', a: 15, m: 'Kiekvienas iš 6 paspaudžia 5 rankas: 6 × 5 = 30, bet kiekvienas paspaudimas suskaičiuotas du kartus: 30 : 2 = 15.', q2: 'Turnyre 10 komandų, kiekviena su kiekviena žaidžia po kartą. Kiek rungtynių?', a2: 45 },
-    { q: 'Raketė ir kamuoliukas kartu kainuoja 1,10 €. Raketė brangesnė už kamuoliuką 1 €. Kiek centų kainuoja kamuoliukas?', a: 5, m: 'Jei kamuoliukas k, raketė k + 100 ct. Kartu 2k + 100 = 110, taigi k = 5 ct. Pirmas „akivaizdus“ atsakymas 10 ct netinka.', q2: 'Knyga ir žymeklis kartu kainuoja 12 €. Knyga brangesnė už žymeklį 10 €. Kiek eurų kainuoja žymeklis?', a2: 1 },
-    { q: 'Vandens lelijos kasdien uždengia dvigubai daugiau tvenkinio. Visą uždengia per 30 dienų. Po kelių dienų uždengta pusė?', a: 29, m: 'Galvok nuo galo: jei 30-ą dieną pilna, dieną anksčiau buvo perpus mažiau – 29-ą dieną.', q2: 'Bakterijų skaičius kas valandą padvigubėja; indas pilnas po 12 valandų. Po kelių valandų pilnas ketvirtis?', a2: 10 },
-    { q: 'Sraigė 10 m gylio šulinyje dieną pakyla 3 m, naktį nuslysta 2 m. Kurią dieną ji išlips?', a: 8, m: 'Po 7 parų ji 7 m aukštyje. 8-ą dieną pakyla 3 m ir pasiekia 10 m – nebenuslysta.', q2: 'Šulinys 12 m: dieną +4 m, naktį −3 m. Kurią dieną sraigė išlips?', a2: 9 },
-    { q: '100 m tvoros atkarpoje stulpai statomi kas 10 m, abiejuose galuose taip pat. Kiek stulpų?', a: 11, m: 'Tarpų 100 : 10 = 10, o stulpų visada vienu daugiau nei tarpų: 11.', q2: 'Rąstą reikia supjaustyti į 6 dalis, vienas pjūvis trunka 4 minutes. Kiek minučių?', a2: 20 },
-    { q: 'Kiek iš viso kvadratų (visų dydžių) yra 3×3 langelių lentoje?', a: 14, m: 'Skaičiuok pagal dydį: 1×1 – 9, 2×2 – 4, 3×3 – 1. Iš viso 14.', q2: 'O 5×5 lentoje?', a2: 55 }
+    r => { const n = 5 + r(12), m = 8 + r(13); const [where, who, verb, noun] = pick(r, [['Kambaryje', 'žmonių', 'pasisveikina rankos paspaudimu', 'paspaudimų'], ['Vakarėlyje', 'svečių', 'susidaužia taurėmis', 'susidaužimų'], ['Stovykloje', 'vaikų', 'apsikeičia po vieną bendrą nuotrauką (dviese)', 'nuotraukų'], ['Klube', 'narių', 'sužaidžia vieną partiją', 'partijų']]);
+      return { nums: [n, m], q: `${where} yra ${n} ${who}, kiekvienas su kiekvienu vieną kartą ${verb}. Kiek iš viso ${noun}?`, a: n * (n - 1) / 2, m: `Kiekvienas iš ${n} turi ${n - 1} porą: ${n} × ${n - 1} = ${n * (n - 1)}, bet kiekviena pora suskaičiuota du kartus: ${n * (n - 1)} : 2 = ${n * (n - 1) / 2}.`, q2: `Turnyre komandų yra ${m}, kiekviena su kiekviena žaidžia po kartą. Kiek rungtynių?`, a2: m * (m - 1) / 2 }; },
+    r => { const k = 2 + r(19), d = 50 + 10 * r(16), e = 1 + r(9), f = 6 + 2 * r(10);
+      const [one, two, two2, one2] = pick(r, [['Raketė ir kamuoliukas', 'kamuoliukas', 'raketė', 'kamuoliuką'], ['Sąsiuvinis ir trintukas', 'trintukas', 'sąsiuvinis', 'trintuką'], ['Puodelis ir lėkštutė', 'lėkštutė', 'puodelis', 'lėkštutę'], ['Skėtis ir maišelis', 'maišelis', 'skėtis', 'maišelį']]);
+      return { nums: [k, d, e, f], q: `${one} kartu kainuoja ${d + 2 * k} ct. Vienas daiktas (${two2}) brangesnis už kitą (${one2}) ${d} ct. Kiek centų kainuoja ${two}?`, a: k, m: `Jei pigesnis daiktas kainuoja x, brangesnis x + ${d}. Kartu 2x + ${d} = ${d + 2 * k}, taigi x = ${k} ct. Pirmas „akivaizdus“ atsakymas ${2 * k} ct netinka.`, q2: `Knyga ir žymeklis kartu kainuoja ${f + 2 * e} €. Knyga brangesnė už žymeklį ${f} €. Kiek eurų kainuoja žymeklis?`, a2: e }; },
+    r => { const d = 15 + r(36), h = 8 + r(25); const [what, where] = pick(r, [['Vandens lelijos', 'tvenkinio'], ['Ančiuplūdės', 'kūdros'], ['Dumbliai', 'baseino']]);
+      return { nums: [d, h], q: `${what} kasdien uždengia dvigubai daugiau ${where}. Visą uždengia per ${d} d. Kelintą dieną uždengta pusė?`, a: d - 1, m: `Galvok nuo galo: jei ${d}-ą dieną pilna, dieną anksčiau buvo perpus mažiau. Atsakymas: ${d - 1}.`, q2: `Bakterijų skaičius kas valandą padvigubėja; indas tampa pilnas po ${h} val. Po kiek valandų jis buvo pilnas ketvirtį?`, a2: h - 2 }; },
+    r => { const make = () => { const up = 3 + r(4), down = 1 + r(up - 1), h = up + (up - down) * (3 + r(7)) - r(up - down); return { h, up, down }; }; const s = make(), t = make();
+      return { nums: [s.h, s.up, s.down, t.h, t.up, t.down], q: `Sraigė ${s.h} m gylio šulinyje dieną pakyla ${s.up} m, naktį nuslysta ${s.down} m. Kurią dieną ji išlips?`, a: snailDay(s.h, s.up, s.down), m: `Per parą ji pakyla ${s.up - s.down} m, bet paskutinę dieną nebenuslysta. Reikia sužinoti, po kelių parų iki viršaus liks ne daugiau kaip ${s.up} m: po ${snailDay(s.h, s.up, s.down) - 1}. Kitą dieną ji išlipa – tai ${snailDay(s.h, s.up, s.down)}-a diena.`, q2: `Šulinio gylis ${t.h} m: dieną sraigė pakyla ${t.up} m, naktį nuslysta ${t.down} m. Kurią dieną ji išlips?`, a2: snailDay(t.h, t.up, t.down) }; },
+    r => { const step = pick(r, [2, 4, 5, 8, 10, 20]), gaps = 6 + r(20), parts = 4 + r(9), min = 2 + r(7); const [line, post] = pick(r, [['tvoros atkarpoje stulpai statomi', 'stulpų'], ['alėjoje medžiai sodinami', 'medžių'], ['kelio ruože žibintai statomi', 'žibintų'], ['takelyje suoliukai statomi', 'suoliukų']]);
+      return { nums: [step, gaps, parts, min], q: `${step * gaps} m ilgio ${line} kas ${step} m, abiejuose galuose taip pat. Kiek ${post}?`, a: gaps + 1, m: `Tarpų ${step * gaps} : ${step} = ${gaps}, o daiktų visada vienu daugiau nei tarpų: ${gaps + 1}.`, q2: `Rąstą reikia supjaustyti į tiek dalių: ${parts}. Vienas pjūvis trunka ${min} min. Kiek minučių užtruks?`, a2: (parts - 1) * min }; },
+    r => { const a = 3 + r(5), b = a + r(8), c = 4 + r(4), d = c + r(4);
+      return { nums: [a, b, c, d], q: `Kiek iš viso kvadratų (visų dydžių) yra ${a}×${b} langelių lentoje?`, a: squareCount(a, b), m: `Skaičiuok pagal dydį: kvadratų, kurių kraštinė k, telpa (${a} − k + 1) × (${b} − k + 1). Iš eilės: ${Array.from({ length: a }, (_, i) => (a - i) * (b - i)).join(' + ')} = ${squareCount(a, b)}.`, q2: `O ${c}×${d} lentoje?`, a2: squareCount(c, d) }; }
   ];
   function number(x, q, onTry) {
     const inp = x.el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'Atsakymas' });
@@ -186,7 +381,7 @@
     return { inp, b };
   }
   async function runTryFirst(x) {
-    const p = PUZZLES[x.level - 1]; let tries = 0;
+    const p = x.fresh('uzdavinys' + x.level, () => PUZZLES[x.level - 1](x.rnd), z => z.q); let tries = 0;
     await new Promise(res => {
       x.clear(); x.p('1 dalis: pabandyk pats, paaiškinimo dar nėra.', 'sr-head'); x.p(x.esc(p.q), 'sr-q');
       const msg = x.el('p', { class: 'sr-fb', role: 'status' }, 'Nebijok klysti – bandyk kelis būdus.');
@@ -318,7 +513,7 @@
           { ref: 'Kapur (2014), Cognitive Science', url: PM(24628487), title: 'Productive failure in learning math', says: 'Du atsitiktinių imčių tyrimai: pirma sprendę, o paskui mokęsi mokiniai geriau suprato sąvokas ir perkėlė žinias į naujus uždavinius; procedūrines žinias abi grupės įgijo panašiai.' },
           { ref: 'Kapur (2023), npj Science of Learning', url: PM(37188689), title: 'Prior math achievement and inventive production predict learning from productive failure', says: 'Du kvazieksperimentiniai tyrimai Singapūro mokyklose: su išmokimu stipriau siejosi tai, kiek įvairių sprendimų mokinys sugalvojo, nei ankstesni matematikos pasiekimai.' }
         ],
-        ex: { goal: 'Uždavinys → tavo bandymai → metodas → naujas uždavinys.', levels: ['rankos paspaudimai.', 'raketė ir kamuoliukas.', 'vandens lelijos.', 'sraigė šulinyje.', 'tvoros stulpai.', 'kvadratai lentoje.'], run: runTryFirst }
+        ex: { goal: 'Uždavinys → tavo bandymai → metodas → naujas uždavinys.', levels: ['poros (paspaudimai).', 'dviejų daiktų kaina.', 'dvigubėjimas.', 'sraigė šulinyje.', 'stulpai ir tarpai.', 'kvadratai lentoje.'], run: runTryFirst }
       },
       {
         id: 'itampa', title: 'Įtampos perkainojimas', sub: 'Sujaudinimą laikyti pasiruošimu, ne priešu.', evidence: 'v',
