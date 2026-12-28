@@ -170,7 +170,7 @@ footer.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut
 .zone2 b{font-size:1.125rem;color:var(--ink)}.zone2 span{font-size:0.875rem;color:var(--muted)}
 .zonehero{color:#fff}
 @media(max-width:760px){.zones{grid-template-columns:minmax(0,1fr)}.zone{min-height:0;display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;align-items:center}.zone svg{grid-row:span 3}.zone em{margin-top:2px}.zones2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.nav a{padding:8px 7px;font-size:0.90625rem}}
+@media(max-width:600px){.nav a{padding:8px 6px;font-size:0.875rem}}
 .zonetop{padding-top:18px;padding-bottom:22px}
 .zonetop .zones{margin-top:10px}
 .zt{font-size:clamp(1.5rem,4vw,2rem)}
@@ -251,3 +251,28 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 @media(max-width:700px){.gtop .wrap.gbar{height:auto;min-height:56px}.gbar h1{white-space:normal;overflow:visible;overflow-wrap:anywhere}.gbar .st{display:block;max-height:none;overflow:visible}}
 .card .meta{flex-wrap:wrap;column-gap:8px}
 .wk em{white-space:normal;text-align:center}
+
+/* pradžia: viena „šiandien“ kortelė, viena paieška, kompaktiški keliai */
+.home{padding-top:14px;padding-bottom:26px}
+.home .week{margin:0 0 14px}
+.todaycard{background:var(--card);border:2px solid var(--brand);border-radius:18px;padding:14px 16px;margin-bottom:6px}
+.todaycard h2{font-size:1.375rem;margin:0 0 10px}
+.todaycard .todayline{margin:0}
+.todaycard .todayline .btn{display:flex;width:100%;justify-content:center;text-align:center;min-height:52px;line-height:1.3;padding:10px 14px}
+.todaycard .note{margin:6px 0 10px}
+.today-game{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;background:var(--card2);text-decoration:none;min-height:52px}
+.today-game .ic{width:36px;height:36px;flex:none}
+.today-game>span{display:flex;flex-direction:column;min-width:0}
+.today-game>span>span{font-size:0.875rem;color:var(--muted)}
+.home .areaq{width:100%;margin:0 0 4px}
+.home .zt{margin:16px 0 8px}
+.home .areas{margin:0 0 6px}
+.allgames{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-radius:16px;background:var(--brand);color:#fff;text-decoration:none}
+.allgames b{font-size:1.25rem}.allgames span{font-size:0.875rem;opacity:.93}
+.home .zones{margin-top:10px}
+.home .zone{padding:12px 16px}
+.mystats{display:flex;flex-wrap:wrap;gap:4px 14px;margin:18px 0 0;font-size:0.875rem;color:var(--muted)}
+.mystats a{font-weight:600;color:var(--p2l)}
+.allh{margin:18px 0 4px}
+@media(max-width:600px){header.top .nav{gap:0;justify-content:space-between;width:100%}header.top .nav a{padding:8px 1px}}
+.todaycard .todayline .btn{text-decoration:none}

@@ -2,7 +2,9 @@
 (function () {
   'use strict';
   const PM = id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/';
-  const SAFETY = '<b>Saugumas.</b> Jei sergi širdies ar kraujagyslių liga, turi aukštą kraujospūdį, traumą, laukiesi, neseniai buvai operuotas ar ilgai nejudėjai – prieš pradėdamas pasitark su gydytoju. <b>Sustok</b>, jei skauda, spaudžia krūtinę, svaigsta galva ar labai trūksta oro; ištikus stipriems simptomams – <a class="sr-link" href="tel:112">skambink 112</a>. Nesimankštink vairuodamas ar eidamas per gatvę žiūrėdamas į ekraną.<br><b>Vaikams:</b> mankštintis tik prižiūrint suaugusiajam, be svorių ir be varžymosi. <b>Senjorams</b> ir jau griuvusiems: pradėti nuo 1 lygio, laikytis tvirtos atramos, geriausia – kai kas nors yra šalia.';
+  // trumpoji dalis matoma visada, visos taisyklės – išskleidžiamos, kad pratimas liktų pirmame telefono ekrane
+  const SAFETY = '<b>Sustok</b>, jei skauda, spaudžia krūtinę, svaigsta galva ar trūksta oro – <a class="sr-link" href="tel:112">skambink 112</a>. Sergi, turi traumą ar laukiesi – pirma pasitark su gydytoju. Vaikams – tik su suaugusiuoju.'
+    + '<details class="sr-helpmore"><summary>Visos saugos taisyklės</summary>Jei sergi širdies ar kraujagyslių liga, turi aukštą kraujospūdį, traumą, laukiesi, neseniai buvai operuotas ar ilgai nejudėjai – prieš pradėdamas pasitark su gydytoju. <b>Sustok</b>, jei skauda, spaudžia krūtinę, svaigsta galva ar labai trūksta oro; ištikus stipriems simptomams – <a class="sr-link" href="tel:112">skambink 112</a>. Nesimankštink vairuodamas ar eidamas per gatvę žiūrėdamas į ekraną.<br><b>Vaikams:</b> mankštintis tik prižiūrint suaugusiajam, be svorių ir be varžymosi. <b>Senjorams</b> ir jau griuvusiems: pradėti nuo 1 lygio, laikytis tvirtos atramos, geriausia – kai kas nors yra šalia.</details>';
   // saugos eilutė pačiame pratime, prieš pirmą judesį
   const safe = (x, html) => x.p('<b>Saugumas:</b> ' + html, 'sr-fb pq-safe');
   const sum = a => a.reduce((s, v) => s + v, 0);

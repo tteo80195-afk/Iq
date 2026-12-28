@@ -1,0 +1,89 @@
+// Aiški pradžia telefone: node tests/aiski.js
+// Trumpas pradinis puslapis, vienas dienos planas ir viena paieška, žaidimų sąrašas atskirai,
+// „Pradėti“ pirmame ekrane visuose 42 būduose, 112 ir 116 123 matomi, senos nuorodos ir įrašai veikia.
+const { chromium } = require('playwright'); const path = require('path');
+const url = f => 'file://' + path.resolve(__dirname, '..', f);
+let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m); };
+
+(async () => {
+  const b = await chromium.launch(); const errs = [];
+  for (const [w, h] of [[390, 800], [360, 640]]) {
+    const at = w + '×' + h;
+    const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true });
+    const p = await c.newPage(); p.on('pageerror', e => errs.push(String(e)));
+    const go = async u => { await p.goto('about:blank'); await p.goto(url(u)); await p.waitForTimeout(200); };
+    const seen = sel => p.evaluate(s => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }, sel);
+
+    // pradinis puslapis
+    await go('index.html');
+    const home = await p.evaluate(() => ({
+      screens: document.documentElement.scrollHeight / innerHeight,
+      wide: document.documentElement.scrollWidth > innerWidth,
+      search: document.querySelectorAll('input[type=search]').length,
+      plans: document.querySelectorAll('.todaycard, .daily').length,
+      cards: document.querySelectorAll('.card').length,
+      areas: document.querySelectorAll('a.area').length,
+      links: ['#zaidimai', '#dvikovos', '#treniruote', '#kortu', '#vaikams', '#progresas'].filter(x => !document.querySelector('#app a[href="' + x + '"]')),
+      navRows: new Set([...document.querySelectorAll('.nav a')].filter(a => !a.hidden).map(a => a.getBoundingClientRect().top)).size
+    }));
+    if (home.screens > 5) bad(at + ': pradinis puslapis ilgesnis nei 5 ekranai: ' + home.screens.toFixed(1));
+    if (home.wide) bad(at + ': pradinis slenka į šoną');
+    if (home.search !== 1) bad(at + ': pradiniame turi būti viena paieška, yra ' + home.search);
+    if (home.plans !== 1) bad(at + ': pradiniame turi būti vienas dienos planas, yra ' + home.plans);
+    if (home.cards) bad(at + ': žaidimų sąrašas neturi būti pradiniame (' + home.cards + ' kortelių)');
+    if (home.areas !== 7) bad(at + ': turi būti 7 sritys, yra ' + home.areas);
+    if (home.links.length) bad(at + ': pradiniame nėra kelio į ' + home.links.join(' '));
+    if (home.navRows !== 1) bad(at + ': viršutinis meniu netelpa į vieną eilutę');
+    if (!await seen('.todaycard .todayline a')) bad(at + ': „Pradėk šiandien“ mygtukas nematomas pirmame ekrane');
+
+    // vienoje paieškoje randami ir būdai, ir žaidimai
+    await p.fill('#budaiq', 'sudoku');
+    if (!await p.locator('#budaihits a[href="#sudoku"]').count()) bad(at + ': pradžios paieška neranda žaidimo „sudoku“');
+    await p.fill('#budaiq', 'miegas');
+    if (!await p.locator('#budaihits a[href="pq.html#miegas"]').count()) bad(at + ': pradžios paieška neranda būdo „miegas“');
+    await p.fill('#budaiq', 'sudoku'); await p.click('#budaihits a[href="#sudoku"]'); await p.waitForTimeout(400);
+    if (!await p.$('#groot')) bad(at + ': žaidimas iš paieškos neatsidaro');
+
+    // visų žaidimų sąrašas – atskirame puslapyje; iš žaidimo grįžtama į jį
+    await go('index.html#zaidimai');
+    const list = await p.evaluate(() => ({ cards: document.querySelectorAll('#list .card').length, all: IQ.games.filter(g => !g.kids).length }));
+    if (list.cards !== list.all) bad(at + ': sąraše ' + list.cards + ' žaidimų, turi būti ' + list.all);
+    await p.fill('#q', 'kakuro');
+    if (!await p.locator('#list a[href="#kakuro"]').count()) bad(at + ': sąrašo paieška neranda kakuro');
+    await p.click('#list a[href="#kakuro"]'); await p.waitForTimeout(400);
+    if (await p.getAttribute('.gback', 'href') !== '#zaidimai') bad(at + ': „atgal“ iš žaidimo turi vesti į sąrašą');
+
+    // senos nuorodos tiesiai į žaidimą ir senas zonų adresas; seni įrašai nepaliesti
+    await go('index.html');
+    await p.evaluate(() => { localStorage.clear(); localStorage.setItem('iq-v1', JSON.stringify({ xp: 321, wins: { kakuro: 2 }, best: {}, plays: { kakuro: 3 }, days: {}, lvl: { kakuro: 1 } })); });
+    for (const hash of ['kakuro', 'sachmatai', 'kortos']) { await go('index.html#' + hash); if (!await p.$('#groot')) bad(at + ': senoji nuoroda #' + hash + ' neatidaro žaidimo'); }
+    for (const hash of ['kortu', 'pvp', 'galvosukiai']) { await go('index.html#' + hash); if (!await p.locator('#app .card').count()) bad(at + ': #' + hash + ' nerodo žaidimų'); }
+    await go('index.html');
+    if (!/321 XP/.test(await p.textContent('.mystats'))) bad(at + ': seni įrašai nerodomi pradiniame');
+    if (await p.evaluate(() => JSON.parse(localStorage.getItem('iq-v1')).wins.kakuro) !== 2) bad(at + ': seni įrašai pakeisti');
+
+    // visi 42 būdai: „Pradėti“ pirmame ekrane, pagalbos numeriai matomi
+    const methods = await p.evaluate(() => IQ_BUDAI.map(m => [m[0], m[1]]));
+    if (methods.length !== 42) bad(at + ': būdų ' + methods.length);
+    for (const [a, m] of methods) {
+      await go(a + '.html#' + m);
+      if (!await seen('#s-pratimas .sr-start')) bad(`${at}: ${a}#${m} „Pradėti“ nematomas pirmame ekrane`);
+      if (a === 'eq' || a === 'aq') {
+        for (const tel of ['112', '116123']) if (!await seen(`.sr-warn a[href="tel:${tel}"]`)) bad(`${at}: ${a}#${m} nematyti ${tel}`);
+        await p.click('.sr-helpmore summary');
+        for (const tel of ['080028888', '116111', '080066366']) if (!await p.locator(`.sr-warn a[href="tel:${tel}"]`).isVisible()) bad(`${at}: ${a}#${m} išskleidus nėra ${tel}`);
+      }
+      if (a === 'pq') {
+        if (!await seen('.sr-warn a[href="tel:112"]')) bad(`${at}: ${a}#${m} nematyti 112`);
+        if (!/Sustok.*skauda.*gydytoju/.test(await p.locator('.sr-warn').innerText().then(t => t.replace(/\s+/g, ' ')))) bad(`${at}: ${a}#${m} nematyti saugos įspėjimo`);
+        await p.click('.sr-helpmore summary');
+        if (!/Senjorams/.test(await p.locator('.sr-warn').innerText())) bad(`${at}: ${a}#${m} išskleidus nėra visų saugos taisyklių`);
+      }
+    }
+    await c.close();
+  }
+  if (errs.length) bad('JS klaidos: ' + errs.slice(0, 5).join(' | '));
+  await b.close();
+  console.log(fails ? `AIŠKIOS PRADŽIOS TESTAI NEPRAĖJO (${fails})` : 'AIŠKIOS PRADŽIOS TESTAI PRAĖJO');
+  process.exit(fails ? 1 : 0);
+})();

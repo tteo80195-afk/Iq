@@ -36,7 +36,8 @@ let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m); };
   if (w.map(x => x.href.split('.')[0]).join() !== AREAS.join()) bad('savaitėje turi būti po vieną būdą iš kiekvienos srities: ' + w.map(x => x.href).join(' '));
   if (w[0].day !== 'Šiandien' || new Set(w.map(x => x.day)).size !== 7) bad('dienų pavadinimai netinkami: ' + w.map(x => x.day).join());
   if (!w.every(x => x.st === 'dar nebandyta')) bad('be istorijos visi turi būti „dar nebandyta“');
-  if (await p.locator('.week > .weeklist a').count() !== 1) bad('viršuje turi būti tik šiandienos būdas');
+  // išdėstymas pakeistas (aiški pradžia telefone): šiandienos būdas nebe atskira eilutė su kortele po ja, o viena „Pradėk šiandien“ kortelė
+  if (await p.locator('.todaycard').count() !== 1 || await p.locator('.todaycard .todayline a').count() !== 1 || await p.locator('.week .weeklist a:visible').count() !== 0) bad('viršuje turi būti tik šiandienos būdas');
   if (!/Jau bandyta: 0 iš 42/.test(await p.locator('.weektried summary').innerText())) bad('turi rodyti 0 iš 42');
 
   const first = await p.evaluate(() => { scrollTo(0, 0); const a = document.querySelector('.todayline a'), r = a.getBoundingClientRect(); return { href: a.getAttribute('href'), seen: r.top >= 0 && r.bottom <= innerHeight, h: r.height }; });

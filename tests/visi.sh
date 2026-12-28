@@ -20,6 +20,7 @@ for t in atmintis2-spr atmintis2-ui erdve2-spr erdve2-ui pojuciai2-spr pojuciai2
 echo "== 7 sričių puslapiai"; r sritys-logika node tests/sritys-logika.js; r sritys node tests/sritys.js
 echo "== teksto įvestys"; r sritys-tekstas node tests/sritys-tekstas.js
 echo "== pradžios puslapis"; r sritys-pradzia node tests/sritys-pradzia.js
+echo "== aiški pradžia telefone"; r aiski node tests/aiski.js
 echo "== naujoko kelias"; r sritys-naujokas node tests/sritys-naujokas.js
 echo "== ribinės įvestys"; r sritys-ribos node tests/sritys-ribos.js
 echo "== klaviatūra"; r sritys-klaviatura node tests/sritys-klaviatura.js
