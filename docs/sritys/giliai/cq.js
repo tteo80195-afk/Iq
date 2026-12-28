@@ -19,14 +19,14 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kai užstringi</h3>
 <p>Apsidairyk ir „atnešk“ daiktą į kitą vietą: virtuvę, mišką, teatrą, ligoninės laukiamąjį. Arba sugriauk jį mintyse – sulaužyk, išardyk, sušlapink – ir klausk, kam tinka tai, kas liko. Pratime daiktų rinkinys didelis, o daiktas iš eilės nesikartoja, tad kaskart pradedi nuo švaraus lapo.</p>
 <h3>Kodėl pirma ateina įprasta paskirtis</h3>
-<p>Žinoti, kam skirtas daiktas, labai naudinga: nereikia kas rytą svarstyti, ką daryti su šaukštu. Ta pati nauda tampa kliūtimi, kai šaukštas galėtų būti dangtelio atidarytuvas ar kastuvėlis vazonui. Todėl verta trumpam „pamiršti“ pavadinimą ir apibūdinti daiktą: ilgas metalinis strypas su išlenktu galu, lygus, neleidžia vandens, skamba sudavus. Iš tokio aprašymo paskirčių randasi daugiau nei iš žodžio „šaukštas“.</p>
+<p>Žinoti, kam skirtas daiktas, labai naudinga: nereikia kas rytą svarstyti, ką daryti su šaukštu. Ta pati nauda tampa kliūtimi, kai šaukštas galėtų būti dangtelio atidarytuvas ar kastuvėlis vazonui. Todėl verta trumpam „pamiršti“ pavadinimą ir apibūdinti daiktą: ilgas metalinis strypas su išlenktu galu, lygus, nepraleidžia vandens, skamba sudavus. Iš tokio aprašymo paskirčių randasi daugiau nei iš žodžio „šaukštas“.</p>
 <h3>Ritmas</h3>
 <p>Idėjos dažnai ateina bangomis: greitas pliūpsnis, tyla, dar viena banga. Tyloje nesustok – pasirink naują savybę ar vietą. Kai laikmatis rodo paskutines sekundes, užrašyk ir pusiau suformuluotą mintį, ją sutvarkysi vėliau.</p>
 <h3>Kai stringa: ką daryti</h3><table><tr><th>Kas nutinka</th><th>Ką išbandyti</th></tr><tr><td>Visos idėjos – indai ar laikikliai</td><td>pasirink savybę, kurios dar neliesta: garsą, spalvą, svorį</td></tr><tr><td>Po trijų idėjų tuščia</td><td>įsivaizduok daiktą dykumoje, laive, darželyje</td></tr><tr><td>Kiekvieną idėją iškart atmeti</td><td>rašyk numeruodamas ir pažadėk sau vertinti tik po signalo</td></tr><tr><td>Nuobodu</td><td>paimk tikrą daiktą į rankas ir apžiūrėk iš apačios</td></tr></table>`,
     tyrimai: `<h3>Ar tai galima ištreniruoti?</h3>
 <p>Stevenson ir kolegos (2014) – atvertas visas tekstas. 71 paauglys (13–16 m.) ir 61 suaugęs (23–30 m.) Nyderlanduose per dvi savaites atliko aštuonias 20 minučių treniruotes. Viena grupė kūrė daiktų panaudojimus, antra vardijo įprastas daiktų savybes, trečia mokėsi perjungti taisykles.</p>
-<p>Po treniruočių <b>visų trijų grupių</b> dalyviai panaudojimų užduotyje tapo sklandesni ir originalesni. Paaugliai originalumu pagerėjo labiau nei suaugusieji, bet tai irgi nepriklausė nuo treniruotės rūšies. Vadinasi, iš šio tyrimo negalima sakyti, kad būtent panaudojimų kūrimas duoda šią naudą: galėjo veikti praktika apskritai, pažintis su testu ar kitos priežastys.</p>
-<p>Patys autoriai mini ribas: nebuvo netreniruotos kontrolinės grupės, ilgalaikis poveikis netikrintas, motyvacija nekontroliuota, kiekvienu matavimu naudotas vienas daiktas, tirta tik žodinė kūryba.</p>
+<p>Po treniruočių <b>visų trijų grupių</b> dalyviai panaudojimų užduotyje tapo sklandesni ir originalesni. Paauglių originalumas pagerėjo labiau nei suaugusiųjų, bet tai irgi nepriklausė nuo treniruotės rūšies. Vadinasi, iš šio tyrimo negalima sakyti, kad būtent panaudojimų kūrimas duoda šią naudą: galėjo veikti praktika apskritai, pažintis su testu ar kitos priežastys.</p>
+<p>Patys autoriai mini ribas: nebuvo netreniruotos kontrolinės grupės, ilgalaikis poveikis netikrintas, motyvacija nekontroliuota, kiekviename matavime naudotas vienas daiktas, tirta tik žodinė kūryba.</p>
 <h3>Kaip suformuluota užduotis</h3>
 <p>Harrington (1975) – atversta santrauka. 50 studentų buvo paprašyta kurti <i>kūrybiškus</i> (naujus ir vertingus) panaudojimus, 55 – tiesiog kuo daugiau. Kai prašyta kūrybiškų, jų skaičius stipriau siejosi su tuo, kaip žmogus pats vertino savo kūrybiškumą. Iš to praktiška mintis: verta aiškiai pasakyti sau, ko ieškai – daug ar netikėta. Tyrime dalyvavo tik vyrai studentai.</p>
 <h3>Ko nežinome</h3>
@@ -44,13 +44,13 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Viena dešimties minučių treniruotė (praktinis patarimas)</h3>
 <p>Dvi minutės – laisvas sąrašas. Dvi – po idėją kiekvienai savybei. Dvi – trys kiti naudotojai. Dvi – sugrupuoti į rūšis ir pastebėti, kurių nėra. Dvi – vieną idėją nupiešti su bent viena detale, kaip ji veiktų.</p>
 <h3>Antras pavyzdys: du daiktai (6 lygis)</h3>
-<p><b>Po ranka:</b> kojinė ir skėtis. Pirma po vieną: kojinė sugeria, tempiasi, šildo; skėtis išsiskleidžia, turi kablį, nepraleidžia vandens. Tada deriniai: kojinė ant skėčio rankenos – minkšta rankena; išskleistas apverstas skėtis su kojinėmis ant stipinų – džiovykla; skėčio kablys ir kojinė su kriaušėmis – pakabinamas maišelis; kojinė virš skėčio galo – kad nebraižytų grindų.</p>
+<p><b>Po ranka:</b> kojinė ir skėtis. Pirma po vieną: kojinė sugeria, tempiasi, šildo; skėtis išsiskleidžia, turi kablį, nepraleidžia vandens. Tada deriniai: kojinė ant skėčio rankenos – minkšta rankena; išskleistas apverstas skėtis su kojinėmis ant stipinų – džiovykla; skėčio kablys ir kojinė su kriaušėmis – pakabinamas maišelis; kojinė ant skėčio galo – kad nebraižytų grindų.</p>
 <p><b>Patikra:</b> džiovykla veikia tik su mažais daiktais ir patalpoje; maišelis iš skylėtos kojinės neišlaikys. Atrinkta – minkšta rankena, nes išbandoma per minutę.</p>
-<h3>Kaip gali atrodyti savaitės užrašas</h3><p><i>Išgalvotas pavyzdys, praktinis patarimas.</i> „Pirmadienį – plyta, 7 idėjos, 3 rūšys, beveik viskas apie statybą. Trečiadienį – šaukštas, 9 idėjos, 5 rūšys: pradėjau nuo garso. Penktadienį išbandžiau šaukštą kaip vazono kastuvėlį – lenkiasi, bet smulkiai žemei tinka. Kitą savaitę pradėsiu nuo klausimo, kas dar juo naudotųsi.“ Toks užrašas parodo daugiau nei vien skaičius: matyti, kuri strategija atvėrė naujų krypčių ir ar bent viena idėja atlaikė tikrovę. Skaičius gali šokinėti nuo daikto, nuovargio ar nuotaikos, todėl vienos dienos kritimas nieko nereiškia.</p>`,
+<h3>Kaip gali atrodyti savaitės užrašas</h3><p><i>Išgalvotas pavyzdys, praktinis patarimas.</i> „Pirmadienį – plyta, 7 idėjos, 3 rūšys, beveik viskas apie statybą. Trečiadienį – šaukštas, 9 idėjos, 5 rūšys: pradėjau nuo garso. Penktadienį išbandžiau šaukštą kaip vazono kastuvėlį – lenkiasi, bet smulkiai žemei tinka. Kitą savaitę pradėsiu nuo klausimo, kas dar juo naudotųsi.“ Toks užrašas parodo daugiau nei vien skaičius: matyti, kuri strategija atvėrė naujų krypčių ir ar bent viena idėja atlaikė tikrovę. Skaičius gali šokinėti dėl daikto, nuovargio ar nuotaikos, todėl vienos dienos kritimas nieko nereiškia.</p>`,
     amziai: [
       `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikui duok tikrą saugų daiktą į rankas – liesdamas jis sugalvoja daugiau. Priimk ir „dėžė yra drakonas“. Neklausk iškart „o ar tikrai veiktų?“; vertinimą palik vėlesniam pokalbiui. Aštrius, smulkius daiktus ir maišelius pašalink.</p>`,
       `<p><i>Praktinis patarimas.</i> Darbe tą patį galima daryti su procesu ar ištekliumi: „kam dar galima panaudoti šią ataskaitą, tuščią salę, likusias medžiagas?“. Komandoje pirma kiekvienas rašo pats, tik paskui dalijasi – taip pirmas garsiai pasakytas variantas neužgožia kitų.</p>`,
-      `<p><i>Praktinis patarimas.</i> Senjorui daiktai gali būti iš jo patirties: sagos, siūlų ritės, stiklainiai. Prisiminimai „kaip mes tai naudojome“ – puiki idėjų versmė. Rašyti nebūtina: kitas gali užrašyti, o laiko ribą galima išjungti mintyse ir neskubėti.</p>`
+      `<p><i>Praktinis patarimas.</i> Senjorui daiktai gali būti iš jo patirties: sagos, siūlų ritės, stiklainiai. Prisiminimai „kaip mes tai naudojome“ – puiki idėjų versmė. Rašyti nebūtina: kitas gali užrašyti, o laiko ribos galima nepaisyti ir neskubėti.</p>`
     ],
     uzduotys: [
       'Prieš išmesdamas pakuotę, per minutę sugalvok tris kitus panaudojimus',
@@ -94,7 +94,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <tr><td>perkeltinė prasmė</td><td>šaltas – nedraugiškas</td></tr>
 <tr><td>garsas ar forma</td><td>pusmėnulis – raguolis</td></tr></table>
 <h3>Kaip ieškoti</h3>
-<p>Jei trejetas neatsiveria, nesuk ratu apie pirmą žodį. Pradėk nuo keisčiausio iš trijų – jis turi mažiausiai asociacijų, todėl labiausiai susiaurina. Spėjimą patikrink su likusiais dviem.</p>
+<p>Jei trejetas neatsiveria, nesisuk ratu apie pirmą žodį. Pradėk nuo keisčiausio iš trijų – jis turi mažiausiai asociacijų, todėl labiausiai susiaurina. Spėjimą patikrink su likusiais dviem.</p>
 <h3>Kaip tiesti tiltą</h3>
 <p>Eik iš abiejų galų: nuo „kava“ ir nuo „vandenynas“ vienu žingsniu į vidų, tada ieškok, kas sujungia vidurius. Antram bandymui uždrausk sau pirmąjį kelią – pavyzdžiui, jei ėjai per geografiją, dabar eik per kvapus ar istorijas.</p>
 <h3>Kas čia yra įgūdis, o kas žinios</h3>
@@ -188,7 +188,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Savos taisyklės</h3>
 <p>Šeši lygiai – tik pradžia. Gali susikurti savo: kiekvienas žodis iš dviejų skiemenų; nė vieno būdvardžio; tik veiksmažodžiai ir daiktavardžiai; sakinys, kurį galima skaityti ir kaip klausimą, ir kaip atsakymą. Gera savo taisyklė yra tokia, kurią įmanoma patikrinti ir bent kartą įvykdyti. Prieš duodamas ją kitam, išbandyk pats.</p>`,
     tyrimai: `<h3>Griežtesnė riba: rečiau pavyksta, bet įdomiau</h3>
-<p>George ir Lasher (2024) – atversta ERIC santrauka. Dalyviai kūrė trumpus sakinius su silpnu arba griežtu pirmųjų raidžių apribojimu. Su griežtu apribojimu sakinį pavyko sukurti <b>rečiau</b>, tačiau sukurtieji įvertinti kaip kūrybiškesni. Darbinės atminties talpa siejosi su kūrybiškumu tik silpno apribojimo sąlygoje. Santraukoje nenurodyta, kiek žmonių dalyvavo, todėl to ir neminime.</p>
+<p>George ir Lasher (2024) – atversta ERIC santrauka. Dalyviai kūrė trumpus sakinius su silpnu arba griežtu pirmųjų raidžių apribojimu. Su griežtu apribojimu sakinį pavyko sukurti <b>rečiau</b>, tačiau sukurtieji įvertinti kaip kūrybiškesni. Darbinės atminties talpa siejosi su kūrybiškumu tik silpno apribojimo sąlygomis. Santraukoje nenurodyta, kiek žmonių dalyvavo, todėl to ir neminime.</p>
 <h3>Bendras vaizdas neaiškus</h3>
 <p>Medeiros (2025) – atversta ERIC santrauka. Tai teorinis straipsnis. Autorė pažymi, kad praktikai dažnai tvirtina, jog ribos padeda, tačiau empiriniai tyrimai apie apribojimų ir kūrybos ryšį nėra vienareikšmiai, ir siūlo žiūrėti, kaip žmogus ribą <i>suvokia</i> ir kokioje situacijoje ji veikia.</p>
 <h3>Ką iš to imti</h3>
@@ -212,7 +212,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Antras pavyzdys: vis ilgesni žodžiai</h3>
 <p><b>Taisyklė:</b> bent 5 žodžiai, kiekvienas ilgesnis už ankstesnį. Planas – nuo vienos raidės: „o“ (1), „aš“ (2), „vis“ (3), „einu“ (4), „namolio“ (7). Ilgiai 1, 2, 3, 4, 7 – didėja, tinka: „O aš vis einu namolio.“</p>
 <p><b>Įdomesnis variantas:</b> „Į jį žiūri senas kaimynas, prisimindamas vaikystę.“ Tikrinu: į (1), jį (2), žiūri (5), senas (5) – lygu, netinka. Keičiu: „Į jį žiūri kantrus kaimynas, prisimindamas.“ 1, 2, 5, 7, 8, 13 – tinka.</p>
-<h3>Kaip gali atrodyti savaitės užrašas</h3><p><i>Išgalvotas pavyzdys, praktinis patarimas.</i> „Pirmadienį trys penkių žodžių sakiniai, visi apie katę. Trečiadienį pabandžiau temą iš užuominos – apie rytinę kavą, gavosi gyviau. Šeštadienį sugalvojau taisyklę dukrai: keturi žodžiai, visi su „š“. Juokėmės, ji sugalvojo geresnį.“ Jei nori matyti pokytį, pasilik po vieną mėgstamą savaitės sakinį. Po mėnesio perskaityk juos iš eilės: ar temos įvairesnės, ar drąsiau perstatai žodžius. Tai tavo vertinimas, o ne objektyvus matas, ir to visiškai pakanka žaidimui, kurio tikslas – malonumas ieškoti.</p>`,
+<h3>Kaip gali atrodyti savaitės užrašas</h3><p><i>Išgalvotas pavyzdys, praktinis patarimas.</i> „Pirmadienį trys penkių žodžių sakiniai, visi apie katę. Trečiadienį pabandžiau temą iš užuominos – apie rytinę kavą, išėjo gyviau. Šeštadienį sugalvojau taisyklę dukrai: keturi žodžiai, visi su „š“. Juokėmės, ji sugalvojo geresnį.“ Jei nori matyti pokytį, pasilik po vieną mėgstamą savaitės sakinį. Po mėnesio perskaityk juos iš eilės: ar temos įvairesnės, ar drąsiau perstatai žodžius. Tai tavo vertinimas, o ne objektyvus matas, ir to visiškai pakanka žaidimui, kurio tikslas – malonumas ieškoti.</p>`,
     amziai: [
       `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikui taisyklė turi būti žaidimas: „pasakyk sakinį, kuriame visi žodžiai iš M“. Rimą, skiemenis, tris privalomus daiktus suprasti lengviau nei draudimus. Rašybos klaidų per žaidimą netaisyk kas žingsnį.</p>
 <p>Galima piešti pagal tas pačias ribas: „tik apskritimai“.</p>`,
@@ -246,7 +246,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Ar rezultatai išsaugomi?', '<p>Išsaugomas tik įvykdytų skaičius; mėgstamus sakinius nusirašyk pats.</p>'],
       ['Ar skaičiai ir santrumpos tinka?', '<p>Skaitmenys nelaikomi žodžiais, todėl geriau rašyk žodžiu: „trys“.</p>'],
       ['Ar galima rašyti eilėraštį?', '<p>Taip, eilutės nesvarbios – tikrinamas visas tekstas.</p>'],
-      ['Ar taisyklė gali būti klaidingai įvykdyta beprasmiu sakiniu?', '<p>Gali: kompiuteris prasmės nesupranta. Tai tavo dalis – perskaityti ir nuspręsti, ar sakinys ką nors sako.</p>'],
+      ['Ar taisyklę galima įvykdyti ir beprasmiu sakiniu?', '<p>Galima: kompiuteris prasmės nesupranta. Tai tavo dalis – perskaityti ir nuspręsti, ar sakinys ką nors sako.</p>'],
       ['Ar rašymas su taisyklėmis padeda mokytis kalbos?', '<p>Šiuo klausimu šaltinių neatvertėme. Praktiškai toks žaidimas priverčia prisiminti daugiau žodžių, bet mokymosi poveikio nepažadame.</p>']
     ]
   };
@@ -269,7 +269,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Ilgai sprendžiant tas pats variantas grįžta vėl ir vėl: „skelbimas, na dar vienas skelbimas“. Po pertraukos jis dažnai būna nutolęs, ir atsiranda vietos kitam. Jei grįžęs vėl rašai tą patį, pakeisk ne tik laiką, bet ir klausimą: paklausk, ko iš tikrųjų nori („kad kaimynai pasisveikintų“, ne „kad susirinktų“).</p>
 <h3>Ką daryti per pratimo pertrauką</h3>
 <p>Bakstelėjimas į taškus sąmoningai paprastas: nereikia nei skaičiuoti, nei planuoti. Gali ir tiesiog atsistoti, pažiūrėti pro langą, atsigerti. Svarbu, kad akys ir galva trumpam užsiimtų kuo nors kitu ir kad laikmačiui pasibaigus sugrįžtum.</p>
-<h3>Kai stringa: ką daryti</h3><table><tr><th>Kas nutinka</th><th>Ką išbandyti</th></tr><tr><td>Per pertrauką vis tiek galvoju</td><td>pasirink veiklą su lengvu dėmesiu: skaičiuok žingsnius, plauk indus</td></tr><tr><td>Grįžęs nebenoriu tęsti</td><td>susitark dėl dviejų minučių – pradėjus dažnai tęsiasi</td></tr><tr><td>Po pertraukos tas pats</td><td>perfrazuok klausimą: „kaip padaryti priešingai?“ ar „ko tikrai noriu?“</td></tr><tr><td>Pertrauka užtrunka visą vakarą</td><td>iš anksto nustatyk laikmatį grįžimui</td></tr></table>
+<h3>Kai stringa: ką daryti</h3><table><tr><th>Kas nutinka</th><th>Ką išbandyti</th></tr><tr><td>Per pertrauką vis tiek galvoju</td><td>pasirink veiklą, kuriai reikia nedaug dėmesio: skaičiuok žingsnius, plauk indus</td></tr><tr><td>Grįžęs nebenoriu tęsti</td><td>susitark dėl dviejų minučių – pradėjus dažnai tęsiasi</td></tr><tr><td>Po pertraukos tas pats</td><td>perfrazuok klausimą: „kaip padaryti priešingai?“ ar „ko tikrai noriu?“</td></tr><tr><td>Pertrauka užtrunka visą vakarą</td><td>iš anksto nustatyk laikmatį grįžimui</td></tr></table>
 <h3>Kelios pertraukos vienam klausimui</h3>
 <p>Dideliam klausimui gali prireikti kelių ciklų: darbas, pasivaikščiojimas, vėl darbas, naktis, vėl darbas. Kiekvieną kartą grįžęs pirmiausia perskaityk, ką jau turi, ir pažymėk, kas vis dar atrodo verta. Jei po trijų ciklų niekas nejuda, greičiausiai trūksta informacijos arba kito žmogaus akių, ne dar vienos pertraukos.</p>`,
     tyrimai: `<h3>Metaanalizė</h3>
@@ -295,7 +295,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p><b>Klausimas:</b> ką pasakyti per tėvų jubiliejų? Vakare 15 minučių rašomi prisiminimai, visi sako tą patį: „ačiū už viską“. Lapas paliekamas ant stalo. Ryte, verdant košę, prisimenama, kaip tėtis kas žiemą šildydavo mašiną, kol vaikai dar miega. Iš šios vienos smulkmenos gimsta visa kalba. Ryte užrašyta mintis vakare dar kartą perskaitoma ir sutrumpinama.</p>
 <h3>Kaip gali atrodyti savaitės užrašas</h3><p><i>Išgalvotas pavyzdys, praktinis patarimas.</i> „Antradienį: klausimas apie mažą kambarį, 4 idėjos prieš, 3 po pertraukos – viena iš jų (lentyna virš durų) geriausia. Ketvirtadienį be pertraukos, ta pati trukmė: 5 ir 2.“ Du tokie įrašai dar nieko neįrodo, bet po dešimties matysi, ar tau pertrauka duoda kitokių idėjų. Vertink ne tik skaičių: svarbiau, ar po pertraukos atsiranda kita kryptis. Jei skirtumo nematai, naudok pertraukas dėl poilsio – tai irgi geras tikslas.</p>`,
     amziai: [
-      `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikui, strigusiam prie uždavinio ar piešinio, pasiūlyk penkias minutes pašokinėti ar palaistyti gėlę ir sugrįžti. Svarbu sugrįžti kartu, kad pertrauka netaptų pabėgimu.</p>`,
+      `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikui, įstrigusiam prie uždavinio ar piešinio, pasiūlyk penkias minutes pašokinėti ar palaistyti gėlę ir sugrįžti. Svarbu sugrįžti kartu, kad pertrauka netaptų pabėgimu.</p>`,
       `<p><i>Praktinis patarimas.</i> Sunkų darbą pradėk anksčiau termino, kad būtų vietos bent vienai nakčiai tarp juodraščio ir galutinio varianto. Tarp susitikimų trumpas pasivaikščiojimas naudingesnis už dar vieną laiškų peržiūrą.</p>`,
       `<p><i>Praktinis patarimas.</i> Senjorui tinka įprasti ritmai: kryžiažodį atidėti iki popietinės arbatos, sodą apeiti su klausimu galvoje. Vaikštant svarbiau saugi danga ir patogi avalynė negu mintys; jei sunku vaikščioti, tinka bet kuri rami rankų veikla.</p>`
     ],
@@ -320,7 +320,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Ar taškų žaidimas yra „tinkamiausia“ veikla?', '<p>Ne. Tai tik patogi lengva veikla naršyklėje. Gyvas pasivaikščiojimas ar indai tinka ne prasčiau.</p>'],
       ['Ar galvoti apie uždavinį per pertrauką draudžiama?', '<p>Pratime prašome negalvoti tyčia. Jei mintis ateina pati, tiesiog užsirašyk po pertraukos.</p>'],
       ['Po pertraukos idėjų mažiau. Kas negerai?', '<p>Nieko. Vidutinis poveikis negarantuoja naudos kiekvieną kartą.</p>'],
-      ['Ar verta galvoti miegant specialiomis technikomis?', '<p>Šiuo puslapiu to nesiūlome: miegas pirmiausia skirtas poilsiui.</p>'],
+      ['Ar verta galvoti miegant specialiomis technikomis?', '<p>Šiame puslapyje to nesiūlome: miegas pirmiausia skirtas poilsiui.</p>'],
       ['Ar muzika per pertrauką trukdo?', '<p>Šaltiniuose, kuriuos atvertėme, aiškaus atsakymo neradome. Rinkis pagal savijautą.</p>'],
       ['Ar inkubacija padeda mokantis?', '<p>Šiame puslapyje kalbama apie idėjų kūrimą ir uždavinius. Mokymuisi verta skaityti apie pasikartojimą su pertraukomis IQ puslapyje.</p>'],
       ['Ar pertraukėlė su telefonu gerai?', '<p>Priklauso, ką ten darai. Jei skaitai sudėtingą dalyką ar ginčiesi, dėmesys užimtas.</p>'],
@@ -342,7 +342,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Prieš pradedant: kieno bėdą sprendi?</h3>
 <p>Be šio klausimo gausi septynias įmantrybes, kurių niekam nereikia. Užrašyk vieną sakinį: „žmogus X patiria nepatogumą Y, kai Z“. Kiekvieną idėją vėliau patikrink pagal jį.</p>
 <h3>Ne tik daiktams</h3>
-<p>Tais pačiais klausimais galima tikrinti procesą: rytinį ruošimąsi, susirinkimą, apsipirkimą. „Pašalink“ susirinkime gali reikšti atsisakyti ataskaitų garsiai, „apversk“ – pradėti nuo klausimų.</p>
+<p>Tais pačiais klausimais galima tikrinti procesą: rytinį ruošimąsi, susirinkimą, apsipirkimą. „Pašalink“ susirinkime gali reikšti atsisakyti garsiai skaitomų ataskaitų, „apversk“ – pradėti nuo klausimų.</p>
 <h3>Kai kortelė nepasiduoda</h3>
 <p>Perdėk. „Kas, jei skėtis svertų vieną gramą? dešimt kilogramų?“ Absurdiškas kraštutinumas dažnai parodo, nuo ko priklauso daiktas. Jei vis tiek tuščia – praleisk, pratimas tai leidžia, ir grįžk kitą kartą.</p>
 <h3>Po kortelių</h3>
@@ -359,7 +359,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Ką pasilikti</h3>
 <p>Atmestos idėjos nebūtinai blogos – gal per brangios dabar. Trumpas sąrašas „vėliau“ kartais praverčia po pusmečio, kai atsiranda medžiaga, pinigų ar pagalbininkas.</p>`,
     tyrimai: `<h3>Kontroliuotas tyrimas</h3>
-<p>Mijares-Colmenares, Masten ir Underwood (1993) – atversta santrauka. 52 gabūs mokiniai vasaros stovykloje; vertintas figūrinis kūrybiškumas Torrance testu. SCAMPER metodas <b>reikšmingo poveikio neturėjo</b>. Autoriai daro atsargią išvadą, kad SCAMPER gali veiksmingai figūrinio kūrybiškumo negerinti. Tyrimas senas, mažas, tik viena kūrybiškumo rūšis.</p>
+<p>Mijares-Colmenares, Masten ir Underwood (1993) – atversta santrauka. 52 gabūs mokiniai vasaros stovykloje; vertintas figūrinis kūrybiškumas Torrance testu. SCAMPER metodas <b>reikšmingo poveikio neturėjo</b>. Autoriai daro atsargią išvadą, kad SCAMPER gali ir negerinti figūrinio kūrybiškumo. Tyrimas senas, mažas, tik viena kūrybiškumo rūšis.</p>
 <h3>Dėstytojo patirtis</h3>
 <p>Radziszewski (2017) – atversta ERIC santrauka. Autorė aprašo vieną užsiėmimą aplinkosaugos konfliktų kurse: pagal jos stebėjimus, SCAMPER užuominos padėjo studentams kurti naujas idėjas ir įsitraukti. Ji siūlo derinti su atskiru užsiėmimu, kuriame tikrinama, ar idėjos logiškai siejasi su problema. Tai ne eksperimentas: nėra palyginimo grupės ir objektyvaus matavimo.</p>
 <h3>Ką tai reiškia tau</h3>
@@ -391,7 +391,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p><b>Atranka:</b> lapas ant šaldytuvo – nemokamas ir iš karto patikrinamas. Po dviejų savaičių paklausti: ar trūkumų sumažėjo? ar kas nors lapą pildo?</p>
 <h3>Kaip gali atrodyti savaitės užrašas</h3><p><i>Išgalvotas pavyzdys, praktinis patarimas.</i> „Daiktas – batų lentyna. Bėda: šlapi batai žiemą. 7 idėjos, atrinkau padėklą su akmenukais apačioje. Po savaitės grindys sausos, bet akmenukus reikia išplauti – nauja bėda.“ Toks įrašas rodo tikrą metodo naudą ar jos nebuvimą: ar idėja buvo išbandyta, ar sprendė bėdą ir kokių naujų rūpesčių atnešė. Skaičiuoti vien užpildytas korteles mažai naudinga. Po kelių daiktų pastebėsi, kurios raidės tau dažniau duoda vertingų minčių, ir galėsi pradėti nuo jų.</p>`,
     amziai: [
-      `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikui užtenka trijų klausimų: „ką pridėtum? ką išimtum? ką padarytum milžinišką?“ Daiktą geriausia turėti rankose ar nusipiešti. Išradimo nereikia teisti pagal tai, ar veiktų.</p>`,
+      `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikui užtenka trijų klausimų: „ką pridėtum? ką išimtum? ką padarytum milžinišką?“ Daiktą geriausia turėti rankose ar nusipiešti. Išradimo nereikia vertinti pagal tai, ar veiktų.</p>`,
       `<p><i>Praktinis patarimas.</i> Komandoje paskirstykite raides žmonėms: kiekvienas galvoja savo kryptimi, paskui sudedate. Atranką darykite atskirai, su tais, kurie sprendimu naudosis.</p>`,
       `<p><i>Praktinis patarimas.</i> Senjorui artimos buities bėdos: kaip lengviau nešti malkas, pasiekti viršutinę lentyną. „Apversk“ čia gali reikšti daiktą nuleisti, o ne lipti. Idėjas su kopėčiomis ar svoriais tikrinkite su pagalbininku.</p>`
     ],
@@ -427,7 +427,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 
   D['cq.analogijos'] = {
     veikimas: `<p>Analogija – kai dvi situacijos skiriasi daiktais, bet sutampa <b>ryšiais</b> tarp jų. Termostatas ir parduotuvės duonos užsakymas neturi nė vieno bendro daikto, tačiau abiejuose išmatuojama, kiek trūksta, ir pagal tai koreguojama.</p>
-<p>Sunkumas tas, kad atmintis lengviau pagauna paviršių. Skaitydamas apie tvirtovės puolimą prisimeni kitas karo istorijas, o ne gydymą spinduliais. Todėl pratime prie teisingo atsakymo pakišamas spąstas su tais pačiais žodžiais.</p>
+<p>Sunkumas tas, kad atmintis lengviau pagauna paviršių. Skaitydamas apie tvirtovės puolimą prisimeni kitas karo istorijas, o ne gydymą spinduliais. Todėl pratime prie teisingo atsakymo pakišami spąstai su tais pačiais žodžiais.</p>
 <table><tr><th>Sutampa</th><th>Kaip atrodo</th><th>Ar tinka perkelti sprendimą?</th></tr>
 <tr><td>tik paviršius</td><td>abu apie ūkininką ir karvę</td><td>dažniausiai ne</td></tr>
 <tr><td>sandara</td><td>ganykla ir biuro kava</td><td>gali tikti</td></tr>
@@ -452,7 +452,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Su vaikais</h3>
 <p>Hoyos ir kolegos (2020) – atversta santrauka. Keliuose eksperimentuose vaikams padėta lyginti panašios sandaros situacijas apie tai, ką žmogus mano ir kaip yra iš tikrųjų; po to jie geriau atliko klaidingo įsitikinimo užduotis. Tai rodo lyginimo vertę suprantant, ne kuriant.</p>
 <h3>Ko šaltiniai netyrė</h3>
-<p>Nė vienas netikrino, ar toks pratimas daro žmogų kūrybiškesnį ar padeda spręsti gyvenimo problemas. Todėl kūrybos atžvilgiu įrodymai pažymėti silpnais. Ėjimo ryšį su analogijų kokybe nagrinėjo Oppezzo ir Schwartz (2014): einant lauke analogijos buvo naujausios ir kokybiškiausios.</p>
+<p>Nė vienas netikrino, ar toks pratimas daro žmogų kūrybiškesnį ar padeda spręsti gyvenimo problemas. Todėl kūrybos atžvilgiu įrodymai pažymėti silpnais. Ėjimo ryšį su analogijų kokybe nagrinėjo Oppezzo ir Schwartz (2014): einant lauke analogijos buvo originaliausios ir kokybiškiausios.</p>
 <h3>Ką reiškia d = 0,50</h3>
 <p>Vidutinio dydžio standartizuotas skirtumas mokymosi užduotyse, ne kūrybos. Be to, metaanalizėje lyginti įvairūs kontroliniai variantai, o nauda priklausė nuo to, kaip lyginta. Pratime laikomės dviejų sąlygų, susijusių su didesne nauda: prašome ieškoti, kas bendra, ir principą parodome po atsakymo.</p>`,
     pavyzdys: `<p><b>Pavyzdys:</b> „Greitkelyje viena juosta uždaryta, ir visa kolona juda tokiu greičiu, kokį leidžia siauroji vieta.“</p>
@@ -469,7 +469,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Antras pavyzdys: porų lyginimas</h3>
 <p><b>Pirmas:</b> „Vandens bokštas prisipildo naktį, o rytą atiduoda.“ <b>Antras:</b> „Šeima atideda pinigų netikėtam remontui.“ Kas skiriasi: vanduo ir pinigai, valanda ir metai, miestas ir šeima. Kas lieka: kaupiama ramiu metu, naudojama, kai poreikis šoktelėja. Vadinasi, principas – atsarga sušvelnina svyravimus. Dabar klausimas sau: kokį ramų metą turiu aš, kad paruoščiau atsargą įtemptam? Pavyzdžiui, sekmadienį išsivirti sriubos trims vakarams.</p>
 <h3>Kaip gali atrodyti savaitės užrašas</h3><p><i>Išgalvotas pavyzdys, praktinis patarimas.</i> „Trečiadienį – 3 iš 4; suklydau, nes pasirinkau variantą su tuo pačiu žodžiu „vanduo“. Penktadienį darbe pastebėjau, kad ataskaitos stringa ties vienu parašu – ta pati sandara kaip siauroji juosta. Pasiūliau kitam žmogui teisę pasirašyti dėl mažų sumų.“ Didžiausia vertė – ne pratimo balas, o akimirkos, kai analogiją pastebi pats. Užsirašyk jas: principas, iš kur, kur pritaikei ir kas nesutapo. Po mėnesio turėsi asmeninį rinkinį, kurį verta peržiūrėti susidūrus su nauja bėda.</p>
-<p>Verta pastebėti ir nepavykusį perkėlimą. Jei šeimai pasiūlytum „kaip kepykloje – tvarkaraštį, pakabintą ant sienos,“, o vaikai jo neskaito, analogija nebuvo klaidinga: tiesiog praleidai skirtumą, kad darbuotojai tvarkaraščio laikosi dėl darbo, o vaikams reikia paveikslėlių ar priminimo iš suaugusiojo. Skirtumų sąrašas negadina idėjos, o parodo, ką jai dar pridėti.</p>`,
+<p>Verta pastebėti ir nepavykusį perkėlimą. Jei šeimai pasiūlytum „kaip kepykloje – tvarkaraštį, pakabintą ant sienos“, o vaikai jo neskaito, analogija nebuvo klaidinga: tiesiog praleidai skirtumą, kad darbuotojai tvarkaraščio laikosi dėl darbo, o vaikams reikia paveikslėlių ar priminimo iš suaugusiojo. Skirtumų sąrašas negadina idėjos, o parodo, ką jai dar pridėti.</p>`,
     amziai: [
       `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikui rodyk du dalykus šalia ir klausk „kas čia taip pat?“: paukščio lizdas ir mūsų namai, šaknys ir namo pamatai. Konkretūs, matomi pavyzdžiai lengvesni už žodinius principus.</p>`,
       `<p><i>Praktinis patarimas.</i> Darbo kliūtį papasakok kitos srities žmogui be žargono – jo „pas mus panašiai būna“ dažnai yra geriausia analogija. Prieš diegdamas sprendimą išbandyk mažu mastu.</p>`,

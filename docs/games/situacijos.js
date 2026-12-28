@@ -211,7 +211,7 @@
     icon: '<path d="M5 9h18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-9l-5 4v-4H5a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z"/><path d="M28 16h7a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-1v4l-5-4h-4"/><circle cx="10" cy="16" r="1.3" fill="currentColor"/><circle cx="14" cy="16" r="1.3" fill="currentColor"/><circle cx="18" cy="16" r="1.3" fill="currentColor"/>',
     brain: {
       r: ['limbic', 'pfc'], a: 'gei',
-      about: 'Žaidimas lavina proto teoriją – gebėjimą suprasti, ką kitas žmogus jaučia, žino, mano ir ko iš tikrųjų siekia, net kai jis sako ne viską arba sako priešingai (ironija, baltas melas). Tokie samprotavimai siejami su vidurine prefrontalinės žievės dalimi ir smilkininės-momeninės skilčių sandūra, o emocijų supratimas – su limbine sistema (migdoliniu kūnu). Užduotys panašios į psichologų naudojamas „keistų istorijų“ ir netakto atpažinimo užduotis. Kasdien tai padeda išvengti nesusipratimų, suprasti užuominas ir atsakyti jautriau.',
+      about: 'Žaidimas lavina proto teoriją – gebėjimą suprasti, ką kitas žmogus jaučia, žino, mano ir ko iš tikrųjų siekia, net kai jis sako ne viską arba sako priešingai (ironija, baltas melas). Tokie samprotavimai siejami su vidurine prefrontalinės žievės dalimi ir smilkininės-momeninės skilčių sandūra, o emocijų supratimas – su limbine sistema (migdoliniu kūnu). Užduotys panašios į psichologų naudojamas „keistų istorijų“ ir netakto atpažinimo užduotis. Užduotys nupieštos ir supaprastintos; ar tai padeda kasdieniame bendravime, čia neįrodyta.',
       tip: 'Prieš atsakydamas paklausk savęs: ką kiekvienas veikėjas ŽINO, o ko ne? Netaktas dažniausiai kyla iš nežinojimo, o ironiją išduoda prieštaravimas tarp žodžių ir situacijos.'
     },
     start(root, api) {

@@ -70,8 +70,8 @@
     [
       ["Draugas Paulius", "Pastaruoju metu niekas nebedžiugina.|Ačiū, kad pasakei. Nuo kada maždaug taip jautiesi?", "Gal porą mėnesių. Net į žvejybą nebenoriu.|Du mėnesiai – ilgas laikas, ir net mėgstami dalykai nebetraukia. Kaip miegi?", "Blogai. Kartais atrodo, kad nėra prasmės.|Kai sakai „nėra prasmės“ – ar būna minčių apie savižudybę? Klausiu, nes man rūpi.", "Ne, iki to ne… bet sunku.|Gerai, kad pasakei. Paieškokime kartu pagalbos – šeimos gydytojo ar linijos 116 123. Gerai?"],
       ["Kolegė Asta", "Nebegaliu keltis rytais.|Skamba labai sunkiai. Kiek laiko taip?", "Nuo rudens. Viskas pilka.|Ilgai nešiesi tą pilkumą. Kas dar pasikeitė?", "Kartais pagalvoju, kad geriau nepabusti.|Labai gerai, kad pasakei. Ar galvoji apie savižudybę?", "Ne, planų neturiu. Tik tokios mintys.|Vis tiek tai rimta, ir nenoriu, kad liktum viena. Paskambinkime kartu į 116 123 arba užrašykim pas gydytoją šiandien."],
-      ["Brolis Mindaugas", "Man viskas nebesvarbu.|Girdžiu, kad tau labai sunku. Kas nutiko pastaruoju metu?", "Neteko darbo, paskui išėjo Lina.|Du dideli praradimai vienas po kito. Kaip laikaisi naktimis?", "Nemiegu ir geriu. Geriau, kad manęs nebūtų.|Klausiu tiesiai, nes man rūpi: ar galvoji apie savižudybę?", "Kartais taip.|Ačiū už tiesą. Šiąnakt neliksi vienas; skambinam 112 arba 116 123 kartu, o paskui eisim pas gydytoją."],
-      ["Draugė Vaiva", "Atsiprašau, kad nebeatsakinėju. Nebeturiu jėgų.|Nereikia atsiprašyti. Džiaugiuosi, kad parašei. Kas vyksta?", "Verkiu be priežasties ir nieko nevalgau.|Tai vargina ir kūną, ir širdį. Kada prasidėjo?", "Po gimdymo. Bijau, kad esu bloga mama.|Tokie jausmai po gimdymo nėra tavo kaltė ir juos galima gydyti. Ar kyla minčių pakenkti sau ar kūdikiui?", "Ne, tik baisu.|Gerai, kad pasakei. Šiandien kartu paskambinkim šeimos gydytojui, o jei pasikeistų – 112."],
+      ["Brolis Mindaugas", "Man viskas nebesvarbu.|Girdžiu, kad tau labai sunku. Kas nutiko pastaruoju metu?", "Netekau darbo, paskui išėjo Lina.|Du dideli praradimai vienas po kito. Kaip laikaisi naktimis?", "Nemiegu ir geriu. Geriau, kad manęs nebūtų.|Klausiu tiesiai, nes man rūpi: ar galvoji apie savižudybę?", "Kartais taip.|Ačiū už tiesą. Šiąnakt neliksi vienas; skambinam 112 arba 116 123 kartu, o paskui eisim pas gydytoją."],
+      ["Draugė Vaiva", "Atsiprašau, kad nebeatsakinėju. Nebeturiu jėgų.|Nereikia atsiprašyti. Džiaugiuosi, kad parašei. Kas vyksta?", "Verkiu be priežasties ir nieko nevalgau.|Tai vargina ir kūną, ir širdį. Kada prasidėjo?", "Po gimdymo. Bijau, kad esu bloga mama.|Tokie jausmai po gimdymo nėra tavo kaltė ir juos galima gydyti. Ar kyla minčių pakenkti sau ar kūdikiui?", "Ne, tik baisu.|Gerai, kad pasakei. Šiandien kartu paskambinkim šeimos gydytojui, o jei kas pasikeistų – 112."],
       ["Mokinys Kipras", "Nenoriu eiti į mokyklą. Niekada.|Panašu, kad ten labai blogai. Kas vyksta?", "Iš manęs tyčiojasi kasdien.|Labai gaila, kad tai patiri. Tu dėl to nekaltas. Nuo kada?", "Kartais noriu, kad manęs išvis nebūtų.|Ar turi minčių nusižudyti ar susižaloti? Klausiu, nes tu man svarbus.", "Buvo. Vakar.|Gerai, kad pasakei. Dabar pasakysim tėvams ir paskambinsim 116 111; jei bus pavojus – 112."],
       ["Senelis Kazys", "Po operacijos jaučiuosi niekam nereikalingas.|Girdžiu, kaip tai slegia. Kas labiausiai pasikeitė?", "Nieko nebegaliu pats. Tik našta visiems.|Jums sunku priimti pagalbą, kai pats visada padėdavote?", "Gal be manęs visiems būtų lengviau.|Man labai rūpi: ar galvojate apie savižudybę?", "Pagalvoju. Vaistų turiu daug.|Ačiū, kad pasakėte. Vaistus atiduokite man, neliksite vienas, skambinu 112 ir liksiu šalia."],
       ["Kaimynas Aidas", "Geriu kiekvieną vakarą, kitaip neužmiegu.|Atrodo, kad kažkas neduoda ramybės. Kas dedasi?", "Skolos. Nebematau išeities.|Jausmas, kad užspeitė. Ar kas nors apie tai žino?", "Niekas. Kartais galvoju viską užbaigti.|Kai sakai „užbaigti“ – ar kalbi apie savižudybę?", "Taip… bet bijau.|Gerai, kad bijai ir kad pasakei. Likime kartu ir skambinkime 112; vėliau rasime skolų konsultaciją."],
@@ -114,7 +114,7 @@ Pagaliau išmokau plaukti.|Ką jautei pirmą kartą nuplaukęs be pagalbos?
 Persikėliau į naują butą.|Kas naujame bute tau patinka labiausiai?
 Savanoriauju gyvūnų prieglaudoje.|Kuo tau svarbus darbas gyvūnų prieglaudoje?
 Vakar buvau senelio dirbtuvėse.|Ką senelio dirbtuvėse radai svarbiausio sau?
-Įsigijau seną fotoaparatą.|Kas patraukė tave tame fotoaparate, kad jis patiko?
+Įsigijau seną fotoaparatą.|Kas tame fotoaparate tau labiausiai patiko?
 Šią savaitę laikiau egzaminą.|Kaip jauteisi išėjęs iš egzamino?
 Vėl pradėjau groti pianinu.|Kas paskatino grįžti prie pianino ir kaip jautiesi grodamas?
 Buvome prie jūros tris dienas.|Kuri akimirka prie jūros tau atrodo geriausia?
@@ -145,13 +145,13 @@ Priėmėme į namus šunį iš prieglaudos.|Kaip šuo jaučiasi namuose pirmosio
 Mokausi vairuoti motociklą.|Kas mokantis vairuoti motociklą tau atrodo sunkiausia?
 Ruošiu kalbą draugo vestuvėms.|Ką vestuvių kalboje tau svarbiausia pasakyti?
 Pradėjau rašyti dienoraštį.|Kaip jautiesi vakarais, kai rašai dienoraštį?
-Išvažiavau viena savaitgaliui į kaimą.|Ko kaime radai, kas tau buvo svarbu?
+Išvažiavau viena savaitgaliui į kaimą.|Ką kaime radai, kas tau buvo svarbu?
 Vakar kalbėjausi su vadovu dėl atlyginimo.|Kaip jauteisi po pokalbio su vadovu?
 Surengiau kiemo šventę.|Kas kiemo šventėje tau patiko labiausiai?
 Pradėjau lankyti baseiną rytais.|Kaip jautiesi po rytinio baseino?
 Perskaičiau laišką, kurį rašė mano prosenelis.|Ką prosenelio laiške radai svarbiausio?
 Nusprendžiau studijuoti psichologiją.|Kas psichologijos studijose tau atrodo patraukliausia?
-Sukūriau mažą daržą ant palangės.|Kas augant daržui ant palangės labiausiai patinka?
+Sukūriau mažą daržą ant palangės.|Kas auginant daržą ant palangės labiausiai patinka?
 Dukra gavo pirmą vaidmenį spektaklyje.|Kaip dukra jautėsi, kai gavo vaidmenį spektaklyje?
 Pernakvojom palapinėje miške.|Ką jautei naktį palapinėje miške?
 Išmokau keisti dviračio padangą.|Kaip jautiesi dabar, kai moki pakeisti padangą?
@@ -282,7 +282,7 @@ Sesė dalijasi mano nuotraukomis neatsiklaususi.|Suprantu, kad nuotraukos tau pa
 Kolegė atideda savo darbo dalį.|Suprantu, kad turi ir kitų darbų|Kai tavo dalis ateina paskutinę dieną,|įsitempiu,|nes nespėju jos patikrinti.|Gal susitartume dėl dienos anksčiau?
 Tėtis pataria, kaip auklėti vaikus.|Suprantu, kad tau rūpi anūkai|Kai prie vaiko pataisai mano sprendimą,|jaučiuosi menkinama,|nes man svarbu, kad vaikas matytų mano pasitikėjimą.|Gal pastabas aptarkime dviese?
 Partneris pamiršta apie bendrus planus.|Suprantu, kad savaitė buvo sunki|Kai sužinau, kad susitarei su draugais tą patį vakarą,|nusiviliu,|nes man svarbu mūsų laikas.|Gal susirašykime planus į bendrą kalendorių?
-Vaikas neprisijungia prie namų darbų.|Suprantu, kad po mokyklos norisi žaisti|Kai pamokos prasideda vėlai vakare,|nerimauju,|nes man svarbu, kad išsimiegotum.|Gal pradėkime pamokas po užkandžio?
+Vaikas nesėda prie namų darbų.|Suprantu, kad po mokyklos norisi žaisti|Kai pamokos prasideda vėlai vakare,|nerimauju,|nes man svarbu, kad išsimiegotum.|Gal pradėkime pamokas po užkandžio?
 Draugas visada renkasi vietą pats.|Suprantu, kad gerai pažįsti miestą|Kai planas nusprendžiamas be manęs,|pasijuntu nustumtas,|nes norėčiau irgi pasiūlyti.|Gal kitą kartą vietą parinksiu aš?
 Treneris šaukia treniruotėje.|Suprantu, kad norite, jog tobulėtume|Kai pastabos išsakomos rėkiant,|įsitempiu,|nes geriau mokausi ramiai.|Gal galėtumėte pasakyti ramesniu balsu?
 Kaimynė palieka šiukšles laiptinėje.|Suprantu, kad sunku nešti iš karto|Kai maišas stovi per naktį,|man nemalonu,|nes laiptinė mūsų visų.|Ar galėtumėte išnešti tą pačią dieną?
@@ -348,7 +348,7 @@ Užauginau pirmą arbūzą.|Tikrai? Kokio dydžio? Ar jau ragavai?|Smagu.|Parduo
 Mano komanda laimėjo turnyrą.|Valio! Kuris momentas buvo lemiamas? Kaip šventėte?|Sveikinu komandą.|Varžovai turbūt buvo silpni.|O ką veiksim savaitgalį?
 Įsidarbinau!|Nuostabu! Kur? Ko labiausiai lauki pirmą dieną?|Na, pagaliau.|Žiūrėk, kad neatleistų per bandomąjį.|Man reikia paskambinti.
 Išmokau virti kavą kaip kavinėje.|Parodysi? Kas buvo sunkiausia išmokti?|Šaunuolis.|Kava kenkia širdžiai.|Aš tai geriu arbatą.
-Gimė mano sesers dukrytė.|Sveikinu visą šeimą! Kaip sesuo jaučiasi? Ar jau matei mažylę?|Sveikinimai.|Na dabar niekas nemiegos.|Girdėjai, benzinas pabrango?
+Gimė mano sesers dukrytė.|Sveikinu visą šeimą! Kaip sesuo jaučiasi? Ar jau matei mažylę?|Sveikinimai.|Na, dabar niekas nemiegos.|Girdėjai, benzinas pabrango?
 Manęs paprašė būti liudytoja vestuvėse.|Kokia garbė! Kieno vestuvės? Kaip jautiesi?|Gražu.|Tai bus daug išlaidų ir rūpesčių.|Reikėtų išplauti langus.
 Pirmą kartą perplaukiau ežerą.|Įspūdinga! Kiek laiko plaukei? Ką jautei pasiekęs krantą?|Puiku.|Pavojinga, galėjai paskęsti.|O aš šiandien radau dešimt eurų.
 Mano straipsnį pagyrė profesorė.|Sveikinu! Ką tiksliai ji pagyrė? Kaip tai nuskambėjo?|Smagu.|Profesoriai visus giria.|Ar pirkai pieno?
@@ -437,10 +437,10 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
 5|Parodos atidaryme žmogus ilgai žiūri į vieną paveikslą.|Šitas ir mane sustabdė. Ką jame matote?|Ar dažnai lankotės parodose?|Įdomu buvo, ačiū.|Paklausk nuomonės apie tai, ką abu matote.
 5|Kiemo šventėje prie stalo stovi naujas veidas.|Paragaukite pyrago – kaimynės darbas. Jūs iš kurio namo?|Kaip jums čia gyventi?|Užsukite ir į kitą šventę.|Bendruomenės renginyje pavaišink ar pakviesk.
 5|Seminare reikia susirasti porą užduočiai.|Gal darom kartu? Aš Domas.|Ką jau žinote apie šią temą?|Ačiū, gerai padirbėjom.|Pirmas pasiūlyk bendrą darbą.
-5|Šokių vakare prie sienos stovi žmogus.|Irgi renkiesi drąsą? Aš tai jau kokį pusvalandį.|Koks šokis tau arčiausiai?|Jei apsispręsi, ateik šokti su mūsų rateliu.|Pakviesk stovintį nuošaly prisijungti ir priimk „ne“.
+5|Šokių vakare prie sienos stovi žmogus.|Irgi kaupi drąsą? Aš tai jau kokį pusvalandį.|Koks šokis tau arčiausiai?|Jei apsispręsi, ateik šokti su mūsų rateliu.|Pakviesk stovintį nuošaly prisijungti ir priimk „ne“.
 5|Mugėje amatininkas tvarko savo dirbinius.|Kokie tikslūs raštai! Kaip juos darote?|Nuo ko viskas prasidėjo?|Sėkmingos prekybos!|Paklausk meistro apie jo darbą.
 6|Bendrakeleivis traukinyje pakėlė akis nuo knygos.|Atrodo įdomi knyga – ar rekomenduotumėte?|Kas jus joje labiausiai traukia?|Netrukdysiu, gero skaitymo!|Jei žmogus atviras pokalbiui – pasikalbėk 2 minutes su nepažįstamuoju; jei ne – pagarbiai baik.
-6|Kelionėje autobusu šalia žmogus žiūro pro langą į jūrą.|Gražus vaizdas, ar ne? Seniai jūros nemačiau.|Važiuojate ilsėtis ar namo?|Geros kelionės.|Kelionėje pasakyk vieną sakinį ir stebėk, ar žmogus nori tęsti.
+6|Kelionėje autobusu šalia žmogus žiūri pro langą į jūrą.|Gražus vaizdas, ar ne? Seniai jūros nemačiau.|Važiuojate ilsėtis ar namo?|Geros kelionės.|Kelionėje pasakyk vieną sakinį ir stebėk, ar žmogus nori tęsti.
 6|Oro uoste vėluoja skrydis, šalia sėdi keleivė.|Atrodo, turėsime laiko. Ar toli skrendate?|Kas jūsų ten laukia?|Tikiuosi, greit pakilsime. Gero skrydžio!|Laukimo vietoje mandagiai pradėk trumpą pokalbį.
 6|Kavinėje prie gretimo staliuko žmogus piešia.|Atsiprašau, nesusilaikiau – labai gražus eskizas.|Ar piešiate dažnai?|Netrukdysiu, sėkmės piešiant.|Pasakyk nepažįstamam nuoširdų komplimentą apie darbą, ne išvaizdą.
 6|Poliklinikos laukiamajame žmogus dairosi.|Gal ieškote kabineto? Jau žinau, kur kas.|Pirmą kartą šiame pastate?|Sveikatos jums.|Padėk susiorientuoti žmogui, kuris atrodo pasimetęs.
@@ -510,7 +510,7 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
       },
       {
         id: 'klausimai', title: 'Tęstiniai klausimai', sub: 'Klausti apie tai, ką žmogus ką tik pasakė.', evidence: 'v',
-        evidenceWhy: 'Gyvų pokalbių tyrimai: daugiau klausiantys, ypač tęstinių klausimų, labiau patinka pašnekovams. Autoriai 2025 m. paskelbė smulkių skaičių pataisą; išvados nesikeitė.',
+        evidenceWhy: 'Gyvų pokalbių tyrimai: daugiau klausiantys, ypač tęstinių klausimų, labiau patinka pašnekovams. Autoriai 2025 m. paskelbė nedidelę skaičių pataisą; išvados nesikeitė.',
         what: '<p>Tęstinis klausimas remiasi ką tik išgirstu dalyku: „Pradėjau šokti“ → „Kaip sekėsi pirmą kartą?“ Jis parodo, kad klausei ir kad tau įdomu.</p><p>Žmonės dažnai nenuspėja, kad klausimai didina simpatiją, ir vietoj to pasakoja apie save.</p>',
         steps: ['Išgirsk vieną konkretų žodį ar faktą.', 'Paklausk apie jį atviru klausimu (kaip, ką, kas).', 'Atsakymo klausykis – kitas klausimas kyla iš jo.', 'Po dviejų trijų klausimų pridėk trumpą savo dalį, kad nebūtų tardymas.', 'Jei atsakoma trumpai – nespausk.'],
         plan: ['1 lygis.', '2 lygis.', 'Šiandien užduok 3 tęstinius klausimus vienam žmogui.', '3 lygis.', 'Pokalbyje nepasakok apie save, kol neuždavei 2 klausimų.', '4 lygis: apie jausmą ar prasmę.', 'Vakare prisimink 3 dalykus, kuriuos sužinojai.', '4 lygis.', '5 lygis.', 'Paklausk vyresnio žmogaus apie jo vaikystę.', '5 lygis.', '6 lygis.', 'Susirinkime vietoj nuomonės pirma užduok klausimą.', 'Pakartok 2 lygį ir palygink, kiek lengviau sugalvojasi.'],

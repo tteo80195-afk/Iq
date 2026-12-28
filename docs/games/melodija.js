@@ -6,13 +6,13 @@ IQ.register({
   desc: 'Išklausyk trumpą melodiją ksilofonu ir atkartok ją klavišais.',
   skill: 'Klausos atmintis',
   rules: '<p>Kompiuteris groja trumpą melodiją ksilofonu. Kai pasirodo „Tavo eilė“, spausk tuos pačius klavišus ta pačia tvarka (ritmas nesvarbu). Žemesniuose lygiuose grojamas klavišas užsidega, todėl padeda ir akys; nuo <b>5 lygio</b> klavišai nebešviečia (parodoma tik pirmoji nata) — melodiją reikia atpažinti vien iš klausos. Kairėje žemiausi garsai, dešinėje — aukščiausi.</p>' +
-    '<p>Užduotį sudaro 3 melodijos; ją įveiki, jei be klaidų atkartoji bent 2. Suklydus parodoma teisinga melodija. Kol dar nepradėjai kartoti, melodiją galima išklausyti dar kartą (6 lygyje — ne). Lygiai: 1 lygis — 5 klavišai, 3–4 natos; 2 lygis — 5 klavišai, 4–5 natos; 3 lygis — 6 klavišai, 5–6 natos; 4 lygis — 7 klavišai, 6–7 natos, greičiau; 5 lygis — 6 klavišai be švieselių, 4–5 natos; 6 lygis — 8 klavišai be švieselių, 5–6 natos su didesniais šuoliais. Antroje lygio pusėje melodija viena nata ilgesnė.</p>' +
+    '<p>Užduotį sudaro 3 melodijos; ją įveiki, jei be klaidų atkartoji bent 2. Suklydus parodoma teisinga melodija. Kol dar nepradėjai kartoti, melodiją galima išklausyti dar kartą (6 lygyje — ne). 1 lygis — 5 klavišai, 3–4 natos; 2 lygis — 5 klavišai, 4–5 natos; 3 lygis — 6 klavišai, 5–6 natos; 4 lygis — 7 klavišai, 6–7 natos, greičiau; 5 lygis — 6 klavišai be švieselių, 4–5 natos; 6 lygis — 8 klavišai be švieselių, 5–6 natos su didesniais šuoliais. Antroje lygio pusėje melodija viena nata ilgesnė.</p>' +
     '<p>Valdymas: pele ar pirštu, arba klavišai <b>1–8</b> iš kairės; <b>R</b> — klausyti dar kartą. Rekomenduojamos ausinės.</p>',
   fmt: v => v + '/3',
   icon: '<rect x="5" y="9" width="5" height="24" rx="1.5"/><rect x="13" y="11" width="5" height="20" rx="1.5"/><rect x="21" y="13" width="5" height="16" rx="1.5"/><rect x="29" y="15" width="5" height="12" rx="1.5"/>',
   brain: {
     r: ['temporal', 'pfc'], a: 'ga',
-    about: 'Žaidimas lavina klausos (tonų) darbinę atmintį: reikia išlaikyti galvoje natų seką ir susieti kiekvieną garsą su jo vieta skalėje. Melodijų suvokimas siejamas su smilkininės skilties klausos žieve (ypač dešiniąja), o sekos išlaikymas — su kaktinės skilties darbinės atminties tinklu. Aukščiausiuose lygiuose klavišai nešviečia, todėl tenka remtis vien santykine klausa — tai, ką muzikantai treniruoja diktantais. Geresnė klausos atmintis padeda įsiminti melodijas, frazes svetima kalba ir žodžiu pasakytus nurodymus.',
+    about: 'Žaidimas lavina klausos (tonų) darbinę atmintį: reikia išlaikyti galvoje natų seką ir susieti kiekvieną garsą su jo vieta skalėje. Melodijų suvokimas siejamas su smilkininės skilties klausos žieve (ypač dešiniąja), o sekos išlaikymas — su kaktinės skilties darbinės atminties tinklu. Aukščiausiuose lygiuose klavišai nešviečia, todėl tenka remtis vien santykine klausa — tai, ką muzikantai treniruoja diktantais.',
     tip: 'Sek melodijos kontūrą: ar ji kyla, leidžiasi, šokinėja? Įsimink ją kaip „aukštyn-aukštyn-žemyn“, o pirmąją natą naudok kaip atskaitos tašką.'
   },
   start(root, api) {

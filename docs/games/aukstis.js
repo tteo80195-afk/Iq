@@ -6,13 +6,13 @@ IQ.register({
   desc: 'Išgirsk du tonus ir pasakyk, kuris aukštesnis — skirtumas vis mažėja.',
   skill: 'Tono skyrimas',
   rules: '<p>Skamba du tonai vienas po kito. Atsakyk, kuris buvo <b>aukštesnis</b>: pirmas ar antras. Nuo 4 lygio kartais tonai būna <b>vienodi</b> — tada spausk „Vienodi“. Kiekvieną kartą tonų aukštis parenkamas atsitiktinai, todėl lygink tik du tonus tarpusavyje.</p>' +
-    '<p>Užduotį sudaro 10 (nuo 4 lygio — 12) bandymų; ją įveiki, jei atsakai teisingai bent 8 iš 10 (9 iš 12). Skirtumas matuojamas pustoniais ir centais (1 pustonis = 100 c). Lygiai: 1 lygis — 4→3 pustoniai; 2 lygis — 2,2→1,65; 3 lygis — 1,2→0,9; 4 lygis — 60→45 c ir „vienodi“; 5 lygis — 32→24 c; 6 lygis — 16→10 c. Aukštesniuose lygiuose tonai trumpesni, garsumas šiek tiek kinta, o pakartoti galima vis mažiau kartų.</p>' +
+    '<p>Užduotį sudaro 10 (nuo 4 lygio — 12) bandymų; ją įveiki, jei atsakai teisingai bent 8 iš 10 (9 iš 12). Skirtumas matuojamas pustoniais ir centais (1 pustonis = 100 c). 1 lygis — 4→3 pustoniai; 2 lygis — 2,2→1,65; 3 lygis — 1,2→0,9; 4 lygis — 60→45 c ir „vienodi“; 5 lygis — 32→24 c; 6 lygis — 16→10 c. Aukštesniuose lygiuose tonai trumpesni, garsumas šiek tiek kinta, o pakartoti galima vis mažiau kartų.</p>' +
     '<p>Valdymas: mygtukai arba klavišai <b>1</b> (pirmas), <b>2</b> (antras), <b>3</b> (vienodi), <b>R</b> — klausyti dar kartą. Rekomenduojamos ausinės ir rami aplinka.</p>',
   unit: '%',
   icon: '<path d="M6 30h10M24 14h10"/><path d="M20 32V8M14 14l6-6 6 6"/>',
   brain: {
     r: ['temporal'], a: 'ga',
-    about: 'Žaidimas lavina tono aukščio skyrimą — gebėjimą pastebėti vis mažesnį dviejų garsų dažnio skirtumą. Toks skyrimas siejamas su pirmine ir antrine klausos žieve smilkininėje skiltyje, ypač dešiniajame pusrutulyje, kur apdorojamas garsų aukštis ir melodija. Tyrimai rodo, kad tono skyrimo slenkstis treniruojant mažėja, o geresnė klausos skiriamoji geba siejama su lengvesniu užsienio kalbų intonacijų, muzikos ir kalbos triukšme suvokimu.',
+    about: 'Žaidimas lavina tono aukščio skyrimą — gebėjimą pastebėti vis mažesnį dviejų garsų dažnio skirtumą. Toks skyrimas siejamas su pirmine ir antrine klausos žieve smilkininėje skiltyje, ypač dešiniajame pusrutulyje, kur apdorojamas garsų aukštis ir melodija.',
     tip: 'Nebandyk prisiminti, kaip aukštai skambėjo tonai — klausyk krypties: ar antras garsas „kyla“, ar „leidžiasi“ nuo pirmo. Jei abejoji, tyliai pakartok abu tonus balsu mintyse.'
   },
   start(root, api) {
@@ -132,7 +132,7 @@ IQ.register({
     const intro = h('div', { class: 'panel', style: { textAlign: 'center', width: 'min(520px, calc(100% - 20px))' } },
       h('p', null, `Išgirsi du tonus. Pasakyk, kuris aukštesnis${same ? ' arba ar jie vienodi' : ''}. Skirtumas šioje užduotyje: ${fmtD(cents)}`),
       h('p', null, h('b', null, `Tikslas: bent ${need} teisingi atsakymai iš ${N}.`)),
-      h('p', { class: 'note' }, 'Rekomenduojamos ausinės. Įsijunk garsą.'));
+      h('p', { class: 'note' }, 'Rekomenduojamos ausinės. Įsijunk garsą – pradėk tyliai.'));
     const go = h('button', { class: 'btn', style: { fontSize: '20px', padding: '12px 34px' }, onclick: () => {
       if (!audioInit()) { intro.append(h('p', { style: { color: 'var(--bad)', fontWeight: 600 } }, 'Šioje naršyklėje garsas nepasiekiamas. Pabandyk kitą naršyklę arba įrenginį.')); go.disabled = true; return; }
       intro.remove(); root.append(game); repLabel(); next();

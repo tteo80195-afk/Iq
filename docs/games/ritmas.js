@@ -6,14 +6,14 @@ IQ.register({
   desc: 'Išklausyk ritmą ir atkartok jį kuo tiksliau bakstelėdamas.',
   skill: 'Ritmo pojūtis',
   rules: '<p>Kompiuteris groja ritmą: kiekvienas smūgis skamba ir sumirksi dideliame būgne, o juostoje matyti smūgių išdėstymas (nuo 5 lygio juosta nerodoma — tik garsas ir mirksėjimas). Kai pasirodo „Tavo eilė“, bakstelėk būgną (arba spausk <b>tarpo</b> klavišą) tuo pačiu ritmu ir tempu. Pradėti gali, kada nori — vertinami tarpai tarp smūgių, ne pradžios momentas.</p>' +
-    '<p>Paklaida — vidutinis tavo smūgių nuokrypis nuo tikrojo ritmo milisekundėmis. Užduotį įveiki, jei smūgių skaičius teisingas, nė vienas smūgis nenukrypo per toli nuo savo vietos (leistinas nuokrypis parodomas prieš pradedant), o vidutinė paklaida neviršija ribos. Turi 2 bandymus. Lygiai (smūgiai · tempas · riba): 1 lygis — 4–5 · 80 k/min · 160 ms; 2 lygis — 5–6, pusinės poros · 88 · 140 ms; 3 lygis — 6–7, punktyrinis ritmas · 96 · 120 ms; 4 lygis — 8–9, sinkopės · 100 · 100 ms; 5 lygis — 10–11 · 108 · 80 ms, be juostos; 6 lygis — 11–12, šešioliktinės · 112 · 65 ms, be juostos.</p>' +
+    '<p>Paklaida — vidutinis tavo smūgių nuokrypis nuo tikrojo ritmo milisekundėmis. Užduotį įveiki, jei smūgių skaičius teisingas, nė vienas smūgis nenukrypo per toli nuo savo vietos (leistinas nuokrypis parodomas prieš pradedant), o vidutinė paklaida neviršija ribos. Turi 2 bandymus. Sunkumas (smūgiai · tempas · riba): 1 lygis — 4–5 · 80 k/min · 160 ms; 2 lygis — 5–6, pusinės poros · 88 · 140 ms; 3 lygis — 6–7, punktyrinis ritmas · 96 · 120 ms; 4 lygis — 8–9, sinkopės · 100 · 100 ms; 5 lygis — 10–11 · 108 · 80 ms, be juostos; 6 lygis — 11–12, šešioliktinės · 112 · 65 ms, be juostos.</p>' +
     '<p>Valdymas: bakstelėk būgną pele ar pirštu arba spausk <b>tarpą</b>; <b>R</b> — klausyti dar kartą (kol nepradėjai).</p>',
   fmt: v => v + ' ms',
   lowerBetter: true,
   icon: '<ellipse cx="20" cy="15" rx="13" ry="5"/><path d="M7 15v12c0 3 6 5 13 5s13-2 13-5V15"/><path d="M11 5l7 8M29 5l-7 8"/>',
   brain: {
     r: ['cereb'], a: 'gp',
-    about: 'Žaidimas lavina ritmo suvokimą ir tikslų judesių laikymą: girdėtą laiko raštą reikia išlaikyti atmintyje ir atkartoti milisekundžių tikslumu. Tokia laiko kontrolė siejama su smegenėlėmis ir baziniais branduoliais, o ritmo suvokimas — ir su papildoma motorine bei klausos žieve. Smegenėlės nuolat lygina numatytą judesio laiką su tikru ir jį koreguoja. Geras ritmo pojūtis padeda šokant, grojant, sportuojant, o tyrimai sieja jį ir su sklandesniu skaitymu bei kalba.',
+    about: 'Žaidimas lavina ritmo suvokimą ir tikslų judesių laikymą: girdėtą laiko raštą reikia išlaikyti atmintyje ir atkartoti milisekundžių tikslumu. Tokia laiko kontrolė siejama su smegenėlėmis ir baziniais branduoliais, o ritmo suvokimas — ir su papildoma motorine bei klausos žieve. Smegenėlės nuolat lygina numatytą judesio laiką su tikru ir jį koreguoja.',
     tip: 'Rask pastovų pulsą: mintyse skaičiuok „vienas-ir-du-ir“ ir dėk smūgius ant jo. Ilgus tarpus matuok pulsais, o ne „iš akies“.'
   },
   start(root, api) {

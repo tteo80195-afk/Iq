@@ -152,7 +152,7 @@
     <li><b>10 m. (4 kl.):</b> daugiaženklių sudėtis ir atimtis, daugyba ir dalyba iš vienaženklio, skaičiaus dalis (½, ¼, vėliau ⅓, ⅕, ⅒).</li></ul>`,
     brain: {
       r: ['parietal', 'pfc'], a: 'gq',
-      about: 'Žaidimas lavina skaičiaus jausmą ir mokyklinius aritmetikos įgūdžius — nuo daiktų skaičiavimo ir palyginimo iki daugybos lentelės bei skaičiaus dalies. Kiekio suvokimas ir skaičiavimas siejami su momenine skiltimi (ypač intraparietaline vagele), o tarpinių rezultatų laikymas galvoje ir tekstinių uždavinių supratimas — su kaktine skiltimi. Užduotys atitinka tai, ko vaikai mokosi priešmokyklinėje grupėje ir 1–4 klasėse, todėl žaidimas tinka kaip trumpas kasdienis pakartojimas. Gerai įtvirtinti pagrindai atlaisvina dėmesį sudėtingesniems uždaviniams ir mažina matematikos baimę.',
+      about: 'Žaidimas lavina skaičiaus jausmą ir mokyklinius aritmetikos įgūdžius — nuo daiktų skaičiavimo ir palyginimo iki daugybos lentelės bei skaičiaus dalies. Kiekio suvokimas ir skaičiavimas siejami su momenine skiltimi (ypač intraparietaline vagele), o tarpinių rezultatų laikymas galvoje ir tekstinių uždavinių supratimas — su kaktine skiltimi. Užduotys atitinka tai, ko vaikai mokosi priešmokyklinėje grupėje ir 1–4 klasėse, todėl žaidimas tinka kaip trumpas kasdienis pakartojimas. Gerai įtvirtinti pagrindai atlaisvina dėmesį sudėtingesniems uždaviniams.',
       tip: 'Prie tekstinių uždavinių paprašykite vaiko savais žodžiais pasakyti, kas žinoma ir ko klausiama, — dažniausiai klaidos kyla ne iš skaičiavimo, o iš skubėjimo.'
     },
     fmt: v => v + ' teis.',

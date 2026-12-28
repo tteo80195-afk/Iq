@@ -170,7 +170,7 @@
     desc: 'Pažiūrėk į paveikslėlį ir surask jo šešėlį.',
     skill: 'Vaizdo suvokimas',
     brain: { r: ['occipital', 'parietal'], a: 'gv',
-      about: 'Vaikas lygina spalvotą paveikslėlį su tamsiais siluetais: atpažįsta daikto kontūrą be spalvų ir detalių, o vyresni – pastebi trūkstamą detalę, veidrodinį atspindį ar pasuktą šešėlį. Formų ir kontūrų atpažinimas siejamas su pakaušine skiltimi (regos žieve), o atspindžių ir pasukimų įvertinimas – su momenine skiltimi. Šis gebėjimas padeda skirti panašias raides (b–d, p–q), skaityti, piešti ir dėlioti dėliones.',
+      about: 'Vaikas lygina spalvotą paveikslėlį su tamsiais siluetais: atpažįsta daikto kontūrą be spalvų ir detalių, o vyresni – pastebi trūkstamą detalę, veidrodinį atspindį ar pasuktą šešėlį. Formų ir kontūrų atpažinimas siejamas su pakaušine skiltimi (regos žieve), o atspindžių ir pasukimų įvertinimas – su momenine skiltimi.',
       tip: 'Pirmiausia pažiūrėk į išsikišusias dalis – uodegą, ausis, rankeną – ir patikrink, į kurią pusę jos atsuktos. Tada atmesk šešėlius, kurie nesutampa.' },
     rules: '<p>Viršuje matai spalvotą paveikslėlį. Apačioje – keli šešėliai. Paspausk tą šešėlį, kuris tiksliai atitinka paveikslėlį (klaviatūra: skaičiai 1–6). Už teisingą atsakymą iš pirmo karto – žvaigždutė; suklydus galima bandyti dar kartą.</p><p>Amžius: 5 m. – 3 labai skirtingi šešėliai; 6 m. – 3–4 šešėliai; 7 m. – 4 šešėliai, tarp jų panašių formų daiktai; 8 m. – atsiranda šešėlis be vienos detalės (pvz., be uodegos); 9 m. – 5 šešėliai, tarp jų veidrodinis atspindys; 10 m. – 6 šešėliai: pasukti, ištempti, atspindėti ir be detalės.</p>',
     unit: '★',

@@ -4,15 +4,15 @@
    tiers — komentarai pasiekus 1 / 2–3 / 4 / 5 / 6 lygį (tai užduočių sunkumo skalė, ne tikras IQ). */
 IQ_BRAIN.GAMES = {
   akis: { r:['pfc','parietal'], a:'plan', a2:'gwm',
-    about:'21 lavina sprendimų priėmimą esant rizikai: kiekvienoje dalyje pasveri, kokia tikimybė perlenkti ir ką greičiausiai turi krupjė. Hi-Lo skaičiavimas papildomai treniruoja darbinę atmintį – einamąjį skaičių nuolat atnaujini galvoje. Toks įgūdis praverčia visur, kur reikia rinktis pagal tikimybes, o ne pagal nuojautą: investuojant, derantis, vertinant riziką darbe.',
+    about:'21 lavina sprendimų priėmimą esant rizikai: kiekvienoje dalyje pasveri, kokia tikimybė perlenkti ir ką greičiausiai turi krupjė. Hi-Lo skaičiavimas papildomai treniruoja darbinę atmintį – einamąjį skaičių nuolat atnaujini galvoje. Tai kortų žaidimo įgūdis – lošimui ar investavimui jo nelaikyk jokia garantija.',
     how:'Sprendimai esant neapibrėžtumui tyrimuose siejami su kaktinės skilties apatine ir vidurine dalimis bei juostine žieve, kuri įspėja apie galimą nuostolį – tai gerai iliustruoja Ajovos lošimo užduotis. Einamojo skaičiaus laikymas ir atnaujinimas aktyvuoja darbinei atminčiai būdingą kaktinės ir momeninės skilčių tinklą.',
     tip:'Pirmiausia išmok bazinės strategijos lentelę taip, kad ją taikytum automatiškai, – tada visa darbinė atmintis lieka Hi-Lo skaičiui. Skaičių atnaujink po kiekvienos matomos kortos, o ne dalies pabaigoje.',
     similar:['didesne','sirdys','durnius'],
     tiers:['Žaidi pagal strategijos lentelę ir jau supranti, kodėl prieš krupjė šešetuką verta stoti net su 13. Gera pradžia – sėkmę keičia taisyklės.',
-      'Bazinę strategiją taikai beveik be klaidų ir be lentelės – disciplina tu jau pranoktum daugumą lošėjų kazino.',
+      'Bazinę strategiją taikai beveik be klaidų ir be lentelės .',
       'Priimi 85 % optimalių sprendimų net ilgose serijose – vadinasi, tikimybėmis pasitiki labiau nei emocijomis po pralaimėtos dalies.',
       'Kartu su strategija mintyse skaičiuoji Hi-Lo ir pabaigoje jį pasakai beveik tiksliai – dvi užduotis vienu metu atlikti leidžia tik gera darbinė atmintis.',
-      '95 % tikslumas, Hi-Lo skaičius ±1 ir jokių paaiškinimų po sprendimų – tai profesionalaus kortų skaičiuotojo disciplina. Išskirtinis rezultatas.'] },
+      '95 % tikslumas, Hi-Lo skaičius ±1 ir jokių paaiškinimų po sprendimų – sunkiausias šio žaidimo lygis įveiktas.'] },
 
   anagramos: { r:['temporal','pfc'], a:'gc', a2:'gs',
     about:'Anagramos lavina žodyną ir gebėjimą greitai perrinkti raidžių derinius, kol atpažįsti tikrą žodį. Treniruojamas ir kalbos sklandumas – kaip greitai iš atminties ištrauki tinkamą žodį. Tai praverčia rašant, kalbant viešai, sprendžiant kryžiažodžius ir mokantis kalbų.',
@@ -76,7 +76,7 @@ IQ_BRAIN.GAMES = {
     similar:['taikinys','zenklai','kenken','aritmetika'],
     tiers:['Ketvertus, kurie turi daug sprendimų, sujungi greitai – skaičiai tau draugiški.',
       'Randi sprendimus ir tada, kai jų nebedaug, – jau matai daugiklius ir galutines poras, o ne bandai atsitiktinai.',
-      'Ketvertai su vos keliais sprendimais tau nebe kliūtis – tavo skaitinis lankstumas aiškiai virš vidurkio.',
+      'Ketvertai su vos keliais sprendimais tau nebe kliūtis – sprendimą randi net tada, kai jų labai mažai.',
       'Randi derinius, turinčius vos vieną ar du sprendimus, – sistemingai perrenki variantus, o ne lauki įkvėpimo. Stiprus kiekybinis mąstymas.',
       'Įveiki ketvertus, išsprendžiamus tik per trupmenas (pvz., 8 ÷ (3 − 8 ÷ 3) = 24), – tai klasikiniai sunkiausi „24“ uždaviniai. Išskirtinis skaitinis lankstumas.'] },
 
@@ -89,7 +89,7 @@ IQ_BRAIN.GAMES = {
       'Sprendi ir 5×5 miestus su mažiau užuominų – sėkmingai derini eilutės ir stulpelio sąlygas.',
       '5×5 su retomis užuominomis reikalauja ne pavienių išvadų, o grandinių – tavo logika ir erdvinis mąstymas dirba kartu.',
       '6×6 dangoraižiai – galvoje laikai kelias galimas eilutes ir atmeti jas pagal priešingą kraštą. Aukšto lygio dedukcija.',
-      '7×7 miestas su mažiausiu užuominų kiekiu – tokių galvosūkių neįveikia ir daugelis patyrusių sprendėjų. Išskirtinis rezultatas.'] },
+      '7×7 miestas su mažiausiu užuominų kiekiu – vieni sunkiausių šio žaidimo galvosūkių.'] },
 
   didesne: { r:['parietal','pfc'], a:'gq', a2:'gwm',
     about:'Didesnė ar mažesnė treniruoja tikimybinį mąstymą: sprendimą priimi ne pagal nuojautą, o pagal tai, kiek didesnių ir mažesnių kortų dar liko kaladėje. Aukštesniuose lygiuose likusias kortas tenka sekti mintyse, todėl lavinama ir darbinė atmintis. Tai padeda kasdien realistiškai vertinti šansus – nuo orų prognozės iki rizikos darbe.',
@@ -122,7 +122,7 @@ IQ_BRAIN.GAMES = {
       'Atsakai per 1,5–2 s ir beveik neklysti net su daugiau trukdančių eilių – gera dėmesio kontrolė.',
       'Strėlės šokinėja, o tu vis tiek per 1,2 s atsakai pagal vidurinę – dėmesį perkeli greitai ir tiksliai.',
       'Per sekundę atsakai, kai strėlės šokinėja į visas puses, – trukdžiai tave beveik nebeveikia. Aukšta dėmesio kontrolė.',
-      '0,75 s ir 95 % tikslumas – tokio susikaupimo reikia lakūnams ar e. sporto žaidėjams. Išskirtinis rezultatas.'] },
+      '0,75 s ir 95 % tikslumas – sunkiausias šio žaidimo lygis įveiktas.'] },
 
   futoshiki: { r:['pfc','parietal'], a:'gf', a2:'gwm',
     about:'Futoshiki lavina loginę dedukciją su nelygybėmis: skaičius turi tikti eilutėje, stulpelyje ir pagal ženklus „<“ ir „>“ su kaimynais. Treniruojamas grandininis samprotavimas – viena išvada atveria kitą. Tai padeda sudarinėti tvarkaraščius, derinti apribojimus ir sistemingai ieškoti sprendimų.',
@@ -198,7 +198,7 @@ IQ_BRAIN.GAMES = {
     tiers:['Mažas pozicijas išvalai iki vienos kaladėlės – jau supranti, kodėl negalima palikti pavienių.',
       'Įveiki didesnes pozicijas ir trikampę lentą – planuoji kelis šuolius į priekį.',
       'Didelės pozicijos su ribotais atšaukimais – planuoji, o ne bandai. Geras planavimas.',
-      'Pilna 33 skylučių lenta iki vienos kaladėlės – šio klasikinio galvosūkio be pagalbos neįveikia dauguma bandančiųjų.',
+      'Pilna 33 skylučių lenta iki vienos kaladėlės – tai sunkus klasikinis galvosūkis.',
       'Paskutinė kaladėlė tiksliai nurodytoje vietoje arba prancūziška 37 skylučių lenta – tai ekspertų galvosūkiai. Išskirtinis planavimas.'] },
 
   kartuves: { r:['temporal','pfc'], a:'gc', a2:'gf',
@@ -242,8 +242,8 @@ IQ_BRAIN.GAMES = {
     tiers:['Kitokią figūrą randi pagal formą ar spalvą – pagrindinis klasifikavimas veikia.',
       'Išimtį randi ir pagal kiekį, užpildą ar dydį – sugebi patikrinti kelias savybes iš eilės.',
       'Pastebi abstrakčias taisykles: veidrodinius atspindžius, formos ir spalvos poras, lyginumą. Geras abstraktus mąstymas.',
-      'Sprendi 3×3 matricas kaip Raveno teste – randi kelias eilutėse galiojančias taisykles. Aukšto fluidinio intelekto požymis.',
-      'Įveiki sunkiausias matricas su keliomis susipynusiomis taisyklėmis – tokios užduotys intelekto testuose atskiria aukščiausius rezultatus. Išskirtinis abstraktus mąstymas.'] },
+      'Sprendi 3×3 matricas kaip Raveno teste – randi kelias eilutėse galiojančias taisykles.',
+      'Įveiki sunkiausias šio žaidimo matricas su keliomis susipynusiomis taisyklėmis.'] },
 
   klondaikas: { r:['pfc','acc'], a:'plan', a2:'glr',
     about:'Klondaikas lavina planavimą ir prioritetų nustatymą: reikia nuspręsti, kurią kortą atverti pirmiausia, kada kelti į namus ir kada geriau palaukti. Traukiant po tris ir su ribotais perėjimais svarbu įsiminti, kokios kortos slepiasi kaladėje. Tai treniruoja kantrybę ir gebėjimą nepasiduoti greitam, bet trumparegiškam ėjimui.',
@@ -268,7 +268,7 @@ IQ_BRAIN.GAMES = {
       '5 vietų kodas iš 8 spalvų su mažiausia bandymų atsarga – kiekvienas spėjimas turi būti beveik optimalus. Išskirtinis loginis mąstymas.'] },
 
   kortos: { r:['hippo','occipital'], a:'glr', a2:'gv',
-    about:'Atminties kortos treniruoja vaizdinę ir vietos atmintį: reikia susieti, kokia figūra gulėjo kurioje vietoje, ir prisiminti tai po kelių ėjimų. Lavinamas gebėjimas greitai kurti asociacijas tarp objekto ir jo vietos. Tai padeda prisiminti, kur padėjai daiktus, orientuotis naujoje vietoje ir įsiminti veidus su vardais.',
+    about:'Atminties kortos treniruoja vaizdinę ir vietos atmintį: reikia susieti, kokia figūra gulėjo kurioje vietoje, ir prisiminti tai po kelių ėjimų. Lavinamas gebėjimas greitai kurti asociacijas tarp objekto ir jo vietos.',
     how:'Objektų ir jų vietų susiejimas tyrimuose nuosekliai siejamas su hipokampu, o figūrų atpažinimas – su pakaušine skiltimi. Panašios vaizdinių porų mokymosi užduotys naudojamos ir klinikiniuose atminties tyrimuose.',
     tip:'Tikrink kortas sistemingai – eilėmis, o ne atsitiktinai – ir įvardyk sau, ką matai („raudona žvaigždė – antra eilė, kraštas“). Atvertęs naują kortą, pirma prisimink, ar tokią jau matei, ir tik tada versk antrą.',
     similar:['matrica','seka','skaitmenys'],
@@ -363,7 +363,7 @@ IQ_BRAIN.GAMES = {
     tiers:['1-atgal ramiu tempu – dėmesys ir atnaujinimas veikia.',
       'Užtikrintai įveiki 1-atgal ir jau susidoroji su 2-atgal – tai vidutinė ir gera darbinė atmintis.',
       '2-atgal greitu tempu su 80 % tikslumu – gera darbinė atmintis.',
-      '3-atgal su apgaulingais pasikartojimais – daugelis tyrimų dalyvių be treniruočių šio lygio nepasiekia. Aukšta darbinė atmintis.',
+      '3-atgal su apgaulingais pasikartojimais – vienas sunkiausių šio žaidimo variantų.',
       '3-atgal greitu tempu, su apgaulingais pasikartojimais ir 80 % tikslumu – išskirtinė darbinė atmintis.'] },
 
   nim: { r:['parietal','pfc'], a:'gq', a2:'plan',
@@ -415,11 +415,11 @@ IQ_BRAIN.GAMES = {
     how:'Paprastą reakciją lemia regos signalo kelias, motorinė žievė ir smegenėlės, kurios tikslina judesio laiką. Susilaikymas („Go/No-Go“ paradigma) tyrimuose siejamas su juostine žieve ir dešiniąja apatine kaktinės skilties dalimi.',
     tip:'Laikyk pirštą atsipalaidavusį virš mygtuko ir žiūrėk į lauko centrą. Nebandyk atspėti, kada laukas pasikeis, – spėliojimas veda prie klaidų, o tikras greitis ateina iš ramaus laukimo.',
     similar:['flanker','stroop','schulte'],
-    tiers:['Vidutiniškai sureaguoji greičiau nei per 450 ms – normalus reakcijos laikas.',
-      '350–400 ms beveik be klaidų – įprastas suaugusiojo rezultatas su kompiuteriu ar telefonu.',
+    tiers:['Vidutiniškai sureaguoji greičiau nei per 450 ms.',
+      '350–400 ms beveik be klaidų.',
       'Iki 330 ms ir dar susilaikai, kai laukas raudonas, – greitis ir kontrolė kartu.',
       'Iki 300 ms ir beveik be klaidingų paspaudimų – greitas ir kontroliuotas atsakas. Aukštas lygis.',
-      'Vidutiniškai iki 270 ms be vienos klaidos – sportininkų ir e. sporto žaidėjų greitis. Išskirtinis rezultatas.'] },
+      'Vidutiniškai iki 270 ms be vienos klaidos – sunkiausias šio žaidimo lygis įveiktas.'] },
 
   reversi: { r:['pfc','parietal'], a:'plan', a2:'gv',
     about:'Reversi lavina strateginį mąstymą, kai trumpalaikė nauda klaidina: daugiausia diskų apverčiantis ėjimas dažnai nėra geriausias. Treniruojamas pozicijos vertinimas – kampai, kraštai ir judrumas (kiek ėjimų paliekama priešininkui). Tai moko galvoti apie ilgalaikes pasekmes, o ne apie greitą rezultatą.',
@@ -433,7 +433,7 @@ IQ_BRAIN.GAMES = {
       'Nugali gilų ir tikslų kompiuterį – tai stipraus reversi žaidėjo lygis. Išskirtinis strateginis mąstymas.'] },
 
   rotacija: { r:['parietal','occipital'], a:'gv', a2:'gs',
-    about:'Erdvinis sukimas treniruoja mintinę rotaciją: turi mintyse pasukti figūrą ir nuspręsti, ar ji tik pasukta, ar veidrodinė. Aukščiausiuose lygiuose sukinėji trimates kubelių figūras. Tai svarbu skaitant žemėlapius, vairuojant, surenkant baldus pagal instrukciją, inžinerijoje ir chirurgijoje.',
+    about:'Erdvinis sukimas treniruoja mintinę rotaciją: turi mintyse pasukti figūrą ir nuspręsti, ar ji tik pasukta, ar veidrodinė. Aukščiausiuose lygiuose sukinėji trimates kubelių figūras.',
     how:'Užduotis remiasi klasikiniu Shepard–Metzler (1971) eksperimentu: atsakymo laikas auga tiesiškai su sukimo kampu, lyg figūra iš tikrųjų būtų sukama mintyse. Tyrimuose aktyvuojasi momeninė skiltis (ypač viršutinė jos dalis) ir regos sritys.',
     tip:'Rask figūroje vieną išskirtinį elementą (pvz., ilgiausią šaką) ir sek, kur jis atsiduria pasukus. Tada patikrink, ar antras elementas yra toje pačioje jo pusėje – jei ne, figūra veidrodinė.',
     similar:['kitoks','labirintas','valdoves'],
@@ -441,7 +441,7 @@ IQ_BRAIN.GAMES = {
       'Ir 45° posūkiai tau nebe kliūtis – gera erdvinė vaizduotė.',
       'Figūros, pasuktos bet kokiu kampu, – tavo mintinis sukimas lankstus.',
       'Trimatės kubelių figūros kaip Shepard–Metzler eksperimente – aukšta erdvinė vaizduotė.',
-      'Didelės 3D figūros su laiko limitu – išskirtinė erdvinė vaizduotė, kokios reikia inžinieriams ir architektams.'] },
+      'Didelės 3D figūros su laiko limitu – sunkiausias šio žaidimo lygis įveiktas.'] },
 
   sachmatai: { r:['pfc','parietal'], a:'plan', a2:'gv',
     about:'Šachmatai treniruoja strateginį planavimą, variantų skaičiavimą ir pozicijos vertinimą. Turi numatyti priešininko atsakus, įvertinti mainus ir kurti ilgalaikius planus. Tai ugdo kantrybę, susikaupimą ir gebėjimą priimti sprendimus, kurių pasekmės išryškėja tik po kelių žingsnių.',
@@ -452,7 +452,7 @@ IQ_BRAIN.GAMES = {
       'Laimi prieš kompiuterį, kuris mato 1–2 ėjimus į priekį, – nebepalieki figūrų be gynybos.',
       'Įveiki kompiuterį, kuris skaičiuoja 3 ėjimus į priekį, – matai paprastas kombinacijas.',
       'Nugali kompiuterį, kuris skaičiuoja 4 ėjimus į priekį, – tai stipraus klubinio žaidėjo lygis.',
-      'Įveiki kompiuterį, kuris be klaidų skaičiuoja 6 ėjimus į priekį, – tai rimto turnyrinio šachmatininko lygis. Išskirtinis strateginis mąstymas.'] },
+      'Įveiki kompiuterį, kuris be klaidų skaičiuoja 6 ėjimus į priekį, – stipriausias šio žaidimo lygis įveiktas.'] },
 
   saskes: { r:['pfc','parietal'], a:'plan', a2:'gv',
     about:'Šaškės lavina taktinį skaičiavimą: privalomi kirtimai leidžia kurti kombinacijas, kai paaukoji šaškę, kad priverstum priešininką kirsti ir atvertum sau kelią. Skraidančios damos reikalauja matyti visas įstrižaines. Tai treniruoja dėmesį ir gebėjimą numatyti priverstinių ėjimų grandines.',
@@ -484,7 +484,7 @@ IQ_BRAIN.GAMES = {
     tiers:['5 elementų seka iš 4 laukelių – trumpalaikė atmintis veikia gerai.',
       '7–9 elementų sekos – jau grupuoji informaciją.',
       '9 elementų seka iš 6 laukelių – gera sekos atmintis.',
-      '9 elementai 3×3 tinklelyje – Corsi testo prasme tai gerokai viršija daugumos suaugusiųjų rezultatą.',
+      '9 elementai 3×3 tinklelyje – didžiausias šio žaidimo krūvis.',
       '10 elementų seka greitai mirksint 9 laukeliams – išskirtinė sekos atmintis.'] },
 
   sekos: { r:['pfc','parietal'], a:'gf', a2:'gq',
@@ -514,11 +514,11 @@ IQ_BRAIN.GAMES = {
     how:'Skaitmenų kartojimas („Digit Span“) – klasikinė Wechslerio intelekto testų užduotis. Tiesioginė eilė labiau remiasi fonologine kilpa (smilkininės ir apatinės kaktinės sritys), o atbulinė papildomai apkrauna šoninę prefrontalinę žievę.',
     tip:'Grupuok skaitmenis po tris kaip telefono numerį (472-918) ir kartok juos mintyse. Atbulai pirmiausia įsimink grupes, tada atkurk jas nuo paskutinės, apversdamas kiekvieną.',
     similar:['nback','seka','matrica'],
-    tiers:['5 skaitmenys – normali trumpalaikė atmintis.',
-      '6–7 skaitmenys – tipiška suaugusiojo atminties apimtis (garsusis „7 ± 2“).',
-      '8 skaitmenys – gera, vidurkį viršijanti trumpalaikė atmintis.',
+    tiers:['Atkartoji 5 skaitmenis.',
+      'Atkartoji 6–7 skaitmenis.',
+      'Atkartoji 8 skaitmenis.',
       '6 skaitmenys atbulai – darbinė atmintis jau ne tik saugo, bet ir apdoroja. Aukštas lygis.',
-      '7 skaitmenys atbuline tvarka – gerokai virš vidurkio net pagal Wechslerio testų normas. Išskirtinė darbinė atmintis.'] },
+      '7 skaitmenys atbuline tvarka – sunkiausias šio žaidimo lygis įveiktas.'] },
 
   sokobanas: { r:['pfc','parietal'], a:'plan', a2:'gv',
     about:'Sokobanas lavina erdvinį planavimą: dėžes galima tik stumti, ne traukti, todėl vienas neapgalvotas stūmimas gali padaryti užduotį neišsprendžiamą. Treniruojamas gebėjimas numatyti aklavietes ir planuoti veiksmų tvarką. Tai praverčia planuojant erdves, kraustantis ar dėliojant daiktus ribotoje vietoje.',

@@ -9,7 +9,7 @@ IQ.register({
   <ul><li>Spustelėk kaladėlę (arba ją tempk), tada spustelėk pažymėtą tuščią skylutę.</li>
   <li>Kryžiaus lentoje šokama tik horizontaliai ir vertikaliai, trikampėje — ir įstrižai (6 kryptys).</li>
   <li>„Atšaukti“ grąžina paskutinį ėjimą (aukštesniuose lygiuose atšaukimų skaičius ribotas).</li></ul>
-  <p>Lygiai: 1–2 lygiai — nedidelės pozicijos kryžiaus lentoje; 3 lygis — trikampė lenta; 4 lygis — didelės pozicijos; 5 lygis — pilna 33 skylučių lenta; 6 lygis — paskutinė kaladėlė turi likti nurodytoje vietoje arba žaidžiama 37 skylučių prancūziška lenta. Visos užduotys patikrintos sprendėju — jos išsprendžiamos. Rezultatas — laikas.</p>`,
+  <p>Lygiai: 1–2 — nedidelės pozicijos kryžiaus lentoje; 3 lygis — trikampė lenta; 4 lygis — didelės pozicijos; 5 lygis — pilna 33 skylučių lenta; 6 lygis — paskutinė kaladėlė turi likti nurodytoje vietoje arba žaidžiama 37 skylučių prancūziška lenta. Visos užduotys patikrintos sprendėju — jos išsprendžiamos. Rezultatas — laikas.</p>`,
   lowerBetter: true,
   fmt: v => (v / 1000).toFixed(1) + ' s',
   icon: '<circle cx="20" cy="8" r="3.5" fill="currentColor"/><circle cx="8" cy="20" r="3.5" fill="currentColor"/><circle cx="20" cy="20" r="3.5"/><circle cx="32" cy="20" r="3.5" fill="currentColor"/><circle cx="20" cy="32" r="3.5" fill="currentColor"/><path d="M14 9c-4 2-6 5-6 7"/>',

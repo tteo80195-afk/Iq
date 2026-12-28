@@ -41,7 +41,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     amziai: [
       `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikui užtenka dviejų taisyklių: kol kitas kalba – nepertraukiu; kai baigia – pasakau, ką išgirdau. Padeda daiktas rankose: kalba tas, kas laiko kamuoliuką. Suaugusysis pats rodo pavyzdį – atsitūpia iki vaiko akių ir sako: „Tu supykai, nes bokštas sugriuvo.“</p>`,
       `<p><i>Praktinis patarimas.</i> Pasirink vieną kasdienį momentą – grįžimą namo ar pietus su kolega – ir penkias minutes ten nepatarinėk, kol nepaklausė. Darbe naudinga susirinkime prieš prieštaraujant trumpai perpasakoti kito mintį ir pasitikslinti, ar supratai teisingai.</p>`,
-      `<p><i>Praktinis patarimas.</i> Vyresnis žmogus dažnai turi ko papasakoti, bet ir pats gali būti geras klausytojas anūkams, nes niekur neskuba. Jei klausa silpnesnė, verta atvirai paprašyti kalbėti veidu į tave, išjungti televizorių ir pasikartoti, kas neaišku – tai irgi klausymosi dalis.</p>`
+      `<p><i>Praktinis patarimas.</i> Vyresnis žmogus dažnai turi ko papasakoti, bet ir pats gali būti geras klausytojas anūkams, nes niekur neskuba. Jei klausa silpnesnė, verta atvirai paprašyti kalbėti veidu į tave, išjungti televizorių ir pakartoti, kas neaišku – tai irgi klausymosi dalis.</p>`
     ],
     uzduotys: [
       'Vakarienės metu leisk kiekvienam baigti sakinį ir suskaičiuok, kiek kartų norėjai įsiterpti',
@@ -110,7 +110,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Po pokalbio prisimink momentą, kai pašnekovas atgijo. Koks klausimas buvo prieš tai? Užsirašyk jo pradžią („kaip tau…“, „kas labiausiai…“). Po kelių savaičių turėsi savo mėgstamų pradžių sąrašą, kuris tinka būtent tavo žmonėms.</p>
 <p>Jei klausimas nesuveikė, neskubėk jo laikyti blogu: gal žmogus buvo pavargęs ar tema jam šiandien ne prie širdies.</p>`,
     amziai: [
-      `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikui tinka žaidimas „trys kodėl ir kaip“: vienas pasakoja apie dieną, kitas turi sugalvoti tris klausimus, kurių pradžia „kas“, „kaip“ ar „ką“. Suaugusieji vakare gali klausti ne „ar gerai sekėsi?“, o „kas šiandien buvo juokingiausia?“.</p>`,
+      `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikui tinka žaidimas „trys klausimai“: vienas pasakoja apie dieną, kitas turi sugalvoti tris klausimus, kurių pradžia „kas“, „kaip“ ar „ką“. Suaugusieji vakare gali klausti ne „ar gerai sekėsi?“, o „kas šiandien buvo juokingiausia?“.</p>`,
       `<p><i>Praktinis patarimas.</i> Darbe pabandyk taisyklę: prieš pasiūlydamas sprendimą užduok bent vieną klausimą apie tai, kas jau bandyta. Namie pakeisk „kaip diena?“ į klausimą apie konkretų dalyką, kurį žinai („Kaip sekėsi tas pokalbis su meistru?“).</p>`,
       `<p><i>Praktinis patarimas.</i> Su anūkais padeda klausimai apie tai, ką jie patys išmano geriau: „Kaip tas žaidimas veikia?“, „Parodyk, kas tau jame patinka.“ O jei klaidžiojate po prisiminimus, paprašyk anūko, kad paklaustų jis – pasikeisti vaidmenimis malonu abiem.</p>`
     ],
@@ -137,7 +137,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Ar verta iš anksto pasiruošti klausimų?', '<p>Pora pradinių – taip. Tęstinių iš anksto neparuoši, nes jie kyla iš atsakymų.</p>'],
       ['Kodėl mano gerą klausimą pratimas atmetė?', '<p>Jis tikrina paprastus požymius: klaustuką, pradinį žodį, pakartotą žodžio kamieną. Gyva kalba turtingesnė, todėl kartais tinkamas sakinys taisyklės neatitiks.</p>'],
       ['Ar tai netaps manipuliacija, kad patikčiau?', '<p>Klausimas be noro išgirsti atsakymą greitai pasijunta. Naudok šį įgūdį ten, kur tikrai nori sužinoti.</p>'],
-      ['Ką daryti, jei pašnekovas pats nieko neklausia?', '<p>Gali pats padalinti savo dalį be kvietimo, trumpai. Jei ilgainiui bendravimas vienpusis ir tai skaudina, verta apie tai atvirai pasikalbėti.</p>'],
+      ['Ką daryti, jei pašnekovas pats nieko neklausia?', '<p>Gali pats pasidalyti savo patirtimi be kvietimo, trumpai. Jei ilgainiui bendravimas vienpusis ir tai skaudina, verta apie tai atvirai pasikalbėti.</p>'],
       ['Ar klausimai tinka susirašinėjant?', '<p>Taip, bet po vieną. Trys klaustukai vienoje žinutėje atrodo kaip anketa, ir dažniausiai atsakoma tik į paskutinį. Praktinis patarimas.</p>']
     ]
   };
@@ -196,7 +196,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     netinka: [
       'Kai klausimas pats būtų įkyrus ar atskleistų staigmeną, kurią žmogus aiškiai mėgsta',
       'Kai aplinkybės akivaizdžios ir skubios: kritusiam žmogui pirma padedama',
-      'Kai santykyje yra baimė ar smurtas – atviras klausinėjimas gali būti nesaugus',
+      'Kai santykiuose yra baimė ar smurtas – atviras klausinėjimas gali būti nesaugus',
       'Kaip būdas perkelti atsakomybę: „pats pasakyk, ką daryti“, kai iš tavęs laukiama iniciatyvos'
     ],
     duk: [
@@ -204,14 +204,14 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Aš savo žmogų pažįstu dvidešimt metų. Ar tikrai reikia klausti?', '<p>Žmonės keičiasi, o artumas didina pasitikėjimą spėjimu. Vienas klausimas kainuoja nedaug.</p>'],
       ['Kas, jei atsakymas „nežinau“?', '<p>Tai irgi informacija. Pasiūlyk konkrečius variantus arba grįžk vėliau.</p>'],
       ['Ką reiškia paklaida pratime?', '<p>Vidutinį skirtumą tarp tavo spėjimo ir užduotyje įrašytos reikšmės 0–10 skalėje. Tai vieno žaidimo skaičius, ne tavo supratingumo matas.</p>'],
-      ['Kodėl kartais antras spėjimas ne geresnis?', '<p>Gal pasirinkai klausimus, kurie nelietė teiginio, arba apie jį apskritai nebuvo galima paklausti per turimus klausimus. Taip būna ir gyvenime.</p>'],
+      ['Kodėl kartais antras spėjimas ne geresnis?', '<p>Gal pasirinkai klausimus, kurie nelietė teiginio, arba tarp turimų klausimų apie jį apskritai nebuvo. Taip būna ir gyvenime.</p>'],
       ['Kaip klausti, kad neatrodytų, jog nepažįstu artimo žmogaus?', '<p>Pasakyk tiesiai: „Noriu padaryti taip, kaip tau gera, o ne kaip man atrodo.“ Praktinis patarimas.</p>'],
       ['Ar 6 lygis su dviem klausimais sąžiningas? Gyvenime galiu klausti daugiau.', '<p>Riba įvesta, kad reikėtų rinktis. Gyvenime gali klausti daugiau, tačiau žmogaus kantrybė irgi nėra begalinė.</p>']
     ]
   };
 
   D['sq.as-teiginiai'] = {
-    veikimas: `<p>Priekaištas „tu niekada…“ iškart kelia klausimą, ar tikrai niekada, ir pokalbis nueina į teisinimąsi. „Aš“ teiginys kalba apie tai, ko ginčyti sunku: ką mačiau, kaip jaučiuosi, kas man svarbu, ko prašau.</p>
+    veikimas: `<p>Priekaištas „tu niekada…“ iškart kelia klausimą, ar tikrai niekada, ir pokalbis nueina į teisinimąsi. „Aš“ teiginys kalba apie tai, ką sunku ginčyti: ką mačiau, kaip jaučiuosi, kas man svarbu, ko prašau.</p>
 <table><tr><th>Dalis</th><th>Klausimas sau</th><th>Pavyzdys</th></tr>
 <tr><td>Kito pusės supratimas</td><td>Kas kitam galėjo būti sunku?</td><td>„Suprantu, kad grįžti pavargęs.“</td></tr>
 <tr><td>Faktas</td><td>Ką pamatytų kamera?</td><td>„Kai vakare randu pilną kriauklę,“</td></tr>
@@ -228,7 +228,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Po pokalbio</h3>
 <p>Užsirašyk susitarimą vienu sakiniu ir datą, kada patikrinsite. Jei susitarimas neveikia, tai nebūtinai blogos valios ženklas – gal jis buvo per didelis ar neaiškus. Tada mažinkite: ne „tvarkysiu daugiau“, o „antradieniais išplaunu indus“.</p>`,
     tyrimai: `<h3>Kaip vertinami pradiniai sakiniai</h3>
-<p>Rogers, Howieson ir Neame (2018) – atvertas visas tekstas. 253 universiteto studentai (amžiaus vidurkis 28 metai, 77 % moterų) vertino, kiek gynybišką reakciją sukeltų sakiniai šešiose įsivaizduojamose konflikto situacijose. Sakiniai skyrėsi dviem dalykais: „aš“ ar „tu“ kalba ir kieno požiūris įvardytas (abiejų, tik kito, tik savo, niekieno). „Aš“ kalba įvertinta kaip mažiau kelianti gynybą. Pagal požiūrį geriausiai – kai įvardyti abu, toliau – tik kito, tada tik savo, blogiausiai – nė vieno. „Aš“ kalbos pranašumas buvo mažesnis, kai jokio požiūrio nebuvo. Autorių pavyzdys: „Suprantu, kad po darbo esi labai pavargusi, bet man atrodo neteisinga, kad visą švarinimą turiu daryti vienas, ir manau, kad turėtum padėti.“</p>
+<p>Rogers, Howieson ir Neame (2018) – atvertas visas tekstas. 253 universiteto studentai (amžiaus vidurkis 28 metai, 77 % moterų) vertino, kiek gynybišką reakciją sukeltų sakiniai šešiose įsivaizduojamose konflikto situacijose. Sakiniai skyrėsi dviem dalykais: „aš“ ar „tu“ kalba ir kieno požiūris įvardytas (abiejų, tik kito, tik savo, niekieno). „Aš“ kalba įvertinta kaip mažiau kelianti gynybą. Pagal požiūrį geriausiai – kai įvardyti abu, toliau – tik kito, tada tik savo, blogiausiai – nė vieno. „Aš“ kalbos pranašumas buvo mažesnis, kai jokio požiūrio nebuvo. Autorių pavyzdys: „Suprantu, kad po darbo esi labai pavargusi, bet man atrodo neteisinga, kad visą valymą turiu daryti vienas, ir manau, kad turėtum padėti.“</p>
 <p><b>Riba:</b> žmonės vertino raštu pateiktus sakinius, ne išgyveno tikrą ginčą. Neaišku, kaip tokia frazė suveikia, kai pasakoma supykus, ir ar padeda susitarti.</p>
 <h3>Tvirtumo mokymai</h3>
 <p>ElBarazi ir kolegos (2024) – atvertas visas tekstas. Atsitiktinių imčių tyrimas Egipto universitete: 100 penkto kurso farmacijos studentų (20–23 metų), po 50 grupėje. Po trijų mėnesių mokymų grupės tvirtumas padidėjo labiau nei kontrolinės (poveikio dydis d = 0,38), labiau sumažėjo stresas (d = 0,52), nerimas (0,30) ir depresijos požymiai (0,21). Autoriai patys įspėja, kad ne studentams rezultatų taikyti reikia atsargiai ir kad ilgalaikis poveikis netirtas. Programa apėmė daugiau nei „aš“ teiginius.</p>
@@ -263,7 +263,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Padėkodamas panaudok tas pačias dalis: faktas, jausmas, kodėl svarbu',
       'Prieš atsakydamas į piktą laišką palauk ir perrašyk jį be „tu“ kaltinimų',
       'Išgirdęs priekaištą sau, pabandyk įvardyti, koks poreikis už jo',
-      'Po susitarimo po savaitės patikrinkite, ar jis veikia',
+      'Praėjus savaitei po susitarimo patikrinkite, ar jis veikia',
       'Pasiruošk vieną prašymą, kurį galima įvykdyti per savaitę, ir sutarkite, kaip pastebėsite, kad įvykdyta'
     ],
     netinka: [
@@ -310,7 +310,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Ką spėjame apie kito džiaugsmą</h3>
 <p>Kumar ir Epley (2018) tyrė padėką: rašiusieji nuvertino, kaip maloniai pasijus gavėjas. Tai gretima, ne ta pati tema, tačiau primena, kad šiltą žodį linkstame laikyti mažesniu dalyku, nei jis yra gavėjui.</p>
 <h3>Ko nežinome</h3>
-<p>Šio puslapio autorius neatsivertė tyrimo, kuriame suaugusieji būtų mokomi šių keturių atsakų ir po to vertinta, ar pagerėjo santykiai. Todėl įrodymų stiprumas pažymėtas kaip silpnas, o pratimas skirtas atpažinti atsakų tipus, ne pažadėti rezultatą. Taip pat netirta čia, kaip tai skiriasi tarp kultūrų: kai kur santūrus „gerai“ gali reikšti daug.</p>
+<p>Šio puslapio autorius neatsivertė tyrimo, kuriame suaugusieji būtų mokomi šių keturių atsakų ir po to vertinta, ar pagerėjo santykiai. Todėl įrodymų stiprumas pažymėtas kaip silpnas, o pratimas skirtas atpažinti atsakų tipus, ne pažadėti rezultatą. Čia taip pat netirta, kaip tai skiriasi tarp kultūrų: kai kur santūrus „gerai“ gali reikšti daug.</p>
 <h3>Kaip skaityti žodį „siejasi“</h3>
 <p>Kai tyrime sakoma, kad aktyvus atsakas siejasi su artumu, tai reiškia, kad abu dalykai dažniau pasitaiko kartu. Kryptis neaiški, o dalyviai patys vertino ir partnerio atsakus, ir santykius, todėl gera nuotaika galėjo pagražinti abu įvertinimus. Vis dėlto išbandyti pigu: klausimas apie kito džiaugsmą nieko nekainuoja ir retai kam pakenkia.</p>`,
     pavyzdys: `<p><b>Naujiena.</b> Sesė parašo: „Priėmė mano piešinį į parodą!“</p>
@@ -391,7 +391,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>„Simpatijos atotrūkis“</h3>
 <p>Boothby ir kolegos (2018) – atversta santrauka. Po pokalbių žmonės sistemingai nuvertino, kiek patiko pašnekovui: tai rasta tarp laboratorijoje susipažinusių nepažįstamųjų, pirmakursių bendrabučio kaimynų ir asmeninio tobulėjimo seminaro dalyvių. Bendrabučio kaimynų atveju atotrūkis laikėsi ir kelis mėnesius.</p>
 <h3>Silpnieji ryšiai</h3>
-<p>Sandstrom ir Dunn (2014) – atversta santrauka. Studentai jautėsi laimingesni ir labiau priklausantys tomis dienomis, kai daugiau nei įprastai bendravo su kursiokais; platesniuose tyrimuose ryšys su savijauta matytas ir su kitais mažiau artimais žmonėmis. Tai ryšys, ne priežasties įrodymas: geros nuotaikos žmogus ir pats daugiau kalbasi.</p>
+<p>Sandstrom ir Dunn (2014) – atversta santrauka. Studentai jautėsi laimingesni ir labiau priklausantys bendruomenei tomis dienomis, kai daugiau nei įprastai bendravo su kursiokais; platesniuose tyrimuose ryšys su savijauta matytas ir su kitais mažiau artimais žmonėmis. Tai ryšys, ne priežasties įrodymas: geros nuotaikos žmogus ir pats daugiau kalbasi.</p>
 <h3>Ko tai nerodo</h3>
 <p>Tyrimai atlikti tam tikrose vietose ir grupėse; kitoje šalyje ar kaime įpročiai gali skirtis. Jie netyrė, ar repeticija ekrane sumažina drovumą, ir netikrino, ar tai padeda žmonėms su stipriu socialiniu nerimu. Vidutinė maloni patirtis nereiškia, kad kiekvienas pokalbis bus malonus.</p>
 <h3>Kaip skaityti šiuos radinius kartu</h3>
@@ -430,7 +430,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Kai žmogus su ausinėmis, miega, verkia sau ar aiškiai užsiėmęs',
       'Kai nerimas toks stiprus, kad vengi mokyklos, darbo ar parduotuvės – kreipkis į šeimos gydytoją ar psichikos sveikatos specialistą',
       'Kaip būdas primygtinai pažinti konkretų žmogų, kuris jau parodė, kad nenori',
-      'Darbo metu, kai žmogus aptarnauja eilę – užtenka mandagaus žodžio ir ačiū',
+      'Darbo metu, kai žmogus aptarnauja eilę – užtenka mandagaus žodžio ir „ačiū“',
       'Kai pats jautiesi blogai ir jėgų nėra – praleisk dieną be kaltės jausmo'
     ],
     duk: [

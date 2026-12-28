@@ -267,7 +267,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Pabandyk pats</h3>
 <p>Prisimink paskutinį kartą, kai supykai ant nepažįstamojo. Ar taip pat vertintum draugą, padariusį tą patį?</p>
 <h3>Trečias pavyzdys: aš pats</h3>
-<p>Dažnai skirtumas atsiranda, kai viena poros pusė esi tu. Savo veiksmo priežastį matai iš vidaus, kito – tik rezultatą. Praktinis triukas: prieš vertindamas kitą, sugalvok vieną tikėtiną aplinkybę, kuri tave patį būtų privertusi taip pasielgti, o savo veiksmą – įvertink taip, tarsi tik stebėtum iš šono.</p>
+<p>Dažnai skirtumas atsiranda, kai viena poros pusė esi tu. Savo veiksmo priežastį matai iš vidaus, kito – tik rezultatą. Praktinis triukas: prieš vertindamas kitą, sugalvok vieną tikėtiną aplinkybę, kuri tave patį būtų privertusi taip pasielgti, o savo veiksmą įvertink taip, tarsi tik stebėtum iš šono.</p>
 <h3>Dvi naujienos, vienas matas</h3><p><i>Išgalvotas pavyzdys be politikos.</i> Sporto komandos, kurią palaikai, žaidėjas apsimetė, kad buvo nustumtas – vertini švelniai: „taip daro visi“. Varžovų žaidėjas padaro tą patį – „gėda“. Patikra: ar tai tas pats poelgis? Jei taip, pasirink vieną matą ir taikyk abiem. Galima pasirinkti atlaidesnį ar griežtesnį – svarbu, kad vienas. Tokį patį pratimą verta atlikti su kaimynu, bendradarbiu ar šeimos nariu.</p>
 <h3>Darbo pavyzdys</h3><p><i>Išgalvotas pavyzdys.</i> Vadovas pavėluoja į susirinkimą – „užimtas“; praktikantas pavėluoja – „neatsakingas“. Patikra: ar turime taisyklę apie vėlavimą? Jei ji galioja visiems, tai galioja ir vadovui; jei vadovo vėlavimas pateisinamas pareigomis, tai verta pasakyti garsiai ir sutarti, kaip pranešti. Skirtumas tada tampa sutarta taisykle, o ne tyliu dvigubu standartu.</p>`,
     amziai: [
@@ -294,14 +294,14 @@ window.SR_DEEP = window.SR_DEEP || {};
     duk: [
       ['Ar normalu, kad draugui atleidžiu daugiau?', '<p>Labai normalu. Klausimas tik, ar svarbiuose sprendimuose tai nekenkia tretiesiems.</p>'],
       ['Ar skirtumas visada klaida?', '<p>Ne. Pratimas prašo jį paaiškinti, o ne panaikinti.</p>'],
-      ['Kodėl poros sumaišytos?', '<p>Kad neprisimintum pirmo atsakymo ir jį tik pakartotum.</p>'],
+      ['Kodėl poros sumaišytos?', '<p>Kad neprisimintum pirmo atsakymo ir jo tiesiog nepakartotum.</p>'],
       ['Ar tai apie teisinį vertinimą?', '<p>Ne, tai kasdieniai poelgiai, ne teisės klausimai.</p>'],
       ['Kas, jei nuosekliai vertinu griežtai?', '<p>Tai irgi nuoseklu. Ar tau patiktų taip būti vertinamam?</p>'],
       ['Kiek porų per kartą geriausia?', '<p>Pradėk nuo dviejų ir didink, kai skirtumus pastebi be pastangų.</p>'],
       ['Ar vaikui leisti daugiau nei suaugusiajam – nenuoseklumas?', '<p>Ne, jei priežastis – gebėjimai ir atsakomybė. Svarbu, kad vienodo amžiaus vaikams taisyklė būtų vienoda.</p>'],
       ['Ką daryti, jei draugas nenuoseklus?', '<p>Vietoj kaltinimo paklausk: „O jei taip pasielgtų kitas?“ ir leisk pagalvoti.</p>'],
       ['Ar verta užsirašyti savo principus?', '<p>Taip, trumpai. Jie keisis, ir tai gerai – svarbu žinoti, kodėl keitei.</p>'],
-      ['Kaip atskirti simpatiją nuo pagrįsto skirtumo?', '<p>Įsivaizduok, kad tas pats požymis būtų pas žmogų, kurio nemėgsti. Jei priežastis staiga nebegalioja, tai buvo simpatija.</p>']
+      ['Kaip atskirti simpatiją nuo pagrįsto skirtumo?', '<p>Įsivaizduok, kad tą patį požymį turėtų žmogus, kurio nemėgsti. Jei priežastis staiga nebegalioja, tai buvo simpatija.</p>']
     ]
   };
 
@@ -324,7 +324,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <tr><td>Nežinau, ką pasakyti</td><td>išmok dvi frazes: „Ar viskas gerai?“ ir „Skambinu 112“</td></tr>
 <tr><td>Bijau suklysti</td><td>paklausti nepavojinga; dispečeris 112 padės nuspręsti</td></tr>
 <tr><td>Sustingstu</td><td>tai žmogiška; pradėk nuo vieno mažo veiksmo</td></tr></table>
-<h3>Žodžiai, kuriuos verta mokėti</h3><p>Didelę kliūtį dažnai sudaro tai, kad nežinai, ką pasakyti. Keletas paprastų frazių: „Ar viskas gerai?“, „Ar jums reikia pagalbos?“, „Skambinu 112.“, „Jūs, su raudona kepure, padėkite man.“, „Aš pabūsiu su jumis.“, „Man tai nejuokinga.“, „Nutraukite, prašau.“ Jos trumpos sąmoningai: įtampoje ilgų sakinių neprisimename. Verta jas ištarti balsu namuose – tada lengviau ištarti ir gyvenime.</p>
+<h3>Žodžiai, kuriuos verta mokėti</h3><p>Didelę kliūtį dažnai sudaro tai, kad nežinai, ką pasakyti. Keletas paprastų frazių: „Ar viskas gerai?“, „Ar jums reikia pagalbos?“, „Skambinu 112“, „Jūs, su raudona kepure, padėkite man“, „Aš pabūsiu su jumis“, „Man tai nejuokinga“, „Nutraukite, prašau“. Jos trumpos sąmoningai: įtampoje ilgų sakinių neprisimename. Verta jas ištarti balsu namuose – tada lengviau ištarti ir gyvenime.</p>
 <h3>Skambutis 112</h3><p>Skambinant 112 dispečeris klaus, kur esi, kas nutiko ir kokios būklės žmogus. Kalbėk ramiai, atsakyk į klausimus ir nepadėk ragelio, kol nepaprašys. Jei nežinai tikslaus adreso, pasakyk ryškius orientyrus. Jei abejoji, ar tai pakankamai rimta, dispečeris padės nuspręsti – tam jis ir yra. Melagingai kviesti pagalbą negalima, bet paskambinti iš tikro rūpesčio nėra melagingas kvietimas.</p>
 <h3>Kaip žinoti, kad sekasi</h3><p>Pratime – teisingi žingsniai visuose keturiuose klausimuose ir savo žodžiai, kuriuos tikrai galėtum ištarti. Gyvenime – tai, kad pastebi anksčiau, paklausi, kai suabejoji, ir žinai, ką daryti, kai pagalbos reikia skubiai. Niekas neturi virsti didvyriu: mažas veiksmas, pavyzdžiui, palaikymo žinutė, jau yra pagalba.</p>
 <h3>Kai pats bijai</h3><p>Baimė yra natūrali ir ji ne gėda. Ji primena, kad reikia rinktis saugų būdą. Galima padėti iš atstumo: skambinti, pakviesti darbuotoją ar apsaugą, įsiminti aplinkybes ir vėliau papasakoti. Jei po įvykio kankina mintys, kad „turėjau daugiau“, prisimink: įtampoje sunku mąstyti ramiai, o ilgai svarstyti gali tik po to. Kitam kartui turėk vieną paprastą planą: apsidairyti, paklausti, paskambinti.</p>
@@ -394,7 +394,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <tr><td>„Daugiau niekada…“</td><td>„Po mėnesio tai gali atrodyti kitaip.“</td></tr></table>
 <p>Pratime pažymi, ar tekste yra keturi požymiai: pripažinimas, ko nežinai; kito požiūris; kompromiso paieška; numatymas, kad padėtis gali keistis. Šie požymiai tyrimuose vadinami išmintingo samprotavimo dalimis.</p>
 <h3>Kaip atsitraukti</h3>
-<p>Kalbėk apie save vardu ar „ji“, „jis“; įsivaizduok, kad patari draugui; žiūrėk po metų; arba paaiškink situaciją tarsi teisėjas, kuriam rūpi abi pusės. Kuris būdas tinka – skiriasi, todėl lygiai juos keičia.</p>
+<p>Kalbėk apie save vardu ar „ji“, „jis“; įsivaizduok, kad patari draugui; žiūrėk po metų; arba paaiškink situaciją tarsi teisėjas, kuriam rūpi abi pusės. Kiekvienam tinka vis kitas būdas, todėl lygiuose jie kaitaliojami.</p>
 <h3>Ko vengti</h3>
 <p>Atsitraukimas nėra šaltumas ar savo jausmų neigimas. Pirmas tekstas „iš savęs“ reikalingas: jausmai neša informaciją. Tik po to verta pažvelgti iš toliau.</p>
 <h3>Privatumas</h3>
@@ -431,10 +431,10 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Konfliktas dėl namų darbų</h3><p><i>Išgalvotas pavyzdys.</i> Iš savęs: „Aš visą laiką viena tvarkausi, jam nerūpi.“ Iš atstumo: „Ona jaučiasi palikta su buitimi. Ji nežino, ar Petras pastebi, kiek darbų yra. Petras galbūt mano, kad savo dalį daro, nes moka sąskaitas. Gal verta surašyti visus darbus ir pasidalyti. Po mėnesio peržiūrėti.“ Antrame tekste yra visi keturi požymiai, o pyktis niekur nedingo – tik atsirado kelias, ką daryti.</p>
 <h3>Pirmas bandymas nepavyko</h3><p><i>Išgalvotas pavyzdys.</i> Antrame tekste parašyta: „Rasa jaučiasi pikta, nes Tomas elgiasi savanaudiškai.“ Tai vis dar iš savęs, tik kitu įvardžiu. Perrašyta: „Rasa pikta. Ji nežino, ar Tomas suprato, kaip jai svarbu tie susitikimai.“ Vienas sakinys „ji nežino“ dažnai atveria kelią visam kitam.</p>
 <h3>Po savaitės</h3><p><i>Išgalvotas pavyzdys.</i> Perskaitęs penkis įrašus, žmogus pastebi: požiūrį į kitą jis mato dažnai, o „nežinau visko“ – beveik niekada. Kitą savaitę kiekvieną įrašą pradeda sakiniu „Ko aš dar nežinau?“. Tai tikslesnis tikslas nei „rašyti išmintingiau“.</p>
-<p>Po mėnesio tas pats žmogus pastebi, kad prieš atsakydamas dažniau paklausia vieno dalyko – „kas tau šiandien nutiko?“ – ir kad keli ginčai taip ir neprasidėjo. Ar tai dėl pratimo, ar dėl ramesnio mėnesio, pasakyti neįmanoma, ir to nereikia apsimesti žinant.</p>`,
+<p>Po mėnesio tas pats žmogus pastebi, kad prieš atsakydamas dažniau paklausia vieno dalyko – „kas tau šiandien nutiko?“ – ir kad keli ginčai taip ir neprasidėjo. Ar tai dėl pratimo, ar dėl ramesnio mėnesio, pasakyti neįmanoma, ir nereikia apsimesti, kad žinai.</p>`,
     amziai: [
       `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikui atsitraukti padeda pasakojimas apie pliušinį herojų, kuriam nutiko tas pats. „Ką jis galėtų padaryti?“</p>`,
-      `<p><i>Praktinis patarimas; tyrime poveikis panašus jauniems ir vyresniems suaugusiems.</i> Prieš siunčiant aštrią žinutę, perskaityk ją tarsi svetimą ir paklausk, ką patartum jos autoriui.</p>`,
+      `<p><i>Praktinis patarimas; tyrime poveikis panašus jauniems ir vyresniems suaugusiems.</i> Prieš siųsdamas aštrią žinutę, perskaityk ją tarsi svetimą ir paklausk, ką patartum jos autoriui.</p>`,
       `<p><i>Praktinis patarimas.</i> Vyresniame amžiuje šeimos nesutarimai dažnai turi ilgą istoriją. Verta žiūrėti ne tik „po metų“, bet ir prisiminti, kaip panašūs dalykai baigėsi anksčiau.</p>`
     ],
     uzduotys: [

@@ -35,7 +35,7 @@
     skill: 'Erdvinė klausa',
     rules: '<p><b>Reikia ausinių</b> (laidinių arba belaidžių), uždėtų teisingai: L — kairėje ausyje. Per telefono garsiakalbį kryptis beveik negirdima. Prieš pirmą užduotį trumpai patikrinsime, ar girdi kairę ir dešinę pusę.</p>' +
       '<p>Skamba trumpas garsas (triukšmas, tonas arba akordas). Spustelėk padėtį lanke, iš kurios jis sklido. Jei garsas <b>judėjo</b>, spustelėk dvi padėtis: pradžią ir pabaigą. Kryptis sukuriama dviem būdais, kaip girdime tikrovėje: garsumo skirtumu tarp ausų ir labai mažu (iki 0,66 ms) laiko skirtumu.</p>' +
-      '<p>Užduotį sudaro 10 garsų. Lygiai: 1 lygis — 3 padėtys (kairė, centras, dešinė), tikslas 8/10; 2 lygis — 3 padėtys arčiau centro (±60°), 8/10; 3 lygis — 5 padėtys kas 45°, 8/10, 3 pakartojimai; 4 lygis — 5 padėtys kas 30°, kintantis garsumas, 8/10, 2 pakartojimai; 5 lygis — 7 padėtys kas 30°, 4 garsai iš 10 juda, 7/10, 1 pakartojimas; 6 lygis — 7 padėtys kas 20°, pusė garsų juda, 7/10, 1 pakartojimas. Paskesnėse lygio užduotyse garsai trumpesni.</p>' +
+      '<p>Užduotį sudaro 10 garsų. 1 lygis — 3 padėtys (kairė, centras, dešinė), tikslas 8/10; 2 lygis — 3 padėtys arčiau centro (±60°), 8/10; 3 lygis — 5 padėtys kas 45°, 8/10, 3 pakartojimai; 4 lygis — 5 padėtys kas 30°, kintantis garsumas, 8/10, 2 pakartojimai; 5 lygis — 7 padėtys kas 30°, 4 garsai iš 10 juda, 7/10, 1 pakartojimas; 6 lygis — 7 padėtys kas 20°, pusė garsų juda, 7/10, 1 pakartojimas. Paskesnėse lygio užduotyse garsai trumpesni.</p>' +
       '<p>Valdymas: mygtukai lanke arba klavišai <b>1…7</b> iš kairės į dešinę, <b>R</b> — klausyti dar kartą.</p>',
     unit: '%',
     icon: '<circle cx="20" cy="24" r="7"/><path d="M13 24h-2M27 24h2"/><path d="M8 14a16 16 0 0 1 24 0"/><path d="M3 9a23 23 0 0 1 34 0"/><circle cx="31" cy="10" r="2.5" fill="currentColor"/>',
@@ -225,7 +225,7 @@
         h('div', { class: 'gk-hp' }, '🎧 Reikia ausinių'),
         h('p', null, `Išgirsi ${N} trumpų garsų ir pasakysi, iš kur kiekvienas sklido (${PS.length} padėtys${P.move[L] ? `, ${P.move[L]} garsai juda` : ''}).`),
         h('p', null, h('b', null, `Tikslas: bent ${NEED} teisingi iš ${N}.`)),
-        h('p', { class: 'note' }, 'Per telefono garsiakalbį kryptis beveik negirdima — užsidėk ausines (L — kairėje) ir įsijunk garsą.'));
+        h('p', { class: 'note' }, 'Per telefono garsiakalbį kryptis beveik negirdima — užsidėk ausines (L — kairėje) ir įsijunk garsą (pradėk tyliai).'));
       const go = h('button', { class: 'btn', style: { fontSize: '20px', padding: '12px 34px' }, onclick: () => {
         if (!audioInit()) { intro.append(h('p', { style: { color: 'var(--bad)', fontWeight: 600 } }, 'Šioje naršyklėje garsas nepasiekiamas. Pabandyk kitą naršyklę arba įrenginį.')); go.disabled = true; return; }
         intro.remove(); root.append(wrap);

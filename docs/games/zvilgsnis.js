@@ -293,7 +293,7 @@
       '<li><b>Ką mato žmogus:</b> jis mato daiktus priekyje (iki 60° į kiekvieną šoną), jei jų neužstoja siena (pilka linija). Daiktų šone ar už nugaros nemato.</li>' +
       '<li><b>Ką mano kitas (6 lygis):</b> žmogus žino tik apie tuos daiktus, kuriuos mato pats.</li>' +
       '<li><b>Toli esantys daiktai</b> (bokštas, kalnas) abiem žmonėms yra ta pačia kryptimi žemėlapyje.</li></ul>' +
-      '<p>Užduotyje 8 klausimai. Spausk atsakymą arba skaičių klaviatūroje; Enter – toliau. 5–6 lygiai kiekvienam klausimui skiriamas laikas.</p>',
+      '<p>Užduotyje 8 klausimai. Spausk atsakymą arba skaičių klaviatūroje; Enter – toliau. 5–6 lygiuose kiekvienam klausimui skiriamas laikas.</p>',
     fmt: v => v + '/' + NQ,
     icon: '<path d="M4 24q16-13 32 0q-16 13-32 0z"/><circle cx="20" cy="24" r="4.5" fill="currentColor"/><path d="M9 11a15 15 0 0 1 22 0"/><path d="M31 11l-5-1M31 11l1-5"/>',
     brain: {

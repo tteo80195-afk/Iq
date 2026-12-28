@@ -40,7 +40,7 @@
     { t: 'Matai, kad šeimos narys internete paskelbė netikrą istoriją, kuria jau dalijasi kiti.', o: ['Pataisyti viešai', 'Parašyti asmeniškai'], c: [[0, 'Klaidinga informacija plinta'], [1, 'Viešas taisymas jį sugėdins'], [0, 'Kiti gali ja patikėti'], [1, 'Asmeniškai lengviau priimti'], [0, 'Greitis svarbus'], [1, 'Gali pats ištrinti']], tw: 'Istorija kaltina konkretų jūsų miestelio žmogų.' },
     { t: 'Po ilgos darbo dienos autobuse atsisėdai. Įlipa žmogus, kuris atrodo pavargęs, bet ne senas.', o: ['Užleisti', 'Likti sėdėti'], c: [[0, 'Jam gali reikėti labiau'], [1, 'Aš tikrai jaučiu nuovargį'], [0, 'Mandagumas'], [1, 'Nežinau, ar jam reikia'], [0, 'Aš galiu pastovėti'], [1, 'Jis gali paprašyti pats']], tw: 'Pastebi, kad jis laikosi už šono ir išblykšta.' },
     { t: 'Tavo vaikas prašo leisti vienam eiti į mokyklą per judrią gatvę. Kiti klasės vaikai jau eina vieni.', o: ['Leisti', 'Dar lydėti'], c: [[0, 'Savarankiškumas augina'], [1, 'Gatvė judri'], [0, 'Vaikas pajunta, kad juo pasitikima'], [1, 'Vaikai išsiblaško'], [0, 'Kelią galime išmokti kartu'], [1, 'Atsakomybė mano']], tw: 'Vienas vaikas iš klasės pernai partrenktas toje perėjoje.' },
-    { t: 'Draugas paprašė perskaityti jo eilėraščius ir pasakyti, ar verta siųsti leidėjui. Tau jie nepatiko.', o: ['Pasakyti tiesą švelniai', 'Paskatinti siųsti'], c: [[0, 'Jis gali tobulėti'], [1, 'Skonis subjektyvus'], [0, 'Melas nepadeda'], [1, 'Leidėjas geriau įvertins'], [0, 'Jis klausia rimtai'], [1, 'Siųsti – nieko nekainuoja']], tw: 'Draugas sako: „Jei atmes, daugiau niekada nerašysiu.“' },
+    { t: 'Draugas paprašė perskaityti jo eilėraščius ir pasakyti, ar verta siųsti leidėjui. Tau jie nepatiko.', o: ['Pasakyti tiesą švelniai', 'Paskatinti siųsti'], c: [[0, 'Jis gali tobulėti'], [1, 'Skonis subjektyvus'], [0, 'Melas nepadeda'], [1, 'Leidėjas geriau įvertins'], [0, 'Jis klausia rimtai'], [1, 'Siųsti nieko nekainuoja']], tw: 'Draugas sako: „Jei atmes, daugiau niekada nerašysiu.“' },
     { t: 'Bendrame name kaimynas laiptinėje laiko dviratį, nors sutarta to nedaryti. Jo bute vietos beveik nėra.', o: ['Priminti susitarimą', 'Neliesti temos'], c: [[0, 'Susitarimas visiems'], [1, 'Jis neturi kur dėti'], [0, 'Kliūva su vežimėliu'], [1, 'Kliūtis nedidelė'], [0, 'Kiti ims daryti tą patį'], [1, 'Geri santykiai svarbiau']], tw: 'Laiptinėje apsigyveno vyresnė moteris su vaikštyne.' },
     { t: 'Savanoriauji, ir tavęs prašo fotografuoti paramos gavėjus, kad būtų surinkta daugiau aukų.', o: ['Fotografuoti', 'Atsisakyti'], c: [[0, 'Daugiau aukų – daugiau pagalbos'], [1, 'Orumas'], [0, 'Gavėjai gali sutikti'], [1, 'Sunku atsisakyti, kai priklausai nuo pagalbos'], [0, 'Organizacijai reikia matomumo'], [1, 'Nuotraukos lieka internete']], tw: 'Vienas gavėjas sutinka, bet jo vaikas tyliai traukiasi iš kadro.' },
     { t: 'Po pokalbio supratai, kad per susirinkimą netiksliai nupasakojai kolegos idėją kaip savo.', o: ['Ištaisyti viešai', 'Atsiprašyti tik kolegos'], c: [[0, 'Visi turi žinoti, kieno idėja'], [1, 'Viešas taisymas atrodo perdėtas'], [0, 'Kolegos karjera'], [1, 'Kolega gali to nenorėti'], [0, 'Sąžiningumo kultūra'], [1, 'Gali pakakti asmeniškai']], tw: 'Vadovas jau rengia premiją būtent už tą idėją.' },
@@ -323,7 +323,7 @@
       if (p === 0) justified++;
     }
     const same = n - diffs.length;
-    x.done({ label: `Vienodai įvertinta: ${same} iš ${n} porų`, note: diffs.length ? `Skirtumų: ${diffs.length}, iš jų pats laikai pagrįstais ${justified}. Skirtumas nebūtinai klaida – svarbu, ar gali jį paaiškinti.` : 'Visas poras įvertinai vienodai. Ar kurioje nors skirtumas visgi būtų pateisinamas?' });
+    x.done({ label: `Vienodai įvertinta: ${same} iš ${n} porų`, note: diffs.length ? `Skirtumų: ${diffs.length}, iš jų pats laikai pagrįstais ${justified}. Skirtumas nebūtinai klaida – svarbu, ar gali jį paaiškinti.` : 'Visas poras įvertinai vienodai. Ar kurioje nors poroje skirtumas vis dėlto būtų pateisinamas?' });
   }
 
   /* ---------- 5. Stebėtojo laiptai ---------- */
@@ -391,7 +391,7 @@
   /* ---------- 6. Atstumas: aš ir draugas ---------- */
   const SIT = [
     'Artimas žmogus pamiršo tavo gimtadienį.', 'Kolega susirinkime pristatė bendrą darbą kaip savo.', 'Draugas trečią kartą atšaukė susitikimą paskutinę minutę.',
-    'Kambariokas vėl paliko neplautus indus, nors buvo sutarta.', 'Brolis pasiskolino daiktą ir grąžino sugadintą.', 'Šeimoje nesutariate, kur praleisti šventes.',
+    'Kambario draugas vėl paliko neplautus indus, nors buvo sutarta.', 'Brolis pasiskolino daiktą ir grąžino sugadintą.', 'Šeimoje nesutariate, kur praleisti šventes.',
     'Draugas paskolino tavo daiktą kitam, tavęs neatsiklausęs.',
     'Kolega nuolat pertraukia tave susirinkimuose.',
     'Partneris pamiršo, ką žadėjo padaryti namie.',

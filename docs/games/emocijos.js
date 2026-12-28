@@ -210,7 +210,7 @@
     icon: '<circle cx="20" cy="20" r="15"/><path d="M13 24q7 7 14 0"/><path d="M12 14q3-2 6 0M22 14q3-2 6 0"/><circle cx="15" cy="18" r="1.4" fill="currentColor"/><circle cx="25" cy="18" r="1.4" fill="currentColor"/>',
     brain: {
       r: ['limbic', 'temporal'], a: 'gei',
-      about: 'Žaidimas lavina gebėjimą iš veido išraiškos greitai ir tiksliai atpažinti emociją, net kai ji silpna ar matoma tik akimirką. Veidų emocijų atpažinimas siejamas su migdoliniu kūnu (limbinė sistema), kuris ypač jautrus baimės ir pykčio signalams, bei su veidus apdorojančiomis smilkininės skilties sritimis (verpstiniu vingiu, viršutine smilkinine vaga). Mokymasis pastebėti tikslius požymius – antakių, vokų ir lūpų kampučių judesius – padeda ir kasdien: geriau suprasti pašnekovo nuotaiką, laiku pastebėti, kad kažkas nusiminęs ar susirūpinęs.',
+      about: 'Žaidimas lavina gebėjimą iš veido išraiškos greitai ir tiksliai atpažinti emociją, net kai ji silpna ar matoma tik akimirką. Veidų emocijų atpažinimas siejamas su migdoliniu kūnu (limbinė sistema), kuris ypač jautrus baimės ir pykčio signalams, bei su veidus apdorojančiomis smilkininės skilties sritimis (verpstiniu vingiu, viršutine smilkinine vaga). Užduotys nupieštos ir supaprastintos; ar tai padeda kasdieniame bendravime, čia neįrodyta.',
       tip: 'Pirmiausia pažiūrėk į antakius (pakelti, suraukti ar „namelis“), tada į burnos kampučius; tikra šypsena matyti ir akyse – pakilę skruostai.'
     },
     start(root, api) {

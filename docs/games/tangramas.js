@@ -80,7 +80,7 @@ IQ.register({
   skill: 'Erdvinė dėlionė',
   rules: '<p>Tangramą sudaro 7 dalys: 2 dideli, 1 vidutinis ir 2 maži trikampiai, kvadratas ir lygiagretainis. Sudėk <b>visas</b> dalis taip, kad jos tiksliai užpildytų viršuje parodytą siluetą (dalys negali persidengti).</p>' +
     '<p><b>Valdymas:</b> tempk dalį pirštu ar pele — paleista ji prisikabina prie tinklelio. Paliesk dalį, kad ją pažymėtum, tada mygtuku <b>↻</b> suk po 45°, o <b>⇋</b> — apversk (svarbu lygiagretainiui). Klaviatūra: Tab — kita dalis, R — sukti, F — apversti, rodyklės — stumti.</p>' +
-    '<p>Kiekvienas siluetas sudarytas iš tikros dalių dėlionės, todėl visada išsprendžiamas. 1–2 lygiuose silueto viduje matomos dalių ribos, 3 lygis — tik didžiųjų trikampių, aukštesniuose — jokių; formos vis sudėtingesnės. Užuomina parodo vienos dalies vietą. Laikas ribotas.</p>',
+    '<p>Kiekvienas siluetas sudarytas iš tikros dalių dėlionės, todėl visada išsprendžiamas. 1–2 lygiuose silueto viduje matomos dalių ribos, 3 lygyje — tik didžiųjų trikampių, aukštesniuose — jokių; formos vis sudėtingesnės. Užuomina parodo vienos dalies vietą. Laikas ribotas.</p>',
   fmt: v => Math.round(v / 1000) + ' s', lowerBetter: true,
   icon: '<path d="M6 6h28L20 20z"/><path d="M6 6v28l14-14z"/><path d="M34 6v14l-7-7z"/><path d="M20 20l7 7-7 7-7-7z"/>',
   brain: { r: ['parietal', 'occipital'], a: 'gv', a2: 'gf',
