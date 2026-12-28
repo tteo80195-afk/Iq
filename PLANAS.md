@@ -200,7 +200,7 @@ Niekur nežadama, kad svetainė pakels IQ ar EQ arba gydys. SQ, AQ, CQ, PQ, MQ n
 - [x] CQ puslapis (6/6)
 - [x] PQ puslapis (6/6)
 - [x] MQ puslapis (6/6)
-- [ ] Visas `sh tests/visi.sh` (seni 110 žaidimų ir rekordai)
+- [x] Visas `sh tests/visi.sh` (seni 110 žaidimų ir rekordai)
 
 ## Žurnalas ir sprendimai
 - 07:48 UTC – darbas perimtas. Šaka `claude/7-puslapiai` nuo `main` (3a61d63).
@@ -221,10 +221,11 @@ Niekur nežadama, kad svetainė pakels IQ ar EQ arba gydys. SQ, AQ, CQ, PQ, MQ n
 Kiekvienam iš 42 būdų ~1500 žodžių (7 suskleidžiami skyriai, pratimas viršuje), atviri pilni tekstai, pratimų bankai ≥ 3× ir be pasikartojimų per 10 kartų (tikrina testas), nauji teiginiai – atskiram tikrintojui. Po vieną puslapį.
 
 - [x] Gilinimas: IQ
-- [ ] Gilinimas: EQ
+- [x] Gilinimas: EQ
 - [ ] Gilinimas: SQ
 - [ ] Gilinimas: AQ
 - [ ] Gilinimas: CQ
 - [ ] Gilinimas: PQ
 - [ ] Gilinimas: MQ
 - 09:09 UTC – 09:09 UTC: IQ gilinimas – 6 būdai po 1615–1887 žodžius (skaičiuota visas būdo puslapis); pilnai skaityti 2 šaltiniai; bankai: sąlygos 5–6 → 49 situacijos ir generatoriai, žodžiai 52 → 354, kortelės 52 → 423 + atvirkštinės; matricos ir figūros 10 kartų iš eilės nesikartoja. Pataisyta: „Pagal amžių“ ir „Klausimai“ buvo rodomi kaip [object…].
+- 09:22 UTC – 09:22 UTC: visas tests/visi.sh praėjo (exit 0, 110 žaidimų). EQ gilinimas – 6 būdai po 1501–1520 žodžių; pilnai skaityti 5 šaltiniai; bankai: veidai generuojami su skirtingais bruožais, perkainojimo kortelės 48 → 431 teiginys, atjautos situacijos 6 → 60, rašymo temos 6 → 72, jausmų žodžiai 36 → 72.

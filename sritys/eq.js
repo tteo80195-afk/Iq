@@ -13,18 +13,23 @@
     bjaurejimasis: { n: 'Pasibjaurėjimas', p: { bi: -.5, bo: -.1, eye: .55, curve: -.25, nose: 1, asym: 1 }, why: 'suraukta nosis, viršutinė lūpa vienoje pusėje pakelta.' },
     ramybe: { n: 'Ramybė (neutralu)', p: { bi: 0, bo: 0, eye: 1, curve: 0 }, why: 'nėra ryškių įtampos ženklų.' }
   };
-  function face(key, k) {
+  // v – atsitiktiniai veido bruožai, kad piešiniai nesikartotų
+  const variant = x => ({ rx: 84 + x.rnd(9), ry: 88 + x.rnd(7), hair: x.rnd(5), sp: 28 + x.rnd(9), ew: 10 + x.rnd(5), nl: x.rnd(9) - 4, mw: x.rnd(9) - 4, gl: x.rnd(4) === 0 ? 1 : 0 });
+  const HAIR = ['', 'M52 30Q100 2 148 30', 'M46 36Q70 8 100 24Q130 6 154 36', 'M80 10q8 14 0 20M100 9q8 15 0 22M120 10q8 14 0 20', 'M30 70Q28 8 100 9Q172 8 170 70'];
+  function face(key, k, f) {
+    f = f || { rx: 92, ry: 92, hair: 0, sp: 32, ew: 12, nl: 0, mw: 0, gl: 0 };
     const e = EMO[key].p, v = (name, base) => base + ((e[name] == null ? base : e[name]) - base) * k;
     const bi = v('bi', 0), bo = v('bo', 0), eye = v('eye', 1), curve = v('curve', 0), open = v('open', 0), nose = v('nose', 0), asym = v('asym', 0), wide = v('wide', 0);
-    const ly = 66, mh = 142, half = 34 + wide * 8 - (open > .7 ? 12 : 0), x1 = 100 - half, x2 = 100 + half, y1 = mh - curve * 9, y2 = y1 - asym * 11;
+    const ly = 66, mh = 142 + f.nl / 2, half = 34 + f.mw + wide * 8 - (open > .7 ? 12 : 0), x1 = 100 - half, x2 = 100 + half, y1 = mh - curve * 9, y2 = y1 - asym * 11;
     const top = mh + curve * 24 - open * 20, bot = mh + curve * 24 + open * 30;
     const brow = (xo, xi) => `M${xo} ${ly - bo * 10}Q${(xo + xi) / 2} ${ly - (bo + bi) * 5 - 6} ${xi} ${ly - bi * 12}`;
     return `<svg class="eq-face" viewBox="0 0 200 200" role="img" aria-label="nupieštas veidas" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="100" cy="100" r="92" stroke-width="3"/>
+      <ellipse cx="100" cy="100" rx="${f.rx}" ry="${f.ry}" stroke-width="3"/>${f.hair ? `<path d="${HAIR[f.hair]}" stroke-width="3"/>` : ''}
+      ${f.gl ? `<g stroke-width="2"><ellipse cx="${100 - f.sp}" cy="88" rx="${f.ew + 6}" ry="16"/><ellipse cx="${100 + f.sp}" cy="88" rx="${f.ew + 6}" ry="16"/><path d="M${106 - f.sp + f.ew} 86h${2 * f.sp - 2 * f.ew - 12}"/></g>` : ''}
       <path d="${brow(48, 84)}"/><path d="${brow(152, 116)}"/>
-      <ellipse cx="68" cy="88" rx="12" ry="${(8 * eye).toFixed(1)}" stroke-width="3"/><ellipse cx="132" cy="88" rx="12" ry="${(8 * eye).toFixed(1)}" stroke-width="3"/>
-      <circle cx="68" cy="88" r="${Math.min(4.5, 6 * eye).toFixed(1)}" fill="currentColor" stroke="none"/><circle cx="132" cy="88" r="${Math.min(4.5, 6 * eye).toFixed(1)}" fill="currentColor" stroke="none"/>
-      <path d="M100 96L95 116L105 116" stroke-width="3"/>
+      <ellipse cx="${100 - f.sp}" cy="88" rx="${f.ew}" ry="${(8 * eye).toFixed(1)}" stroke-width="3"/><ellipse cx="${100 + f.sp}" cy="88" rx="${f.ew}" ry="${(8 * eye).toFixed(1)}" stroke-width="3"/>
+      <circle cx="${100 - f.sp}" cy="88" r="${Math.min(4.5, 6 * eye).toFixed(1)}" fill="currentColor" stroke="none"/><circle cx="${100 + f.sp}" cy="88" r="${Math.min(4.5, 6 * eye).toFixed(1)}" fill="currentColor" stroke="none"/>
+      <path d="M100 96L${95 + f.nl / 3} ${116 + f.nl}L105 ${116 + f.nl}" stroke-width="3"/>
       ${nose > .1 ? `<g stroke-width="3" opacity="${Math.min(1, nose + .2)}"><path d="M84 104l10 6M116 104l-10 6M85 112l8 3M115 112l-8 3"/></g>` : ''}
       <path d="M${x1} ${y1}Q100 ${top} ${x2} ${y2}${open > .08 ? `Q100 ${bot} ${x1} ${y1}z` : ''}"/>
     </svg>`;
@@ -34,7 +39,7 @@
     const k = [1, 1, 1, .7, .5, .4][L - 1], total = 8; let score = 0;
     let seq = []; while (seq.length < total) seq = seq.concat(x.shuffle(keys)); seq = seq.slice(0, total);
     for (let i = 0; i < total; i++) {
-      const key = seq[i], holder = x.el('div', { html: face(key, k) + '<p class="sr-q">Kokią emociją vaizduoja šis piešinys?</p>' });
+      const key = seq[i], f = x.fresh('v' + L, () => variant(x), v => key + Object.values(v).join()), holder = x.el('div', { html: face(key, k, f) + '<p class="sr-q">Kokią emociją vaizduoja šis piešinys?</p>' });
       const p = x.ask(holder, keys.map(q => EMO[q].n), { correct: keys.indexOf(key), grid: true, head: `Veidas ${i + 1} iš ${total}`, why: 'Šiame piešinyje ' + EMO[key].why });
       if (L === 6) x.after(2500, () => { const s = holder.querySelector('svg'); if (s && holder.isConnected && !x.box.querySelector('.sr-fb')) s.style.visibility = 'hidden'; });
       if ((await p) === keys.indexOf(key)) score++;
@@ -44,12 +49,12 @@
 
   /* ---------- 2. Tikslus įvardijimas ---------- */
   const WORDS = {
-    'Džiaugsmas': ['palengvėjimas', 'pasididžiavimas', 'dėkingumas', 'susijaudinimas', 'pasitenkinimas', 'viltis'],
-    'Liūdesys': ['nusivylimas', 'vienišumas', 'ilgesys', 'bejėgiškumas', 'gailestis', 'nuovargis nuo visko'],
-    'Pyktis': ['susierzinimas', 'nuoskauda', 'neteisybės jausmas', 'pavydas', 'nekantrumas', 'įniršis'],
-    'Baimė': ['nerimas', 'įtampa', 'nesaugumas', 'sumišimas', 'išgąstis', 'abejonė'],
-    'Gėda': ['nepatogumas', 'kaltė', 'drovumas', 'sumenkinimo jausmas', 'apgailestavimas', 'susigėdimas dėl klaidos'],
-    'Ramybė': ['atsipalaidavimas', 'saugumas', 'susikaupimas', 'sutikimas su padėtimi', 'švelnumas', 'smalsumas']
+    'Džiaugsmas': ['palengvėjimas', 'pasididžiavimas', 'dėkingumas', 'susijaudinimas', 'pasitenkinimas', 'viltis', 'susižavėjimas', 'linksmumas', 'įkvėpimas', 'smagumas', 'laukimas', 'švelnus džiaugsmas'],
+    'Liūdesys': ['nusivylimas', 'vienišumas', 'ilgesys', 'bejėgiškumas', 'gailestis', 'nuovargis nuo visko', 'netektis', 'apmaudas', 'tuštuma', 'nusiminimas', 'atstūmimo skausmas', 'graudulys'],
+    'Pyktis': ['susierzinimas', 'nuoskauda', 'neteisybės jausmas', 'pavydas', 'nekantrumas', 'įniršis', 'pasipiktinimas', 'kartėlis', 'pasibjaurėjimas', 'priešiškumas', 'suirzimas dėl smulkmenų', 'įtūžis'],
+    'Baimė': ['nerimas', 'įtampa', 'nesaugumas', 'sumišimas', 'išgąstis', 'abejonė', 'jaudulys prieš įvykį', 'pasimetimas', 'atsargumas', 'siaubas', 'bloga nuojauta', 'baimė suklysti'],
+    'Gėda': ['nepatogumas', 'kaltė', 'drovumas', 'sumenkinimo jausmas', 'apgailestavimas', 'susigėdimas dėl klaidos', 'sutrikimas', 'nevisavertiškumas', 'pažeminimas', 'savęs kaltinimas', 'nejaukumas tarp žmonių', 'gailėjimasis dėl žodžių'],
+    'Ramybė': ['atsipalaidavimas', 'saugumas', 'susikaupimas', 'sutikimas su padėtimi', 'švelnumas', 'smalsumas', 'pasitikėjimas', 'aiškumas', 'lengvas nuovargis', 'jaukumas', 'kantrybė', 'pusiausvyra']
   };
   const BODY = ['spaudžia krūtinę', 'gumulas gerklėje', 'sunkumas pilve', 'įtempti pečiai', 'sukąsti dantys', 'greitai plaka širdis', 'šilta krūtinė', 'lengvumas', 'nieko ypatingo'];
   const NEED = ['pagarba', 'poilsis', 'saugumas', 'artumas', 'aiškumas', 'laisvė rinktis', 'pripažinimas', 'teisingumas'];
@@ -83,16 +88,301 @@
 
   /* ---------- 3. Perkainojimas ---------- */
   const F = 'Faktas', A = 'Aiškinimas', R = 'Naudingesnis požiūris', SU = 'Slopinimas', RU = 'Malimas ratu', PK = 'Perkainojimas', TN = 'Viskas arba nieko', MS = 'Minčių skaitymas', KT = 'Katastrofizavimas', AS = 'Kaltės prisiėmimas';
+  // trejetai: faktas | aiškinimas | naudingesnis požiūris
+  const CASES = `
+Draugas neatsakė į žinutę nuo ryto.|Jam manęs nebereikia.|Gal jis užsiėmęs; vakare parašysiu dar kartą.
+Vadovas perkėlė susitikimą į rytoj.|Mano tema jam nesvarbi.|Turiu dieną pasiruošti geriau.
+Kaimynas praėjo nepasisveikinęs.|Jis ant manęs pyksta.|Gal nepastebėjo – kitą kartą pasisveikinsiu pirmas.
+Už testą gavau 6 iš 10.|Esu negabus.|Matau keturis klausimus, kuriuos verta išsiaiškinti.
+Autobusas vėluoja dvylika minučių.|Visa diena sugadinta.|Turiu kelias minutes paskambinti artimiesiems.
+Kolegė pataisė mano skaičiavimą.|Ji nori parodyti, kad nieko neišmanau.|Gerai, kad klaida rasta dabar.
+Negavau kvietimo į gimtadienį.|Niekas manęs nemėgsta.|Gal šventė tik šeimai; pasveikinsiu atskirai.
+Parduotuvės darbuotoja atsakė trumpai.|Jai aš nepatikau.|Galbūt jai buvo sunki pamaina.
+Lietus prasidėjo per išvyką.|Man niekada nesiseka.|Pakeisime planą ir eisime į muziejų.
+Vaikas nevalgė pietų.|Esu prasta virėja ar virėjas.|Gal nebuvo alkanas; paklausiu, kas nepatiko.
+Telefonas išsikrovė kelyje.|Viskas griūva vienu metu.|Kitą kartą pasiimsiu įkroviklį.
+Viršininkas paprašė pataisyti ataskaitą.|Jis mano, kad dirbu blogai.|Pataisymai parodo, ko iš tikrųjų reikia.
+Draugė atšaukė susitikimą.|Ji ieško priežasties manęs vengti.|Pasiūlysiu kitą dieną ir paklausiu, ar viskas gerai.
+Per susirinkimą niekas nekomentavo mano minties.|Mano mintis buvo kvaila.|Galiu paklausti dviejų kolegų nuomonės.
+Sporto klube pakėliau mažiau nei praėjusį kartą.|Visos pastangos veltui.|Vienas silpnesnis kartas nepakeičia savaičių darbo.
+Sąsiuvinyje dukra parašė su klaidomis.|Ji nieko neišmoks.|Matau, kurias dvi taisykles pakartoti.
+Banko sąskaitoje liko mažiau, nei tikėjausi.|Niekada nesusitvarkysiu su pinigais.|Šį mėnesį užsirašysiu išlaidas.
+Pašnekovas pokalbio metu žiūrėjo į telefoną.|Aš nuobodus žmogus.|Galiu paklausti, ar jam dabar patogu kalbėti.
+Mano nuotrauka surinko mažai reakcijų.|Žmonėms neįdomu, kaip gyvenu.|Reakcijų skaičius priklauso nuo daugelio dalykų.
+Gydytojas paprašė pakartoti tyrimą.|Tikrai rado kažką baisaus.|Pakartojimai dažnai tikslina rezultatą; paklausiu, kodėl.
+Kepamas pyragas sukrito.|Man niekas rankose nelaiko.|Kitą kartą neatidarysiu orkaitės per anksti.
+Egzaminuotojas suraukė antakius.|Atsakiau visiškai blogai.|Gal jis susikaupęs; tęsiu atsakymą.
+Komandos treneris mane pakeitė antrame kėlinyje.|Jis manimi nusivylė.|Galbūt taupė jėgas; paklausiu po rungtynių.
+Siunta neatėjo pažadėtą dieną.|Mane apgavo.|Patikrinsiu siuntos būseną ir parašysiu pardavėjui.
+Mama paklausė, ar pavalgiau.|Ji laiko mane vaiku.|Taip ji rodo rūpestį.
+Pamiršau kolegos vardą.|Jis pamanys, kad man žmonės nerūpi.|Atsiprašysiu ir paklausiu dar kartą.
+Mano pasiūlymą atidėjo kitam ketvirčiui.|Pasiūlymas palaidotas visam laikui.|Turiu laiko jį sustiprinti skaičiais.
+Grupės pokalbyje po mano žinutės stojo tyla.|Visi mane smerkia.|Žmonės gali būti darbe ir atsakys vėliau.
+Šuo nuplėšė gėles balkone.|Namuose niekada nebus tvarkos.|Perkelsiu vazonus aukščiau.
+Darbo pokalbyje paklausė apie pertrauką karjeroje.|Jie jau nusprendė manęs nepriimti.|Galiu ramiai paaiškinti, ką tuo metu dariau.
+Partneris grįžo vėliau nei sakė.|Jam namai nesvarbūs.|Paklausiu, kas nutiko, prieš darydamas išvadas.
+Mokytoja paskambino dėl sūnaus.|Nutiko kažkas siaubingo.|Išklausysiu ir tik tada spręsiu.
+Kursų užduotis pareikalavo dvigubai daugiau laiko.|Šis dalykas ne man.|Pirmą kartą visada lėčiau; kitą planuosiu daugiau laiko.
+Vairuojant kažkas signalizavo.|Aš siaubingai vairuoju.|Patikrinsiu veidrodėlius ir važiuosiu toliau ramiai.
+Bičiulis nepaminėjo mano naujos šukuosenos.|Ji atrodo baisiai.|Daug kas tokių dalykų tiesiog nepastebi.
+Projekto terminą sutrumpino savaite.|Neįmanoma, viskas žlugs.|Susirašysiu, kas būtina, o ką galima atidėti.
+Kaimynė paprašė nutildyti muziką.|Ji manęs nekenčia.|Sumažinsiu garsą ir paklausiu, kada jai trukdo labiausiai.
+Draugai susitiko be manęs.|Esu jiems nereikalingas.|Galiu pats pakviesti juos kitą savaitę.
+Klientas paprašė nuolaidos.|Jis mano, kad mano darbas nieko vertas.|Derėtis įprasta; paaiškinsiu, kas įeina į kainą.
+Varžybose likau priešpaskutinis.|Man nėra ko ten daryti.|Užsirašysiu, kas pavyko, ir ką treniruoti.`.trim().split('\n');
+  const HARDCASES = `
+Vadovas pasakė: „Ši dalis silpna.“|Vadovas mano, kad aš silpnas darbuotojas.|Pastaba skirta daliai, kurią galiu perrašyti.
+Draugas pasakė, kad šiandien nenori kalbėtis.|Draugystė baigta.|Jis paprašė laiko; paklausiu po poros dienų.
+Per tris savaites gavau du atsisakymus dėl darbo.|Manęs niekur nepriims.|Peržiūrėsiu aprašą ir paprašysiu nuomonės.
+Kolega susirinkime sakė: „Mes tai jau bandėme.“|Jis specialiai mane menkina.|Paklausiu, kas tada nepavyko.
+Vaikas pasakė: „Tu nieko nesupranti.“|Praradau su juo ryšį.|Jam dabar sunku; grįšiu prie pokalbio vakare.
+Partnerė atsiduso, kai paklausiau apie savaitgalį.|Jai su manimi nuobodu.|Gal ji pavargusi; paklausiu, ko norėtų.
+Gydytoja skubėjo ir pertraukė mane.|Jai mano sveikata nerūpi.|Užsirašysiu klausimus ir paprašysiu minutės jiems.
+Mano darbą įvertino „patenkinamai“.|Esu vidutinybė visame kame.|Įvertinimas apie šį darbą; paklausiu kriterijų.
+Bendradarbis nepadėkojo už pagalbą.|Mane tik išnaudoja.|Kitą kartą aiškiai pasakysiu, kiek galiu padėti.
+Po mano juoko pašnekovas nesijuokė.|Įžeidžiau jį.|Paklausiu, ar viskas gerai.
+Sąskaitą už šildymą gavau didesnę nei pernai.|Neišgyvensime šios žiemos.|Palyginsiu suvartojimą ir kainą.
+Seniai nematytas pažįstamas manęs neatpažino.|Aš visai niekam neįsimenu.|Žmonės pamiršta veidus; prisistatysiu.
+Komandoje užduotį davė naujokui, ne man.|Manimi nebepasitiki.|Gal jį moko; pasiteirausiu dėl savo užduočių.
+Mokytojas grąžino rašinį su daugybe raudonų žymų.|Rašyti nemoku.|Žymos rodo konkrečiai, ką taisyti.
+Draugė pasidalijo gera žinia apie paaukštinimą.|Mano gyvenimas stovi vietoje.|Galiu džiaugtis už ją ir atskirai pagalvoti apie savo tikslus.
+Svečiai išėjo anksčiau.|Vakaras buvo nevykęs.|Gal rytoj jiems anksti keltis.
+Kambariokas nesuplovė indų.|Jis manęs visiškai negerbia.|Aptarsime aiškią tvarką.
+Per pamoką vienas mokinys žiovavo.|Mano pamoka niekam tikusi.|Vienas žiovulys nėra visos klasės įvertinimas.
+Užsakovas tris dienas tyli po pasiūlymo.|Jis rado geresnį ir iš manęs juokiasi.|Penktadienį mandagiai pasiteirausiu.
+Įstrigau kamštyje prieš skrydį.|Viskas, kelionė žuvusi.|Paskambinsiu ir sužinosiu, kiek dar turiu laiko.
+Šeimos nariai aptarė planą be manęs.|Mano nuomonė šeimoje nieko nereiškia.|Pasakysiu, kad noriu dalyvauti.
+Instruktorius pakartojo tą pačią pastabą trečią kartą.|Aš neišmokomas.|Paprašysiu parodyti kitaip.
+Pardavimai šį mėnesį krito dešimtadaliu.|Verslas pasmerktas.|Patikrinsiu, ar tai sezonas, ar pokytis.
+Vyresnėlis brolis pasiūlė pagalbą.|Jis mano, kad pats nesusitvarkau.|Gal jis tiesiog nori prisidėti.
+Kaimynas pastatė tvorą.|Jis nenori manęs matyti.|Priežasčių gali būti daug; galiu paklausti.
+Per vaizdo skambutį man neveikė mikrofonas.|Visi mane laiko nevykėliu.|Tai nutinka daugeliui; parašiau į pokalbį.
+Draugas pavėluoja trečią kartą.|Jis tyčiojasi iš mano laiko.|Pasakysiu, kaip man tai, ir susitarsime.
+Atlyginimo pakėlimo šiemet neskyrė.|Esu niekam nereikalingas.|Paklausiu, ką reikėtų pasiekti, ir apsvarstysiu galimybes.
+Naujoje grupėje sunkiai įsiterpiu į pokalbį.|Manęs čia nenori.|Pradėsiu nuo vieno žmogaus ir vieno klausimo.
+Augalas nuvyto, nors laisčiau.|Aš sugadinu viską, ką liečiu.|Patikrinsiu šviesą ir drenažą.`.trim().split('\n');
+  const L_PK = `
+Gal ji buvo pavargusi ir tonas nesusijęs su manimi.
+Ši klaida parodo, ko man reikia pasimokyti.
+Kaip į tai žiūrėčiau po metų?
+Ką apie tai pasakytų ramus stebėtojas iš šalies?
+Galbūt jis turėjo priežastį, kurios nematau.
+Nemalonu, bet dabar žinau, ko jis tikisi.
+Vienas nesėkmingas vakaras nėra visa draugystė.
+Ką čia vis dėlto galiu pakeisti, o ko ne?
+Draugui sakyčiau: tai pataisoma.
+Gal jos tylėjimas reiškia, kad ji galvoja.
+Atsisakymas skaudina, bet jis apie šią vietą, ne apie visą mane.
+Turiu mažai duomenų, kad daryčiau išvadą.
+Šis sunkumas rodo, kad man tai svarbu.
+Jis galėjo tiesiog nepastebėti žinutės.
+Gal tai proga paprašyti aiškesnių nurodymų.
+Kitame darbe toks pat priekaištas man padėjo.
+Kas čia yra tikra problema, o kas tik mano spėjimas?
+Ji kritikavo tekstą, o ne mane.
+Nepavykęs bandymas irgi suteikė informacijos.
+Gal jam pačiam dabar sunku.
+Po savaitės tai greičiausiai atrodys mažiau.
+Yra bent du kiti paaiškinimai.
+Šį kartą nepasisekė; kitą kartą pasiruošiu kitaip.
+Ką galėtų reikšti tas pats įvykis kitą dieną?
+Ko iš to galiu pasimokyti, net jei buvo neteisinga?
+Jis pasakė šiurkščiai, bet pastaboje yra naudos.
+Gal jų kvietimas mane pasieks vėliau – paklausiu.
+Nežinau, ką ji galvoja; galiu tik paklausti.
+Vėlavimas erzina, bet dabar turiu laiko paskaityti.
+Tai viena diena iš daugelio.`.trim().split('\n');
+  const L_SU = `
+„Nieko nejaučiu, nieko nejaučiu“ – ir šypsausi sukandęs dantis.
+Priverčiu save apie tai negalvoti, bet mintis grįžta.
+Nuryju ašaras ir apsimetu, kad viskas puiku.
+Sakau „man nesvarbu“, nors viduje verda.
+Juokiuosi kartu su visais, kad niekas nepamatytų, jog užgavo.
+Įsijungiu televizorių garsiau, kad tik nieko nejausčiau.
+Liepiu sau susiimti ir nutaisau akmeninį veidą.
+Kai klausia, kas yra, atsakau „nieko“, nors norėčiau verkti.
+Laikausi ramiai iš paskutiniųjų, o rankos dreba.
+Uždraudžiu sau pykti, nes „suaugę žmonės nepyksta“.
+Stengiuosi ištrinti prisiminimą iš galvos.
+Greitai keičiu temą, kai tik pradeda graudinti.
+Apsimetu užsiėmęs, kad niekas neklaustų apie savijautą.
+Įtempiu visą kūną, kad balsas nesudrebėtų.
+Sakau sau „nedrįsk liūdėti“.
+Nuolat šypsausi svečiams, nors noriu, kad išeitų.
+Nutyliu nuoskaudą ir elgiuosi lyg nieko nebūtų.
+Kartoju „viskas gerai“ tol, kol pats pavargstu.
+Spaudžiu kumščius po stalu ir linksiu.
+Neleidžiu sau apie tai net užsiminti.
+Vos pajutęs nerimą puolu tvarkytis, kad jo nejausčiau.
+Sulaikau kvėpavimą, kad neišsiveržtų atodūsis.
+Atsakau mandagiai, nors veidas dega.
+Prisiverčiu galvoti apie ką nors kita, bet vis sugrįžtu.
+Elgiuosi linksmai, kad niekam nekiltų klausimų.
+Paslepiu jaudulį po abejinga mina.
+Liepiu sau nebijoti ir dėl to įsitempiu dar labiau.
+Nuvalau akis ir sakau, kad kažkas įkrito.
+Užgniaužiu džiaugsmą, kad kiti nepavydėtų.
+Nieko nerodau, nors viduje viskas suspausta.`.trim().split('\n');
+  const L_RU = `
+Trečią valandą kartoju galvoje: „Kodėl aš taip pasakiau?“
+Vėl ir vėl persuku ginčą ir kuriu naujus atsakymus, bet nieko nedarau.
+Guliu lovoje ir iš naujo peržiūriu visas šios dienos klaidas.
+Kelintą kartą skaitau tą patį laišką, ieškodamas užuominų.
+Visą kelią namo svarstau, ką jis turėjo omenyje.
+Klausiu savęs „kodėl man taip visada?“ ir atsakymo neieškau.
+Savaitę galvoju apie vieną pastabą ir nieko neklausiu.
+Mintis sukasi: „o jeigu, o jeigu, o jeigu…“
+Skambinu trečiam draugui papasakoti to paties, bet niekas nesikeičia.
+Prausdamasis duše ginčijuosi su žmogumi, kurio ten nėra.
+Vis grįžtu prie to, kaip turėjau pasielgti prieš metus.
+Analizuoju kiekvieną jos žinutės skyrybos ženklą.
+Sėdžiu ir svarstau, ką apie mane galvoja, ir negaliu sustoti.
+Kartoju sau „kaip galėjai?“ iki išsekimo.
+Vietoj darbo valandą narpliuoju vakarykštį pokalbį.
+Naktį pabundu ir tęsiu tą patį svarstymą.
+Iš naujo skaičiuoju, kiek kartų jis neatsiliepė, ir ką tai reiškia.
+Sudarinėju mintyse vis baisesnes įvykių eigas.
+Galvoju apie nesėkmę tol, kol nebeatsimenu, nuo ko pradėjau.
+Peržiūriu senas nuotraukas ir vis klausiu, kur suklydau.
+Repetuoju pasiteisinimą, kurio niekas neprašė.
+Vis iš naujo lyginu save su buvusiu bendraklasiu.
+Laukdamas atsakymo mintyse parašau dešimt blogų variantų.
+Grįžtu prie to, ką pasakė teta per šventę, jau mėnesį.
+Svarstau, ar turėjau tylėti, ir rytoj svarstysiu vėl.
+Galva ūžia nuo „kodėl“, o jokio „ką daryti“ nėra.
+Mintyse vis teisinuosi vadovui, kuris seniai pamiršo.
+Pusę dienos galvoju, kaip atrodžiau, kai suklupau.
+Vis tikrinu telefoną ir spėlioju, kodėl tyli.
+Persuku tą pačią sceną, lyg ji galėtų baigtis kitaip.`.trim().split('\n');
+  const L_TN = `
+Jei ne dešimtukas, vadinasi, visiškai nepavyko.
+Arba sportuoju kasdien, arba iš viso neverta.
+Vieną kartą pavėlavau – esu visiškai nepatikimas.
+Šventė nebuvo tobula, vadinasi, buvo nesėkmė.
+Suvalgiau saldainį – visa sveikesnė savaitė sugadinta.
+Jeigu ji man ne geriausia draugė, ji man niekas.
+Arba padarau be klaidų, arba geriau nepradėti.
+Pamečiau vieną mintį – visas pranešimas buvo blogas.
+Jei negaliu skirti valandos, penkios minutės nieko neduos.
+Kas ne su manimi, tas prieš mane.
+Vienas priekaištas – vadinasi, esu blogas darbuotojas.
+Praleidau treniruotę, tai visa programa nuėjo veltui.
+Jei vaikas negauna puikių pažymių, mokslai jam ne.
+Arba jis visada atsiliepia, arba jam visai nerūpiu.
+Kambarys nėra idealiai švarus – namuose visiška netvarka.
+Antra vieta yra tas pats, kas paskutinė.
+Jei nepatinku visiems, nepatinku niekam.
+Sugadinau vieną patiekalą – gaminti nemoku visai.
+Arba kalbu nepriekaištingai, arba tyliu.
+Šiandien pykau – vadinasi, kantrybės neturiu nė kiek.
+Jei planas pasikeitė, visa diena niekais.
+Nesupratau pirmo skyriaus – nesuprasiu nieko.
+Jis pamiršo mano vardadienį, vadinasi, niekada nesirūpino.
+Arba uždirbu daug, arba esu nevykėlis.
+Viena dėmė ant marškinių – atrodau kaip apsileidėlis.
+Jei reikia pagalbos, vadinasi, visai nesugebu.
+Neatsakiau iš karto – esu siaubingas draugas.
+Arba viskas pagal taisykles, arba chaosas.
+Pirmas bandymas nepavyko, tad talento neturiu.
+Jei ne šis butas, gero buto nebus niekada.`.trim().split('\n');
+  const L_MS = `
+Ji tikrai galvoja, kad esu nuobodus.
+Jis nusišypsojo – juokiasi iš mano drabužių.
+Ji trumpai atsakė, nes mano, kad trukdau.
+Vadovas nežiūrėjo į mane – nusprendė, kad netinku.
+Jie visi mato, kaip man nesmagu.
+Jis tyli, nes manimi nusivylė.
+Pardavėjas mano, kad neturiu pinigų.
+Ji nepakvietė šokti, nes jai aš bjaurus.
+Jie šnabždasi apie mane.
+Mokytoja mane laiko tinginiu.
+Kaimynai tikrai mano, kad esame triukšminga šeima.
+Jis pagalvojo, kad klausimas buvo kvailas.
+Ji sutiko tik iš gailesčio.
+Treneris mato, kad iš manęs nieko nebus.
+Gydytojas mano, kad išsigalvoju.
+Kolegos žino, kad nesusitvarkau, tik nesako.
+Jis nepaspaudė „patinka“, nes pavydi.
+Ji pažiūrėjo į laikrodį – norėjo, kad baigčiau.
+Uošvė galvoja, kad esu prasta šeimininkė ar šeimininkas.
+Jie nusprendė, kad aš per senas šiam darbui.
+Draugas mano, kad jį apleidau.
+Klientė tikrai įsižeidė, nors nieko nesakė.
+Kursiokai mane laiko keistuoliu.
+Ji mano, kad pavydžiu.
+Jis perskaitė ir neatsakė, nes jam gaila laiko tokiam kaip aš.
+Visi autobuse pastebėjo dėmę ir smerkia.
+Naujas viršininkas jau susidarė apie mane blogą nuomonę.
+Jis atsisėdo toliau, nes aš jam nemalonus.
+Ji nusijuokė, nes mano akcentas juokingas.
+Jie mane pakvietė tik iš mandagumo.`.trim().split('\n');
+  const L_KT = `
+Suklydau ataskaitoje – dabar mane atleis ir neturėsiu iš ko gyventi.
+Jei susijaudinsiu per pristatymą, karjera baigta.
+Skauda galvą – tikriausiai kažkas labai rimto, viskas baigta.
+Jei nepavyks interviu, niekada nerasiu darbo.
+Vaikas gavo dvejetą – jis niekur neįstos ir liks be ateities.
+Pavėlavau sumokėti sąskaitą – tuoj atims butą.
+Draugas supyko – liksiu visiškai vienas.
+Automobilis keistai užurzgė – variklis žuvo ir liksiu be nieko.
+Jei paraudonuosiu, to niekas niekada nepamirš.
+Neatsiliepia telefonu – tikrai nutiko nelaimė.
+Neišlaikysiu vairavimo egzamino ir niekada nevairuosiu.
+Jei šis projektas vėluos, įmonė bankrutuos dėl manęs.
+Išsiunčiau laišką su klaida – reputacija sugriauta visam laikui.
+Prastai miegojau – rytoj viską sugadinsiu.
+Jei atsisakysiu, daugiau niekas niekada nieko nepasiūlys.
+Lietus per vestuves – visa šventė žlugs.
+Paskola brangsta – netrukus gyvensime gatvėje.
+Vienas neigiamas atsiliepimas – klientų nebebus.
+Pamiršau dokumentą – kelionė atšaukta, pinigai dingo.
+Jei suklupsiu scenoje, mirsiu iš gėdos.
+Vaikas verkia darželyje – liks traumuotas visam gyvenimui.
+Praleidau paskaitą – jau nebepasivysiu ir mane išmes.
+Šuo nevalgė pusryčių – tikriausiai miršta.
+Jei pasakysiu nuomonę, visi nuo manęs nusisuks.
+Gavau pastabą – netrukus būsiu pirmas atleidžiamųjų sąraše.
+Kompiuteris užstrigo – praradau viską, ką kūriau metus.
+Ji paprašė pasikalbėti – tikrai nori skirtis.
+Nepataikiau pirmo klausimo – egzaminas jau neišlaikytas.
+Susirgau prieš atostogas – poilsio nebus visus metus.
+Jei nespėsiu šiandien, viskas sugrius.`.trim().split('\n');
+  const L_AS = `
+Komanda pralaimėjo tik dėl manęs.
+Vaikas gavo pastabą – esu blogas tėvas ar bloga mama.
+Draugas liūdnas – turbūt aš kažką padariau.
+Vakarėlis buvo vangus, nes aš nemoku palaikyti pokalbio.
+Tėvai susipyko – tai mano kaltė.
+Augintinis susirgo, nes aš blogas šeimininkas.
+Projektas vėluoja vien todėl, kad esu lėtas.
+Jis išėjo iš darbo, nes aš kartą su juo nesutikau.
+Svečiui skaudėjo pilvą – tikrai nuo mano sriubos.
+Sesuo skiriasi – tai mano kaltė, kad to nesustabdžiau.
+Autobusas vėlavo ir pavėlavome visi – reikėjo man tai numatyti.
+Kolegė apsiverkė – aš tikriausiai ją įskaudinau.
+Grupė negavo finansavimo dėl vienos mano skaidrės.
+Vaikas neturi draugų, nes aš jį per mažai lavinau.
+Kaimynui nepavyko verslas – gal dėl to, kad nepatariau.
+Išvykoje lijo, o idėja buvo mano – sugadinau visiems savaitgalį.
+Mama pasijuto vieniša vien todėl, kad vieną vakarą neskambinau.
+Treneris nervingas – matyt, dėl to, kaip bėgau aš.
+Klientas pasirinko kitą įmonę tik dėl mano balso tono.
+Šeima nuobodžiauja – vadinasi, aš blogai organizuoju.
+Jis pamiršo raktus, nes aš jam neprimenu.`.trim().split('\n');
+  const part = (list, i) => list.map(l => l.split('|')[i]);
+  const quote = list => list.map(t => '„' + t + '“');
+  // lygis: [kategorija, kiek imti, bankas]
   const SETS = [
-    { cats: [F, A], items: [['Draugas neatsakė į žinutę nuo ryto.', F], ['Jam manęs nebereikia.', A], ['Vadovas perkėlė susitikimą į rytoj.', F], ['Mano darbu nepatenkinti.', A], ['Kaimynas praėjo nepasisveikinęs.', F], ['Jis ant manęs pyksta.', A], ['Už testą gavau 6 iš 10.', F], ['Esu negabus.', A]] },
-    { cats: [F, A, R], items: [['Autobusas vėluoja 12 minučių.', F], ['Visa diena sugadinta.', A], ['Turiu 12 minučių – paskambinsiu mamai.', R], ['Kolegė pataisė mano skaičiavimą.', F], ['Ji nori parodyti, kad aš nieko neišmanau.', A], ['Gerai, kad klaida rasta dabar, o ne vėliau.', R], ['Pakvietimo į gimtadienį negavau.', F], ['Gal šventė tik šeimai; galiu pasveikinti atskirai.', R]] },
-    { cats: [PK, SU, RU], items: [['„Gal ji buvo pavargusi ir tonas nesusijęs su manimi.“', PK], ['„Nieko nejaučiu, nieko nejaučiu“ – ir šypsausi sukandęs dantis.', SU], ['Trečią valandą kartoju galvoje: „Kodėl aš taip pasakiau?“', RU], ['„Ši klaida parodo, ko man reikia pasimokyti.“', PK], ['Priverčiu save apie tai negalvoti, bet mintis grįžta.', SU], ['Vėl ir vėl persuku mintyse ginčą ir sugalvoju naujus atsakymus, bet nieko nedarau.', RU], ['„Kaip į tai žiūrėčiau po metų?“', PK], ['Nuryju ašaras ir apsimetu, kad viskas puiku.', SU]] },
-    { cats: [TN, MS, KT], items: [['„Jei ne dešimtukas, vadinasi, visiškai nepavyko.“', TN], ['„Ji tikrai galvoja, kad esu nuobodus.“', MS], ['„Suklydau ataskaitoje – dabar mane atleis ir neturėsiu iš ko gyventi.“', KT], ['„Arba sportuoju kasdien, arba iš viso neverta.“', TN], ['„Jis nusišypsojo – juokiasi iš mano drabužių.“', MS], ['„Jei susijaudinsiu per pristatymą, karjera baigta.“', KT], ['„Vieną kartą pavėlavau – esu visiškai nepatikimas.“', TN], ['„Jie visi mato, kaip man nesmagu.“', MS]] },
-    { cats: [TN, MS, KT, AS], items: [['„Komanda pralaimėjo tik dėl manęs.“', AS], ['„Vaikas gavo pastabą – esu blogas tėvas.“', AS], ['„Skauda galvą – tikriausiai kažkas labai rimto, viskas baigta.“', KT], ['„Ji trumpai atsakė, nes mano, kad trukdau.“', MS], ['„Šventė nebuvo tobula, vadinasi, buvo nesėkmė.“', TN], ['„Draugas liūdnas – turbūt aš kažką padariau.“', AS], ['„Jei nepavyks interviu, niekada nerasiu darbo.“', KT], ['„Vadovas nežiūrėjo į mane – nusprendė, kad netinku.“', MS]] },
-    { cats: [F, A, R], write: true, items: [['Susirinkime, kai dėsčiau pasiūlymą, mane nutraukė kitas žmogus.', F], ['Čia niekam neįdomu, ką sakau.', A], ['Galiu po susitikimo išsiųsti mintį raštu.', R], ['Sąskaitoje liko mažiau, nei tikėjausi.', F], ['Niekada nesusitvarkysiu su pinigais.', A], ['Šį mėnesį užsirašysiu išlaidas ir pamatysiu, kur nuteka.', R], ['Paauglys užtrenkė duris.', F], ['Jis manęs negerbia.', A], ['Jam dabar sunku; pakalbėsiu, kai nurims.', R]] }
+    { cats: [F, A], mix: [[F, 4, part(CASES, 0)], [A, 4, part(CASES, 1)]] },
+    { cats: [F, A, R], mix: [[F, 3, part(CASES, 0)], [A, 3, part(CASES, 1)], [R, 2, part(CASES, 2)]] },
+    { cats: [PK, SU, RU], mix: [[PK, 3, quote(L_PK)], [SU, 2, L_SU], [RU, 3, L_RU]] },
+    { cats: [TN, MS, KT], mix: [[TN, 3, quote(L_TN)], [MS, 3, quote(L_MS)], [KT, 2, quote(L_KT)]] },
+    { cats: [TN, MS, KT, AS], mix: [[TN, 2, quote(L_TN)], [MS, 2, quote(L_MS)], [KT, 2, quote(L_KT)], [AS, 2, quote(L_AS)]] },
+    { cats: [F, A, R], write: true, mix: [[F, 3, part(HARDCASES, 0)], [A, 3, part(HARDCASES, 1)], [R, 2, part(HARDCASES, 2)]] }
   ];
   async function runReappraise(x) {
-    const s = SETS[x.level - 1], items = x.shuffle(s.items).slice(0, 8); let score = 0;
+    const s = SETS[x.level - 1]; let score = 0;
+    const items = x.shuffle(s.mix.flatMap(([cat, n, bank], k) => x.draw('k' + x.level + '-' + k, bank, n).map(t => [t, cat])));
     for (let i = 0; i < items.length; i++) {
       const [text, cat] = items[i];
       const p = await x.ask(`<span class="eq-thought">${x.esc(text)}</span>`, s.cats, { correct: s.cats.indexOf(cat), head: `Kortelė ${i + 1} iš ${items.length}: kam priskirtum?`, why: 'Tai – „' + cat + '“.' });
@@ -149,19 +439,97 @@
 
   /* ---------- 5. Išraiškingas rašymas ---------- */
   const PROMPTS = [
-    'Parašyk apie šiandienos įvykį, kuris labiausiai įstrigo: kas nutiko ir ką jautei.',
-    'Aprašyk dalyką, kuris pastaruoju metu neduoda ramybės: ką apie jį galvoji ir jauti.',
-    'Parašyk apie situaciją, po kurios liko nepasakytų žodžių.',
-    'Grįžk prie vieno rūpesčio: kas jame tau svarbiausia ir kodėl?',
-    'Aprašyk sunkų įvykį, apie kurį jauti, kad jau gali rašyti: kas pasikeitė po jo?',
-    'Parašyk tą pačią istoriją iš dviejų požiūrio taškų: kaip ją patyrei ir kaip ją matytų geranoriškas stebėtojas.'
+    [
+      "Parašyk apie šiandienos įvykį, kuris labiausiai įstrigo: kas nutiko ir ką jautei.",
+      "Aprašyk akimirką, kai šiandien pajutai stipresnį jausmą.",
+      "Kas šiandien tave nustebino ir kaip į tai sureagavai?",
+      "Parašyk apie pokalbį, kurį šiandien prisimeni geriausiai.",
+      "Kas šiandien pareikalavo daugiausia jėgų?",
+      "Aprašyk šios dienos smulkmeną, už kurią esi dėkingas ar dėkinga.",
+      "Kokia buvo tavo ryto nuotaika ir kas ją pakeitė?",
+      "Parašyk apie šiandienos sprendimą ir kaip jauteisi jį priimdamas.",
+      "Kas šiandien erzino, ir kas už to erzulio galėjo slypėti?",
+      "Aprašyk vietą, kurioje šiandien jauteisi ramiausiai.",
+      "Ko šiandien norėjosi, bet neįvyko?",
+      "Jei šiandienai reikėtų pavadinimo, koks jis būtų ir kodėl?"
+    ],
+    [
+      "Aprašyk dalyką, kuris pastaruoju metu neduoda ramybės: ką apie jį galvoji ir jauti.",
+      "Parašyk apie rūpestį, kurį vis atidedi aptarti.",
+      "Kas šią savaitę labiausiai kelia įtampą?",
+      "Aprašyk sprendimą, dėl kurio dvejoji: kas traukia į vieną ir į kitą pusę.",
+      "Parašyk apie darbą ar mokslus: kas juose dabar sunkiausia.",
+      "Koks santykis su kitu žmogumi tau dabar neramus ir kodėl?",
+      "Aprašyk baimę, kuri sugrįžta, ir kada ji pasirodo.",
+      "Parašyk, ko pastaruoju metu pritrūksta: laiko, poilsio, aiškumo?",
+      "Kas atrodo neteisinga, ir ką dėl to jauti?",
+      "Aprašyk rūpestį taip, lyg pasakotum jį patikimam draugui.",
+      "Ką šiame rūpestyje gali pakeisti, o ko ne?",
+      "Kaip šis rūpestis veikia tavo miegą, nuotaiką ar santykius?"
+    ],
+    [
+      "Parašyk apie situaciją, po kurios liko nepasakytų žodžių.",
+      "Parašyk laišką, kurio nesiųsi, žmogui, ant kurio pyksti.",
+      "Parašyk padėką, kurios niekada neištarei.",
+      "Ką norėtum pasakyti sau prieš tą pokalbį?",
+      "Aprašyk ginčą: ką pasakei, ką nutylėjai ir kodėl.",
+      "Parašyk atsiprašymą, kuriam dar neatėjo laikas.",
+      "Ko norėtum paklausti žmogaus, su kuriuo nebebendraujate?",
+      "Aprašyk atvejį, kai sutikai, nors norėjai atsisakyti.",
+      "Ką pasakytum, jei žinotum, kad būsi tikrai išklausytas ar išklausyta?",
+      "Parašyk apie nuoskaudą: kas tiksliai užgavo.",
+      "Kokio žodžio iš kito tada labiausiai reikėjo?",
+      "Aprašyk, kaip tas pokalbis galėtų vykti šiandien."
+    ],
+    [
+      "Grįžk prie vieno rūpesčio: kas jame tau svarbiausia ir kodėl?",
+      "Kokia tavo vertybė šiuo metu jaučiasi pažeista ar apleista?",
+      "Parašyk apie pasirinkimą, kuris parodė, kas tau brangu.",
+      "Aprašyk, dėl ko pastaruoju metu pajutai prasmę.",
+      "Ką norėtum, kad apie šį laikotarpį prisimintum po dešimties metų?",
+      "Kokio gyvenimo dalies norėtum skirti daugiau dėmesio ir kas trukdo?",
+      "Parašyk, kuo didžiuojiesi, nors niekas to nematė.",
+      "Aprašyk, ko išmokai iš šio rūpesčio apie save.",
+      "Kas tau padeda, kai sunku, ir ką tai sako apie tavo poreikius?",
+      "Parašyk apie žmogų, kurio pavyzdys tau svarbus, ir kodėl.",
+      "Ką šiame sunkume saugai ar gini?",
+      "Jei galėtum pakeisti vieną dalyką, koks būtų ir ko dėl jo reikėtų?"
+    ],
+    [
+      "Aprašyk sunkų įvykį, apie kurį jauti, kad jau gali rašyti: kas pasikeitė po jo?",
+      "Parašyk apie netektį ar pabaigą: ką ji atėmė ir kas liko.",
+      "Aprašyk pokytį, kurio nesirinkai, ir kaip prie jo taikeisi.",
+      "Kokį sunkų laikotarpį jau perėjai ir kas tau tada padėjo?",
+      "Parašyk apie nesėkmę, kuri vėliau atrodė kitaip.",
+      "Aprašyk, ką tada supratai apie žmones aplink save.",
+      "Kas iš to įvykio tebėra neišspręsta?",
+      "Parašyk, ką norėtum pasakyti anuometiniam sau.",
+      "Kaip pasikeitė tavo prioritetai po to įvykio?",
+      "Aprašyk akimirką, kai pajutai, kad pamažu darosi lengviau.",
+      "Ko iš tos patirties nenorėtum pasiimti toliau?",
+      "Kokia pagalba tau tada būtų praversusi?"
+    ],
+    [
+      "Parašyk tą pačią istoriją iš dviejų požiūrio taškų: kaip ją patyrei ir kaip ją matytų geranoriškas stebėtojas.",
+      "Aprašyk nesutarimą savo akimis, o paskui – kito žmogaus akimis.",
+      "Parašyk apie savo klaidą kaip kaltintojas, o tada kaip teisingas draugas.",
+      "Aprašyk sprendimą taip, kaip jį vertinai tada ir kaip vertini dabar.",
+      "Parašyk istoriją kaip faktų sąrašą, o paskui – su jausmais: kuo skiriasi?",
+      "Kaip tą patį įvykį papasakotų vaikas, kuris viską matė?",
+      "Aprašyk rūpestį iš savo ir iš savęs po penkerių metų.",
+      "Parašyk, ką tikriausiai jautė kitas žmogus – ir pasižymėk, kas čia tik spėjimas.",
+      "Aprašyk konfliktą taip, kad abi pusės atrodytų turinčios priežasčių.",
+      "Parašyk apie nesėkmę kaip apie pamoką, neneigdamas skausmo.",
+      "Aprašyk tą pačią dieną kaip sunkiausią ir kaip pamokančią.",
+      "Kaip šią istoriją norėtum pasakoti kada nors vėliau?"
+    ]
   ];
   async function runWriting(x) {
     const L = x.level, mins = [3, 5, 8, 10, 15, 20][L - 1];
     const before = await rate(x, 'Kokia įtampa dabar?');
     let words = 0;
     await new Promise(res => {
-      x.clear(); x.p(PROMPTS[L - 1], 'sr-q');
+      x.clear(); x.p(x.draw('temos' + L, PROMPTS[L - 1], 1)[0], 'sr-q');
       x.p(`${mins} min. rašyk be sustojimo, nesirūpink klaidomis. <b>Tekstas niekur nesiunčiamas ir neišsaugomas</b> – uždarius jis dingsta. Jei pasidaro per sunku, sustok.`, 'note');
       const ta = x.el('textarea', { 'aria-label': 'Tavo tekstas' }), cnt = x.el('p', { class: 'note' }, 'Žodžių: 0');
       const count = () => { words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0; cnt.textContent = 'Žodžių: ' + words; };
@@ -177,17 +545,136 @@
   }
 
   /* ---------- 6. Atjauta sau ---------- */
-  const SITS = [
-    ['Pavėlavai į svarbų susitikimą.', ['Man dabar gėda ir apmaudu.', 'Aš visada viską sugadinu.', 'Nieko tokio, nė kiek nerūpi.'], ['Pavėluoti pasitaiko kiekvienam.', 'Tik man taip nutinka.', 'Kiti dar blogesni už mane.'], ['Atsiprašysiu ir kitą kartą išeisiu anksčiau.', 'Taip man ir reikia.', 'Daugiau į susitikimus neisiu.']],
-    ['Vakarienė svečiams nepavyko.', ['Jaučiu nusivylimą – labai stengiausi.', 'Esu visiškas nevykėlis virtuvėje.', 'Viskas puiku, nėra ko kalbėti.'], ['Naujas patiekalas ne visada pavyksta – taip būna visiems.', 'Normalūs žmonės tokių klaidų nedaro.', 'Svečiai patys išrankūs.'], ['Pasijuoksiu, užsakysime picą, o receptą išbandysiu dar kartą.', 'Niekada daugiau nieko nekviesiu.', 'Visą vakarą save graušiu.']],
-    ['Per pristatymą užmiršai, ką norėjai pasakyti.', ['Širdis daužosi, man nepatogu.', 'Visi dabar žino, kad esu niekam tikęs.', 'Apsimesiu, kad nieko nejaučiu.'], ['Daug kalbėtojų kartais pameta mintį.', 'Tik silpni žmonės jaudinasi.', 'Auditorija kalta, nes spoksojo.'], ['Kitą kartą pasidėsiu trumpą planą ant lapo.', 'Daugiau niekada nekalbėsiu viešai.', 'Nubausiu save – šį savaitgalį jokio poilsio.']],
-    ['Sukėlei konfliktą su artimu žmogumi.', ['Man skaudu ir jaučiu kaltę.', 'Esu blogas žmogus, taškas.', 'Man visai nerūpi, tegul.'], ['Artimi žmonės kartais susipyksta – tai žmogiška.', 'Normaliose šeimose niekas nesipyksta.', 'Visi žmonės tik ir laukia progos įžeisti.'], ['Nurimsiu, atsiprašysiu už savo dalį ir išklausysiu.', 'Kaltinsiu save tol, kol jis pastebės.', 'Lauksiu, kol jis pirmas atsiprašys, kad ir metus.']],
-    ['Nepavyko egzaminas, kuriam ilgai ruošeisi.', ['Jaučiu nusivylimą ir nuovargį.', 'Tiek darbo veltui, aš kvailas.', 'Man šis egzaminas niekada ir nerūpėjo.'], ['Daug žmonių išlaiko ne iš pirmo karto.', 'Visi kiti išlaikė lengvai, tik aš ne.', 'Egzaminai – nesąmonė, sistema kalta.'], ['Pailsėsiu, tada peržiūrėsiu, kur pritrūko, ir bandysiu vėl.', 'Mokysiuosi naktimis be poilsio, kol užsitarnausiu teisę ilsėtis.', 'Mesiu viską.']],
-    ['Vėl sulaužei sau duotą pažadą (pvz., anksčiau eiti miegoti).', ['Susierzinau ant savęs.', 'Neturiu jokios valios.', 'Pažadai nieko nereiškia.'], ['Keisti įpročius sunku daugumai.', 'Kiti tai padaro be jokių pastangų.', 'Niekas iš tiesų nesikeičia.'], ['Sumažinsiu žingsnį: šiandien tik 15 minučių anksčiau.', 'Jei nepavyko, galiu šiąnakt iš viso nemiegoti.', 'Rytoj pažadėsiu sau dar daugiau.']]
+  // [situacija, jausmas, bendrumas, žingsnis] – tinkami sakiniai; netinkami imami iš bendrų sąrašų
+  const MILD = `
+Pavėlavai į susitikimą.|Man dabar gėda ir apmaudu.|Pavėluoti pasitaiko kiekvienam.|Atsiprašysiu ir kitą kartą išeisiu anksčiau.
+Vakarienė svečiams nepavyko.|Jaučiu nusivylimą – labai stengiausi.|Naujas patiekalas ne visada pavyksta, taip būna visiems.|Pasijuoksiu, užsakysime ką nors, o receptą išbandysiu dar kartą.
+Pamiršai pažįstamo vardą.|Man nepatogu.|Vardai daugeliui išsprūsta.|Atsiprašysiu, paklausiu dar kartą ir užsirašysiu.
+Sudaužei mėgstamą puodelį.|Man gaila, jis buvo brangus prisiminimais.|Daiktai dūžta kiekvienuose namuose.|Surinksiu šukes atsargiai ir leisiu sau paliūdėti.
+Išsiuntei laišką be priedo.|Susinervinau.|Šitaip nutinka labai daug kam.|Išsiųsiu dar kartą su trumpu atsiprašymu.
+Praleidai treniruotę.|Jaučiu apmaudą.|Planai daugeliui kartais sugriūva.|Rytoj nueisiu nors pasivaikščioti.
+Supainiojai susitikimo laiką.|Esu sutrikęs ar sutrikusi.|Laikus supainioja daug žmonių.|Parašysiu, atsiprašysiu ir pasiūlysiu naują laiką.
+Prisvilo pietūs.|Pikta, kad sugaišau.|Prie viryklės užsimiršta daugelis.|Padarysiu paprastą užkandį ir kitą kartą nusistatysiu laikmatį.
+Parašei žinutėje klaidą ir pastebėjai per vėlai.|Šiek tiek gėda.|Klaidų žinutėse pasitaiko visiems.|Jei reikia, pataisysiu viena eilute ir paleisiu.
+Nespėjai į autobusą.|Susierzinau.|Ne aš vienas ar viena šiandien į jį nespėjau.|Paskambinsiu, kad vėluosiu, ir sulauksiu kito.
+Pamiršai nupirkti, ko prašė namiškiai.|Apmaudu, kad juos nuvyliau.|Sąrašai išsprūsta kiekvienam.|Pasakysiu tiesiai ir užsuksiu vėliau arba rytoj.
+Per pamoką ar kursus atsakei neteisingai.|Kaista veidas.|Klausdami ir klysdami mokosi visi.|Pasižymėsiu teisingą atsakymą.
+Netyčia įsiterpei, kai kitas kalbėjo.|Jaučiuosi nemaloniai.|Pokalbyje taip nutinka daugeliui.|Pasakysiu „atsiprašau, tęsk“ ir išklausysiu.
+Augalas namie nudžiūvo.|Man liūdna.|Augalų prižiūrėti ne visiems pavyksta iš karto.|Pasidomėsiu, ko jam reikėjo, prieš sodindamas kitą.
+Išpylei kavą ant dokumentų.|Susinervinau.|Išlieti gėrimą gali kiekvienas.|Nusausinsiu, o svarbiausią lapą atspausdinsiu iš naujo.
+Praleidai draugo gimtadienį.|Man gėda ir gaila.|Datas pamiršta daug žmonių.|Paskambinsiu šiandien ir nuoširdžiai pasveikinsiu.
+Užmigai nepadaręs ar nepadariusi žadėto darbo.|Ryte apėmė nerimas.|Nuovargis nugali daugelį.|Parašysiu, kada tiksliai atliksiu, ir pradėsiu nuo mažos dalies.
+Automobilį pastatei ne vietoje ir gavai baudą.|Pikta ant savęs.|Ženklų nepastebi daug vairuotojų.|Sumokėsiu ir kitą kartą apsidairysiu.
+Žaisdamas su vaiku netekai kantrybės.|Man apmaudu, kad pakėliau balsą.|Tėvams ir globėjams taip nutinka.|Atsiprašysiu vaiko ir padarysime pertraukėlę.
+Neprisiminei slaptažodžio ir užrakinai paskyrą.|Erzina.|Slaptažodžius pamiršta visi.|Atkursiu jį ir įsidiegsiu patikimą slaptažodžių tvarkyklę.
+Pristatyme buvo rašybos klaida ekrane.|Nesmagu.|Skaidrėse klaidų praslysta daug kam.|Pataisysiu failą, o klausytojams nieko dramatiško nereikia.
+Atsakei šiurkščiau, nei norėjai.|Jaučiu kaltę.|Pavargus aštresnis tonas išsprūsta daugeliui.|Atsiprašysiu už toną ir pasakysiu, ko norėjau.
+Nepavyko sutaisyti daikto pačiam ar pačiai.|Jaučiuosi bejėgis ar bejėgė.|Ne viską moka kiekvienas.|Paprašysiu pagalbos arba pakviesiu meistrą.
+Vėl atidėjai nemalonų skambutį.|Įtampa ir truputis gėdos.|Atidėlioja labai daug žmonių.|Užsirašysiu pirmą sakinį ir paskambinsiu iki pietų.`.trim().split('\n').map(l => l.split('|'));
+  const HARD_SITS = `
+Per pristatymą užmiršai, ką norėjai pasakyti.|Širdis daužosi, man nepatogu.|Daug kalbėtojų kartais pameta mintį.|Kitą kartą pasidėsiu trumpą planą ant lapo.
+Sukėlei konfliktą su artimu žmogumi.|Man skaudu ir jaučiu kaltę.|Artimi žmonės kartais susipyksta, tai žmogiška.|Nurimsiu, atsiprašysiu už savo dalį ir išklausysiu.
+Nepavyko egzaminas, kuriam ilgai ruošeisi.|Jaučiu nusivylimą ir nuovargį.|Daug žmonių išlaiko ne iš pirmo karto.|Pailsėsiu, tada peržiūrėsiu, kur pritrūko, ir bandysiu vėl.
+Vėl sulaužei sau duotą pažadą anksčiau eiti miegoti.|Susierzinau ant savęs.|Keisti įpročius sunku daugumai.|Sumažinsiu žingsnį: šiandien tik penkiolika minučių anksčiau.
+Gavai atsisakymą po darbo pokalbio.|Man liūdna, labai tikėjausi.|Atsisakymų gauna beveik visi ieškantys darbo.|Paprašysiu atsiliepimo ir išsiųsiu dar vieną paraišką, kai atsigausiu.
+Darbe padarei klaidą, kuri kainavo pinigų.|Išsigandau ir man gėda.|Profesionalai irgi klysta.|Tuoj pasakysiu atsakingam žmogui ir pasiūlysiu, kaip taisyti.
+Pamiršai svarbią artimajam datą, ir jis įsiskaudino.|Gaila, kad jį įskaudinau.|Net mylintys žmonės kartais pamiršta.|Atsiprašysiu be pasiteisinimų ir surasiu laiko kartu.
+Projektas, kurį vedei, žlugo.|Jaučiu tuštumą ir apmaudą.|Nemaža dalis sumanymų nepavyksta.|Užsirašysiu tris pamokas ir pasikalbėsiu su komanda.
+Supratai, kad ilgai neskyrei dėmesio senam draugui.|Jaučiu ilgesį ir kaltę.|Ryšiai susilpnėja daugeliui, kai gyvenimas užgriūva.|Parašysiu trumpą žinutę šiandien.
+Netekai kantrybės su senu tėvu ar mama.|Man skaudu dėl savo tono.|Slaugantys ir padedantys artimuosius dažnai pavargsta.|Atsiprašysiu ir pagalvosiu, kas galėtų padėti man.
+Nepavyko mesti žalingo įpročio.|Nusivyliau savimi.|Daugeliui prireikia ne vieno bandymo.|Aptarsiu su gydytoju ar specialistu, kokia pagalba yra.
+Viešai pasakei nesąmonę ir žmonės nusijuokė.|Gėda, norisi dingti.|Kiekvienas yra kada nors taip apsijuokęs.|Šyptelėsiu, pasitaisysiu ir kalbėsiu toliau.
+Nespėjai užbaigti darbo iki termino.|Jaučiu spaudimą ir kaltę.|Terminus praleidžia daug žmonių.|Iš anksto pranešiu, kas padaryta ir kada bus likusi dalis.
+Vaikas pasakė, kad niekada jo neišklausai.|Man skaudu tai girdėti.|Tėvams tokių žodžių tenka išgirsti dažnai.|Paklausiu, kada jam geriausia pasikalbėti, ir išjungsiu telefoną.
+Išleidai daugiau, nei galėjai.|Jaučiu nerimą.|Su pinigais suklysta daug kas.|Surašysiu išlaidas ir, jei reikia, kreipsiuosi konsultacijos.
+Neišdrįsai užstoti kolegos.|Gėda, kad tylėjau.|Sustingti tokią akimirką žmogiška.|Šiandien pasakysiu kolegai, kad mačiau ir palaikau.
+Atstūmė žmogus, kuris tau patiko.|Skauda ir liūdna.|Atstūmimą patiria beveik kiekvienas.|Leisiu sau paliūdėti ir susitiksiu su draugais.
+Sportuodamas susižeidei per savo skubėjimą.|Pikta ir apmaudu.|Traumų pasitaiko daug kam.|Laikysiuosi gydytojo nurodymų ir grįšiu pamažu.
+Po ilgos pertraukos darbas ar mokslai sekasi sunkiai.|Jaučiuosi pasimetęs ar pasimetusi.|Įsivažiuoti po pertraukos sunku daugeliui.|Susiplanuosiu mažas dalis ir paklausiu, ko nežinau.
+Draugas patikėjo paslaptį, o tu netyčia ją išdavei.|Labai gėda ir baisu, kad jį praradau.|Net patikimi žmonės kartais prasitaria.|Pasakysiu jam tiesą ir atsiprašysiu.
+Turėjai pasirūpinti, bet susirgai ir nuvylei kitus.|Man apmaudu ir neramu.|Ligos sutrikdo visų planus.|Paprašysiu, kad kas nors pavaduotų, ir ilsėsiuosi.
+Kritika tavo kūrybai pasirodė labai skaudi.|Jaučiu nuoskaudą.|Kritika skaudina beveik visus kuriančius.|Palauksiu dieną, tada pasiimsiu vieną naudingą pastabą.
+Ilgai rengtas sumanymas sulaukė abejingumo.|Jaučiu nusivylimą.|Daug gerų sumanymų iš pradžių lieka nepastebėti.|Paklausiu dviejų žmonių, ko trūksta, ir nuspręsiu, ar tęsti.
+Per šventę pasakei dalyką, kuris įskaudino giminaitį.|Gaila ir nesmagu.|Žodžiai išsprūsta daugeliui.|Paskambinsiu ir atsiprašysiu atskirai.
+Tris savaites atidėliojai svarbų dokumentą, ir dabar skubu.|Panika ir pyktis ant savęs.|Su nemaloniais popieriais delsia daugelis.|Išskaidysiu į tris žingsnius ir pradėsiu nuo pirmo.
+Pralaimėjai rungtynes dėl savo klaidos.|Gėda prieš komandą.|Lemiamų klaidų daro ir geriausi žaidėjai.|Pripažinsiu, padėkosiu komandai ir per treniruotę tą vietą pakartosiu.
+Pastebėjai, kad kelias dienas buvai irzlus su visais.|Jaučiu nuovargį ir kaltę.|Pervargus taip būna daugeliui.|Skirsiu vakarą poilsiui ir pasakysiu artimiesiems, kas vyksta.
+Nepriėmė į norimą programą ar mokyklą.|Man labai liūdna.|Konkursuose daug gerų kandidatų lieka už borto.|Pasidomėsiu kitais keliais ir kitų metų reikalavimais.
+Verslo ar darbo pokalbyje sutrikai ir nieko neatsakei.|Kaista veidas, pykstu ant savęs.|Netikėtas klausimas sutrikdo daugelį.|Atsiųsiu atsakymą raštu tą pačią dieną.
+Nepamatei, kad artimam žmogui buvo sunku.|Širdį spaudžia kaltė.|Kitų vidinės būsenos dažnai nematyti.|Dabar paklausiu, kaip jis, ir išklausysiu.
+Sugadinai skolintą daiktą.|Man nepatogu ir gėda.|Nelaimių su skolintais daiktais pasitaiko.|Pasakysiu savininkui ir pasiūlysiu atlyginti.
+Neišlaikei vairavimo egzamino trečią kartą.|Nusivylimas ir gėda.|Daug kam prireikia kelių bandymų.|Paimsiu kelias pamokas būtent toms vietoms.
+Atsisakei pagalbos ir dabar nebepajėgi.|Jaučiuosi perkrautas ar perkrauta.|Prašyti pagalbos sunku daugeliui.|Pasakysiu vienam žmogui, ko konkrečiai man reikia.
+Gavai prastą metinį įvertinimą.|Skaudu ir neramu.|Prastesnių metų turi daugelis.|Paprašysiu pavyzdžių ir susitarsiu dėl vieno tikslo.
+Vėl susipykai dėl tos pačios temos.|Nuovargis ir bejėgiškumas.|Pasikartojantys ginčai būdingi daugeliui porų ir šeimų.|Pasiūlysiu aptarti ramiu metu arba kartu kreiptis pagalbos.
+Supratai, kad ilgai klydai gindamas savo nuomonę.|Nesmagu pripažinti.|Klysti įsitikinus yra žmogiška.|Pasakysiu, kad persigalvojau, ir padėkosiu už argumentus.`.trim().split('\n').map(l => l.split('|'));
+  const BAD = [
+   [
+    "Aš visada viską sugadinu.",
+    "Esu tiesiog niekam tikęs.",
+    "Tik kvailys taip galėjo.",
+    "Man niekada niekas nepavyksta.",
+    "Kaip aš savęs nekenčiu.",
+    "Aš beviltiškas atvejis.",
+    "Su manimi kažkas negerai.",
+    "Nieko geresnio iš manęs ir nesitikėk."
+   ],
+   [
+    "Nieko tokio, nė kiek nerūpi.",
+    "Nieko nejaučiu ir nejausiu.",
+    "Viskas puiku, nėra ko kalbėti.",
+    "Man visai nesvarbu.",
+    "Tegul, man tas pats.",
+    "Nėra čia dėl ko jaustis.",
+    "Apsimesiu, kad nieko nebuvo.",
+    "Stiprūs žmonės dėl to nesuka galvos."
+   ],
+   [
+    "Tik man taip nutinka.",
+    "Visi kiti su tuo susitvarko lengvai.",
+    "Normalūs žmonės tokių klaidų nedaro.",
+    "Aš vienintelis toks nevykęs.",
+    "Kitiems viskas sekasi, o man ne.",
+    "Niekas kitas taip nesusimautų.",
+    "Visi aplink gyvena be klaidų.",
+    "Tokio dalyko dar niekam nėra buvę."
+   ],
+   [
+    "Kalti visi, tik ne aš.",
+    "Kiti dar blogesni už mane.",
+    "Tai pasaulis prieš mane.",
+    "Jie patys prisiprašė.",
+    "Sistema kalta, man nėra ko mokytis.",
+    "Žmonės per jautrūs, tai jų bėda.",
+    "Jei ne kiti, nieko nebūtų nutikę.",
+    "Visi taip daro ir dar blogiau."
+   ],
+   [
+    "Taip man ir reikia, graušiu save visą vakarą.",
+    "Nubausiu save – jokio poilsio.",
+    "Kartosiu sau, koks esu blogas, kol įsiminsiu.",
+    "Dirbsiu visą naktį, kad užsitarnaučiau atleidimą.",
+    "Atimsiu iš savęs viską, kas malonu.",
+    "Lyginsiu save su geriausiais, kol bus gėda.",
+    "Neleisiu sau apie nieką kita galvoti.",
+    "Visiems papasakosiu, koks aš netikęs."
+   ],
+   [
+    "Daugiau niekada to nedarysiu.",
+    "Mesiu viską.",
+    "Nuo šiol tokių progų vengsiu.",
+    "Neverta nė bandyti taisyti.",
+    "Dingsiu ir niekam neatsakinėsiu.",
+    "Tegul tvarkosi kas nori, aš pasitraukiu.",
+    "Lauksiu, kol viskas savaime pasimirš.",
+    "Atsisakysiu visų panašių planų."
+   ]
   ];
   async function runCompassion(x) {
     const L = x.level, n = L <= 2 ? 2 : 3; let score = 0, total = 0;
-    const sits = x.sample(SITS.slice(0, Math.max(3, L)), n);
+    const bank = L <= 2 ? MILD : L <= 4 ? HARD_SITS : MILD.concat(HARD_SITS);
+    const sits = x.draw('sit' + L, bank, n).map(t => [t[0], [t[1], BAD[0], BAD[1]], [t[2], BAD[2], BAD[3]], [t[3], BAD[4], BAD[5]]]
+      .map((g, k) => k ? [g[0], x.sample(g[1], 1)[0], x.sample(g[2], 1)[0]] : g));
     const heads = ['1. Pastebiu, kas vyksta', '2. Ne aš vienas', '3. Gerumas ir kitas žingsnis'];
     for (let i = 0; i < n; i++) {
       await new Promise(res => {
@@ -280,7 +767,7 @@
           S.webb,
           { ref: 'Gross, John (2003), Journal of Personality and Social Psychology', url: PM(12916575), title: 'Individual differences in two emotion regulation processes: implications for affect, relationships, and well-being', says: 'Penki tyrimai: žmonės, linkę perkainoti, patiria daugiau teigiamų ir mažiau neigiamų emocijų, o linkę slopinti – priešingai. Tai ryšiai, ne priežasties įrodymas.' }
         ],
-        ex: { goal: 'Aštuonios kortelės: priskirk kiekvieną mintį tinkamai grupei.', levels: ['faktas ar aiškinimas.', 'faktas, aiškinimas, naudingesnis požiūris.', 'perkainojimas, slopinimas ar malimas ratu.', 'treji mąstymo spąstai.', 'ketveri mąstymo spąstai.', 'sunkesni atvejai ir savo pavyzdys.'], run: runReappraise }
+        ex: { goal: 'Aštuonios kortelės: priskirk kiekvieną mintį tinkamai grupei. Kortelės imamos iš didelio banko, todėl kartojant jos keičiasi.', levels: ['faktas ar aiškinimas.', 'faktas, aiškinimas, naudingesnis požiūris.', 'perkainojimas, slopinimas ar malimas ratu.', 'treji mąstymo spąstai.', 'ketveri mąstymo spąstai.', 'sunkesni atvejai ir savo pavyzdys.'], run: runReappraise }
       },
       {
         id: 'kvepavimas', title: 'Dėmesingas lėtas kvėpavimas', sub: 'Sekti ritmą ir grįžti, kai mintys nuklysta.', evidence: 'v',
@@ -325,7 +812,7 @@
           { ref: 'Neff, Germer (2013), Journal of Clinical Psychology', url: PM(23070875), title: 'A pilot study and randomized controlled trial of the mindful self-compassion program', says: 'Nedidelis atsitiktinių imčių tyrimas (25 ir 27 žmonės, daugiausia moterys): po 8 savaičių programos atjauta sau ir gerovė padidėjo labiau nei laukimo grupėje; pokytis išliko po metų.' },
           { ref: 'Zessin, Dickhäuser, Garbade (2015), Applied Psychology: Health and Well-Being', url: PM(26311196), title: 'The Relationship Between Self-Compassion and Well-Being: A Meta-Analysis', says: '79 imtys (16 416 žmonių): atjauta sau susijusi su gerove (r = 0,47); tai daugiausia koreliaciniai duomenys, dalis tyrimų rodo priežastinį poveikį.' }
         ],
-        ex: { goal: 'Sudėk atsakymą sau iš trijų dalių.', levels: ['2 situacijos.', '2 situacijos.', '3 situacijos.', '3, sunkesnės.', '3 iš didesnio rinkinio.', '3 ir savo tekstas.'], run: runCompassion }
+        ex: { goal: 'Sudėk atsakymą sau iš trijų dalių.', levels: ['2 lengvos situacijos.', '2 lengvos situacijos.', '3 sunkesnės situacijos.', '3 sunkesnės situacijos.', '3 mišrios situacijos.', '3 mišrios ir savo tekstas.'], run: runCompassion }
       }
     ]
   });
