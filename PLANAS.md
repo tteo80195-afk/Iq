@@ -339,3 +339,4 @@ Pilno tests/visi.sh (kopija 12:57 UTC, kodas prieš veidų pataisymą ir lygių 
   - visi žaidimai (test.js): Registruota žaidimų: 110, klaidų nėra
   - GALUTINAI 13:39 UTC: VISI BLOKAI PRAĖJO (EXIT 0). Kopija be veidų pataisymo, lygių pervadinimo ir aprašymo pakeitimo; jie patikrinti atskirai (žr. aukščiau).
 - [x] Patikra Nr. 4: index.html claude:search aprašymas be „IQ 90–150“ ir „IQ testo ataskaitos“ (d13c15f); test-compat po pakeitimo praėjo
+- 13:43 UTC – Savininko prašymu 6 lygio paantraštė „Genijus“ → „Meistras“; tests/lygiai.js ir test-compat.js praėjo (kitų testų šiam pakeitimui neleista leisti).

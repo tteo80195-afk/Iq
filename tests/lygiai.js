@@ -22,7 +22,7 @@ const BAD = /IQ\s*~?\s*\d|IQ lyg|IQ 90/;
   ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 360, 'apžvalga 360 px slenka į šoną');
   await p.goto(url + '#matrica'); await p.waitForTimeout(400);
   const opts = await p.locator('#glv option').allTextContents();
-  ok(opts.length === 6 && opts[0] === '1 lygis · Pradinis (10/10)' && opts[2].startsWith('3 lygis') && opts[2].endsWith('(5/10)'), 'lygių sąrašas: ' + opts.join(' | '));
+  ok(opts.length === 6 && opts[0] === '1 lygis · Pradinis (10/10)' && opts[2].startsWith('3 lygis') && opts[2].endsWith('(5/10)') && opts[5].startsWith('6 lygis · Meistras'), 'lygių sąrašas: ' + opts.join(' | '));
   const ids = await p.evaluate(() => IQ.games.map(g => g.id));
   for (const id of ids) {
     await p.goto(url + '#' + id); await p.waitForTimeout(60);

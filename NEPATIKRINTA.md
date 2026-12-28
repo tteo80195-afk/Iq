@@ -29,7 +29,7 @@ Sudaryta 2026-12-28. Šis sąrašas galioja šakai `claude/7-puslapiai`.
 
 - Ši užduotis jos turinio netikrino.
 - Lygiai vadinami 1–6 (anksčiau „IQ 90–150“). Tai tik užduočių sunkumo eilė: ji nepatikrinta su žmonėmis ir nėra IQ matas. „Vidutinis lygis iš 6“ ir gebėjimų profilis skaičiuojami iš įveiktų užduočių ir irgi nėra joks testas.
-- Šeštasis lygis tebeturi paantraštę „Genijus“. Tai tik pavadinimas, ne žmogaus įvertinimas.
+- Šeštojo lygio paantraštė „Meistras“ yra tik sunkumo pavadinimas, ne žmogaus įvertinimas.
 
 ## 5. Šaltiniai, kurių viso teksto neskaitėme
 

@@ -17,7 +17,7 @@ const CATS = {
 };
 const LEVELS = [
   {n:'1 lygis',t:'Pradinis',iq:90},{n:'2 lygis',t:'Vidutinis',iq:100},{n:'3 lygis',t:'Geras',iq:110},
-  {n:'4 lygis',t:'Aukštas',iq:120},{n:'5 lygis',t:'Labai aukštas',iq:135},{n:'6 lygis',t:'Genijus',iq:150}];
+  {n:'4 lygis',t:'Aukštas',iq:120},{n:'5 lygis',t:'Labai aukštas',iq:135},{n:'6 lygis',t:'Meistras',iq:150}];
 const KLEVELS = [
   {n:'5 metai',t:'priešmokyklinis',iq:90},{n:'6 metai',t:'priešmokyklinis',iq:100},{n:'7 metai',t:'1 klasė',iq:110},
   {n:'8 metai',t:'2 klasė',iq:120},{n:'9 metai',t:'3 klasė',iq:135},{n:'10 metų',t:'4 klasė',iq:150}];
