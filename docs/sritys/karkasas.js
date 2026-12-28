@@ -349,6 +349,7 @@
     w.append(el('div', { class: 'sr-pn' },
       prev ? el('a', { class: 'sr-link', href: '#' + prev.id }, '← ' + prev.title) : el('span'),
       next ? el('a', { class: 'sr-link', href: '#' + next.id }, next.title + ' →') : el('a', { class: 'sr-link', href: a.id + '.html#' }, 'Visi 6 būdai →')));
+    w.append(el('p', null, el('a', { class: 'sr-link', href: 'index.html' }, '← Į pradžią')));
     openExercise(page, m, (store.lvl || {})[key] || 1);
   }
 
