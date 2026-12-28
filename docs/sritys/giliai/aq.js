@@ -25,7 +25,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Planai kartu su mintiniu kontrastavimu</h3>
 <p>Wang, Wang ir Gai (2021) – atvertas visas tekstas. 24 imtys iš 21 straipsnio, iš viso 15 907 dalyviai; įtraukti tik lauko (ne laboratoriniai) tyrimai anglų ir kinų kalbomis. Bendras poveikis mažas–vidutinis: g = 0,336 (95 % patikimumo intervalas 0,229–0,443). Piltuvinė diagrama nesimetriška – tikėtina, kad dalis nereikšmingų tyrimų nepaskelbta; pakoregavus įvertis sumažėja iki 0,242.</p>
 <h3>Ko tai nerodo</h3>
-<p>Šie tyrimai neįrodo, kad planas veikia be noro siekti tikslo, nei kad jis pakeičia įgūdžius, pinigus ar laiką. Jie netikrino šio puslapio signalų žaidimo. Skaičiai – vidurkiai: dalyje tyrimų poveikis buvo menkas. Praktiška išvada kukli: planą sudaryti pigu, todėl verta išbandyti ir pažiūrėti, ar tau suveikia.</p>`,
+<p>Šie tyrimai neįrodo, kad planas veikia be noro siekti tikslo, nei kad jis atstoja įgūdžius, pinigus ar laiką. Jie netikrino šio puslapio signalų žaidimo. Skaičiai – vidurkiai: dalyje tyrimų poveikis buvo menkas. Praktiška išvada kukli: planą sudaryti pigu, todėl verta išbandyti ir pažiūrėti, ar tau suveikia.</p>`,
     pavyzdys: `<p><b>Tikslas:</b> vakarais skaityti, o ne naršyti.</p>
 <ol><li><b>Kur sugriūva?</b> Atsigulus į lovą ranka pati siekia telefono.</li>
 <li><b>Signalas:</b> „kai eisiu į miegamąjį“ – anksčiau nei atsigulsiu.</li>
@@ -46,7 +46,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Padeda ir pačių suaugusiųjų pavyzdys: „jei paimsiu telefoną prie stalo, tai tu man priminsi“.</p>`,
       `<p><i>Praktinis patarimas.</i> Darbe naudingi planai pertraukimams ir atidėliojimui: „jei kas pertrauks, užsirašysiu, kur sustojau“. Neapsikraukite – du trys veikiantys planai vertingesni už dvidešimt surašytų.</p>
 <p>Po savaitės peržiūrėkite planus kartu su kolega ar artimuoju – iš šalies dažnai matyti, kad signalas per platus.</p>`,
-      `<p><i>Praktinis patarimas.</i> Vaistus, pratimus ar skambučius patogu sieti su nusistovėjusiais dienos įvykiais (pusryčiais, žinių laida). Vaistų vartojimo tvarką nustato gydytojas ar vaistininkas; planas tik padeda jos nepamiršti, o dvigubos dozės nuo užmaršumo saugo vaistų dėžutė.</p>
+      `<p><i>Praktinis patarimas.</i> Vaistus, pratimus ar skambučius patogu sieti su nusistovėjusiais dienos įvykiais (pusryčiais, žinių laida). Vaistų vartojimo tvarką nustato gydytojas ar vaistininkas; planas tik padeda jos nepamiršti, o nuo dėl užmaršumo dukart išgertos dozės padeda apsisaugoti vaistų dėžutė.</p>
 <p>Planą verta parašyti stambiomis raidėmis ir laikyti ten, kur atliekamas veiksmas.</p>`
     ],
     uzduotys: [
@@ -77,7 +77,8 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Ar planas tinka atsisakyti blogo įpročio?', '<p>Gali padėti, jei numatai pakaitinį veiksmą ir pakeiti aplinką. Priklausomybėms reikia specialisto pagalbos.</p>'],
       ['Kada planą keisti?', '<p>Jei tris kartus signalas buvo, o veiksmo nebuvo, – ne valios trūksta, o planą verta perrašyti.</p>'],
       ['Ar planą verta pasakyti kitiems?', '<p>Galima, jei tai padeda nepamiršti. Šiam pasirinkimui konkretaus šaltinio čia nepateikiame.</p>']
-    ]
+    ],
+    atversta: { 'https://pubmed.ncbi.nlm.nih.gov/34054628/': 'visas tekstas (PMC)' }
   };
 
   D['aq.woop'] = {
@@ -157,7 +158,8 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Ar verta įsivaizduoti ir nesėkmę?', '<p>Čia įsivaizduojama kliūtis, ne galutinė nesėkmė. Tikslas – pamatyti, ką daryti, o ne prisigąsdinti.</p>'],
       ['Ar galima WOOP daryti dėl poilsio?', '<p>Taip. Noras gali būti „vieną vakarą be darbo laiškų“, o kliūtis – nerimas, kad kažką praleisiu.</p>'],
       ['Ką daryti, jei planas suveikė, bet tikslas nebedžiugina?', '<p>Tai irgi vertinga žinia. Grįžk prie antro žingsnio ir paklausk savęs, ar geriausias rezultatas vis dar toks pat. Jei ne, keisk norą be kaltės: WOOP skirtas rinktis, o ne prisirišti prie seno sprendimo.</p>']
-    ]
+    ],
+    atversta: { 'https://pubmed.ncbi.nlm.nih.gov/34054628/': 'visas tekstas (PMC)' }
   };
 
   D['aq.augimas'] = {
@@ -181,7 +183,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     tyrimai: `<h3>Dvi metaanalizės</h3>
 <p>Sisk ir kolegos (2018) – atversta santrauka. Pirmoje analizėje (273 efektai, per 365 000 dalyvių) nuostatos ryšys su akademiniais pasiekimais buvo silpnas. Antroje (43 efektai, per 57 000 dalyvių) intervencijų poveikis pasiekimams taip pat silpnas. Kai kurie rezultatai rodo, kad daugiau naudos gali gauti prastesnėje socialinėje ir ekonominėje padėtyje esantys ar rizikos grupės mokiniai.</p>
 <h3>Nacionalinis eksperimentas</h3>
-<p>Yeager ir kolegos (2019) – atvertas visas tekstas. Atsitiktinė 65 JAV viešųjų mokyklų imtis, 12 490 devintokų, atsitiktinai skirstytų į grupes. Internetinė intervencija truko mažiau nei valandą. Iš anksto numatytoje silpniau besimokančių grupėje ji pagerino pažymius, o visiems mokiniams padidino sudėtingesnių matematikos kursų pasirinkimą. Poveikis pažymiams laikėsi ten, kur bendraamžių normos palaikė iššūkių priėmimą. Autoriai pabrėžia: normų poveikis matuotas, ne keistas, tad apie jį negalima daryti priežastinių išvadų.</p>
+<p>Yeager ir kolegos (2019) – atvertas visas tekstas. Atsitiktinė 65 JAV viešųjų mokyklų imtis, 12 490 devintokų, atsitiktinai skirstytų į grupes. Internetinė intervencija truko mažiau nei valandą. Iš anksto numatytoje silpniau besimokančių grupėje ji pagerino pažymius, o visoje imtyje 3 procentiniais punktais (nuo 33 % iki 36 %) padidino dalį pasirinkusių sudėtingesnį matematikos kursą (ši analizė nebuvo iš anksto registruota). Poveikis pažymiams laikėsi ten, kur bendraamžių normos palaikė iššūkių priėmimą. Autoriai pabrėžia: normų poveikis matuotas, ne keistas, tad apie jį negalima daryti priežastinių išvadų.</p>
 <h3>Kaip tai suderinti</h3>
 <p>Vidutinis poveikis mažas, bet tam tikromis sąlygomis tam tikroms grupėms trumpa intervencija gali duoti naudos. Tai ne argumentas, kad vien frazė pakeis suaugusiojo gyvenimą: tyrimuose dalyvavo mokiniai ir studentai, o intervencijos buvo ilgesnės ir kitokios nei šis pratimas.</p>
 <h3>Kodėl verta atsargumo</h3>
@@ -238,7 +240,8 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Ar negatyvios mintys žalingos?', '<p>Jos įprastos. Tikslas ne jų neturėti, o nelikti ties jomis, kai yra ką daryti.</p>'],
       ['Kodėl pratimas man atrodo per paprastas?', '<p>Aukštesniuose lygiuose frazę rašai pats. Sunkiausia dalis – atlikti parašytą veiksmą gyvenime.</p>'],
       ['Ar tinka perrašyti kito žmogaus žodžius apie mane?', '<p>Galima. Išgirdęs „tu to nemoki“, sau gali atsakyti: „dar nemoku šios dalies“ ir paklausti, kas konkrečiai netiko. Jei kritika tik žemina ir nieko nesiūlo, jos perrašinėti nebūtina – galima tiesiog nubrėžti ribą.</p>']
-    ]
+    ],
+    atversta: { 'https://pubmed.ncbi.nlm.nih.gov/31391586/': 'visas tekstas (PMC)' }
   };
 
   D['aq.zingsniai'] = {
@@ -255,13 +258,13 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kai nežinai žingsnių</h3>
 <p>Naujoje srityje neįmanoma suplanuoti visko. Tada pirmas žingsnis – sužinoti: paklausti mokančio, perskaityti vieną instrukciją, padaryti bandomąjį variantą. Planą pildyk eigoje.</p>
 <h3>Rezultato ir veiksmo žymėjimas</h3>
-<p>Kai kurie rezultatai nuo tavęs priklauso tik iš dalies: gauti darbą, numesti miegamąją įtampą, patikti komisijai. Todėl šalia rezultato verta žymėti veiksmus, kuriuos valdai: išsiųstos paraiškos, atlikti pratimai, repeticijos. Jei rezultatas neateina, vis tiek matai, ką padarei, ir gali spręsti, ką keisti.</p>
+<p>Kai kurie rezultatai nuo tavęs priklauso tik iš dalies: gauti darbą, numesti svorio, patikti komisijai. Todėl šalia rezultato verta žymėti veiksmus, kuriuos valdai: išsiųstos paraiškos, atlikti pratimai, repeticijos. Jei rezultatas neateina, vis tiek matai, ką padarei, ir gali spręsti, ką keisti.</p>
 <h3>Savaitinė peržiūra</h3>
 <p>Kartą per savaitę atsakyk raštu: kas padaryta; kas įstrigo ir kodėl; koks kitas mažiausias žingsnis. Penkiolikos minučių pakanka. Jei dvi savaites iš eilės nepadaryta nieko, klausk ne „kas su manim?“, o „ar žingsniai teisingo dydžio ir ar tikslas vis dar mano?“.</p>
 <h3>Laiko įvertis</h3>
 <p>Prie kiekvieno žingsnio užrašyk spėjamą trukmę, o atlikęs – tikrąją. Po kelių darbų pamatysi, kur dažniausiai klysti, ir planuosi tikroviškiau. Daugeliui žingsnių verta palikti atsargą netikėtumams: skambučiui, trūkstamai detalei, nuovargiui. Tai praktinis patarimas, ne tyrimo išvada.</p>
 <h3>Kai praleidai dieną</h3>
-<p>Sąrašas niekur nedingo. Nereikia „atidirbti“ visko iš karto: imk kitą neužbraukta žingsnį. Jei pertrauka ilga, pradėk nuo penkių minučių peržiūros, kas dar aktualu.</p>`,
+<p>Sąrašas niekur nedingo. Nereikia „atidirbti“ visko iš karto: imk kitą neužbrauktą žingsnį. Jei pertrauka ilga, pradėk nuo penkių minučių peržiūros, kas dar aktualu.</p>`,
     tyrimai: `<h3>Tikslų kėlimo teorija</h3>
 <p>Locke ir Latham (2002) – atversta santrauka. Autoriai apibendrina 35 metų tyrimus: kokie yra pagrindiniai tikslų poveikio dėsningumai, mechanizmai (kaip tikslai veikia), sąlygos, nuo kurių poveikis priklauso, ryšys su pasitenkinimu ir teorijos ribos. Santraukoje konkrečių skaičių nėra, todėl čia jų neminime.</p>
 <h3>Pažangos stebėjimas</h3>
@@ -280,7 +283,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <li>Pritaikyti ir išsiųsti pirmą paraišką.</li>
 <li>Tą patį antrai ir trečiai.</li></ol>
 <p><b>Stebėjimas:</b> lapas su šešiais langeliais ant šaldytuvo ir kas penktadienį žinutė draugui „padaryta N iš 6“.</p>
-<p><b>Kas gali nutikti (išgalvotas pavyzdys):</b> antrą savaitę stringa ties aprašymu. Žingsnis buvo per didelis. Skaidoma: „parašyti paskutinio darbo pareigas“, „surašyti tris pasiekimus“, „pasirinkti šabloną“.</p>
+<p><b>Kas gali nutikti (išgalvotas pavyzdys):</b> antrą savaitę stringa ties aprašymu. Žingsnis buvo per didelis. Skaidoma: „aprašyti pareigas paskutiniame darbe“, „surašyti tris pasiekimus“, „pasirinkti šabloną“.</p>
 <h3>Pabandyk pats</h3>
 <p>Suskaidyk „suorganizuoti šeimos išvyką“ į šešis žingsnius ir pažymėk, kurie priklauso nuo kitų. <i>Pavyzdys:</i> sutarti datą (priklauso) → išsirinkti vietą → patikrinti transportą → rezervuoti → surašyti daiktus → susikrauti.</p>
 <h3>Viena dešimties minučių treniruotė (praktinis patarimas)</h3>
@@ -316,7 +319,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     ],
     duk: [
       ['Kiek žingsnių turėtų būti?', '<p>Tiek, kad pirmas būtų aiškus ir mažas. Dažnai pakanka penkių šešių artimiausių.</p>'],
-      ['Ar programėlė geriau už lapą?', '<p>Tyrimų apžvalgoje svarbu buvo, kad pažanga fiksuojama ir matoma; priemonę rinkis tą, kurią iš tikrųjų atsiversi.</p>'],
+      ['Ar programėlė geresnė už lapą?', '<p>Tyrimų apžvalgoje svarbu buvo, kad pažanga fiksuojama ir matoma; priemonę rinkis tą, kurią iš tikrųjų atsiversi.</p>'],
       ['O jei pažanga demotyvuoja, nes lėta?', '<p>Skaičiuok padarytus veiksmus, ne tik likusį kelią. Praktinis patarimas.</p>'],
       ['Ar reikia skelbti tikslą viešai?', '<p>Apžvalgoje stebėjimo nauda buvo didesnė, kai rezultatai pranešami. Užtenka vieno patikimo žmogaus; viešas skelbimas visiems nebūtinas.</p>'],
       ['Kas 6 lygyje išsaugoma?', '<p>Tavo tikslas, keturi žingsniai ir varnelės – tik šioje naršyklėje.</p>'],
@@ -343,7 +346,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Kiekvienas lygis yra uždavinių šeima: skaičiai ir aplinkybės kaskart kiti, todėl negalima tiesiog įsiminti atsakymo, o metodą galima pritaikyti vėl. Kompiuteris mato tik skaičių, ne tavo kelią, tad savo bandymus verta braižyti popieriuje.</p>
 <h3>Kai pyksti</h3>
 <p>Susierzinimas normalus. Sutark su savimi ribą, pavyzdžiui, dešimt minučių arba trys skirtingi būdai, ir tada ramiai žiūrėk metodą. Tai ne pasidavimas, o suplanuotas kitas žingsnis.</p>
-<h3>Kuo tai skiriasi nuo „išmesti į vandenį“</h3>
+<h3>Kuo tai skiriasi nuo „įmesti į vandenį“</h3>
 <p>Palikti žmogų vieną su neįveikiama užduotimi nėra mokymo būdas. Čia bandymų etapas trumpas, saugus ir suplanuotas, o po jo būtinai seka paaiškinimas, kuris remiasi tuo, ką bandei. Jei bandymo metu nieko nesugalvoji, tai ženklas, kad uždavinys per sunkus – rinkis žemesnį lygį.</p>
 <h3>Ką užsirašyti</h3>
 <p>Kiekvienam būdui viena eilutė: ką dariau, ką gavau, kodėl netiko. Skaitydamas metodą ieškok, kuri eilutė buvo arčiausiai. Taip klaida tampa nuoroda, o ne tik nemaloniu prisiminimu, ir kitą kartą panašų kelią atpažinsi greičiau.</p>
@@ -352,8 +355,8 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kaip dažnai</h3>
 <p>Vienas trumpas uždavinys kelis kartus per savaitę su pertraukomis duoda progą grįžti prie ankstesnio metodo. Praktinis patarimas: po kelių dienų pabandyk prisiminti metodą prieš pradėdamas naują.</p>`,
     tyrimai: `<h3>Matematikos pamokose</h3>
-<p>Kapur (2014) – atversta santrauka. Du atsitiktinių imčių tyrimai. Ir tie, kurie pirma mokėsi, o paskui sprendė, ir tie, kurie pirma sprendė, gerai įgijo procedūrines žinias, tačiau pirma sprendę geriau suprato sąvokas ir lengviau pritaikė jas naujiems uždaviniams. Mokymasis iš bendraamžių nesėkmingų sprendimų irgi padėjo, bet mažiau nei savi bandymai. Sugalvotų sprendimų skaičius prognozavo mokymosi rezultatą.</p>
-<p>Kapur grupės tyrimas (2023) – atvertas visas tekstas. 112 septintokų ir 105 aštuntokai dviejose Singapūro mokyklose, sprendę grupėmis. Po paaiškinimo rezultatai daug stipriau siejosi su sugalvotų sprendimų įvairove nei su ankstesniais matematikos pasiekimais. Autoriai patys pažymi ribas: tai dvi mokyklos, o išvadų nedrąsu perkelti į kitas šalis; imtis per maža kai kurioms statistinėms analizėms; ryšys nėra priežasties įrodymas.</p>
+<p>Kapur (2014) – atversta santrauka. Du atsitiktinių imčių tyrimai. Ir tie, kurie pirma mokėsi, o paskui sprendė, ir tie, kurie pirma sprendė, gerai įgijo procedūrines žinias, tačiau pirma sprendę geriau suprato sąvokas ir lengviau pritaikė jas naujiems uždaviniams. Mokymasis iš bendraamžių nesėkmingų sprendimų irgi padėjo, bet savų bandymų nepranoko. Sugalvotų sprendimų skaičius prognozavo mokymosi rezultatą.</p>
+<p>Kapur grupės tyrimas (2023) – atvertas visas tekstas. 112 septintokų ir 105 aštuntokai dviejose Singapūro mokyklose, sprendę grupėmis. Po paaiškinimo rezultatai daug stipriau siejosi su sugalvotų sprendimų įvairove nei su ankstesniais matematikos pasiekimais. Autoriai patys pažymi ribas: tik dvi mokyklos (aukšto ir vidutinio pasiekimų lygio), todėl išvados gali netikti žemesnių pasiekimų mokiniams ar kitoms temoms; jose mokė skirtingi mokytojai, o grupių buvo per mažai daugiapakopei analizei. Be to (tai jau mūsų pastaba), ryšys nėra priežasties įrodymas.</p>
 <h3>Ko tai nerodo</h3>
 <p>Tyrimai atlikti mokant mokinius matematikos su mokytojo paaiškinimu po bandymų. Jie nerodo, kad žmogus tampa atkaklesnis, ir neperkeliami savaime į sportą, santykius ar darbą. Šio puslapio pratimas – trumpas žaidimas pagal tą pačią eigą, o ne tyrime naudota pamoka.</p>
 <h3>Praktinė išvada mokantis savarankiškai</h3>
@@ -394,7 +397,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Kai klaida pavojinga: elektra, dujos, chemikalai, vairavimas, vaistai',
       'Kai visai neturi pradinių žinių ir nė nesupranti klausimo – pirma reikia įvado',
       'Kai nėra, kas po bandymų paaiškins ar patikrins',
-      'Kai žmogus jau nusivylęs ir išsekęs – tada padėk, o ne laukite',
+      'Kai žmogus jau nusivylęs ir išsekęs – tada padėk, o ne lauk',
       'Kai strigimas vyksta prieš auditoriją ir kelia gėdą: bandymams reikia saugios aplinkos, kurioje klysti galima be pašaipų'
     ],
     duk: [
@@ -408,8 +411,9 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Ar tai tinka mokantis kalbos?', '<p>Šaltiniai tyrė matematiką. Kalboje galima pirma pamėginti pasakyti, o paskui pasitikrinti, bet tai jau praktinis spėjimas, ne tyrimo išvada.</p>'],
       ['Kas, jei metodo nesuprantu?', '<p>Grįžk prie mažiausio atvejo ir suskaičiuok rankomis; tada skaityk dar kartą arba paprašyk kito žmogaus paaiškinti.</p>'],
       ['Ar skaičiai kada nors kartosis?', '<p>Pratimas stengiasi neduoti neseniai matyto varianto. Po daugelio bandymų panašūs skaičiai gali pasitaikyti.</p>'],
-      ['Ar verta mokytis iš svetimų klaidingų sprendimų?', '<p>Kapur 2014 m. tyrime tai padėjo labiau nei iškart pradėti nuo paaiškinimo, bet mažiau nei patiems pirma pabandyti. Todėl, jei mokotės keliese, verta parodyti vieni kitiems ir nepavykusius kelius, ne tik teisingą atsakymą.</p>']
-    ]
+      ['Ar verta mokytis iš svetimų klaidingų sprendimų?', '<p>Kapur 2014 m. tyrime tai padėjo labiau nei iškart pradėti nuo paaiškinimo, bet ne labiau nei patiems pirma pabandyti. Todėl, jei mokotės keliese, verta parodyti vieni kitiems ir nepavykusius kelius, ne tik teisingą atsakymą.</p>']
+    ],
+    atversta: { 'https://pubmed.ncbi.nlm.nih.gov/37188689/': 'visas tekstas (PMC)' }
   };
 
   D['aq.itampa'] = {
@@ -433,16 +437,16 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Jaudulys neišnyksta akimirksniu. Praktinis patarimas: kelios minutės judesio, gurkšnis vandens ir trumpas užrašas, kas pavyko. Ilgas savo klaidų narstymas tą patį vakarą retai kam padeda; prie pamokų verta grįžti rytojaus dieną, kai galvoje ramiau. Jei po kiekvieno iššūkio dar kelias dienas negali miegoti, apie tai pasikalbėk su gydytoju.</p>`,
     tyrimai: `<h3>Naujausia metaanalizė</h3>
 <p>Bosshard ir Gomez (2024) – atvertas visas tekstas. Įtraukti tik atsitiktinių imčių tyrimai, kuriuose atlikimas matuotas objektyviai ar standartizuotai: 35 tyrimai, 44 efektai, 5638 dalyviai (vidutinis amžius 22,6 m., 65 % moterų; klinikinių imčių nebuvo). Bendras poveikis atlikimui mažas: d = 0,23 (95 % intervalas 0,14–0,33). Numatymo intervalas nuo −0,18 iki 0,65, tad kai kuriuose būsimuose tyrimuose poveikis gali būti ir priešingas. Pakoregavus galimą publikavimo šališkumą, d = 0,14. Didesnis poveikis matytas, kai perkainojimas derintas su papildomu turiniu. Autoriai aiškiai rašo: tai ne „sidabrinė kulka“.</p>
-<h3>„Aš susijaudinęs“</h3>
-<p>Brooks (2014) – atversta santrauka. Keliuose tyrimuose (dainavimas, viešas kalbėjimas, matematika) žmonės, savo jaudulį pervadinę susijaudinimu, pavyzdžiui, garsiai pasakę „aš susijaudinęs“, pasirodė geriau nei bandę nurimti.</p>
+<h3>„Aš nekantrauju“</h3>
+<p>Brooks (2014) – atversta santrauka. Keliuose tyrimuose (dainavimas, viešas kalbėjimas, matematika) žmonės, savo nerimą pervadinę pakiliu jauduliu, pavyzdžiui, garsiai pasakę „aš nekantrauju“, pasirodė geriau nei bandę nurimti.</p>
 <h3>Atsparumo mokymai – platesnis dalykas</h3>
 <p>Joyce ir kolegos (2018) – atvertas visas tekstas. Iš 17 apžvelgtų tyrimų 11 atsitiktinių imčių įtraukti į metaanalizę; kognityvine elgesio terapija ir sąmoningumu pagrįstos programos pagerino atsparumo skalių rodiklius (0,44). Mokymai truko nuo 2 iki 28 valandų, daugiausia gyvai. Autoriai pabrėžia, kad netikrinta, kaip dalyviams sekėsi per tikrus išbandymus, o dauguma palyginimų – su laukiančiaisiais.</p>
 <h3>Kam rezultatų taikyti negalima</h3>
 <p>Metaanalizės dalyviai buvo jauni, daugiausia studentai, ir nė viena imtis nebuvo klinikinė. Vyresniems žmonėms, sergantiesiems ar patiriantiems ilgalaikį stresą šie skaičiai nieko nežada.</p>`,
     pavyzdys: `<p><b>Situacija.</b> Po valandos – pristatymas darbe.</p>
 <ol><li><b>Pastebiu:</b> širdis greita, burna sausa.</li>
-<li><b>Įvardiju neutraliai:</b> „Kūnas susijaudinęs.“</li>
-<li><b>Perkainoju garsiai:</b> „Aš susijaudinęs ir pasiruošęs.“</li>
+<li><b>Įvardiju neutraliai:</b> „Kūnas sujudęs.“</li>
+<li><b>Perkainoju garsiai:</b> „Aš nekantrauju ir esu pasiruošęs.“</li>
 <li><b>Dėmesys į pirmą žingsnį:</b> pirmas sakinys, kurį moku atmintinai.</li>
 <li><b>Po pristatymo:</b> užrašau, kas pavyko ir ką ruošti geriau – ne „ar labai drebėjau“.</li></ol>
 <p><b>Jei mintis grįžta</b> („visi pamatys, kad jaudinuosi“): „Gali pamatyti. Vis tiek pasakysiu, ką paruošiau.“</p>
@@ -489,6 +493,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['O jei frazė mane erzina?', '<p>Nenaudok. Yra kitų būdų pasiruošti: repeticija, planas „jei pamesiu mintį“, miegas prieš tai.</p>'],
       ['Ar tai padės sportuojant ar scenoje?', '<p>Brooks tyrė dainavimą ir kalbėjimą, metaanalizė – įvairias užduotis, tačiau poveikis mažas ir ne visada pasireiškia.</p>'],
       ['Ką daryti, jei po frazės jaudulys dar sustiprėjo?', '<p>Nustok kartoti ir pereik prie veiksmo: perskaityk pirmą klausimą, atsigerk vandens, lėtai iškvėpk. Kitą kartą išbandyk kitą formuluotę arba apsieik be jos. Jei taip nutinka dažnai ir trukdo gyventi, pasikalbėk su specialistu.</p>']
-    ]
+    ],
+    atversta: { 'https://pubmed.ncbi.nlm.nih.gov/38575696/': 'visas tekstas (PMC)' }
   };
 })(window.SR_DEEP);

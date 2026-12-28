@@ -55,7 +55,7 @@ atsidarysiu ilgą dokumentą|perskaitysiu pirmą puslapį ir užsirašysiu klaus
 pritrūks motyvacijos bėgti|apsiausiu batus ir nueisiu iki kampo`.split('\n').filter(Boolean).map(l => l.split('|'));
   const OTHER = `
 suskambės durų skambutis
-pradės lyti
+pradės snigti
 draugas atsiųs nuotrauką
 pamatysiu reklamą
 baigsis kava
@@ -257,7 +257,7 @@ Išmokti 20 naujų žodžių|Susirašyti 20 žodžių|Pasidaryti korteles|Pirmą
 Paruošti vakarienę svečiams|Nuspręsti, ką gaminti|Surašyti pirkinius|Nupirkti produktus|Paruošti ir supjaustyti|Pagaminti|Patiekti į stalą
 Išsiųsti darbo paraišką|Rasti skelbimą|Perskaityti reikalavimus|Pritaikyti gyvenimo aprašymą|Parašyti lydraštį|Patikrinti klaidas|Išsiųsti
 Nudažyti kambarį|Išmatuoti sienas|Nupirkti dažų|Uždengti baldus ir grindis|Nugruntuoti sienas|Nudažyti sienas|Nuimti uždangalus
-Sutvarkyti telefono nuotraukas|Surinkti visas į vieną vietą|Ištrinti dublikatus|Suskirstyti pagal metus|Atsirinkti geriausias|Padaryti atsarginę kopiją
+Sutvarkyti telefono nuotraukas|Surinkti visas į vieną vietą|Padaryti atsarginę kopiją|Ištrinti dublikatus|Suskirstyti pagal metus|Atsirinkti geriausias
 Pasiruošti egzaminui|Sužinoti temas ir datą|Padalyti temas į dienas|Mokytis pagal planą|Spręsti bandomąjį testą|Pakartoti silpnas vietas|Išsimiegoti ir laikyti
 Suorganizuoti išvyką prie ežero|Sutarti datą su draugais|Išsirinkti vietą|Pasirūpinti transportu|Susidaryti daiktų sąrašą|Susikrauti daiktus
 Pasodinti prieskonius ant palangės|Išsirinkti, ką auginti|Įsigyti vazonų ir žemių|Pripilti žemių|Pasėti sėklas|Palaistyti ir pastatyti šviesoje
@@ -267,7 +267,7 @@ Surengti vaiko gimtadienį|Sutarti datą ir vietą|Sudaryti svečių sąrašą|I
 Įsirengti darbo kampą namie|Išsirinkti vietą|Išmatuoti ją|Įsigyti stalą ir kėdę|Pastatyti baldus|Sureguliuoti apšvietimą
 Iškepti pyragą|Susirasti receptą|Patikrinti, ko trūksta|Įkaitinti orkaitę|Užmaišyti tešlą|Kepti|Atvėsinti ir pjaustyti
 Pakeisti gyvenamosios vietos adresą įstaigose|Surašyti, kam pranešti|Pasiruošti dokumentus|Užpildyti prašymus|Pateikti juos|Patikrinti, ar pakeista
-Sutaisyti praleistą dviračio padangą|Nuimti ratą|Išimti kamerą|Rasti skylę|Užklijuoti lopą|Sudėti ir pripūsti
+Sutaisyti pradurtą dviračio padangą|Nuimti ratą|Išimti kamerą|Rasti skylę|Užklijuoti lopą|Sudėti ir pripūsti
 Perskaityti knygą klubui|Gauti knygą|Padalyti puslapius į dienas|Skaityti pagal planą|Pasižymėti įdomias vietas|Pasiruošti du klausimus
 Sukurti šeimos albumą|Surinkti nuotraukas|Atrinkti geriausias|Sudėlioti pagal laiką|Parašyti prierašus|Atspausdinti
 Susitvarkyti elektroninį paštą|Ištrinti reklamas|Atsisakyti nereikalingų prenumeratų|Sukurti kelis aplankus|Perkelti svarbius laiškus|Atsakyti į laukiančius
@@ -300,10 +300,10 @@ Pažaisti „tik vieną“ žaidimą
 Laukti, kol atsiras ūpas
 Lyginti save su kitais
 Ieškoti naujausių nuolaidų
-Išsirūšiuoti senas kojines
+Nusipirkti naują telefono dėklą
 Įsivaizduoti, kaip visi girs
 Apmąstyti, ką veiksi po metų
-Stebėti orų prognozę visai savaitei
+Perskaityti visas sporto naujienas
 Persiųsti draugui juokingą vaizdelį
 Parašyti ilgą pažadą sau
 Pasverti, ar verta apskritai pradėti
@@ -316,7 +316,7 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
       const steps = L === 1 ? steps0.slice(0, 4) : L === 2 ? steps0.slice(0, 5) : steps0;
       const junk = x.draw('pasalinis' + L, JUNK, L >= 5 ? 3 : L >= 4 ? 2 : 0);
       await new Promise(res => {
-        x.clear(); x.p('Tikslas: ' + x.esc(goal), 'sr-q'); x.p('Bakstelėk žingsnius iš eilės, nuo pirmo. Kas nepadeda tikslui – neimk.', 'note');
+        x.clear(); x.p('Tikslas: ' + x.esc(goal), 'sr-q'); x.p('Bakstelėk žingsnius iš eilės, nuo pirmo. Kas nepadeda tikslui – neimk. Tikrinamas vienas įprastas eiliškumas – savo gyvenime kai kuriuos žingsnius gali sukeisti.', 'note');
         const done = x.el('ol'); let at = 0, errors = 0; const bar = x.el('div', { class: 'aq-bar', 'aria-hidden': 'true' }, x.el('i'));
         const msg = x.el('p', { class: 'note', role: 'status' }, '0 iš ' + steps.length);
         const btns = x.shuffle(steps.concat(junk)).map(s => { const b = x.el('button', { type: 'button', class: 'sr-opt' }, s); b.onclick = () => {
@@ -361,12 +361,12 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
   const squareCount = (a, b) => Array.from({ length: Math.min(a, b) }, (_, i) => (a - i) * (b - i)).reduce((s, v) => s + v, 0);
   const PUZZLES = [
     r => { const n = 5 + r(12), m = 8 + r(13); const [where, who, verb, noun] = pick(r, [['Kambaryje', 'žmonių', 'pasisveikina rankos paspaudimu', 'paspaudimų'], ['Vakarėlyje', 'svečių', 'susidaužia taurėmis', 'susidaužimų'], ['Stovykloje', 'vaikų', 'apsikeičia po vieną bendrą nuotrauką (dviese)', 'nuotraukų'], ['Klube', 'narių', 'sužaidžia vieną partiją', 'partijų']]);
-      return { nums: [n, m], q: `${where} yra ${n} ${who}, kiekvienas su kiekvienu vieną kartą ${verb}. Kiek iš viso ${noun}?`, a: n * (n - 1) / 2, m: `Kiekvienas iš ${n} turi ${n - 1} porą: ${n} × ${n - 1} = ${n * (n - 1)}, bet kiekviena pora suskaičiuota du kartus: ${n * (n - 1)} : 2 = ${n * (n - 1) / 2}.`, q2: `Turnyre komandų yra ${m}, kiekviena su kiekviena žaidžia po kartą. Kiek rungtynių?`, a2: m * (m - 1) / 2 }; },
+      return { nums: [n, m], q: `${where} susirinko ${who}: ${n}. Kiekvienas su kiekvienu vieną kartą ${verb}. Kiek iš viso ${noun}?`, a: n * (n - 1) / 2, m: `Kiekvienas iš ${n} turi porų: ${n - 1}: ${n} × ${n - 1} = ${n * (n - 1)}, bet kiekviena pora suskaičiuota du kartus: ${n * (n - 1)} : 2 = ${n * (n - 1) / 2}.`, q2: `Turnyre komandų yra ${m}, kiekviena su kiekviena žaidžia po kartą. Kiek rungtynių?`, a2: m * (m - 1) / 2 }; },
     r => { const k = 2 + r(19), d = 50 + 10 * r(16), e = 1 + r(9), f = 6 + 2 * r(10);
       const [one, two, two2, one2] = pick(r, [['Raketė ir kamuoliukas', 'kamuoliukas', 'raketė', 'kamuoliuką'], ['Sąsiuvinis ir trintukas', 'trintukas', 'sąsiuvinis', 'trintuką'], ['Puodelis ir lėkštutė', 'lėkštutė', 'puodelis', 'lėkštutę'], ['Skėtis ir maišelis', 'maišelis', 'skėtis', 'maišelį']]);
       return { nums: [k, d, e, f], q: `${one} kartu kainuoja ${d + 2 * k} ct. Vienas daiktas (${two2}) brangesnis už kitą (${one2}) ${d} ct. Kiek centų kainuoja ${two}?`, a: k, m: `Jei pigesnis daiktas kainuoja x, brangesnis x + ${d}. Kartu 2x + ${d} = ${d + 2 * k}, taigi x = ${k} ct. Pirmas „akivaizdus“ atsakymas ${2 * k} ct netinka.`, q2: `Knyga ir žymeklis kartu kainuoja ${f + 2 * e} €. Knyga brangesnė už žymeklį ${f} €. Kiek eurų kainuoja žymeklis?`, a2: e }; },
     r => { const d = 15 + r(36), h = 8 + r(25); const [what, where] = pick(r, [['Vandens lelijos', 'tvenkinio'], ['Ančiuplūdės', 'kūdros'], ['Dumbliai', 'baseino']]);
-      return { nums: [d, h], q: `${what} kasdien uždengia dvigubai daugiau ${where}. Visą uždengia per ${d} d. Kelintą dieną uždengta pusė?`, a: d - 1, m: `Galvok nuo galo: jei ${d}-ą dieną pilna, dieną anksčiau buvo perpus mažiau. Atsakymas: ${d - 1}.`, q2: `Bakterijų skaičius kas valandą padvigubėja; indas tampa pilnas po ${h} val. Po kiek valandų jis buvo pilnas ketvirtį?`, a2: h - 2 }; },
+      return { nums: [d, h], q: `${what} kasdien uždengia dvigubai daugiau ${where}. Visą uždengia per ${d} d. Kelintą dieną uždengta pusė?`, a: d - 1, m: `Galvok nuo galo: jei ${d}-${d % 10 === 3 && d % 100 !== 13 ? 'ią' : 'ą'} dieną pilna, dieną anksčiau buvo perpus mažiau. Atsakymas: ${d - 1}.`, q2: `Bakterijų skaičius kas valandą padvigubėja; indas tampa pilnas po ${h} val. Po kiek valandų jis buvo pilnas ketvirtį?`, a2: h - 2 }; },
     r => { const make = () => { const up = 3 + r(4), down = 1 + r(up - 1), h = up + (up - down) * (3 + r(7)) - r(up - down); return { h, up, down }; }; const s = make(), t = make();
       return { nums: [s.h, s.up, s.down, t.h, t.up, t.down], q: `Sraigė ${s.h} m gylio šulinyje dieną pakyla ${s.up} m, naktį nuslysta ${s.down} m. Kurią dieną ji išlips?`, a: snailDay(s.h, s.up, s.down), m: `Per parą ji pakyla ${s.up - s.down} m, bet paskutinę dieną nebenuslysta. Reikia sužinoti, po kelių parų iki viršaus liks ne daugiau kaip ${s.up} m: po ${snailDay(s.h, s.up, s.down) - 1}. Kitą dieną ji išlipa – tai ${snailDay(s.h, s.up, s.down)}-a diena.`, q2: `Šulinio gylis ${t.h} m: dieną sraigė pakyla ${t.up} m, naktį nuslysta ${t.down} m. Kurią dieną ji išlips?`, a2: snailDay(t.h, t.up, t.down) }; },
     r => { const step = pick(r, [2, 4, 5, 8, 10, 20]), gaps = 6 + r(20), parts = 4 + r(9), min = 2 + r(7); const [line, post] = pick(r, [['tvoros atkarpoje stulpai statomi', 'stulpų'], ['alėjoje medžiai sodinami', 'medžių'], ['kelio ruože žibintai statomi', 'žibintų'], ['takelyje suoliukai statomi', 'suoliukų']]);
@@ -405,7 +405,7 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
     const L = x.level, n = [6, 8, 10, 10, 12, 12][L - 1], sec = [15, 12, 10, 8, 7, 6][L - 1];
     const scale = q => new Promise(res => { x.clear(); x.p(q, 'sr-q'); const out = x.el('div', { class: 'sr-stage' }, '5'); const r = x.el('input', { type: 'range', min: '0', max: '10', value: '5', 'aria-label': q }); r.oninput = () => out.textContent = r.value; x.add(out, r); const ok = x.btn('Toliau', () => res(+r.value)); x.row(ok); x.auto(() => ok); });
     const before = await scale('Tuoj skaičiuosi su laiko riba. Kokia įtampa dabar? (0–10)');
-    await x.ask('Širdis plaka greičiau? Tai kūnas ruošiasi veikti. Pasirink, ką sau pasakysi:', ['„Aš susijaudinęs ir pasiruošęs.“', '„Ši energija man padės susikaupti.“', '„Įtampa – ženklas, kad man svarbu.“'], { head: 'Perkainojimas prieš užduotį' });
+    await x.ask('Širdis plaka greičiau? Tai kūnas ruošiasi veikti. Pasirink, ką sau pasakysi:', ['„Aš nekantrauju ir esu pasiruošęs.“', '„Ši energija man padės susikaupti.“', '„Įtampa – ženklas, kad man svarbu.“'], { head: 'Perkainojimas prieš užduotį' });
     let score = 0;
     for (let i = 0; i < n; i++) {
       let a, b, res, sym;
@@ -518,7 +518,7 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
       {
         id: 'itampa', title: 'Įtampos perkainojimas', sub: 'Sujaudinimą laikyti pasiruošimu, ne priešu.', evidence: 'v',
         evidenceWhy: 'Metaanalizė rodo nedidelį, bet reikšmingą užduočių atlikimo pagerėjimą.',
-        what: '<p>Prieš egzaminą ar pasirodymą širdis plaka greičiau. Užuot liepus sau „nurimk“, galima tai įvardyti kaip energiją: „aš susijaudinęs ir pasiruošęs“.</p><p>Pratime skaičiuoji su laiko riba po tokios frazės ir stebi, kaip keičiasi įtampa. Palyginimas su įprasta savijauta – tik tavo paties stebėjimas, ne eksperimentas.</p>',
+        what: '<p>Prieš egzaminą ar pasirodymą širdis plaka greičiau. Užuot liepus sau „nurimk“, galima tai įvardyti kaip energiją: „aš nekantrauju ir esu pasiruošęs“.</p><p>Pratime skaičiuoji su laiko riba po tokios frazės ir stebi, kaip keičiasi įtampa. Palyginimas su įprasta savijauta – tik tavo paties stebėjimas, ne eksperimentas.</p>',
         steps: ['Pastebėk kūno ženklus.', 'Įvardyk juos neutraliai: „širdis greita, delnai drėgni“.', 'Pasakyk perkainojančią frazę garsiai.', 'Nukreipk dėmesį į pirmą užduoties žingsnį.', 'Po užduoties užrašyk, kaip sekėsi.'],
         plan: ['1 lygis.', 'Prieš mažą iššūkį pasakyk frazę.', '2 lygis.', 'Užrašyk kūno ženklus prieš pokalbį.', '3 lygis.', 'Frazė prieš susirinkimą.', 'Poilsis.', '4 lygis.', 'Trumpas viešas pasisakymas draugams.', '4 lygis.', '5 lygis.', 'Palygink dieną su fraze ir be.', '6 lygis.', 'Apžvelk: kurie žodžiai tau tinka?'],
         measure: '<p>Teisingų atsakymų skaičius ir įtampa prieš/po. Gyvenime – kaip sekėsi atlikti užduotį, ne kaip stipriai jaudinaisi.</p>',
@@ -526,7 +526,7 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
         limits: '<p>Netinka panikos priepuoliams, perdegimui ar ilgalaikiam distresui – tada reikia pagalbos, ne perkainojimo.</p>',
         sources: [
           { ref: 'Bosshard, Gomez (2024), Scientific Reports', url: PM(38575696), title: 'Effectiveness of stress arousal reappraisal and stress-is-enhancing mindset interventions on task performance outcomes', says: 'Atsitiktinių imčių tyrimų metaanalizė (44 efektai): nedidelis atlikimo pagerėjimas (d = 0,23); autoriai rašo, kad tai ne „sidabrinė kulka“.' },
-          { ref: 'Brooks (2014), Journal of Experimental Psychology: General', url: PM(24364682), title: 'Get excited: reappraising pre-performance anxiety as excitement', says: 'Keli tyrimai (dainavimas, viešas kalbėjimas, matematika): sau sakę „aš susijaudinęs“ pasirodė geriau nei mėginę nurimti.' },
+          { ref: 'Brooks (2014), Journal of Experimental Psychology: General', url: PM(24364682), title: 'Get excited: reappraising pre-performance anxiety as excitement', says: 'Keli tyrimai (dainavimas, viešas kalbėjimas, matematika): sau sakę „aš nekantrauju“ (angl. „I am excited“) pasirodė geriau nei mėginę nurimti.' },
           S.joyce
         ],
         ex: { goal: 'Pasirink frazę ir skaičiuok su laiko riba.', levels: ['6 sudėties veiksmai, 15 s.', '8 sudėties veiksmai, 12 s.', '10 veiksmų, 10 s.', '10 veiksmų, 8 s.', '12 sunkesnių, 7 s.', '12 sunkesnių, 6 s.'], run: runPressure }

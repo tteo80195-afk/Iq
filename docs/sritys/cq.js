@@ -107,7 +107,7 @@ saulė|spinduliai, rytas, įdegis
 mėnulis|pilnatis, delčia, naktis
 žvaigždė|žvaigždynas, teleskopas, norai
 vėjas|burės, malūnas, gūsis
-sniegas|sniego senis, gniūžtė, pusnis
+sniegas|besmegenis, gniūžtė, pusnis
 ruduo|grybai, geltoni lapai, derlius
 pavasaris|pumpurai, gandras, atlydys
 vasara|atostogos, maudynės, braškės
@@ -126,7 +126,7 @@ gaisrininkas|žarna, kopėčios, sirena
 muziejus|eksponatas, gidas, bilietas
 miškas|pušys, takas, samanos
 sodas|obelys, suoliukas, gėlynas`.split('\n').filter(Boolean).map(l => { const [a, w] = l.split('|'); return [w.split(', '), a]; });
-  const DECOY = `kopūstas, batonas, lempa, akmuo, veidrodis, kėdė, pieštukas, kamuolys, raktažolė, dėžė, virvė, šakutė, debesėlis, kilimas, lova, kibiras, puokštė drugių, spyna, varpas, siena, tvora, kamštis, plunksnakotis, skrybėlė, kopėtėlės, žemėlapis, vežimas, rankinė, vėduoklė, puodynė`.split(', ');
+  const DECOY = `kopūstas, ridikas, lempa, akmuo, veidrodis, kėdė, pieštukas, kubilas, raktažolė, dėžė, virvė, šakutė, debesėlis, kilimas, statinė, kibiras, šiaudas, spyna, varpas, siena, tvora, kamštis, plunksnakotis, skrybėlė, kopėtėlės, žemėlapis, vežimas, rankinė, vėduoklė, puodynė`.split(', ');
   const FROM = `kava, pieštukas, katė, batas, lietus, obuolys, kalnas, dviratis, veidrodis, raktas, žvakė, laivas, sraigė, puodelis, kėdė, bitė, sniegas, traukinys, adata, skėtis, arbūzas, lempa, varlė, šukos, duona, pirštinė, kompasas, gitara, plunksna, kibiras, voras, pagalvė, žirklės, medis, kriauklė, balionas, degtukas, laikrodis, kriaušė, smėlis`.split(', ');
   const TO = `vandenynas, mėnulis, muzika, matematika, biblioteka, kompiuteris, šaukštas, sapnas, sodas, teisingumas, vaikystė, parduotuvė, dykuma, teatras, ateitis, ligoninė, pasaka, kosmosas, paštas, tyla, istorija, draugystė, rinkimai, stadionas, orkestras, elektra, virtuvė, kalendorius, muziejus, ruduo, mokykla, kelionė, filosofija, debesys, ugnikalnis, pažadas, turgus, senovė, internetas, sėkmė`.split(', ');
   async function runBridge(x) {
@@ -171,7 +171,7 @@ sodas|obelys, suoliukas, gėlynas`.split('\n').filter(Boolean).map(l => { const 
   }
 
   /* ---------- 3. Rašymas su apribojimais ---------- */
-  const toks = s => s.trim().split(/\s+/).map(w => w.replace(/[^\p{L}-]/gu, '')).filter(Boolean);
+  const toks = s => s.trim().split(/\s+/).map(w => w.replace(/[^\p{L}-]/gu, '')).filter(w => /\p{L}/u.test(w));
   const has = (s, w) => toks(s).some(t => t.toLowerCase() === w);
   const GIVE = `medis, lempa, katė, vanduo, debesis, laiškas, obuolys, tiltas, langas, akmuo, miškas, paukštis, sniegas, laivas, kalnas, knyga, stalas, kėdė, duona, pienas, saulė, mėnulis, vėjas, lietus, upė, namas, stogas, batas, kepurė, pirštinė, šuo, pelė, bitė, žuvis, varlė, sapnas, daina, laikas, žiema, pavasaris, vasara, ruduo, gėlė, lapas, šaknis, sėkla, kelias, takas, stotis, bilietas, lagaminas, telefonas, žinia, draugas, kaimynas, senelis, mokytoja, gydytojas, kepėjas, piniginė, moneta, puodelis, šaukštas, peilis, skėtis, palaidinė, siūlas, adata, žvakė, veidrodis, paveikslas, sienos, vartai, tvora, suoliukas, fontanas, bokštas, kamuolys, aitvaras, švyturys, žiogas, ežys, medus, sviestas, kava, puodas, mokykla, stotelė, kiemas, suknelė, kojinė, šalikas, dangus, žvaigždė, sala, uostas, kaimas, miestas, aikštė, muzika, piešinys, pasaka, mįslė, lova, pagalvė, antklodė, spinta, vonia, muilas, šaldytuvas, laiptai, kaminas, palėpė, ledas, ugnis, dūmas, smėlis, molis, šienas, ąžuolas, liepa, eglė, pušis, obelis, slyva, uoga`.split(', ');
   const TOPICS = `rytą, naktį, mišką, jūrą, kaimyną, pirmą sniegą, seną nuotrauką, virtuvės kvapą, autobusų stotelę, močiutės sodą, pamirštą skėtį, miestą be elektros, katės dieną, laišką iš praeities, mokyklos koridorių, turgų, vasaros audrą, tylą bibliotekoje, pasiklydusį šunį, gimtadienį, seną laikrodį, kelionę traukiniu, pirmą darbo dieną, rudens lapus, švyturį, skalbinius lauke, atostogas kaime, ledą ant upės, vakarienę dviese, rastą monetą, dviračio grandinę, teatro užkulisius, ilgą eilę, naują butą, žvejybą, kalnų taką, pirmąją meilę, seną kėdę, rytinę kavą, šventinę mugę, miegantį kūdikį, tuščią stadioną, sodininko rankas, lietingą sekmadienį, paštininką, lifto pokalbį, palėpę, gatvės muzikantą, žiemos vakarą, pavasario potvynį, draugystę, laukimą, netikėtą svečią, sulūžusį puodelį, kopėčias, žemėlapį, seną radiją, bandelių kepyklą, naktinę pamainą, mažą pergalę`.split(', ');
@@ -256,7 +256,7 @@ Kaip paprasčiau pasidalyti namų darbus?
 Kaip išsaugoti šeimos receptus?
 Kaip rasti laiko pomėgiui?
 Kaip padėti naujiems atvykėliams miestelyje?
-Kaip sumažinti vienkartinių puodelių biure?
+Kaip biure sumažinti vienkartinių puodelių skaičių?
 Kaip turguje pritraukti jaunus pirkėjus?
 Kaip mokytis iš senų nuotraukų?
 Kaip žiemą pagelbėti paukščiams ir nepakenkti?
@@ -356,7 +356,7 @@ Siauras butelio kaklelis saugo nuo perkrovos|Piltuvas su siauru galu neleidžia 
 Siauras butelio kaklelis saugo nuo perkrovos|Užtvanka praleidžia ribotą vandens kiekį, kad žemiau esantys laukai nebūtų užtvindyti.|Darbuotojas pasilieka ne daugiau kaip tris nebaigtus darbus, o naują ima tik vieną baigęs.|Užtvankos sargas pietauja.
 Pirma patikrinti mažu mastu|Virėja prieš druskindama visą puodą paragauja šaukštą.|Parduotuvė naują prekę pirmiausia pardavinėja vienoje vietoje ir tik paskui visose.|Virėja nusiperka didesnį puodą.
 Pirma patikrinti mažu mastu|Dažytojas pirma nudažo mažą sienos lopinėlį ir palaukia, kaip atrodys išdžiūvęs.|Mokytoja naują užduotį pirma išbando su keliais mokiniais.|Dažytojas išsiplauna volelį.
-Apkrova paskirstoma per daug atramų|Arkinis tiltas svorį perduoda per akmenis į abu krantus.|Komandoje budėjimai paskirstyti keliems žmonėms, todėl vieno liga darbo nesustabdo.|Ant tilto stovi žvejys.
+Apkrova paskirstoma per daug atramų|Arkinis tiltas svorį perduoda per akmenis į abu krantus.|Sunkią pamainą pasidalija keli žmonės, todėl nė vienas nepervargsta.|Ant tilto stovi žvejys.
 Apkrova paskirstoma per daug atramų|Kėdė ant keturių kojų laiko žmogų, nors kiekviena koja plona.|Šventės išlaidas pasidalija penkios šeimos, ir nė vienai nėra per sunku.|Kėdė pastatyta prie lango.
 Atpažinimo kodas leidžia atsirinkti savą|Raktas atrakina tik tą spyną, kurios iškilimus atitinka.|Skalbykloje ant drabužio prisegtas numerėlis sutampa su kvito numeriu.|Raktas guli ant stalo.
 Atpažinimo kodas leidžia atsirinkti savą|Pingvinas tarp tūkstančių jauniklių savąjį randa pagal balsą.|Bibliotekos knygos kodas nurodo, į kurią lentyną ją grąžinti.|Pingvinas neria į vandenį.
@@ -380,8 +380,8 @@ Choras repetuoja antradieniais.
 Muzikantas suderina smuiką.
 Bėgikas nusiperka naujus batelius.
 Keleivis nusiperka bilietą.
-Siuvėjas atsimatuoja audinį.
-Kepėjas apsivelka prijuostę.
+Siuvėjas įsiveria siūlą.
+Kepėjas pasiriša prijuostę.
 Dailininkas išsiplauna teptukus.
 Kaimynas nudažo tvorą žaliai.
 Vaikas suskaičiuoja savo akmenėlius.
@@ -421,7 +421,7 @@ Dainininkė išsirenka suknelę.
 Berniukas pakeičia dviračio skambutį.
 Valytoja išskalbia pašluostes.
 Senelis pasiklauso orų prognozės.
-Kirpėjas užsiplikė kavos puodelį.
+Kirpėjas išgeria puodelį kavos.
 Studentė nusiperka segtuvą.
 Kiemsargis pasitaiso kepurę.
 Aktorius pasižiūri į afišą.`.split('\n').filter(Boolean);
@@ -435,7 +435,7 @@ Aktorius pasižiūri į afišą.`.split('\n').filter(Boolean);
       const pick = await x.ask(`<span class="note">Pavyzdys:</span><br>${x.esc(a.base)}<br><b>Kuri situacija veikia tuo pačiu principu?</b>`, s.map(x.esc), { correct: s.indexOf(a.deep), head: `${i + 1} iš ${n}`, why: L <= 3 ? 'Principas: ' + a.p.toLowerCase() + '.' : 'Žiūrėk į ryšius tarp dalių, ne į bendrus žodžius.' });
       total++; if (pick === s.indexOf(a.deep)) score++;
       if (L === 4 || L === 5) {
-        const ps = x.shuffle([a.p].concat(x.sample([...new Set(AN.map(z => z.p))].filter(q => q !== a.p), 2)));
+        const ps = x.shuffle([a.p].concat(x.sample([...new Set(AN.map(z => z.p))].filter(q => q !== a.p && ![['Lėčiausia grandis','Siauras butelio'],['Išskaidyta rizika','Sudėtingą padalyti'],['Pirma patikrinti','Sustoti ir patikrinti']].some(c => c.some(s => q.startsWith(s)) && c.some(s => a.p.startsWith(s)))), 2)));
         const pp = await x.ask(`Koks principas sieja šias dvi situacijas?<br><span class="note">${x.esc(a.base)}<br>${x.esc(a.deep)}</span>`, ps, { correct: ps.indexOf(a.p), head: `${i + 1} iš ${n} · principas` });
         total++; if (pp === ps.indexOf(a.p)) score++;
       }
@@ -503,7 +503,7 @@ Aktorius pasižiūri į afišą.`.split('\n').filter(Boolean);
         mistakes: ['Laikaisi taisyklės, bet sakinys beprasmis.', 'Taisyklių tiek, kad nebenori nieko daryti.', 'Netaisai pirmo juodraščio.'],
         limits: '<p>Griežtesni apribojimai gali sumažinti sėkmingai sukurtų idėjų skaičių.</p>',
         sources: [
-          { ref: 'George (2024), ERIC EJ1444257', url: ER('EJ1444257'), title: 'Limited Imagination: Effects of Constraints and Individual Differences in Working Memory Capacity on Idea Generation', says: 'Su griežtesniu apribojimu sakinį pavyko sukurti rečiau, bet sukurtieji vertinti kaip kūrybiškesni.', read: 'santrauka (ERIC)' },
+          { ref: 'George, Lasher (2024), ERIC EJ1444257', url: ER('EJ1444257'), title: 'Limited Imagination: Effects of Constraints and Individual Differences in Working Memory Capacity on Idea Generation', says: 'Su griežtesniu apribojimu sakinį pavyko sukurti rečiau, bet sukurtieji vertinti kaip kūrybiškesni.', read: 'santrauka (ERIC)' },
           { ref: 'Medeiros (2025), ERIC EJ1498100', url: ER('EJ1498100'), title: 'You See a Wall, I See Blue Skies: A Perception-Based Model of Constraints and Creativity', says: 'Teorinė apžvalga: empiriniai duomenys apie apribojimų ir kūrybos ryšį nėra vienareikšmiai; svarbu, kaip žmogus apribojimą suvokia.', read: 'santrauka (ERIC)' }
         ],
         ex: { goal: 'Parašyk tekstą, atitinkantį taisykles (jos tikrinamos rašant).', levels: ['5 žodžiai.', '6 žodžių klausimas.', 'visi žodžiai ta pačia raide.', '3 privalomi žodžiai.', 'vis ilgesni žodžiai.', '8 žodžiai, du privalomi, be „r“.'], run: runConstraint }

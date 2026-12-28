@@ -13,7 +13,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <tr><td>Santrauka</td><td>„Taigi krūvis, tyla iš vadovo ir nuovargis vakare. Ar ką praleidau?“</td><td>sudeda viską į vieną vaizdą</td></tr></table>
 <p>Pratime „atvirumo“ taškai imituoja tai, ką daug kas yra patyręs: po taiklaus atsakymo žmogus pasako daugiau, po nuvertinimo – užsisklendžia. Tai supaprastinimas. Gyvas pašnekovas nėra mechanizmas, ir kartais net geras atspindys nesulaukia tęsinio, nes žmogus pavargęs ar nenusiteikęs.</p>
 <h3>Atspindys nėra papūgavimas</h3>
-<p>Žodis žodin pakartotas sakinys skamba dirbtinai. Geriau imti esmę ir pasakyti savais žodžiais, pridedant spėjimo atspalvį: „jeigu teisingai girdžiu“, „atrodo“, „gal“. Spėjimas, pasakytas kaip spėjimas, nepyksta, kai jį pataiso. O pataisymas ir yra naudinga dalis: žmogus pats išsigrynina, ką norėjo pasakyti.</p>
+<p>Žodis žodin pakartotas sakinys skamba dirbtinai. Geriau imti esmę ir pasakyti savais žodžiais, pridedant spėjimo atspalvį: „jeigu teisingai girdžiu“, „atrodo“, „gal“. Kai spėjimas pasakytas kaip spėjimas, žmogus nepyksta ir jį pataiso. O pataisymas ir yra naudinga dalis: žmogus pats išsigrynina, ką norėjo pasakyti.</p>
 <h3>Kai stringa</h3>
 <p>Jei nežinai, ką sakyti, pasakyk tiesą: „Nežinau, ką atsakyti, bet noriu išgirsti daugiau.“ Jei pagauni save kuriantį atsakymą, kol kitas dar kalba, tyliai pakartok jo paskutinius kelis žodžius – dėmesys grįš. Jei esi per daug pavargęs ar susierzinęs, sąžiningiau paprašyti laiko: „Noriu tai išklausyti normaliai. Ar gali po vakarienės?“</p>
 <h3>Peržiūra po pokalbio</h3>
@@ -65,7 +65,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['O jei žmogus nori patarimo iškart?', '<p>Tada duok. Klausymosi įgūdis – atskirti, ko prašoma. Jei neaišku, paklausk.</p>'],
       ['Kiek laiko klausytis?', '<p>Taisyklės nėra. Jei gali skirti tik penkias minutes, pasakyk tai pradžioje ir sutarkite, kada tęsite.</p>'],
       ['Ar „atvirumo“ taškai pratime kažką matuoja?', '<p>Ne. Tai žaidimo ženklas, rodantis, kad atsakymai keičia pokalbio eigą. Jokio tavo savybių balo jis neskaičiuoja.</p>'],
-      ['Kodėl 6 lygyje siūloma tiesiai paklausti apie savižudybę?', '<p>Tai atitinka krizių pagalbos patarimą klausti aiškiai, jei kyla įtarimas. Išgirdęs „taip“ nelik su tuo vienas: kviesk 112 arba kartu skambinkite emocinės paramos linija 116 123.</p>'],
+      ['Kodėl 6 lygyje siūloma tiesiai paklausti apie savižudybę?', '<p>Tai atitinka krizių pagalbos patarimą klausti aiškiai, jei kyla įtarimas. Išgirdęs „taip“ nelik su tuo vienas: kviesk 112 arba kartu skambinkite į emocinės paramos liniją 116 123.</p>'],
       ['Ar galima klausytis susirašinėjant?', '<p>Galima atspindėti ir klausti raštu, bet tono nesigirdi, todėl svarbius dalykus verta aptarti balsu ar gyvai. Tai praktinis patarimas, šio puslapio šaltiniai susirašinėjimo netyrė.</p>'],
       ['O jeigu kitas kalba labai ilgai?', '<p>Galima šiltai įsiterpti su santrauka: „Noriu įsitikinti, kad spėju: svarbiausia, kad niekas nepaklausė?“ Tai ne nutraukimas, o būdas nepamesti minties. Praktinis patarimas.</p>']
     ]
@@ -90,7 +90,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Huang ir kolegos (2017) – atversta santrauka. Trys gyvų dviejų žmonių pokalbių tyrimai: susipažinimo pokalbiai internetu ir greitieji pasimatymai. Daugiau klausiantys, ypač tęstinių klausimų, pašnekovams patiko labiau. Kai dalyvių buvo paprašyta klausti daugiau, jie buvo vertinami kaip atidesni ir labiau įsigilinantys. Greituosiuose pasimatymuose tie, kas uždavė daugiau tęstinių klausimų, dažniau sulaukė sutikimo susitikti dar kartą. Įdomu, kad žmonės šio ryšio iš anksto nenumatė.</p>
 <p>2025 m. žurnalas paskelbė pataisą (atversta): nepriklausomas auditas rado smulkių rezultatų pateikimo klaidų, tačiau visų hipotezių tikrinimo išvados nepasikeitė ir nerasta pagrindo abejoti duomenų rinkimu. Pataisytus rezultatus autoriai paskelbė viešai.</p>
 <h3>Gretimas radinys apie tai, ką manome apie kitus</h3>
-<p>Schroeder ir kolegos (2022) traukinių tyrime rado, kad žmonės vengia užkalbinti nepažįstamuosius dalinai todėl, kad nepagrįstai tikisi, jog kitiems bus neįdomu. Tai ne apie klausimų formą, bet paaiškina, kodėl klausti dažnai nedrįstame.</p>
+<p>Schroeder ir kolegos (2022) traukinių tyrime rado, kad žmonės vengia užkalbinti nepažįstamuosius iš dalies todėl, kad nepagrįstai tikisi, jog kitiems bus neįdomu. Tai ne apie klausimų formą, bet gali padėti suprasti, kodėl pokalbį pradėti dažnai nedrįstame.</p>
 <h3>Ko tai nerodo</h3>
 <p>Tyrimuose stebėti pirmieji ar trumpi pokalbiai, daugiausia su nepažįstamais žmonėmis. Jie nesako, kad ilgalaikėje poroje ar su vadovu daugiau klausimų visada geriau. Simpatija po pokalbio nėra tas pats, kas pasitikėjimas ar draugystė. Ir nėra duomenų, kad parašytas klausimas šiame pratime pakeistų, kaip kalbėsi gyvai – tą tenka patikrinti pačiam.</p>
 <p>Atkreipk dėmesį ir į tai, kad simpatija buvo susijusi su klausimais, kurie rodo dėmesį atsakymui. Iš to neišplaukia, kad padėtų mechaniškai pridėtas klaustukas po kiekvieno sakinio.</p>`,
@@ -206,7 +206,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Ką reiškia paklaida pratime?', '<p>Vidutinį skirtumą tarp tavo spėjimo ir užduotyje įrašytos reikšmės 0–10 skalėje. Tai vieno žaidimo skaičius, ne tavo supratingumo matas.</p>'],
       ['Kodėl kartais antras spėjimas ne geresnis?', '<p>Gal pasirinkai klausimus, kurie nelietė teiginio, arba apie jį apskritai nebuvo galima paklausti per turimus klausimus. Taip būna ir gyvenime.</p>'],
       ['Kaip klausti, kad neatrodytų, jog nepažįstu artimo žmogaus?', '<p>Pasakyk tiesiai: „Noriu padaryti taip, kaip tau gera, o ne kaip man atrodo.“ Praktinis patarimas.</p>'],
-      ['Ar 6 lygis su dviem klausimais teisingas? Gyvenime galiu klausti daugiau.', '<p>Riba įvesta, kad reikėtų rinktis. Gyvenime gali klausti daugiau, tačiau žmogaus kantrybė irgi nėra begalinė.</p>']
+      ['Ar 6 lygis su dviem klausimais sąžiningas? Gyvenime galiu klausti daugiau.', '<p>Riba įvesta, kad reikėtų rinktis. Gyvenime gali klausti daugiau, tačiau žmogaus kantrybė irgi nėra begalinė.</p>']
     ]
   };
 
@@ -228,7 +228,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Po pokalbio</h3>
 <p>Užsirašyk susitarimą vienu sakiniu ir datą, kada patikrinsite. Jei susitarimas neveikia, tai nebūtinai blogos valios ženklas – gal jis buvo per didelis ar neaiškus. Tada mažinkite: ne „tvarkysiu daugiau“, o „antradieniais išplaunu indus“.</p>`,
     tyrimai: `<h3>Kaip vertinami pradiniai sakiniai</h3>
-<p>Rogers, Howieson ir Neame (2018) – atvertas visas tekstas. 253 universiteto studentai (amžiaus vidurkis 28 metai, 77 % moterų) vertino, kiek gynybišką reakciją sukeltų sakiniai šešiose įsivaizduojamose konflikto situacijose. Sakiniai skyrėsi dviem dalykais: „aš“ ar „tu“ kalba ir kieno požiūris įvardytas (abiejų, tik kito, tik savo, niekieno). „Aš“ kalba įvertinta kaip mažiau kelianti gynybą. Pagal požiūrį geriausiai – kai įvardyti abu, toliau – tik kito, tada tik savo, blogiausiai – nė vieno. „Aš“ kalbos pranašumas buvo mažesnis, kai jokio požiūrio nebuvo. Autorių pavyzdys: „Suprantu, kad po darbo esi labai pavargęs, bet man atrodo neteisinga visą švarinimą daryti vienai.“</p>
+<p>Rogers, Howieson ir Neame (2018) – atvertas visas tekstas. 253 universiteto studentai (amžiaus vidurkis 28 metai, 77 % moterų) vertino, kiek gynybišką reakciją sukeltų sakiniai šešiose įsivaizduojamose konflikto situacijose. Sakiniai skyrėsi dviem dalykais: „aš“ ar „tu“ kalba ir kieno požiūris įvardytas (abiejų, tik kito, tik savo, niekieno). „Aš“ kalba įvertinta kaip mažiau kelianti gynybą. Pagal požiūrį geriausiai – kai įvardyti abu, toliau – tik kito, tada tik savo, blogiausiai – nė vieno. „Aš“ kalbos pranašumas buvo mažesnis, kai jokio požiūrio nebuvo. Autorių pavyzdys: „Suprantu, kad po darbo esi labai pavargusi, bet man atrodo neteisinga, kad visą švarinimą turiu daryti vienas, ir manau, kad turėtum padėti.“</p>
 <p><b>Riba:</b> žmonės vertino raštu pateiktus sakinius, ne išgyveno tikrą ginčą. Neaišku, kaip tokia frazė suveikia, kai pasakoma supykus, ir ar padeda susitarti.</p>
 <h3>Tvirtumo mokymai</h3>
 <p>ElBarazi ir kolegos (2024) – atvertas visas tekstas. Atsitiktinių imčių tyrimas Egipto universitete: 100 penkto kurso farmacijos studentų (20–23 metų), po 50 grupėje. Po trijų mėnesių mokymų grupės tvirtumas padidėjo labiau nei kontrolinės (poveikio dydis d = 0,38), labiau sumažėjo stresas (d = 0,52), nerimas (0,30) ir depresijos požymiai (0,21). Autoriai patys įspėja, kad ne studentams rezultatų taikyti reikia atsargiai ir kad ilgalaikis poveikis netirtas. Programa apėmė daugiau nei „aš“ teiginius.</p>
@@ -243,7 +243,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <li><b>Prašymas:</b> žinutė, jei vėluos daugiau nei dešimt minučių.</li>
 <li><b>Kito pusė:</b> kamščių ir darbo pabaigos ne visada nuspėsi.</li></ol>
 <p><b>Galutinis:</b> „Suprantu, kad kamščių nenuspėsi. Kai laukiu pusvalandį be žinios, susierzinu, nes man svarbu planuoti vakarą. Ar galėtum parašyti, jei vėluosi?“</p>
-<p><b>Tęsinys.</b> Draugas: „Atsiprašau, telefonas buvo kuprinėje.“ Tu neskaitai antros paskaitos, o derinate: „Gal nusistatyk priminimą išeiti?“</p>
+<p><b>Tęsinys.</b> Draugas: „Atsiprašau, telefonas buvo kuprinėje.“ Antros paskaitos neskaitai – derinatės: „Gal nusistatyk priminimą išeiti?“</p>
 <h3>Pabandyk pats</h3>
 <p>Perrašyk: <b>1.</b> „Tu niekada manęs neklausai!“ <b>2.</b> „Vėl palikai mane viską tvarkyti.“ <b>3.</b> „Tau telefonas svarbiau už mus.“</p>
 <p><i>Galimi atsakymai:</i> 1 – „Kai pasakoju, o tu žiūri į ekraną, pasijuntu neįdomus; gal dešimt minučių be telefonų?“ 2 – „Kai po svečių lieku tvarkytis vienas, pavargstu ir supykstu; ar galėtum pasiimti indus?“ 3 – „Man trūksta mūsų vakarų; gal vakarienę valgykime be telefonų?“</p>
@@ -267,7 +267,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Pasiruošk vieną prašymą, kurį galima įvykdyti per savaitę, ir sutarkite, kaip pastebėsite, kad įvykdyta'
     ],
     netinka: [
-      'Kai yra smurtas, grasinimai ar kontrolė: kreipkis pagalbos (0 800 66366, 112), o ne tobulink frazes',
+      'Kai yra smurtas, grasinimai ar kontrolė: kreipkis pagalbos (112; moterims – pagalbos linija 0 800 66366), o ne tobulink frazes',
       'Kai kitas apsvaigęs ar labai įsiutęs – pirma atsitrauk ir nurimk',
       'Kaip būdas priversti: jei „aš jaučiu“ tampa spaudimu kaltės jausmu, tai nebe sąžininga',
       'Akivaizdžiam saugumo pažeidimui darbe – ten reikia aiškaus „sustok“ ir oficialaus pranešimo'
@@ -276,12 +276,13 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Ar neskamba dirbtinai?', '<p>Iš pradžių gali. Palik dalių prasmę, o žodžius rinkis savus. Trumpiau dažnai geriau.</p>'],
       ['O jei jis vis tiek supyksta?', '<p>Gali būti. Frazė negarantuoja reakcijos; tyrime vertinti tik numanomi atsakai. Išklausyk ir grįžk prie prašymo.</p>'],
       ['Kuo tvirtumas skiriasi nuo agresijos?', '<p>Tvirtas žmogus aiškiai sako, ko nori, ir palieka kitam teisę atsakyti. Agresyvus puola žmogų, ne problemą.</p>'],
-      ['Ar būtina įvardyti jausmą darbe?', '<p>Ne visada. Faktas, pasekmė ir prašymas dažnai pakanka. Tai praktinis patarimas.</p>'],
+      ['Ar būtina įvardyti jausmą darbe?', '<p>Ne visada. Dažnai pakanka fakto, pasekmės ir prašymo. Tai praktinis patarimas.</p>'],
       ['Kodėl pratime yra klaidinančios dalys?', '<p>Kad reikėtų atpažinti kaltinimą, įžeidimą ar ultimatumą, kai jie pasiūlomi šalia tinkamų dalių.</p>'],
       ['Ar šis būdas padidina mano „socialinį intelektą“?', '<p>Tokio pripažinto mato nėra ir nieko panašaus nežadame. Tai vienos rūšies sakinio pratyba.</p>'],
       ['Ką daryti, jei nerandu jausmo žodžio?', '<p>Pradėk nuo paprastų: pikta, liūdna, neramu, nejauku, pavargau, nusivyliau. Praktinis patarimas: pasitikslink sau, kuris tiksliausias, prieš sakydamas.</p>'],
       ['Ar galima tai rašyti žinute?', '<p>Smulkiam prašymui – taip. Jautresniam dalykui geriau balsu, nes rašte lengva įskaityti pyktį, kurio nėra. Praktinis patarimas.</p>']
-    ]
+    ],
+    atversta: { 'https://pubmed.ncbi.nlm.nih.gov/29796350/': 'visas tekstas (PMC)', 'https://pubmed.ncbi.nlm.nih.gov/39268439/': 'visas tekstas (PMC)' }
   };
 
   D['sq.naujienos'] = {
@@ -366,7 +367,7 @@ window.SR_DEEP = window.SR_DEEP || {};
   };
 
   D['sq.uzkalbink'] = {
-    veikimas: `<p>Prieš užkalbinant galvoje dažnai sukasi prognozė: „bus nejauku“, „jam neįdomu“, „pagalvos, kad keistas“. Prognozės neįmanoma patikrinti nieko nedarant, todėl ji taip ir lieka tiesa. Šis pratimas ją paverčia skaičiumi, kurį vėliau galima palyginti su tikrove.</p>
+    veikimas: `<p>Prieš užkalbinant galvoje dažnai sukasi prognozė: „bus nejauku“, „jam neįdomu“, „pagalvos, kad keistas“. Prognozės neįmanoma patikrinti nieko nedarant, todėl ji taip ir atrodo teisinga. Šis pratimas ją paverčia skaičiumi, kurį vėliau galima palyginti su tikrove.</p>
 <table><tr><th>Žingsnis</th><th>Ką darai</th><th>Kam to reikia</th></tr>
 <tr><td>Spėjimas</td><td>0–10: kiek nejauku bus</td><td>užfiksuoja lūkestį, kol jo nepakeitė patirtis</td></tr>
 <tr><td>Repeticija</td><td>pradžia, tęsinys, pabaiga</td><td>turi paruoštą pirmą sakinį</td></tr>
@@ -387,14 +388,14 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p><b>Pastaba:</b> „Šiandien čia daug žmonių.“ <b>Klausimas:</b> „Gal žinote, kada atidaro?“ <b>Pagalba ar komplimentas darbui:</b> „Padėti palaikyti?“, „Gražiai prižiūrėtas darželis.“ Išvaizdos komentarai nepažįstamam dažniau sutrikdo, todėl jų verta vengti. Pasirink šeimą, kuri tau lengviausia, ir ją išbandyk kelis kartus prieš imdamasis kitos.</p>`,
     tyrimai: `<h3>Traukinių tyrimas</h3>
 <p>Schroeder, Lyons ir Epley (2022) – atversta santrauka. Londono apylinkių traukinių keleiviai lauko eksperimente buvo paskirti pakalbinti nepažįstamąjį, pabūti vieni arba elgtis kaip įprasta. Kalbinusieji kelionę įvertino maloniau ir nurodė daugiau sužinoję. Antrame eksperimente paaiškėjo, kad pradėti pokalbį žmonės įsivaizduoja kaip mažiau malonų dalyką, nei jis būna, nes tikisi, kad kitam bus neįdomu.</p>
-<h3>„Patikimo atotrūkis“</h3>
+<h3>„Simpatijos atotrūkis“</h3>
 <p>Boothby ir kolegos (2018) – atversta santrauka. Po pokalbių žmonės sistemingai nuvertino, kiek patiko pašnekovui: tai rasta tarp laboratorijoje susipažinusių nepažįstamųjų, pirmakursių bendrabučio kaimynų ir asmeninio tobulėjimo seminaro dalyvių. Bendrabučio kaimynų atveju atotrūkis laikėsi ir kelis mėnesius.</p>
 <h3>Silpnieji ryšiai</h3>
 <p>Sandstrom ir Dunn (2014) – atversta santrauka. Studentai jautėsi laimingesni ir labiau priklausantys tomis dienomis, kai daugiau nei įprastai bendravo su kursiokais; platesniuose tyrimuose ryšys su savijauta matytas ir su kitais mažiau artimais žmonėmis. Tai ryšys, ne priežasties įrodymas: geros nuotaikos žmogus ir pats daugiau kalbasi.</p>
 <h3>Ko tai nerodo</h3>
-<p>Tyrimai atlikti tam tikrose vietose ir grupėse; kitoje šalyje ar kaime įpročiai gali skirtis. Jie netyrė, ar repeticija ekrane sumažina drovumą, ir nėra apie žmones su stipriu socialiniu nerimu kaip gydymą. Vidutinė maloni patirtis nereiškia, kad kiekvienas pokalbis bus malonus.</p>
+<p>Tyrimai atlikti tam tikrose vietose ir grupėse; kitoje šalyje ar kaime įpročiai gali skirtis. Jie netyrė, ar repeticija ekrane sumažina drovumą, ir netikrino, ar tai padeda žmonėms su stipriu socialiniu nerimu. Vidutinė maloni patirtis nereiškia, kad kiekvienas pokalbis bus malonus.</p>
 <h3>Kaip skaityti šiuos radinius kartu</h3>
-<p>Trys darbai rodo panašią kryptį: žmonės iš anksto ir po pokalbio linkę būti pesimistiškesni, nei rodo pašnekovų patirtis. Tačiau tai vidurkiai. Kiek kartų reikia išbandyti, kad pasikeistų konkretaus žmogaus lūkesčiai, šie šaltiniai nesako.</p>`,
+<p>Pirmi du darbai rodo panašią kryptį: žmonės iš anksto ir po pokalbio linkę būti pesimistiškesni, nei rodo pašnekovų patirtis, o trečiasis trumpus ryšius sieja su geresne savijauta. Tačiau tai vidurkiai. Kiek kartų reikia išbandyti, kad pasikeistų konkretaus žmogaus lūkesčiai, šie šaltiniai nesako.</p>`,
     pavyzdys: `<p><b>Scena.</b> Eilė kavinėje, šalia stovintis žmogus žiūri į meniu.</p>
 <p><b>Spėjimas:</b> nejauku 7 iš 10.</p>
 <p><b>Repeticija.</b></p>
@@ -412,7 +413,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     amziai: [
       `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikai nepažįstamus suaugusiuosius turėtų kalbinti tik su tėvais. Tinkamas pratimas – pakviesti bendraamžį į žaidimą: „Ar nori su mumis?“ Aptarkite iš anksto, ką daryti, jei atsakys „ne“: tai nutinka visiems.</p>`,
       `<p><i>Praktinis patarimas.</i> Naujame darbe ar mieste susiplanuok vieną pasikartojančią vietą – būrelį, sporto treniruotę, talką. Tuos pačius veidus matant kelis kartus, pirmas sakinys tampa lengvesnis.</p>`,
-      `<p><i>Praktinis patarimas.</i> Išėjus į pensiją pokalbių proga sumažėja savaime, todėl verta ją kurti: biblioteka, choras, rytinė eisena su kaimynais. Saugumo dėlei nepažįstamiems neatverk namų ir neduok duomenų ar pinigų, kad ir koks malonus būtų pokalbis.</p>`
+      `<p><i>Praktinis patarimas.</i> Išėjus į pensiją pokalbių proga sumažėja savaime, todėl verta ją kurti: biblioteka, choras, rytiniai pasivaikščiojimai su kaimynais. Saugumo dėlei nepažįstamiems neatverk namų ir neduok duomenų ar pinigų, kad ir koks malonus būtų pokalbis.</p>`
     ],
     uzduotys: [
       'Pasisveikink pirmas su žmogumi, kurį dažnai matai',
