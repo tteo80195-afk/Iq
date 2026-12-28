@@ -238,7 +238,7 @@
         mistakes: ['Nėra atramos šalia.', 'Treniruojiesi ant kilimėlio, kuris slysta.', 'Iškart užsimerki.'],
         limits: '<p>Laikant telefoną ir spaudžiant mygtuką matavimas apytikslis. Galvos svaigimą ar staigiai suprastėjusią pusiausvyrą turi įvertinti gydytojas.</p>',
         sources: [
-          { ref: 'Sherrington ir kt. (2019), Cochrane Database of Systematic Reviews', url: PM(30703272), title: 'Exercise for preventing falls in older people living in the community', says: '108 tyrimai (23 407 dalyviai, 60+ m.): pratimai sumažino griuvimų dažnį 23 % (didelio patikimumo įrodymai).' },
+          { ref: 'Sherrington ir kt. (2019), Cochrane Database of Systematic Reviews', url: PM(30703272), title: 'Exercise for preventing falls in older people living in the community', says: 'Cochrane apžvalga (iš viso 108 tyrimai, 60+ m.): 59 tyrimų (12 981 dalyvio) duomenimis, pratimai sumažino griuvimų dažnį 23 % (didelio patikimumo įrodymai).' },
           { ref: 'Lesinski ir kt. (2015), Sports Medicine', url: PM(25430598), title: 'Dose-response relationships of balance training in healthy young adults', says: '25 tyrimų metaanalizė: pusiausvyros treniruotė veiksmingai gerino jaunų sveikų suaugusiųjų statinę ir aktyvią pusiausvyrą.' }
         ],
         ex: { goal: 'Laikyk mygtuką tol, kol išlaikai pozą.', levels: ['pėdos kartu, 10 s.', 'pusiau viena prieš kitą, 15 s.', 'viena prieš kitą, 20 s.', 'ant vienos kojos, 20 s.', 'ant vienos kojos, 30 s.', 'viena prieš kitą užsimerkus, 20 s.'], run: runBalance }
@@ -260,7 +260,7 @@
       },
       {
         id: 'atpalaidavimas', title: 'Raumenų atpalaidavimas', sub: 'Įtempti, paleisti ir pajusti skirtumą.', evidence: 'v',
-        evidenceWhy: 'Atsitiktinių imčių tyrimų metaanalizės rodo geresnį subjektyvų miegą ir mažesnį nerimą, tačiau tyrimai labai nevienodi.',
+        evidenceWhy: 'Atsitiktinių imčių tyrimų (daugiausia su pacientais) metaanalizės rodo geresnį subjektyvų miegą ir mažesnį nerimą, tačiau tyrimai labai nevienodi.',
         what: '<p>Progresuojanti raumenų relaksacija: iš eilės lengvai įtempi raumenų grupę, paskui atleidi. Taip išmoksti pastebėti įtampą ir ją paleisti.</p>',
         steps: ['Atsisėsk ar atsigulk patogiai.', 'Įtempk vidutiniškai apie 5 sekundes.', 'Atleisk ir 10–15 sekundžių stebėk pojūtį.', 'Kvėpuok ramiai, nesulaikyk kvapo.', 'Traumuotas vietas praleisk.'],
         plan: ['1 lygis.', '1 lygis.', '2 lygis.', '2 lygis prieš miegą.', '3 lygis.', '3 lygis.', 'Darbe – tik pečiai ir plaštakos.', '4 lygis.', '4 lygis.', '5 lygis.', '5 lygis.', '6 lygis.', '6 lygis prieš miegą.', 'Palygink įtampos įverčius.'],
@@ -276,7 +276,7 @@
       {
         id: 'pertraukos', title: 'Sėdėjimo pertraukos', sub: 'Suplanuoti, kada atsistosi.', evidence: 'v',
         evidenceWhy: 'Trumpalaikiai eksperimentai rodo geresnius po valgio gliukozės rodiklius, o mikropertraukos – mažesnį nuovargį; ilgalaikis poveikis mažiau aiškus.',
-        what: '<p>Ilgai sėdėti be pertraukų nenaudinga net tiems, kurie sportuoja. Pratime sudėlioji pertraukas darbo dienoje, įvertinęs susitikimus, ir iškart vieną padarai.</p>',
+        what: '<p>Ilgą sėdėjimą verta pertraukti: trumpuose bandymuose ėjimo pertraukos pagerino gliukozės rodiklius po valgio (dalyviai daugiausia turėjo antsvorio). Pratime sudėlioji pertraukas darbo dienoje, įvertinęs susitikimus, ir iškart vieną padarai.</p>',
         steps: ['Pastebėk ilgiausius sėdėjimo ruožus.', 'Prikabink pertrauką prie įpročio (skambutis, vanduo).', 'Atsistok 2–5 minutėms ir paeik.', 'Susidėk priminimą.', 'Po savaitės pažiūrėk, kurios pertraukos prigijo.'],
         plan: ['1 lygis.', 'Laikykis to plano darbe.', '2 lygis.', 'Skambučius priimk stovėdamas.', '3 lygis.', '3 lygis ir laikykis.', 'Aktyvi laisva diena.', '4 lygis.', 'Po pietų – trumpas ėjimas.', '4 lygis.', '5 lygis.', '5 lygis ir laikykis.', '6 lygis.', 'Pasirink ritmą, kurį gali išlaikyti.'],
         measure: '<p>Kiek suplanuotų pertraukų per dieną iš tikrųjų padarei.</p>',

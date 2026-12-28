@@ -245,7 +245,7 @@
         mistakes: ['Manai, kad iš veido „matai tiesą“ (pvz., melą). Taip nėra.', 'Ignoruoji situaciją ir balsą.', 'Priskiri žmogui emociją ir nebeklausai, ką jis pats sako.'],
         limits: '<p>Nupiešti veidai yra perdėtai aiškūs. Tai netinka autizmo ar kitoms diagnozėms vertinti ir nėra gydymas.</p>',
         sources: [
-          { ref: 'Schoeneman Patel ir kt. (2022), Frontiers in Psychiatry', url: PM(36424990), title: 'Social cognition training improves recognition of distinct facial emotions and decreases misattribution errors in healthy individuals', says: '55 suaugusieji, atsitiktinės imtys, 10,5 val. per 2–3 savaites: treniruotės grupė tiksliau atpažino piktus ir neutralius veidus; kontrolinė – nepagerėjo.' },
+          { ref: 'Schoeneman Patel ir kt. (2022), Frontiers in Psychiatry', url: PM(36424990), title: 'Social cognition training improves recognition of distinct facial emotions and decreases misattribution errors in healthy individuals', says: '55 suaugusieji, atsitiktinės imtys, 10,5 val. per 2–3 savaites: treniruotės grupės tikslumas atpažįstant piktus ir neutralius veidus pagerėjo, kontrolinės – ne; tiesiogiai lyginant grupes, reikšmingas skirtumas nurodytas tik neutralių veidų atpažinimo greičiui.' },
           { ref: 'Barrett ir kt. (2019), Psychological Science in the Public Interest', url: PM(31313636), title: 'Emotional Expressions Reconsidered: Challenges to Inferring Emotion From Human Facial Movements', says: 'Didelė apžvalga: veido judesiai su emocijomis siejasi dažniau nei atsitiktinai, bet labai skiriasi tarp žmonių, situacijų ir kultūrų, tad vienareikšmiškai „perskaityti“ jų negalima.' }
         ],
         ex: { goal: 'Aštuoni nupiešti veidai. Kokia emocija?', levels: ['4 emocijos, ryškios.', '6 emocijos.', '7 (su neutralia).', 'silpnesnės išraiškos.', 'dar silpnesnės.', 'silpnos ir matomos tik 2,5 sekundės.'], run: runFaces }
@@ -268,7 +268,7 @@
       },
       {
         id: 'perkainojimas', title: 'Situacijos perkainojimas', sub: 'Atskirti faktą nuo aiškinimo ir rasti kitą tikėtiną paaiškinimą.', evidence: 'v',
-        evidenceWhy: 'Didelė metaanalizė rodo mažą–vidutinį, bet nuoseklų poveikį emocijoms.',
+        evidenceWhy: 'Didelė metaanalizė rodo mažą–vidutinį poveikį emocijoms, priklausantį nuo sąlygų.',
         what: '<p>Jausmą dažnai sukelia ne pats įvykis, o tai, kaip jį suprantame. „Draugas neatsakė“ – faktas; „jam manęs nereikia“ – aiškinimas.</p><p>Perkainojimas – tai kito, <b>tikėtino</b> paaiškinimo ar naudingesnio požiūrio paieška. Tai ne apsimetimas, kad viskas gerai, ir ne neteisybės toleravimas.</p>',
         steps: ['Užrašyk tik faktus, kaip juos nufilmuotų kamera.', 'Atskirai užrašyk, ką pats pridėjai (ketinimus, ateities spėjimus, „visada“, „niekada“).', 'Sugalvok bent 2 kitus paaiškinimus.', 'Paklausk: ką pasakyčiau draugui tokioje padėtyje?', 'Pasirink paaiškinimą, kuris tikėtinas ir padeda veikti.', 'Jei problema tikra – po perkainojimo veik, ne tik ramink save.'],
         games: [['situacijos', 'Situacijos'], ['kitoks', 'Kuris kitoks']],
@@ -285,7 +285,7 @@
       {
         id: 'kvepavimas', title: 'Dėmesingas lėtas kvėpavimas', sub: 'Sekti ritmą ir grįžti, kai mintys nuklysta.', evidence: 'v',
         evidenceWhy: 'Metaanalizės rodo mažą–vidutinį streso ir nerimo sumažėjimą; tyrimų kokybė nevienoda, o sąmoningumo meditacija nebuvo pranašesnė už kitus aktyvius gydymo būdus.',
-        what: '<p>Kelias minutes kvėpuoji lėčiau, ilgesniu iškvėpimu, ir sekdamas pažymi kiekvieną iškvėpimą. Kai mintys nuklysta – tai normalu; pastebėjai ir grįžai, tai ir yra pratimas.</p><p>Tinka prieš sunkų pokalbį, egzaminą, miegą.</p><p><b>Saugumas:</b> kvėpuok be pastangų, sėdėdamas. Nedaryk vairuodamas ar vandenyje. Jei svaigsta galva, dilgčioja ar kyla panika – sustok. Turint kvėpavimo ar širdies ligų, pasitark su gydytoju.</p>',
+        what: '<p>Kelias minutes kvėpuoji lėčiau, ilgesniu iškvėpimu, ir sekdamas pažymi kiekvieną iškvėpimą. Kai mintys nuklysta – tai normalu; pastebėjai ir grįžai, tai ir yra pratimas.</p><p>Gali išbandyti prieš sunkų pokalbį ar egzaminą; ar toks trumpas pratimas tada padeda, cituojami tyrimai netikrino.</p><p><b>Saugumas:</b> kvėpuok be pastangų, sėdėdamas. Nedaryk vairuodamas ar vandenyje. Jei svaigsta galva, dilgčioja ar kyla panika – sustok. Turint kvėpavimo ar širdies ligų, pasitark su gydytoju.</p>',
         steps: ['Atsisėsk patogiai, pečius nuleisk.', 'Įkvėpk pro nosį ramiai, ne iki galo pilnai.', 'Iškvėpk ilgiau, nei įkvėpei.', 'Iškvėpdamas pažymėk mygtuku arba skaičiuok.', 'Nuklydus mintims – be priekaištų grįžk.', 'Baigęs minutę pabūk ir pastebėk kūną.'],
         plan: ['1 lygis (1 min.).', '1 lygis du kartus.', '2 lygis.', '2 lygis prieš miegą.', '3 lygis (2 min.).', '3 lygis.', '3 iškvėpimai prieš atsakant į erzinančią žinutę.', '4 lygis (3 min.).', '4 lygis.', '5 lygis (4 min.).', 'Pasivaikščiok ir 2 min. kvėpuok ritmu be ekrano.', '5 lygis.', '6 lygis (5 min.) be apskritimo.', 'Palygink įtampos skaičius nuo 1 dienos.'],
         measure: '<p>Įtampa 0–10 prieš ir po. Žymėk ir tai, ar pats prisiminei panaudoti kvėpavimą įtemptu metu.</p>',
@@ -293,7 +293,7 @@
         limits: '<p>Negydo nerimo sutrikimų ar depresijos ir nepakeičia gydytojo paskirto gydymo.</p>',
         sources: [
           { ref: 'Fincham ir kt. (2023), Scientific Reports', url: PM(36624160), title: 'Effect of breathwork on stress and mental health: a meta-analysis of randomised-controlled trials', says: '12 tyrimų (785 suaugusieji): kvėpavimo pratimai siejami su mažesniu stresu (g = −0,35). Autoriai įspėja dėl vidutinės šališkumo rizikos ir perdėtų lūkesčių.' },
-          { ref: 'Goyal ir kt. (2014), JAMA Internal Medicine', url: PM(24395196), title: 'Meditation programs for psychological stress and well-being: a systematic review and meta-analysis', says: '47 tyrimai: sąmoningumo meditacijos programos šiek tiek mažino nerimą, depresiją ir skausmą; nerasta, kad jos būtų geresnės už kitus aktyvius gydymo būdus.' }
+          { ref: 'Goyal ir kt. (2014), JAMA Internal Medicine', url: PM(24395196), title: 'Meditation programs for psychological stress and well-being: a systematic review and meta-analysis', says: '47 meditacijos programų tyrimai su pacientais: sąmoningumo meditacija šiek tiek mažino nerimą, depresiją ir skausmą; nerasta, kad jos būtų geresnės už kitus aktyvius gydymo būdus.' }
         ],
         ex: { goal: 'Kvėpuok pagal apskritimą ir pažymėk iškvėpimus. Prieš ir po įvertinsi įtampą.', levels: ['1 min., 4 + 4 s.', '1,5 min., 4 + 5 s.', '2 min., 4 + 6 s.', '3 min., 4 + 6 s.', '4 min., 5 + 7 s, skaičiuok pats.', '5 min., be apskritimo.'], run: runBreath }
       },

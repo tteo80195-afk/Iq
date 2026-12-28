@@ -227,7 +227,7 @@
 
   const S = {
     stevenson: { ref: 'Stevenson ir kt. (2014), Frontiers in Human Neuroscience', url: PM(25400565), title: 'Training creative cognition: adolescence as a flexible period for improving creativity', says: '132 paaugliai ir suaugusieji, 8 trumpos treniruotės per 2 savaites: idėjų sklandumas ir originalumas pagerėjo, bet visose trijose grupėse – ir tose, kurios treniravosi kitokias užduotis.' },
-    sio: { ref: 'Sio, Ormerod (2009), Psychological Bulletin', url: PM(19210055), title: 'Does incubation enhance problem solving? A meta-analytic review', says: 'Metaanalizė: pertrauka padeda, labiausiai idėjų kūrimo užduotyse; nauda didesnė po ilgesnio pasiruošimo ir mažiau, kai pertrauką užpildo sunki užduotis.' },
+    sio: { ref: 'Sio, Ormerod (2009), Psychological Bulletin', url: PM(19210055), title: 'Does incubation enhance problem solving? A meta-analytic review', says: 'Metaanalizė: pertrauka padeda, labiausiai idėjų kūrimo užduotyse; nauda didesnė po ilgesnio pasiruošimo ir mažesnė, kai pertrauką užpildo sunki užduotis.' },
     opp: { ref: 'Oppezzo, Schwartz (2014), Journal of Experimental Psychology: LMC', url: PM(24749966), title: 'Give your ideas some legs: the positive effect of walking on creative thinking', says: 'Keturi eksperimentai: einant sugalvota daugiau kūrybiškų panaudojimų nei sėdint; vieno teisingo atsakymo užduotyse tokios naudos daugumai nebuvo.' }
   };
 
@@ -239,7 +239,7 @@
     methods: [
       {
         id: 'panaudojimai', title: 'Daug panaudojimų', sub: 'Kiek skirtingų paskirčių turi paprastas daiktas?', evidence: 'l',
-        evidenceWhy: 'Treniruojantis šios užduoties rezultatai gerėja, bet neaišku, ar tai persikelia į tikrą kūrybą.',
+        evidenceWhy: 'Viename tyrime šios užduoties rezultatai pagerėjo ir tiems, kurie treniravo kitas užduotis, tad neaišku, ar padeda būtent ši treniruotė ir ar tai persikelia į tikrą kūrybą.',
         what: '<p>Klasikinė skirtingo (divergentinio) mąstymo užduotis: per ribotą laiką sugalvoti kuo daugiau daikto panaudojimų. Vertinama ne tik kiekis, bet ir <b>rūšių įvairovė</b> bei originalumas.</p>',
         steps: ['Pirmą minutę rašyk viską, nevertink.', 'Kai sustingsti, keisk savybę: dydį, medžiagą, vietą, naudotoją.', 'Galvok apie kitas žmonių grupes: vaikus, sodininkus, menininkus.', 'Tik pabaigoje atsirink geriausias.', 'Vieną išbandyk ar nupiešk.'],
         plan: ['1 lygis.', '1 lygis su nauju daiktu.', '2 lygis.', '2 lygis; pabandyk keisti daikto dydį.', '3 lygis.', 'Rask 5 panaudojimus daiktui virtuvėje.', 'Poilsis.', '4 lygis.', '4 lygis; siek naujų rūšių.', '5 lygis.', '5 lygis.', '6 lygis.', 'Išbandyk vieną idėją tikrovėje.', '1 lygis: palygink su 1 diena.'],
@@ -273,7 +273,7 @@
         plan: ['1 lygis.', '1 lygis: tris kartus apie tą patį.', '2 lygis.', 'SMS be jungtuko „ir“.', '3 lygis.', '3 lygis su kita raide.', 'Poilsis.', '4 lygis.', 'Trijų sakinių laiškas su viena savo taisykle.', '5 lygis.', '5 lygis.', '6 lygis.', 'Sugalvok taisyklę draugui.', 'Parašyk 50 žodžių istoriją.'],
         measure: '<p>Įvykdytų užduočių skaičius ir ar rezultatas prasmingas; išsisaugok mėgstamiausius.</p>',
         mistakes: ['Laikaisi taisyklės, bet sakinys beprasmis.', 'Taisyklių tiek, kad nebenori nieko daryti.', 'Netaisai pirmo juodraščio.'],
-        limits: '<p>Per griežti apribojimai gali sumažinti idėjų skaičių ir motyvaciją.</p>',
+        limits: '<p>Griežtesni apribojimai gali sumažinti sėkmingai sukurtų idėjų skaičių.</p>',
         sources: [
           { ref: 'George (2024), ERIC EJ1444257', url: ER('EJ1444257'), title: 'Limited Imagination: Effects of Constraints and Individual Differences in Working Memory Capacity on Idea Generation', says: 'Su griežtesniu apribojimu sakinį pavyko sukurti rečiau, bet sukurtieji vertinti kaip kūrybiškesni.', read: 'santrauka (ERIC)' },
           { ref: 'Medeiros (2025), ERIC EJ1498100', url: ER('EJ1498100'), title: 'You See a Wall, I See Blue Skies: A Perception-Based Model of Constraints and Creativity', says: 'Teorinė apžvalga: empiriniai duomenys apie apribojimų ir kūrybos ryšį nėra vienareikšmiai; svarbu, kaip žmogus apribojimą suvokia.', read: 'santrauka (ERIC)' }
@@ -296,7 +296,7 @@
       },
       {
         id: 'scamper', title: 'SCAMPER kortelės', sub: 'Septyni klausimai seną daiktą paversti nauju.', evidence: 'l',
-        evidenceWhy: 'Populiarus metodas, bet kontroliuotų tyrimų mažai ir jų rezultatai nevienodi.',
+        evidenceWhy: 'Populiarus metodas, bet cituojamas kontroliuotas tyrimas poveikio nerado, o teigiami duomenys – tik dėstytojo stebėjimas.',
         what: '<p>SCAMPER – septynių veiksmų akronimas: pakeisti, sujungti, pritaikyti, modifikuoti, panaudoti kitaip, pašalinti, apversti. Kortelė po kortelės klausimai neleidžia sustoti ties pirma mintimi.</p>',
         steps: ['Aprašyk daiktą ar procesą, kurį tobulini.', 'Eik per korteles iš eilės.', 'Kiekvienai parašyk bent vieną idėją, net keistą.', 'Atrink vieną vertą išbandyti.', 'Pasitikrink: ar ji sprendžia tikrą žmogaus poreikį?'],
         plan: ['1 lygis.', '2 lygis.', '3 lygis.', 'SCAMPER savo rytiniam ritualui.', '4 lygis.', 'Parodyk idėją žmogui ir išklausyk.', 'Poilsis.', '4 lygis.', '5 lygis.', 'Pritaikyk kortelę darbo užduočiai.', '5 lygis.', '6 lygis.', 'Pasidaryk maketą iš popieriaus.', 'Peržiūrėk, kurios kortelės tau duoda daugiausia.'],
@@ -310,8 +310,8 @@
         ex: { goal: 'Pereik korteles su vienu daiktu.', levels: ['3 kortelės.', '4 kortelės.', '5 kortelės.', 'visos 7.', '7 kortelės po 2 idėjas.', 'po 2 idėjas ir atranka.'], run: runScamper }
       },
       {
-        id: 'analogijos', title: 'Analogijos', sub: 'Ta pati sandara visai kitoje srityje.', evidence: 'v',
-        evidenceWhy: 'Atvejų lyginimas gerina mokymąsi (metaanalizė); tiesioginis poveikis kūrybai mažiau ištirtas.',
+        id: 'analogijos', title: 'Analogijos', sub: 'Ta pati sandara visai kitoje srityje.', evidence: 'l',
+        evidenceWhy: 'Atvejų lyginimas gerina mokymąsi (metaanalizė); poveikio kūrybai cituojami šaltiniai netyrė.',
         what: '<p>Daug sprendimų perkeliama iš kitų sričių. Sunkumas tas, kad akį patraukia <b>paviršius</b> (tie patys žodžiai), o ne <b>ryšiai</b> tarp dalių. Pratime ieškai situacijos su ta pačia sandara.</p>',
         steps: ['Savo problemą aprašyk be srities žodžių: kas ką riboja, kas nuo ko priklauso.', 'Paklausk: kur dar taip būna?', 'Palygink du pavyzdžius ir užrašyk, kas bendra.', 'Perkelk sprendimą ir patikrink, kuo situacijos skiriasi.', 'Išbandyk mažu mastu.'],
         plan: ['1 lygis.', '2 lygis.', '3 lygis.', 'Rask analogiją savo darbo kliūčiai.', '3 lygis.', '4 lygis.', 'Poilsis.', '4 lygis.', 'Paaiškink principą vaikui per pavyzdį.', '5 lygis.', '5 lygis.', '6 lygis.', 'Sugalvok 2 pavyzdžius vienam principui.', 'Peržiūrėk, kurį principą jau pritaikei.'],

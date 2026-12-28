@@ -306,7 +306,7 @@
         sources: [
           { ref: 'Rogers, Howieson, Neame (2018), PeerJ', url: PM(29796350), title: 'I understand you feel that way, but I feel this way: the benefits of I-language and communicating perspective during conflict', says: 'Vertinant įsivaizduojamus konflikto pradžios sakinius, „aš“ kalba ir abiejų pusių požiūrio įvardijimas mažino numanomą priešiškumą.' },
           { ref: 'ElBarazi ir kt. (2024), Journal of Education and Health Promotion', url: PM(39268439), title: 'Efficiency of assertiveness training on the stress, anxiety, and depression levels of college students', says: '100 studentų, atsitiktinės imtys, 8 grupiniai užsiėmimai: tvirtumas padidėjo (d = 0,38), stresas ir nerimas sumažėjo. Programa platesnė nei vien „aš“ teiginiai.' },
-          { ref: 'Chen ir kt. (2023), Nurse Education Today', url: PM(37121073), title: 'Assertive communication training for nurses to speak up in cases of medical errors', says: '11 tyrimų apžvalga: tvirto bendravimo mokymai pagerino slaugytojų drąsą išsakyti apie klaidas (SMD 0,58).' }
+          { ref: 'Chen ir kt. (2023), Nurse Education Today', url: PM(37121073), title: 'Assertive communication training for nurses to speak up in cases of medical errors', says: '11 tyrimų apžvalga: tvirto bendravimo mokymai pagerino slaugytojų ir slaugos studentų elgesį pranešant apie klaidas (SMD 0,58); pasitikėjimo savimi rezultatai buvo labai nevienodi.' }
         ],
         ex: { goal: 'Sudėk sakinį iš dalių teisinga tvarka.', levels: ['be klaidinančių dalių.', '1 klaidinanti dalis.', '2 klaidinančios dalys.', 'pridėtas kito pusės supratimas.', '3 klaidinančios dalys.', '4 klaidinančios dalys.'], run: runIStatements }
       },

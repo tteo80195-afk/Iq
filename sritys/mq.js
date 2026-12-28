@@ -243,7 +243,7 @@
         sources: [
           { ref: 'Stanford Encyclopedia of Philosophy', url: SEP('moral-dilemmas'), title: 'Moral Dilemmas', says: 'Dilema apibūdinama kaip moralinių reikalavimų konfliktas: veikėjas turi padaryti du dalykus, gali kiekvieną, bet ne abu. Filosofai nesutaria, ar tikrų dilemų esama.', read: 'straipsnio įžanga' },
           { ref: 'Schlaefli ir kt. (1985), ERIC EJ324691', url: ER('EJ324691'), title: 'Does Moral Education Improve Moral Judgment? A Meta-Analysis of Intervention Studies Using the Defining Issues Test', says: '55 ugdymo programų tyrimų metaanalizė. Santraukoje poveikio dydis nenurodytas, todėl čia jo ir nerašome.', read: 'santrauka (ERIC)' },
-          { ref: 'King, Mayhew (2002), ERIC EJ678359', url: ER('EJ678359'), title: 'Moral Judgement Development in Higher Education: Insights from the Defining Issues Test', says: '172 tyrimų apžvalga: studijų metais moralinio sprendimo rodikliai pastebimai auga (tai ne vien pratimų poveikis).', read: 'santrauka (ERIC)' }
+          { ref: 'King, Mayhew (2002), ERIC EJ678359', url: ER('EJ678359'), title: 'Moral Judgement Development in Higher Education: Insights from the Defining Issues Test', says: '172 tyrimų apžvalga: studijų metais moralinio sprendimo rodikliai pastebimai auga (tai studijų metų pokytis, ne pratimų poveikis).', read: 'santrauka (ERIC)' }
         ],
         ex: { goal: 'Pasverk svarstymus ir nuspręsk.', levels: ['3 svarstymai.', '4 svarstymai.', '5 svarstymai.', '6 ir naujas faktas.', '2 dilemos su naujais faktais.', 'pridedi savo svarstymą.'], run: runDilemma }
       },
@@ -294,13 +294,13 @@
       },
       {
         id: 'stebetojas', title: 'Stebėtojo laiptai', sub: 'Nuo „pamačiau“ iki saugaus veiksmo.', evidence: 'v',
-        evidenceWhy: 'Stebėtojo efektas gerai ištirtas; pagalbos mokymo programos (tirtos universitetuose) didino pagalbos elgesį.',
+        evidenceWhy: 'Stebėtojo efektas gerai ištirtas; universitetų programos, mokančios įsikišti seksualinio smurto atvejais, didino tokį elgesį.',
         what: '<p>Kai aplinkui daug žmonių, kiekvienas gali manyti, kad padės kitas. Pratime žingsnis po žingsnio pereini penkis sprendimus. Penkių žingsnių modelio pirminio šaltinio netikrinau („nepatikrinta“).</p>',
         steps: ['Pastebėk.', 'Įvertink, ar gali reikėti pagalbos.', 'Nuspręsk, kad veiksmas – ir tavo reikalas.', 'Parink saugų būdą: tiesiogiai, pasitelkti kitus, nukreipti dėmesį, skambinti 112.', 'Veik ir vėliau pasiteirauk.'],
         plan: ['1 lygis.', '2 lygis.', 'Įsirašyk ir įsimink: 112.', '3 lygis.', '4 lygis.', 'Pastebėk vieną progą padėti smulkmenoje.', 'Poilsis.', '5 lygis.', 'Paklausk kolegos „kaip laikaisi?“ ir išklausyk.', '6 lygis.', 'Išmok pirmosios pagalbos pagrindus kursuose.', 'Pakartok 1–3 lygius.', 'Aptark su šeima, ką darytumėte.', 'Užrašyk savo pirmus žodžius trims situacijoms.'],
         measure: '<p>Teisingi žingsniai pratime ir – svarbiau – ar gyvenime paklausei, kai suabejojai.</p>',
         mistakes: ['Lauki, kol kas nors kitas.', 'Puoli vienas į pavojų.', 'Filmuoji vietoj pagalbos.'],
-        limits: '<p>Tai ne pirmosios pagalbos ar savigynos kursai. Pavojingose situacijose skambink 112.</p><p><b>Jei kas nors kalba apie savižudybę ar savęs žalojimą</b>, nelik su tuo vienas: <a class="sr-link" href="tel:112">skambinkite 112</a>, <a class="sr-link" href="tel:116123">Vilties linija 116 123</a> (suaugusiesiems), <a class="sr-link" href="tel:080028888">Jaunimo linija 0 800 28888</a>.</p>',
+        limits: '<p>Tai ne pirmosios pagalbos ar savigynos kursai. Pavojingose situacijose skambink 112.</p><p><b>Jei kas nors kalba apie savižudybę ar savęs žalojimą</b>, iškart kreipkis pagalbos: <a class="sr-link" href="tel:112">skambink 112</a>, <a class="sr-link" href="tel:116123">Vilties linija 116 123</a> (suaugusiesiems), <a class="sr-link" href="tel:080028888">Jaunimo linija 0 800 28888</a>.</p>',
         sources: [
           { ref: 'Fischer ir kt. (2011), Psychological Bulletin', url: PM(21534650), title: 'The bystander-effect: a meta-analytic review', says: 'Metaanalizė (per 7700 dalyvių): kitų buvimas mažina pagalbos tikimybę (g = −0,35); pavojingose situacijose šis poveikis silpnesnis.' },
           { ref: 'Jouriles ir kt. (2018), Journal of American College Health', url: PM(29405865), title: 'Bystander programs addressing sexual violence on college campuses', says: '24 tyrimai: programų dalyviai dažniau įsikišdavo; poveikis silpo, bet išliko bent tris mėnesius.' }

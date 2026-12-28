@@ -233,7 +233,7 @@
 
   const S = {
     harkin: { ref: 'Harkin ir kt. (2016), Psychological Bulletin', url: PM(26479070), title: 'Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence', says: '138 tyrimai (19 951 dalyvis): skatinimas stebėti pažangą didino tikslo pasiekimą (d = 0,40), labiau – kai rezultatai užrašomi ar pasakomi kitiems.' },
-    joyce: { ref: 'Joyce ir kt. (2018), BMJ Open', url: PM(29903782), title: 'Road to resilience: a systematic review and meta-analysis of resilience training programmes and interventions', says: '11 atsitiktinių imčių tyrimų: kognityvine elgesio terapija ir sąmoningumu pagrįstos atsparumo programos turėjo vidutinį teigiamą poveikį (0,44). Tai struktūruotos programos, ne trumpi pratimai.' }
+    joyce: { ref: 'Joyce ir kt. (2018), BMJ Open', url: PM(29903782), title: 'Road to resilience: a systematic review and meta-analysis of resilience training programmes and interventions', says: '11 atsitiktinių imčių tyrimų: kognityvine elgesio terapija ir sąmoningumu pagrįstos atsparumo programos vidutiniškai pagerino psichologinio atsparumo rodiklius (0,44). Tai struktūruotos programos, ne trumpi pratimai.' }
   };
 
   window.SR.page({
@@ -245,7 +245,7 @@
     methods: [
       {
         id: 'jeigu-tai', title: 'Jeigu–tai planai', sub: 'Iš anksto nuspręsti, ką daryti susidūrus su kliūtimi.', evidence: 'v',
-        evidenceWhy: 'Metaanalizės rodo, kad konkretūs „jei–tai“ planai padeda siekti tikslų; poveikio dydis tyrimuose skiriasi, yra publikavimo šališkumo požymių.',
+        evidenceWhy: 'Metaanalizės rodo, kad „jei–tai“ planai padėjo psichikos sveikatos sunkumų turintiems žmonėms; derinant su mintiniu kontrastavimu poveikis mažas–vidutinis ir galbūt pervertintas dėl publikavimo šališkumo.',
         what: '<p>Gerų ketinimų dažnai neužtenka, nes lemiamu momentu neprisimename, ką ketinome. „Jei–tai“ planas susieja <b>konkretų signalą</b> su <b>konkrečiu veiksmu</b>: „Jei grįžęs atsisėsiu ant sofos, tai iškart persiausiu batelius.“</p><p>Pratime įsimeni planus ir treniruojiesi greitai atsakyti į signalą.</p>',
         steps: ['Įvardyk vieną tikslą.', 'Rask dažniausią akimirką, kai jis sugriūva.', 'Signalą apibrėžk taip, kad atpažintum (kur, kada, kas).', 'Veiksmas – mažas ir įmanomas tą pačią akimirką.', 'Perskaityk planą garsiai ir įsivaizduok situaciją.', 'Po savaitės pataisyk, kas nesuveikė.'],
         plan: ['1 lygis. Sugalvok vieną savo planą.', 'Panaudok jį bent kartą.', '2 lygis.', 'Pažymėk, ar planas suveikė.', '3 lygis.', 'Pataisyk signalą, jei jo nepastebi.', 'Savaitės peržiūra.', '4 lygis.', 'Pridėk antrą savo planą.', '5 lygis.', 'Išbandyk planą sunkią dieną.', '5 lygis.', '6 lygis su laiko riba.', 'Palik 1–2 veikiančius planus, kitus išmesk.'],
@@ -284,13 +284,13 @@
         limits: '<p>Nuostata nepakeičia gero mokymo, laiko ir išteklių. Plačiai reklamuojamas didelis poveikis tyrimais nepasitvirtina.</p>',
         sources: [
           { ref: 'Sisk ir kt. (2018), Psychological Science', url: PM(29505339), title: 'To What Extent and Under Which Circumstances Are Growth Mind-Sets Important to Academic Achievement? Two Meta-Analyses', says: 'Dvi metaanalizės (per 365 000 ir per 57 000 dalyvių): nuostatos ryšys su pasiekimais ir intervencijų poveikis apskritai silpni; daugiau naudos galėjo gauti rizikos grupės.' },
-          { ref: 'Yeager ir kt. (2019), Nature', url: PM(31391586), title: 'A national experiment reveals where a growth mindset improves achievement', says: 'Nacionalinės imties eksperimentas JAV: trumpa (iki 1 val.) internetinė intervencija pagerino silpniau besimokančių pažymius, ypač kai bendraamžių normos tam pritarė.' }
+          { ref: 'Yeager ir kt. (2019), Nature', url: PM(31391586), title: 'A national experiment reveals where a growth mindset improves achievement', says: 'Nacionalinės imties eksperimentas JAV: trumpa (iki 1 val.) internetinė intervencija pagerino silpniau besimokančių vidurinės mokyklos mokinių pažymius, ypač kai bendraamžių normos tam pritarė.' }
         ],
         ex: { goal: 'Perrašyk „užstrigusias“ frazes.', levels: ['3 frazės, pasirinkimas.', '4 frazės.', '6 frazės.', '4 frazės – rašyk pats.', '5 frazės – rašyk pats.', '6 frazės – rašyk pats.'], run: runGrowth }
       },
       {
-        id: 'zingsniai', title: 'Tikslo skaidymas ir stebėjimas', sub: 'Didelį darbą padalyti į žingsnius ir matyti pažangą.', evidence: 's',
-        evidenceWhy: 'Dešimtmečių tikslų kėlimo tyrimai ir didelė pažangos stebėjimo metaanalizė.',
+        id: 'zingsniai', title: 'Tikslo skaidymas ir stebėjimas', sub: 'Didelį darbą padalyti į žingsnius ir matyti pažangą.', evidence: 'v',
+        evidenceWhy: 'Konkrečių tikslų ir pažangos stebėjimo nauda gerai pagrįsta; skaidymo į žingsnius poveikio cituojami šaltiniai atskirai neįvertina.',
         what: '<p>„Sutvarkyti butą“ baugina; „išnešti senus žurnalus“ – įmanoma. Konkretus, pakankamai ambicingas tikslas su grįžtamuoju ryšiu padeda labiau nei „pasistengsiu“.</p><p>Stebėjimas (varnelės, juosta, užrašai) leidžia pastebėti, kad judi, ir laiku pataisyti planą.</p>',
         steps: ['Aprašyk tikslą taip, kad būtų aišku, kada pasiekta.', 'Surašyk žingsnius; pirmas – iki 10 minučių.', 'Patikrink priklausomybes: kas turi būti anksčiau.', 'Išmesk tai, kas tik atrodo kaip darbas.', 'Žymėk padarytus žingsnius matomoje vietoje.', 'Kartą per savaitę peržiūrėk ir pakeisk.'],
         games: [['hanojus', 'Hanojaus bokštai'], ['sokobanas', 'Sokoban']],
