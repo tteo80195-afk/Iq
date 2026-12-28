@@ -10,9 +10,9 @@ const CATS = {
   zodziai:{n:'Žodžiai',d:'Žodynas, rašyba ir žodžių dėlionės.'},
   erdve:{n:'Erdvinis mąstymas',d:'Figūrų sukimas, išklotinės, pjūviai, vaizdai iš kitos pusės ir orientacija.'},
   kortu:{n:'Kortos',d:'Kortų žaidimai ir pasjansai: tikimybės, planavimas ir kortų įsiminimas.'},
-  klausa:{n:'Klausa',d:'Smilkininė skiltis: garsų aukštis, melodijos ir klausos atmintis.'},
-  judesys:{n:'Judesys ir ritmas',d:'Smegenėlės: judesių tikslumas, ritmas ir vidinis laikrodis.'},
-  emocijos:{n:'Emocijos ir žmonės',d:'Limbinė sistema: emocijų atpažinimas ir kito žmogaus požiūrio supratimas.'},
+  klausa:{n:'Klausa',d:'Garsų aukštis, melodijos ir klausos atmintis.'},
+  judesys:{n:'Judesys ir ritmas',d:'Judesių tikslumas, ritmas ir vidinis laikrodis.'},
+  emocijos:{n:'Emocijos ir žmonės',d:'Emocijų atpažinimas ir kito žmogaus požiūrio supratimas.'},
   vaikai:{n:'Vaikams',d:'Žaidimai 5–10 metų vaikams.'}
 };
 const LEVELS = [
@@ -22,6 +22,7 @@ const KLEVELS = [
   {n:'5 metai',t:'priešmokyklinis',iq:90},{n:'6 metai',t:'priešmokyklinis',iq:100},{n:'7 metai',t:'1 klasė',iq:110},
   {n:'8 metai',t:'2 klasė',iq:120},{n:'9 metai',t:'3 klasė',iq:135},{n:'10 metų',t:'4 klasė',iq:150}];
 const TASKS = 10;
+const NOTE = 'Lygiai ir balai rodo tik tai, kaip sekasi šių žaidimų užduotys. Tai nėra IQ, EQ ar gebėjimų matavimas. Smegenų sritys ir gebėjimų pavadinimai – supaprastintas aprašymas: svetainė tavo smegenų nematuoja. Ar įgūdis persikelia į kasdienį gyvenimą, neįrodyta.';
 const games = [];
 const byId = {};
 const lvls = g => g && g.kids ? KLEVELS : LEVELS;
@@ -218,12 +219,12 @@ function home(){
    <div class="wrap">
     <div>
      <h1>Lavink protą kasdien: ${zaid(A.length)}</h1>
-     <p>Kakuro, šachmatai, barikada, sudoku, durnius, pasjansai, klausos, ritmo ir emocijų užduotys. Kiekvienas žaidimas parodo, kurią smegenų sritį lavina. 6 lygiai nuo 1 (lengviausias) iki 6, kiekviename po 10 užduočių, o <a href="#progresas">proto apžvalga</a> parodo tavo stipriąsias ir silpnąsias puses.</p>
+     <p>Kakuro, šachmatai, barikada, sudoku, durnius, pasjansai, klausos, ritmo ir emocijų užduotys. Prie kiekvieno žaidimo aprašyta, kokia tai užduotis. 6 lygiai nuo 1 (lengviausias) iki 6, kiekviename po 10 užduočių, o <a href="#progresas">proto apžvalga</a> parodo tavo stipriąsias ir silpnąsias puses.</p>
      <div class="stats">
       <div class="stat"><b>${lv.l}</b><span>patirties lygis · ${S.xp} XP</span><div class="xpbar"><i style="width:${Math.round(lv.x/lv.need*100)}%"></i></div></div>
       <div class="stat"><b>${streak()}</b><span>dienų serija</span></div>
       <div class="stat"><b>${totalWins}</b><span>pergalių</span></div>
-      <div class="stat"><b>${pr.all?'~'+num(pr.all):'—'}</b><span>vidutinis lygis iš 6</span></div>
+      <div class="stat"><b>${pr.all?'~'+num(pr.all):'—'}</b><span>vidutinis sunkumo lygis (iš 6)</span></div>
      </div>
     </div>
     <div class="daily">
@@ -271,7 +272,7 @@ function kidsPage(){
   const K = games.filter(g=>g.kids);
   app.innerHTML = `<section class="hero kidshero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
     <div><h1>Vaikams: nuo 5 iki 10 metų</h1>
-    <p>Kiekvienas žaidimas turi 6 lygius pagal amžių – nuo 5 metų (priešmokyklinis) iki 10 metų (4 klasė), kiekviename po 10 trumpų užduočių. Užduotys remiasi tuo, ko vaikai mokosi darželyje ir pradinėje mokykloje. Tėveliams: žaidimo puslapyje rasite, kokius gebėjimus ir smegenų sritis jis lavina.</p></div></div></section>
+    <p>Kiekvienas žaidimas turi 6 lygius pagal amžių – nuo 5 metų (priešmokyklinis) iki 10 metų (4 klasė), kiekviename po 10 trumpų užduočių. Užduotys remiasi tuo, ko vaikai mokosi darželyje ir pradinėje mokykloje. Tėveliams: žaidimo puslapyje rasite, kokia tai užduotis ir su kokiais gebėjimais ji siejama.</p></div></div></section>
    <div class="wrap"><div class="grid" style="padding-top:24px">${K.map(card).join('') || '<p class="info">Žaidimai ruošiami.</p>'}</div>
    <p class="note" style="padding-bottom:30px">Patarimas: žaiskite kartu, po 10–15 minučių per dieną. Pagirkite už pastangas, ne tik už teisingus atsakymus.</p></div>`;
 }
@@ -293,10 +294,10 @@ function review(){
     notes.push('Dar nėra duomenų apžvalgai. Įveik bent po kelias užduotis skirtingose srityse – apžvalga atsinaujins automatiškai.');
   } else {
     const best = tried[0], worst = tried[tried.length-1];
-    notes.push(`<b>Stipriausia sritis: ${esc(nm(best.k))} (~${num(best.v)}).</b> ${esc(AB[best.k].t[tierOf(best.v)])}`);
-    if(tried.length>1) notes.push(`<b>Daugiausia augimo galimybių: ${esc(nm(worst.k))} (~${num(worst.v)}).</b> ${esc(AB[worst.k].t[tierOf(worst.v)])}`);
+    notes.push(`<b>Stipriausia sritis: ${esc(nm(best.k))} (~${num(best.v)} iš 6).</b> ${esc(AB[best.k].t[tierOf(best.v)])}`);
+    if(tried.length>1) notes.push(`<b>Daugiausia augimo galimybių: ${esc(nm(worst.k))} (~${num(worst.v)} iš 6).</b> ${esc(AB[worst.k].t[tierOf(worst.v)])}`);
     const spread = r1(best.v - worst.v);
-    if(tried.length>2) notes.push(spread>=2 ? `Tavo profilis netolygus (lygių skirtumas ${num(spread)}): toks „smailus“ profilis būdingas žmonėms, kurie daug treniruoja vieną sritį. Subalansuok treniruotes.` : `Tavo profilis gana tolygus (lygių skirtumas ${num(spread)}) – tai gera bendro mąstymo pusiausvyra.`);
+    if(tried.length>2) notes.push(spread>=2 ? `Tavo profilis netolygus (lygių skirtumas ${num(spread)}). Jei nori, išbandyk ir mažiau žaistas grupes.` : `Tavo profilis gana tolygus (lygių skirtumas ${num(spread)}).`);
   }
   // persidengimas: pergalės pagal gebėjimą (paskutinės 200)
   const recent = S.log.slice(-200).filter(x=>x.w && byId[x.g] && !byId[x.g].kids);
@@ -305,7 +306,7 @@ function review(){
   const domAb = Object.entries(byAb).sort((a,b)=>b[1]-a[1])[0];
   if(domAb && totalR>=8 && domAb[1]/totalR>=.4){
     const same = gamesFor(domAb[0]).slice(0,5).map(link).join(', ');
-    notes.push(`<b>Persidengimas:</b> ${Math.round(domAb[1]/totalR*100)} % pastarųjų pergalių – ${esc(nm(domAb[0]))}. Žaidimai ${same} lavina iš esmės tą patį mąstymą (pvz., mokyklinė aritmetika ir kakuro remiasi ta pačia momenine skiltimi). Įvairovė smegenims naudingesnė.`);
+    notes.push(`<b>Persidengimas:</b> ${Math.round(domAb[1]/totalR*100)} % pastarųjų pergalių – ${esc(nm(domAb[0]))}. Žaidimai ${same} yra panašaus pobūdžio. Gali išbandyti ir kitų grupių žaidimus.`);
   }
   const untried = Object.keys(AB).filter(k=>abilityScore(k)==null && gamesFor(k).length);
   if(untried.length) notes.push(`<b>Dar neišbandytos sritys:</b> ${untried.map(k=>`${esc(nm(k))} (${gamesFor(k).slice(0,2).map(link).join(', ')})`).join('; ')}.`);
@@ -318,11 +319,11 @@ function review(){
   if(last.length){
     trend.push(`Per 7 dienas: ${last.length} užduotys, sėkmė ${rate(last)} %, vidutinis įveiktų užduočių lygis ${num(lvAvg(last))}.`);
     if(prev.length){
-      const d1 = (lvAvg(last)||0)-(lvAvg(prev)||0), d2=(rate(last)||0)-(rate(prev)||0);
-      trend.push(d1>0 ? `Lygis kyla: +${d1} palyginti su ankstesne savaite.` : d1<0 ? `Šią savaitę rinkaisi lengvesnius lygius (${d1}). Tai normalu pradedant naują žaidimą.` : 'Lygis stabilus.');
+      const d1 = r1((lvAvg(last)||0)-(lvAvg(prev)||0)), d2=(rate(last)||0)-(rate(prev)||0);
+      trend.push(d1>0 ? `Lygis kyla: +${num(d1)} palyginti su ankstesne savaite.` : d1<0 ? `Šią savaitę rinkaisi lengvesnius lygius (${num(d1)}). Tai normalu pradedant naują žaidimą.` : 'Lygis stabilus.');
       trend.push(d2>=0 ? `Sėkmės dalis ${d2>0?'išaugo +'+d2+' %':'nepakito'}.` : `Sėkmės dalis sumažėjo ${d2} % – tikriausiai sprendi sunkesnes užduotis.`);
     }
-  } else trend.push('Šią savaitę dar nežaidei – net 10 minučių per dieną palaiko įgūdžius.');
+  } else trend.push('Šią savaitę dar nežaidei.');
   const weeks = []; let ws = weekStart(now);
   for(let i=7;i>=0;i--){ const s0 = ws - i*wk; const e = S.log.filter(x=>x.t>=s0 && x.t<s0+wk && byId[x.g] && !byId[x.g].kids); weeks.push({s0, n:e.filter(x=>x.w).length, lv:lvAvg(e)}); }
   const maxN = Math.max(1, ...weeks.map(w=>w.n));
@@ -332,13 +333,13 @@ function review(){
   const groups = Object.keys(AB).map(k=>({k, g:gamesFor(k)})).filter(x=>x.g.length>1);
   app.innerHTML = `<section class="hero"><div class="wrap">
     <div><h1>Proto apžvalga</h1>
-     <p>${pr.all?`Tavo vidutinis lygis: <b>~${num(pr.all)}</b> iš 6. Įvertinta ${pr.tried.length} iš ${Object.keys(AB).length} gebėjimų pagal CHC intelekto modelį, kuriuo remiasi dauguma IQ testų.`:'Apžvalga atsiras, kai įveiksi pirmąsias užduotis. Joje matysi gebėjimų profilį, stipriąsias ir silpnąsias puses, tendencijas ir patarimus.'}</p>
+     <p>${pr.all?`Tavo vidutinis lygis: <b>~${num(pr.all)}</b> iš 6. Įvertinta ${pr.tried.length} iš ${Object.keys(AB).length} žaidimų grupių. Grupės pavadintos pagal CHC modelio gebėjimus – tai tik grupavimas, ne gebėjimų matavimas.`:'Apžvalga atsiras, kai įveiksi pirmąsias užduotis. Joje matysi gebėjimų profilį, stipriąsias ir silpnąsias puses, tendencijas ir patarimus.'}</p>
      <p class="note" style="color:#fff;opacity:.8">Patirties lygis ${lv.l} · ${S.xp} XP · ${streak()} dienų serija. Tai užduočių sunkumo skalė motyvacijai, ne standartizuotas IQ testas.</p></div>
-    <div class="daily brainbox">${brainSVG(regionScore)}<div class="note">Spalvos ryškumas – kaip aukštai pakilai žaidimuose, lavinančiuose tą sritį. Pilka – dar neišbandyta.</div></div>
+    <div class="daily brainbox">${brainSVG(regionScore)}<div class="note">Spalvos ryškumas – kaip aukštai pakilai su ta sritimi siejamuose žaidimuose. Tai ne smegenų matavimas. Pilka – dar neišbandyta.</div></div>
    </div></section>
    <div class="wrap">
     <div class="prog">
-     <div class="panel"><h2 class="ph">Išvados</h2>${notes.map(n=>`<p>${n}</p>`).join('')}</div>
+     <div class="panel"><h2 class="ph">Išvados</h2>${notes.map(n=>`<p>${n}</p>`).join('')}<p class="note">${NOTE}</p></div>
      <div class="panel"><h2 class="ph">Tendencijos</h2>${trend.map(t=>`<p>${esc(t)}</p>`).join('')}
       <div class="weeks">${weeks.map((w,i)=>`<div class="wk"><i style="height:${Math.round(w.n/maxN*100)}%"></i><span>${w.n||''}</span><em>${i===7?'ši':(7-i)+' sav.'}</em></div>`).join('')}</div>
       <p class="note">Įveiktų užduočių skaičius per savaitę (8 savaitės).</p>
@@ -347,15 +348,15 @@ function review(){
     </div>
     <div class="panel"><h2 class="ph">Gebėjimų profilis</h2>
      ${Object.keys(AB).map(k=>{const v=abilityScore(k); const R=AB[k].r.map(r=>B.REGIONS[r]).filter(Boolean); return `<div class="abrow">
-       <div class="abh"><b>${esc(AB[k].n)}</b><span class="note">${esc(AB[k].chc)} · ${R.map(r=>esc(r.s)).join(', ')}</span></div>
+       <div class="abh"><b>${esc(AB[k].n)}</b><span class="note">${R.map(r=>esc(r.s)).join(', ')}</span></div>
        <div class="pb"><span class="tr"><i style="width:${v==null?0:Math.round(v/6*100)}%;background:${R[0]?R[0].c:'var(--brand)'}"></i></span><b>${num(v)}</b></div>
        <p class="note">${v==null?`Dar neišbandyta. ${esc(AB[k].d)} Pradėk nuo: ${gamesFor(k).slice(0,3).map(link).join(', ')||'—'}.`:esc(AB[k].t[tierOf(v)])}</p></div>`;}).join('')}
     </div>
     <div class="panel"><h2 class="ph">Komentarai apie žaidimus</h2>
-     ${played.length?played.map(g=>{const i=info(g); const v=est(g.id); return `<div class="gcom"><div class="abh"><a href="#${g.id}"><b>${esc(g.name)}</b></a><span class="note">~${num(v)} · ${(c=>LEVELS[c.l].n+' '+c.d+'/'+TASKS)(curLevel(g.id))}</span></div>${i&&i.tiers?`<p>${esc(i.tiers[tierOf(v)])}</p>`:''}${i&&i.tip?`<p class="note">Patarimas: ${esc(i.tip)}</p>`:''}</div>`;}).join(''):'<p class="info" style="text-align:left">Kai įveiksi užduočių, čia atsiras asmeniniai komentarai apie kiekvieną žaidimą.</p>'}
+     ${played.length?played.map(g=>{const i=info(g); const v=est(g.id); return `<div class="gcom"><div class="abh"><a href="#${g.id}"><b>${esc(g.name)}</b></a><span class="note">~${num(v)} iš 6 · ${(c=>LEVELS[c.l].n+' · '+c.d+'/'+TASKS)(curLevel(g.id))}</span></div>${i&&i.tiers?`<p>${esc(i.tiers[tierOf(v)])}</p>`:''}${i&&i.tip?`<p class="note">Patarimas: ${esc(i.tip)}</p>`:''}</div>`;}).join(''):'<p class="info" style="text-align:left">Kai įveiksi užduočių, čia atsiras asmeniniai komentarai apie kiekvieną žaidimą.</p>'}
     </div>
-    <div class="panel"><h2 class="ph">Kurie žaidimai lavina tą patį mąstymą</h2>
-     <p class="note">Žaidimai vienoje grupėje remiasi tomis pačiomis smegenų sritimis. Treniruodamas kelis iš skirtingų grupių, lavini platesnį mąstymą.</p>
+    <div class="panel"><h2 class="ph">Panašūs žaidimai</h2>
+     <p class="note">Vienoje grupėje – panašaus pobūdžio užduotys. Grupės sudarytos supaprastintai.</p>
      ${groups.map(x=>`<p><b>${esc(nm(x.k))}</b> <span class="note">(${AB[x.k].r.map(r=>esc(B.REGIONS[r].s)).join(', ')})</span>: ${x.g.map(link).join(', ')}</p>`).join('')}
     </div>
     <div class="panel"><h2 class="ph">Smegenų sritys</h2>
@@ -373,14 +374,15 @@ function aboutPanel(g){
   const AB = B.ABILITIES[i.a], AB2 = i.a2 && B.ABILITIES[i.a2];
   const v = est(g.id);
   const sim = (i.similar||[]).filter(id=>byId[id]).map(id=>`<a href="#${id}">${esc(byId[id].name)}</a>`).join(', ');
-  return `<details class="panel about" ${S.plays[g.id]?'':'open'}><summary><b>Ką lavina šis žaidimas</b> ${regChips(i)}</summary>
-    ${AB?`<p><b>${esc(AB.n)}</b>${AB2?' ir <b>'+esc(AB2.n)+'</b>':''} <span class="note">(${esc(AB.chc)})</span></p>`:''}
+  return `<details class="panel about" ${S.plays[g.id]?'':'open'}><summary><b>Apie šį žaidimą</b> ${regChips(i)}</summary>
+    <p class="note">${NOTE}</p>
+    ${AB?`<p><b>${esc(AB.n)}</b>${AB2?' ir <b>'+esc(AB2.n)+'</b>':''}</p>`:''}
     ${i.about?`<p>${esc(i.about)}</p>`:''}
-    ${i.how?`<p><b>Smegenyse:</b> ${esc(i.how)}</p>`:''}
+    ${i.how?`<p><b>Su kuo siejama (supaprastinta, šaltiniai nepateikti):</b> ${esc(i.how)}</p>`:''}
     ${(i.r||[]).map(r=>B.REGIONS[r]?`<p class="note"><b>${esc(B.REGIONS[r].n)}:</b> ${esc(B.REGIONS[r].d)}</p>`:'').join('')}
     ${i.tip?`<p><b>Patarimas:</b> ${esc(i.tip)}</p>`:''}
-    ${sim?`<p class="note">Panašų mąstymą lavina: ${sim}. Keisk žaidimus, kad treniruotum skirtingas sritis.</p>`:''}
-    ${v!=null && i.tiers?`<p><b>Tavo lygis (~${num(v)}):</b> ${esc(i.tiers[tierOf(v)])}</p>`:''}
+    ${sim?`<p class="note">Panašaus pobūdžio žaidimai: ${sim}.</p>`:''}
+    ${v!=null && i.tiers?`<p><b>Tavo lygis šiame žaidime (~${num(v)} iš 6):</b> ${esc(i.tiers[tierOf(v)])}</p>`:''}
   </details>`;
 }
 
@@ -410,7 +412,7 @@ function play(g){
     <div class="grules" id="grules"></div>
    </div></div>
    <div class="wrap stage">
-    <div class="panel rules" id="rules"><b>${esc(g.desc)}</b><div>${g.rules||''}</div><p class="note">Lavina: ${esc(g.skill||CATS[g.cat].n)} · ${g.kids?'6 amžiaus lygiai nuo 5 iki 10 metų':'6 lygiai nuo 1 (lengviausias) iki 6'}, kiekviename po ${TASKS} užduočių · Šio lygio rekordas: <span id="gbest"></span></p></div>
+    <div class="panel rules" id="rules"><b>${esc(g.desc)}</b><div>${g.rules||''}</div><p class="note">Užduotys: ${esc(g.skill||CATS[g.cat].n)} · ${g.kids?'6 amžiaus lygiai nuo 5 iki 10 metų':'6 lygiai nuo 1 (lengviausias) iki 6'}, kiekviename po ${TASKS} užduočių · Šio lygio rekordas: <span id="gbest"></span></p></div>
     <div class="groot" id="groot"></div>
     ${aboutPanel(g)}
    </div>`;
@@ -479,7 +481,7 @@ function play(g){
           score!=null? h('div',null,'Rezultatas: ', h('b',null,fmtScore(g,score)), rec?' — naujas rekordas!':'') : null,
           won? h('div',{class:'note'},'+'+(10+lvl*10)+' XP · lygyje įveikta '+now+'/'+TASKS):null,
           comment? h('p',{class:'ovc'}, comment):null,
-          i && i.r && B.REGIONS[i.r[0]] ? h('div',{class:'note'},'Lavinta: '+i.r.map(r=>B.REGIONS[r]?B.REGIONS[r].s:'').join(', ')+(B.ABILITIES[i.a]?' · '+B.ABILITIES[i.a].n:'')+(v!=null&&!g.kids?' · tavo įvertis ~'+num(v):'')):null),
+          i && i.r && B.REGIONS[i.r[0]] ? h('div',{class:'note'},(B.ABILITIES[i.a]?B.ABILITIES[i.a].n:CATS[g.cat].n)+(v!=null&&!g.kids?' · šiame žaidime ~'+num(v)+' iš 6':'')):null),
         h('div',{class:'row'}, nextBtn,
           won? h('button',{class:'btn alt',onclick:()=>{ov.remove(); start();}},'Kartoti'):null,
           h('button',{class:'btn alt',onclick:()=>{ov.remove();}},'Peržiūrėti'),

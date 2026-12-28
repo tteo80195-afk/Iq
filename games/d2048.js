@@ -8,7 +8,7 @@ IQ.register({
   rules: `<p>Visos plytelės slenka pasirinkta kryptimi. Dvi vienodos susidūrusios plytelės susijungia į vieną (2+2=4, 4+4=8…), o jų suma pridedama prie taškų. Po kiekvieno ėjimo atsiranda nauja plytelė (2 arba 4).</p>
   <ul><li>Valdymas: rodyklės arba WASD, telefone — braukimas pirštu, taip pat mygtukai po lenta.</li>
   <li>Akmuo (pilkas langelis) nejuda ir pro jį plytelės nepraslysta.</li></ul>
-  <p>Užduotis įveikta, kai pasieki tikslinę plytelę; jei ėjimų nebelieka — nepavyko. Lygiai: 1 lygis — 256, 2 lygis — 512, 3 lygis — 1024, 4 lygis — 1024 su akmeniu, 5 lygis — 2048, 6 lygis — 2048 su akmeniu.</p>`,
+  <p>Užduotis įveikta, kai pasieki tikslinę plytelę; jei ėjimų nebelieka — nepavyko. 1 lygis — 256, 2 lygis — 512, 3 lygis — 1024, 4 lygis — 1024 su akmeniu, 5 lygis — 2048, 6 lygis — 2048 su akmeniu.</p>`,
   unit: 'tšk.',
   icon: '<rect x="5" y="5" width="13" height="13" rx="3"/><rect x="22" y="5" width="13" height="13" rx="3" fill="currentColor"/><rect x="5" y="22" width="13" height="13" rx="3" fill="currentColor"/><rect x="22" y="22" width="13" height="13" rx="3"/>',
   start(root, api) {

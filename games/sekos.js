@@ -5,7 +5,7 @@ IQ.register({
   cat: 'skaiciai',
   desc: 'Atrask dėsningumą ir pratęsk skaičių seką.',
   skill: 'Indukcinis mąstymas',
-  rules: '<p>Kiekvienoje užduotyje — 8 sekos. Rask, kuris skaičius turi būti vietoje „?“. Žemesniuose lygiuose renkiesi iš 4 atsakymų (spausk arba klavišai 1–4), aukščiausiuose (5 lygis, 6 lygis) atsakymą įvedi pats (skaičių klavišai, Enter).</p>' +
+  rules: '<p>Kiekvienoje užduotyje — 8 sekos. Rask, kuris skaičius turi būti vietoje „?“. Žemesniuose lygiuose renkiesi iš 4 atsakymų (spausk arba klavišai 1–4), aukščiausiuose (5–6 lygiuose) atsakymą įvedi pats (skaičių klavišai, Enter).</p>' +
     '<p>Po kiekvieno atsakymo parodoma taisyklė. „Toliau“ arba Enter — kita seka. Užduotis įveikta, jei teisingai atsakai bent į 6 iš 8.</p>' +
     '<p>Pasitaikančios taisyklės: pastovus skirtumas ar daugiklis, pakaitomis kintantys veiksmai, kvadratai ir kubai, dvi susipynusios sekos, augantys skirtumai, Fibonačio tipo sumos, pirminiai skaičiai ir kt.</p>',
   fmt: v => v + '/8',

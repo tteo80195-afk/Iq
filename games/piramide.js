@@ -109,7 +109,7 @@ IQ.register({
   rules: `<p>28 kortos sudėtos į piramidę. Šalink po dvi atidengtas kortas, kurių vertių suma lygi 13: tūzas = 1, skaičiai pagal vertę, valetas = 11, dama = 12; karalius (13) šalinamas vienas. Korta atidengta, kai jos nedengia jokia žemesnės eilės korta. Korta gali sudaryti porą ir su ją vienintele dengiančia korta.</p>
   <p>Paspaudus kaladę viena korta verčiama į atliekas; viršutinė atliekų korta gali sudaryti porą su piramidės korta. Tikslas — pašalinti visas 28 piramidės kortas.</p>
   <p>Valdymas: spustelėk vieną kortą, tada antrą (karalius pašalinamas vienu spustelėjimu). „Atšaukti“ (Z), „Užuomina“ (H) — sprendėjo siūlomas ėjimas, tarpas — versti kaladę.</p>
-  <p>Lygiai: 1 lygis — kaladę galima versti be galo, lengvi išdalijimai; 2 lygis — 3 perėjimai per kaladę; 3 lygis — 3 perėjimai, painesni išdalijimai; 4 lygis — 2 perėjimai; 5 lygis — 2 perėjimai, painesni; 6 lygis — tik vienas perėjimas. Kiekvienas išdalijimas patikrintas sprendėju — laimėti įmanoma. Rezultatas — ėjimų skaičius.</p>`,
+  <p>1 lygis — kaladę galima versti be galo, lengvi išdalijimai; 2 lygis — 3 perėjimai per kaladę; 3 lygis — 3 perėjimai, painesni išdalijimai; 4 lygis — 2 perėjimai; 5 lygis — 2 perėjimai, painesni; 6 lygis — tik vienas perėjimas. Kiekvienas išdalijimas patikrintas sprendėju — laimėti įmanoma. Rezultatas — ėjimų skaičius.</p>`,
   unit: 'ėj.',
   lowerBetter: true,
   icon: '<rect x="15" y="4" width="10" height="9" rx="1.5"/><rect x="9" y="15" width="10" height="9" rx="1.5"/><rect x="21" y="15" width="10" height="9" rx="1.5" fill="currentColor" fill-opacity=".3"/><rect x="3" y="26" width="10" height="9" rx="1.5"/><rect x="15" y="26" width="10" height="9" rx="1.5"/><rect x="27" y="26" width="10" height="9" rx="1.5"/>',

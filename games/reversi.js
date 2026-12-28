@@ -115,7 +115,7 @@ IQ.register({
   skill: 'Strateginis planavimas',
   rules: `<p>Tu žaidi juodaisiais ir eini pirmas. Dėk diską taip, kad tarp jo ir kito tavo disko tiesia linija (horizontaliai, vertikaliai ar įstrižai) būtų nenutrūkstama kompiuterio diskų eilė — visi jie apsivers į tavo spalvą. Galimi ėjimai pažymėti taškeliais.</p>
   <p>Jei negali padaryti nė vieno ėjimo, praleidi eilę. Žaidimas baigiasi, kai ėjimų neturi nė vienas. Laimi tas, kurio diskų daugiau. Patarimas: kampai labai vertingi, o langeliai šalia tuščio kampo — pavojingi.</p>
-  <p>Lygiai nuo 1 lygio (kompiuteris dažnai klysta) iki 6 lygio (gilus skaičiavimas ir tiksli pabaiga). Rezultatas — tavo diskų skaičius pergalės metu.</p>
+  <p>Sunkumas: nuo 1 lygio (kompiuteris dažnai klysta) iki 6 lygio (gilus skaičiavimas ir tiksli pabaiga). Rezultatas — tavo diskų skaičius pergalės metu.</p>
   <p><b>2 žaidėjai:</b> viršuje pasirink „2 žaidėjai“ — juodieji (pradeda) ir baltieji deda diskus paeiliui tame pačiame įrenginyje; taisyklės tos pačios, galimi ėjimai pažymėti tam, kieno eilė. Kieno ėjimas, rodo juosta virš lentos.</p>`,
   unit: 'disk.',
   icon: '<rect x="5" y="5" width="30" height="30" rx="3"/><circle cx="15" cy="15" r="5" fill="currentColor"/><circle cx="25" cy="25" r="5" fill="currentColor"/><circle cx="25" cy="15" r="5"/><circle cx="15" cy="25" r="5"/>',

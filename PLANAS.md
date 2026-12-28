@@ -340,3 +340,8 @@ Pilno tests/visi.sh (kopija 12:57 UTC, kodas prieš veidų pataisymą ir lygių 
   - GALUTINAI 13:39 UTC: VISI BLOKAI PRAĖJO (EXIT 0). Kopija be veidų pataisymo, lygių pervadinimo ir aprašymo pakeitimo; jie patikrinti atskirai (žr. aukščiau).
 - [x] Patikra Nr. 4: index.html claude:search aprašymas be „IQ 90–150“ ir „IQ testo ataskaitos“ (d13c15f); test-compat po pakeitimo praėjo
 - 13:43 UTC – Savininko prašymu 6 lygio paantraštė „Genijus“ → „Meistras“; tests/lygiai.js ir test-compat.js praėjo (kitų testų šiam pakeitimui neleista leisti).
+
+## Savininko prašymu: pilnu tempu (po 14:07 UTC), tik tikrinimas ir taisymas
+
+- [x] Senoji dalis: pašalinti nepagrįsti poveikio teiginiai ir išgalvoti palyginimai su „dauguma žmonių“; pridėta aiški pastaba (apžvalgoje ir prie kiekvieno žaidimo); smegenų sritys nebepateikiamos kaip išmatuotos; gramatika po lygių pervadinimo; apžvalgos „+0.3999999999999999“ klaida. tests/lygiai.js (110) ir test-compat praėjo
+- Palikta savininko sprendimui: ar apskritai rodyti smegenų žemėlapį ir lygių komentarus (brain.js, brain-games.js), liko žodis „išskirtinis“ 6 lygio komentaruose

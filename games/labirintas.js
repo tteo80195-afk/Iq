@@ -9,7 +9,7 @@ IQ.register({
   <ul><li>Rodyklės arba WASD — vienas žingsnis (laikant — juda toliau).</li>
   <li>Ekrano mygtukai — žingsnis (laikant — kartojama).</li>
   <li>Braukimas pirštu — bėgimas koridoriumi iki artimiausios sankryžos.</li></ul>
-  <p>Lygiai: 1 lygis — 8×8, 2 lygis — 12×12, 3 lygis — 16×16, 4 lygis — 20×20 (nuo 3 lygio yra laiko riba), 5 ir 6 lygiai — dideli labirintai rūke: matai tik artimiausius langelius (aplankytos vietos įsimenamos). Rezultatas — laikas.</p>`,
+  <p>1 lygis — 8×8, 2 lygis — 12×12, 3 lygis — 16×16, 4 lygis — 20×20 (nuo 3 lygio yra laiko riba), 5 ir 6 lygiai — dideli labirintai rūke: matai tik artimiausius langelius (aplankytos vietos įsimenamos). Rezultatas — laikas.</p>`,
   lowerBetter: true,
   fmt: v => (v / 1000).toFixed(1) + ' s',
   icon: '<path d="M5 5h30v30H5zM5 13h14M27 5v16M13 13v14M21 21h14M5 27h16M27 27v8"/>',

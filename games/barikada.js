@@ -167,7 +167,7 @@ IQ.register({
   <li><b>Per barikadą (▦) praeiti negalima</b>, bet galima ant jos sustoti tiksliu metimu. Tada barikadą perkeli į bet kurį laisvą langelį (ne dviejose apatinėse eilėse ir ne į žvaigždę) — užtverk kelią priešininkui!</li>
   <li>Sustojęs ant priešininko figūros, nusiunti ją atgal į namus.</li>
   <li>Į žvaigždę reikia patekti tiksliu metimu. Jei nėra galimo ėjimo, eilė praleidžiama.</li></ul>
-  <p>Valdymas: po metimo pažymėtos figūros, kurios gali eiti; spausk figūrą, tada vieną iš paryškintų langelių. Lygiai: 1–4 lygiai — vienas kompiuterio priešininkas, 5–6 lygiai — du; aukštesniuose lygiuose kompiuteris gudriau stato barikadas, o 6 lygyje abu priešininkai puola tave. Rezultatas — kiek kartų metei kauliuką (mažiau — geriau).</p>
+  <p>Valdymas: po metimo pažymėtos figūros, kurios gali eiti; spausk figūrą, tada vieną iš paryškintų langelių. Lygiai: 1–4 — vienas kompiuterio priešininkas, 5–6 — du; aukštesniuose lygiuose kompiuteris gudriau stato barikadas, o 6 lygyje abu priešininkai puola tave. Rezultatas — kiek kartų metei kauliuką (mažiau — geriau).</p>
   <p><b>2 žaidėjai:</b> viršuje pasirink „2 žaidėjai“ — Raudonasis ir Mėlynasis paeiliui meta kauliuką ir eina tame pačiame įrenginyje (telefoną galima perduoti vienas kitam). Pradeda Raudonasis, lentoje 9 barikados, taisyklės tos pačios. Kieno eilė, rodo juosta viršuje, kauliuko spalva ir paryškinti namai. Paėmęs barikadą, ją perkelia tas, kieno eilė.</p>
   <p><b>2 telefonai</b> (tik savarankiškoje svetainės versijoje): kiekvienas žaidžia savo telefone, telefonai susijungia tiesiogiai. Kvietimą sukūręs žaidžia Raudonuoju, prisijungęs – Mėlynuoju. Kauliuką meta tas, kieno eilė; metimas persiunčiamas kitam telefonui.</p>`,
   unit: 'mest.', lowerBetter: true,

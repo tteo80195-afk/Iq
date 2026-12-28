@@ -6,13 +6,13 @@ IQ.register({
   desc: 'Išklausyk dvi trumpas melodijas ir nuspręsk, ar jos vienodos.',
   skill: 'Klausos skiriamoji geba',
   rules: '<p>Skamba dvi trumpos melodijos viena po kitos. Atsakyk, ar jos <b>vienodos</b>, ar <b>skirtingos</b>. Lygiai pusė porų yra skirtingos. Skirtumas visada tik vienas: pakeista viena nata, sukeistos dvi gretimos natos arba (nuo 5 lygio) pakeista vienos natos trukmė — ritmas. Po atsakymo parodoma, kas buvo pakeista.</p>' +
-    '<p>Užduotį sudaro 10 porų; ją įveiki, jei atsakai teisingai bent 8. Lygiai: 1 lygis — 4 natos, pakeista nata skiriasi 4–7 pustoniais; 2 lygis — 5 natos, 2–3 pustoniai; 3 lygis — 5–6 natos, 1–2 pustoniai arba sukeitimas; 4 lygis — 6 natos, 1 pustonis arba sukeitimas; 5 lygis — 7 natos su ritmu, dar ir ritmo pokytis (natos trukmė pakinta 0,4 dūžio); 6 lygis — 8 natos, ketvirtadalis tono (50 c) ir ritmo pokytis 0,25 dūžio. Kuo toliau, tuo melodijos greitesnės. 1–2 lygiuose kiekvieną porą galima išklausyti dar kartą.</p>' +
+    '<p>Užduotį sudaro 10 porų; ją įveiki, jei atsakai teisingai bent 8. 1 lygis — 4 natos, pakeista nata skiriasi 4–7 pustoniais; 2 lygis — 5 natos, 2–3 pustoniai; 3 lygis — 5–6 natos, 1–2 pustoniai arba sukeitimas; 4 lygis — 6 natos, 1 pustonis arba sukeitimas; 5 lygis — 7 natos su ritmu, dar ir ritmo pokytis (natos trukmė pakinta 0,4 dūžio); 6 lygis — 8 natos, ketvirtadalis tono (50 c) ir ritmo pokytis 0,25 dūžio. Kuo toliau, tuo melodijos greitesnės. 1–2 lygiuose kiekvieną porą galima išklausyti dar kartą.</p>' +
     '<p>Valdymas: mygtukai arba klavišai <b>V</b> / <b>1</b> — vienodos, <b>S</b> / <b>2</b> — skirtingos, <b>R</b> — klausyti dar. Rekomenduojamos ausinės.</p>',
   unit: '%',
   icon: '<path d="M4 14q4-6 8 0t8 0"/><path d="M20 26q4-6 8 0t8 0"/><path d="M27 9h6M27 13h6M7 31l6-6M7 25l6 6" stroke-width="2"/>',
   brain: {
     r: ['temporal', 'pfc'], a: 'ga',
-    about: 'Žaidimas lavina klausos skiriamąją gebą ir trumpalaikę klausos atmintį: pirmą melodiją reikia išlaikyti galvoje ir palyginti su antra. Melodijų ir ritmo pokyčių pastebėjimas siejamas su smilkininės skilties klausos žieve, o palyginimas ir sprendimas — su kaktinės skilties darbine atmintimi. Panašiu principu tiriamas ir muzikinis gabumas (pvz., Seashore ar Gordono testuose). Lavinant šį gebėjimą lengviau skirti panašiai skambančius žodžius, kirčiavimą ir intonaciją svetimoje kalboje.',
+    about: 'Žaidimas lavina klausos skiriamąją gebą ir trumpalaikę klausos atmintį: pirmą melodiją reikia išlaikyti galvoje ir palyginti su antra. Melodijų ir ritmo pokyčių pastebėjimas siejamas su smilkininės skilties klausos žieve, o palyginimas ir sprendimas — su kaktinės skilties darbine atmintimi. Panašiu principu tiriamas ir muzikinis gabumas (pvz., Seashore ar Gordono testuose).',
     tip: 'Klausydamas pirmos melodijos, tyliai „dainuok“ ją mintyse ir stebėk kontūrą bei ritmą. Antros melodijos metu lygink natą po natos — skirtumas dažniausiai pasigirsta kaip „ne ten“ pakilęs garsas ar suklupęs ritmas.'
   },
   start(root, api) {

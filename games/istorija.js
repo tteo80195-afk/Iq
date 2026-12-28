@@ -240,7 +240,7 @@
     desc: 'Perskaityk trumpą kasdienę istoriją ir atsakyk, kas, ką, kada ir kiek joje darė.',
     skill: 'Epizodinė atmintis',
     rules: '<p>Parodoma trumpa istorija. Perskaityk ją per nurodytą laiką (jei baigei anksčiau, spausk „Perskaičiau“). Tada istorija paslepiama ir užduodami klausimai apie jos detales: kas ką darė, kiek ko buvo, kurią dieną ar valandą, kokia tvarka vyko įvykiai. Kiekvieną kartą vardai, skaičiai ir kai kurios detalės parenkami iš naujo, todėl tą pačią istoriją verta skaityti atidžiai.</p>' +
-      '<p>Užduotį įveiki suklydęs ne daugiau kaip vieną kartą. Lygiai: 1 lygis — trumpa istorija (3–4 sakiniai), 3 klausimai po 3 variantus; 2 lygis — 4 klausimai; 3 lygis — vidutinė istorija (5–6 sakiniai), 4 variantai ir klausimas apie įvykių tvarką; 4 lygis — 5 klausimai; 5 lygis — ilga istorija (6–7 sakiniai), o prieš klausimus — 6 trumpi sudėties pavyzdžiai (trukdis); 6 lygis — 6 klausimai ir 8 pavyzdžiai. Skaitymo laikas trumpėja.</p>' +
+      '<p>Užduotį įveiki suklydęs ne daugiau kaip vieną kartą. 1 lygis — trumpa istorija (3–4 sakiniai), 3 klausimai po 3 variantus; 2 lygis — 4 klausimai; 3 lygis — vidutinė istorija (5–6 sakiniai), 4 variantai ir klausimas apie įvykių tvarką; 4 lygis — 5 klausimai; 5 lygis — ilga istorija (6–7 sakiniai), o prieš klausimus — 6 trumpi sudėties pavyzdžiai (trukdis); 6 lygis — 6 klausimai ir 8 pavyzdžiai. Skaitymo laikas trumpėja.</p>' +
       '<p>Klaviatūra: 1–4 pasirenka atsakymą, Enter — „Perskaičiau“.</p>',
     unit: '%',
     icon: '<path d="M8 6h18l6 6v22H8z"/><path d="M12 15h14M12 20h16M12 25h10"/>',

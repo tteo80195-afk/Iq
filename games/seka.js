@@ -5,7 +5,7 @@ IQ.register({
   cat: 'atmintis',
   desc: 'Stebėk, kaip mirksi spalvoti laukeliai, ir pakartok vis ilgėjančią seką.',
   skill: 'Sekos atmintis',
-  rules: '<p>Kompiuteris uždega laukelius tam tikra tvarka (su garsu). Kai pasirodo „Tavo eilė“, spausk tuos pačius laukelius ta pačia tvarka. Kiekviename raunde seka pailgėja vienu laukeliu. Suklydus žaidimas baigiasi. Rezultatas — ilgiausia teisingai pakartota seka; užduotis įveikta, jei pasieki tikslą.</p><p>Klaviatūra: skaičiai 1–4 (1–6, 1–9 — iš kairės į dešinę, iš viršaus žemyn). Lygiai: 1 lygis — 4 laukeliai, tikslas 5; 2 lygis — 4, tikslas 7; 3 lygis — 4 greičiau, tikslas 9; 4 lygis — 6 laukeliai, tikslas 9; 5 lygis — 9 laukeliai, tikslas 9; 6 lygis — 9 laukeliai greitai, tikslas 10. Kiekvienoje paskesnėje lygio užduotyje seka rodoma šiek tiek greičiau.</p>',
+  rules: '<p>Kompiuteris uždega laukelius tam tikra tvarka (su garsu). Kai pasirodo „Tavo eilė“, spausk tuos pačius laukelius ta pačia tvarka. Kiekviename raunde seka pailgėja vienu laukeliu. Suklydus žaidimas baigiasi. Rezultatas — ilgiausia teisingai pakartota seka; užduotis įveikta, jei pasieki tikslą.</p><p>Klaviatūra: skaičiai 1–4 (1–6, 1–9 — iš kairės į dešinę, iš viršaus žemyn). 1 lygis — 4 laukeliai, tikslas 5; 2 lygis — 4, tikslas 7; 3 lygis — 4 greičiau, tikslas 9; 4 lygis — 6 laukeliai, tikslas 9; 5 lygis — 9 laukeliai, tikslas 9; 6 lygis — 9 laukeliai greitai, tikslas 10. Kiekvienoje paskesnėje lygio užduotyje seka rodoma šiek tiek greičiau.</p>',
   unit: 'ilg.',
   icon: '<path d="M20 5a15 15 0 0 1 15 15H20z" fill="currentColor"/><path d="M5 20A15 15 0 0 1 20 5v15z"/><path d="M20 35A15 15 0 0 1 5 20h15z"/><path d="M35 20a15 15 0 0 1-15 15V20z"/>',
   start(root, api) {

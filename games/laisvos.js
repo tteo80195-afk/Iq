@@ -139,7 +139,7 @@ IQ.register({
   rules: `<p>Visos 52 kortos išdalytos į 8 stulpelius ir matomos. Tikslas — sudėti jas į 4 namų krūveles (viršuje dešinėje) pagal rūšis nuo tūzo iki karaliaus.</p>
   <p>Stulpeliuose kortas dėk mažėjančia tvarka keisdamas spalvą (raudona ant juodos ir atvirkščiai). Į laisvą ląstelę (viršuje kairėje) galima padėti bet kurią vieną kortą. Į tuščią stulpelį — bet kurią kortą arba seką. Iš karto perkelti galima tiek kortų iš sekos, kiek leidžia laisvos vietos: (laisvos ląstelės + 1) × 2<sup>tušti stulpeliai</sup>.</p>
   <p>Valdymas: spustelėk kortą (pažymima ji ir visa seka virš jos), tada stulpelį, ląstelę ar namus. Du kartus spustelėjus kortą ji keliauja į namus. „Atšaukti“ (Z), „Užuomina“ (H) — sprendėjo siūlomas ėjimas, „Auto“ — akivaizdžios kortos pačios keliauja į namus.</p>
-  <p>Lygiai: 1 lygis — 4 ląstelės, labai lengvi išdalijimai; 2 lygis — 4 ląstelės; 3 lygis — 3 ląstelės; 4 lygis — 3 ląstelės, painesni išdalijimai; 5 lygis — 2 ląstelės; 6 lygis — tik 1 ląstelė. Kiekvienas išdalijimas patikrintas sprendėju. Rezultatas — ėjimų skaičius.</p>`,
+  <p>1 lygis — 4 ląstelės, labai lengvi išdalijimai; 2 lygis — 4 ląstelės; 3 lygis — 3 ląstelės; 4 lygis — 3 ląstelės, painesni išdalijimai; 5 lygis — 2 ląstelės; 6 lygis — tik 1 ląstelė. Kiekvienas išdalijimas patikrintas sprendėju. Rezultatas — ėjimų skaičius.</p>`,
   unit: 'ėj.',
   lowerBetter: true,
   icon: '<rect x="4" y="5" width="8" height="11" rx="1.5"/><rect x="16" y="5" width="8" height="11" rx="1.5" stroke-dasharray="2 2"/><rect x="28" y="5" width="8" height="11" rx="1.5" fill="currentColor"/><rect x="8" y="20" width="10" height="14" rx="1.5"/><rect x="22" y="20" width="10" height="14" rx="1.5"/>',

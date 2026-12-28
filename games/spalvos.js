@@ -8,7 +8,7 @@ IQ.register({
   rules: `<p>Kiekviename mėgintuvėlyje telpa 4 kamuoliukai. Spustelėk mėgintuvėlį, iš kurio pilsi, tada tą, į kurį pilsi. Perkelti galima tik į tuščią mėgintuvėlį arba ant tos pačios spalvos kamuoliuko; vienu ėjimu perkeliami visi viršuje esantys tos pačios spalvos kamuoliukai, kiek tik telpa.</p>
   <p>Tikslas — kad kiekviename mėgintuvėlyje būtų tik vienos spalvos kamuoliukai (4 vienodi arba tuščia). Kiekviena spalva turi ir savo ženklą, todėl žaisti galima ir neskiriant spalvų.</p>
   <ul><li>„Atšaukti“ (arba Z) grąžina ėjimą. Klaviatūra: skaičiai 1–9 ir 0 — mėgintuvėlio pasirinkimas.</li></ul>
-  <p>Lygiai: 1 lygis — 3 spalvos, 2 lygis — 5, 3 lygis — 7, 4 lygis — 9 (visur 2 tušti mėgintuvėliai); 5 lygis — 5–6 spalvos ir 6 lygis — 7–8 spalvos, bet tik su vienu tuščiu mėgintuvėliu. Kiekviena užduotis patikrinta sprendėju. Rezultatas — ėjimų skaičius.</p>`,
+  <p>1 lygis — 3 spalvos, 2 lygis — 5, 3 lygis — 7, 4 lygis — 9 (visur 2 tušti mėgintuvėliai); 5 lygis — 5–6 spalvos, 6 lygis — 7–8 spalvos (abiejuose tik vienas tuščias mėgintuvėlis). Kiekviena užduotis patikrinta sprendėju. Rezultatas — ėjimų skaičius.</p>`,
   lowerBetter: true,
   unit: 'ėj.',
   icon: '<path d="M8 6v24a4 4 0 0 0 8 0V6M24 6v24a4 4 0 0 0 8 0V6"/><circle cx="12" cy="29" r="2.5" fill="currentColor"/><circle cx="12" cy="22" r="2.5" fill="currentColor"/><circle cx="28" cy="29" r="2.5"/>',

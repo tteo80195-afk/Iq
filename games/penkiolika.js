@@ -8,7 +8,7 @@ IQ.register({
   rules: `<p>Sudėliok plyteles didėjimo tvarka iš kairės į dešinę, iš viršaus į apačią; tuščias langelis turi likti apatiniame dešiniajame kampe.</p>
   <ul><li>Spustelėk plytelę toje pačioje eilutėje ar stulpelyje kaip tuščias langelis — ji (kartu su tarp jų esančiomis) nuslys.</li>
   <li>Rodyklės klavišais arba braukdamas pirštu stumi plytelę į tuščią vietą.</li></ul>
-  <p>Kiekviena pajudinta plytelė — vienas ėjimas. Rezultatas — ėjimų skaičius (mažiau — geriau). Visos dėlionės išsprendžiamos. Lygiai: 1–2 lygiai — 3×3, 3–4 lygiai — 4×4, 5–6 lygiai — 5×5.</p>`,
+  <p>Kiekviena pajudinta plytelė — vienas ėjimas. Rezultatas — ėjimų skaičius (mažiau — geriau). Visos dėlionės išsprendžiamos. Lygiai: 1–2 — 3×3, 3–4 — 4×4, 5–6 — 5×5.</p>`,
   lowerBetter: true,
   unit: 'ėj.',
   icon: '<rect x="5" y="5" width="30" height="30" rx="4"/><rect x="9" y="9" width="9" height="9" rx="2" fill="currentColor"/><rect x="22" y="9" width="9" height="9" rx="2"/><rect x="9" y="22" width="9" height="9" rx="2"/>',
