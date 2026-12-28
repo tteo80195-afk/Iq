@@ -104,3 +104,6 @@ body.sr header.top .nav{width:auto;margin-left:auto;padding-bottom:0}
 .eq-circle{width:200px;height:200px;border-radius:50%;background:var(--brand2);border:4px solid var(--p2l);transform:scale(.45)}
 .eq-circle.plain{visibility:hidden}
 .eq-breath b{font-size:22px;position:relative}
+
+/* SQ */
+.sq-bubble{background:var(--card2);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:16px;text-align:left}

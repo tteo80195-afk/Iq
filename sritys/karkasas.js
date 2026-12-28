@@ -53,6 +53,9 @@
       cancel(t) { clearTimeout(t); clearInterval(t); },
       wait(ms) { return new Promise(res => x.after(ms, res)); },
       onStop(fn) { me.cleanup.push(fn); },
+      // maža pratimo atmintis (pvz., praėjusio karto spėjimas)
+      get(k) { return (store.data || {})[page.id + '.' + m.id + '.' + k]; },
+      set(k, v) { (store.data = store.data || {})[page.id + '.' + m.id + '.' + k] = v; save(); },
       // atgalinis laikmatis (sekundėmis); grąžina {stop()}
       countdown(sec, onEnd, label) {
         let left = sec; const out = el('div', { class: 'sr-clock', role: 'timer' });

@@ -195,7 +195,7 @@ Niekur nežadama, kad svetainė pakels IQ ar EQ arba gydys. SQ, AQ, CQ, PQ, MQ n
 - [x] Karkasas (`sritys/`), 7 kortelės pradžios puslapyje, `build-dist.sh`, testas `tests/sritys.js`
 - [x] IQ puslapis (6/6) – visi 6 lygiai pereinami teste
 - [x] EQ puslapis (6/6), pagalbos numeriai patikrinti oficialiuose puslapiuose
-- [ ] SQ puslapis (6/6)
+- [x] SQ puslapis (6/6)
 - [ ] AQ puslapis (6/6)
 - [ ] CQ puslapis (6/6)
 - [ ] PQ puslapis (6/6)
@@ -208,3 +208,4 @@ Niekur nežadama, kad svetainė pakels IQ ar EQ arba gydys. SQ, AQ, CQ, PQ, MQ n
 - 07:55 UTC – sprendimas: šaltiniai tikrinami per PubMed santraukas (ir oficialius puslapius); puslapyje nurodoma, kas buvo atverta (santrauka ar puslapis), ne visas straipsnis.
 - 08:00 UTC – karkasas ir IQ puslapis paruošti; `node tests/sritys.js iq` praėjo (6 būdai × 6 lygiai). Rasta sena klaida: telefone meniu nuoroda „Apžvalga“ buvo už ekrano – meniu dabar lūžta į dvi eilutes.
 - 08:08 UTC – EQ puslapis paruoštas; testas praėjo (6×6). Pagalbos numeriai patikrinti 112.lt, viltieslinija.lt, jaunimolinija.lt, vaikulinija.lt, pagalbosmoterimslinija.lt. Vaikų linijos darbo valandų puslapyje nerasta – jų nenurodau.
+- 08:12 UTC – SQ puslapis paruoštas; testas praėjo (6×6). Huang ir kt. 2017 straipsniui 2025 m. paskelbta pataisa – nurodyta. Pridėtas tests/sritys-logika.js (rado, kad \b neatpažįsta lietuviškų raidžių – pataisyta).
