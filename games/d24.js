@@ -8,7 +8,7 @@ IQ.register({
   rules: '<p>Turi keturis skaičius. Kiekvieną reikia panaudoti lygiai vieną kartą ir veiksmais + − × ÷ gauti <b>24</b>.</p>' +
     '<p>Spausk skaičių, tada veiksmą, tada kitą skaičių — abu skaičiai pavirs jų rezultatu. Kai lieka vienas skaičius 24, užduotis įveikta. Trupmenos leidžiamos (aukščiausiame lygyje be jų neapsieisi).</p>' +
     '<p>„Atšaukti“ grąžina paskutinį žingsnį, „Iš pradžių“ atkuria skaičius, „Pasiduoti“ parodo sprendimą (užduotis neįskaitoma). Klaviatūra: 1–4 renkasi skaičių pagal vietą, + − * / — veiksmą, Backspace — atšaukti, Esc — iš pradžių.</p>' +
-    '<p>Kuo aukštesnis lygis, tuo mažiau sprendimų turi skaičių ketvertas (IQ 135 — vos vienas ar du, IQ 150 — tik per trupmenas).</p>',
+    '<p>Kuo aukštesnis lygis, tuo mažiau sprendimų turi skaičių ketvertas (5 lygis — vos vienas ar du, 6 lygis — tik per trupmenas).</p>',
   unit: '',
   fmt: v => (v / 1000).toFixed(1) + ' s',
   lowerBetter: true,

@@ -5,8 +5,8 @@ IQ.register({
   cat: 'klausa',
   desc: 'Išklausyk dvi trumpas melodijas ir nuspręsk, ar jos vienodos.',
   skill: 'Klausos skiriamoji geba',
-  rules: '<p>Skamba dvi trumpos melodijos viena po kitos. Atsakyk, ar jos <b>vienodos</b>, ar <b>skirtingos</b>. Lygiai pusė porų yra skirtingos. Skirtumas visada tik vienas: pakeista viena nata, sukeistos dvi gretimos natos arba (nuo IQ 135) pakeista vienos natos trukmė — ritmas. Po atsakymo parodoma, kas buvo pakeista.</p>' +
-    '<p>Užduotį sudaro 10 porų; ją įveiki, jei atsakai teisingai bent 8. Lygiai: IQ 90 — 4 natos, pakeista nata skiriasi 4–7 pustoniais; IQ 100 — 5 natos, 2–3 pustoniai; IQ 110 — 5–6 natos, 1–2 pustoniai arba sukeitimas; IQ 120 — 6 natos, 1 pustonis arba sukeitimas; IQ 135 — 7 natos su ritmu, dar ir ritmo pokytis (natos trukmė pakinta 0,4 dūžio); IQ 150 — 8 natos, ketvirtadalis tono (50 c) ir ritmo pokytis 0,25 dūžio. Kuo toliau, tuo melodijos greitesnės. IQ 90–100 kiekvieną porą galima išklausyti dar kartą.</p>' +
+  rules: '<p>Skamba dvi trumpos melodijos viena po kitos. Atsakyk, ar jos <b>vienodos</b>, ar <b>skirtingos</b>. Lygiai pusė porų yra skirtingos. Skirtumas visada tik vienas: pakeista viena nata, sukeistos dvi gretimos natos arba (nuo 5 lygio) pakeista vienos natos trukmė — ritmas. Po atsakymo parodoma, kas buvo pakeista.</p>' +
+    '<p>Užduotį sudaro 10 porų; ją įveiki, jei atsakai teisingai bent 8. Lygiai: 1 lygis — 4 natos, pakeista nata skiriasi 4–7 pustoniais; 2 lygis — 5 natos, 2–3 pustoniai; 3 lygis — 5–6 natos, 1–2 pustoniai arba sukeitimas; 4 lygis — 6 natos, 1 pustonis arba sukeitimas; 5 lygis — 7 natos su ritmu, dar ir ritmo pokytis (natos trukmė pakinta 0,4 dūžio); 6 lygis — 8 natos, ketvirtadalis tono (50 c) ir ritmo pokytis 0,25 dūžio. Kuo toliau, tuo melodijos greitesnės. 1–2 lygiuose kiekvieną porą galima išklausyti dar kartą.</p>' +
     '<p>Valdymas: mygtukai arba klavišai <b>V</b> / <b>1</b> — vienodos, <b>S</b> / <b>2</b> — skirtingos, <b>R</b> — klausyti dar. Rekomenduojamos ausinės.</p>',
   unit: '%',
   icon: '<path d="M4 14q4-6 8 0t8 0"/><path d="M20 26q4-6 8 0t8 0"/><path d="M27 9h6M27 13h6M7 31l6-6M7 25l6 6" stroke-width="2"/>',

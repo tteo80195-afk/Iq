@@ -92,8 +92,8 @@
     id: 'veidai', name: 'Veidai ir vardai', cat: 'atmintis',
     desc: 'Susipažink su nupieštais žmonėmis, tada atpažink juos ir prisimink vardus bei profesijas.',
     skill: 'Asociatyvi atmintis',
-    rules: '<p>Vienas po kito parodomi nupiešti žmonės (sugeneruoti, ne tikri) su vardais, o nuo IQ 120 — ir profesijomis. Paskui rodomi tie patys veidai kita tvarka: pasirink teisingą vardą, o po jo — profesiją. Nuo IQ 135 tarp jų įmaišomi <b>nauji, labai panašūs veidai</b> (skiriasi dviem bruožais, pvz., šukuosena ir akiniais) — jiems rinkis „Nematytas“.</p>' +
-      '<p>Užduotį įveiki atsakęs teisingai bent į 75 % klausimų. Lygiai: IQ 90 — 3 žmonės, 3 variantai; IQ 100 — 4 žmonės; IQ 110 — 5 žmonės, kai kurie panašūs (tos pačios odos ir plaukų spalvos); IQ 120 — 6 žmonės su profesijomis; IQ 135 — 7 žmonės ir 2 nauji panašūs veidai; IQ 150 — 8 žmonės, 3 nauji veidai ir 5 variantai. Paskesnėse užduotyse kiekvienas veidas rodomas trumpiau. Mygtukas „Toliau“ leidžia pereiti prie kito veido anksčiau.</p>' +
+    rules: '<p>Vienas po kito parodomi nupiešti žmonės (sugeneruoti, ne tikri) su vardais, o nuo 4 lygio — ir profesijomis. Paskui rodomi tie patys veidai kita tvarka: pasirink teisingą vardą, o po jo — profesiją. Nuo 5 lygio tarp jų įmaišomi <b>nauji, labai panašūs veidai</b> (skiriasi dviem bruožais, pvz., šukuosena ir akiniais) — jiems rinkis „Nematytas“.</p>' +
+      '<p>Užduotį įveiki atsakęs teisingai bent į 75 % klausimų. Lygiai: 1 lygis — 3 žmonės, 3 variantai; 2 lygis — 4 žmonės; 3 lygis — 5 žmonės, kai kurie panašūs (tos pačios odos ir plaukų spalvos); 4 lygis — 6 žmonės su profesijomis; 5 lygis — 7 žmonės ir 2 nauji panašūs veidai; 6 lygis — 8 žmonės, 3 nauji veidai ir 5 variantai. Paskesnėse užduotyse kiekvienas veidas rodomas trumpiau. Mygtukas „Toliau“ leidžia pereiti prie kito veido anksčiau.</p>' +
       '<p>Klaviatūra: skaičiai 1–6 pasirenka atsakymą, Enter — „Toliau“.</p>',
     unit: '%',
     icon: '<circle cx="20" cy="16" r="9"/><path d="M6 36c2-8 8-11 14-11s12 3 14 11"/><circle cx="17" cy="15" r="1" fill="currentColor"/><circle cx="23" cy="15" r="1" fill="currentColor"/>',

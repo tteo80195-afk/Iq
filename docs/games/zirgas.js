@@ -9,7 +9,7 @@ IQ.register({
   <ul><li>Jei žirgas nebegali niekur šokti, o neaplankytų langelių dar liko — užduotis nepavyko.</li>
   <li>„Užuomina“ parodo saugų kitą ėjimą (sprendėjas ieško pilno apėjimo pagal Warnsdorffo taisyklę); užuominų skaičius ribotas.</li>
   <li>Patarimas (Warnsdorffo taisyklė): šok ten, iš kur toliau bus mažiausiai galimų ėjimų.</li></ul>
-  <p>Lygiai: IQ 90 — 3×4, IQ 100 — 4×5, IQ 110 — 5×5, IQ 120 — 6×6, IQ 135 — 7×7, IQ 150 — 8×8. Nuo IQ 135 galimi ėjimai nebežymimi. Rezultatas — laikas.</p>`,
+  <p>Lygiai: 1 lygis — 3×4, 2 lygis — 4×5, 3 lygis — 5×5, 4 lygis — 6×6, 5 lygis — 7×7, 6 lygis — 8×8. Nuo 5 lygio galimi ėjimai nebežymimi. Rezultatas — laikas.</p>`,
   lowerBetter: true,
   fmt: v => (v / 1000).toFixed(1) + ' s',
   icon: '<path d="M12 34h18M14 34c0-6 3-9 6-12l-6-2c-2 0-4-2-3-4l7-8c3-2 9 0 11 5s1 13 0 21"/><circle cx="20" cy="12" r="1.3" fill="currentColor"/>',

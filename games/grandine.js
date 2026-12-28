@@ -36,7 +36,7 @@ IQ.register({
   skill: 'Žodynas ir lankstumas',
   rules: '<p>Pradėk nuo pirmo žodžio ir kiekvienu žingsniu <b>pakeisk vieną raidę</b> taip, kad vėl gautum tikrą žodį. Tikslas — pasiekti paskutinį žodį neviršijant žingsnių limito (rodomas mažiausias galimas žingsnių skaičius ir limitas).</p>' +
     '<p><b>Valdymas:</b> paliesk raidę žodyje, tada pasirink naują raidę klaviatūroje (arba spausk raidę klaviatūra, rodyklėmis ←/→ keisk vietą). Žaidime naudojamas ribotas, rankiniu būdu patikrintas žodynas (apie 90 dažnų žodžių žodyno forma); jei žodžio jame nėra, žingsnis neužskaitomas ir nebaudžiamas.</p>' +
-    '<p>IQ 90–110 matomas žodžių bankas (tarp jų yra ir reikalingi žodžiai), aukštesniuose — ne. Kuo aukštesnis lygis, tuo ilgesnė grandinė ir mažesnė atsarga; IQ 150 reikia rasti trumpiausią kelią. Užuomina parodo, kurią raidę keisti (žemuose lygiuose — ir kokį žodį gauti).</p>',
+    '<p>1–3 lygiuose matomas žodžių bankas (tarp jų yra ir reikalingi žodžiai), aukštesniuose — ne. Kuo aukštesnis lygis, tuo ilgesnė grandinė ir mažesnė atsarga; 6 lygyje reikia rasti trumpiausią kelią. Užuomina parodo, kurią raidę keisti (žemuose lygiuose — ir kokį žodį gauti).</p>',
   unit: 'žingsn.', lowerBetter: true,
   icon: '<rect x="4" y="6" width="14" height="10" rx="2"/><rect x="22" y="24" width="14" height="10" rx="2"/><path d="M11 16v8h11"/><path d="M18 21l4 3-4 3"/>',
   brain: { r: ['temporal', 'pfc'], a: 'glr', a2: 'ef',

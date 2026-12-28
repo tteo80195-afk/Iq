@@ -184,7 +184,7 @@ IQ.register({
   skill: 'Erdvinė vaizduotė',
   rules: '<p>Kūnas (kubas, gretasienis, prizmė, piramidė, tetraedras, cilindras, kūgis ar L, T, U formos sija) perpjautas plokštuma. Pasirink, kokios <b>tikrosios formos</b> yra pjūvis — taip, kaip jį matytum žiūrėdamas tiesiai į pjovimo plokštumą (svarbūs ir kampai, ir kraštinių santykiai; dydis ir posūkis nesvarbūs).</p>' +
     '<p>Žemesniuose lygiuose pjūvis nuspalvintas, aukštesniuose — rodoma tik jo riba arba tik plokštuma ir keli jos taškai ant kūno briaunų.</p>' +
-    '<p>Spausk atsakymą arba 1–4. Užduotyje 6 klausimai, galima suklysti kartą; IQ 135–150 — laiko limitas.</p>',
+    '<p>Spausk atsakymą arba 1–4. Užduotyje 6 klausimai, galima suklysti kartą; 5–6 lygiai — laiko limitas.</p>',
   unit: 'tšk.',
   icon: '<path d="M8 14l12-6 12 6v14l-12 6-12-6z"/><path d="M4 22l18-10 14 8-18 10z" fill="currentColor" opacity=".35"/>',
   brain: { r: ['parietal', 'occipital'], a: 'gv', a2: 'gf',

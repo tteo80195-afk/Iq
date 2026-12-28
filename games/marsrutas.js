@@ -42,7 +42,7 @@
     desc: 'Stebėk, kaip miesto žemėlapyje nubrėžiamas kelias, ir pakartok jį sankryža po sankryžos.',
     skill: 'Kelio atmintis',
     rules: '<p>Miesto žemėlapyje (gatvių tinkle su orientyrais) žingsnis po žingsnio nubrėžiamas maršrutas nuo žalios pradžios sankryžos. Įsimink jį. Tada kelias dingsta, ir tu turi jį pakartoti: spausk <b>gretimą sankryžą</b>, į kurią reikia eiti toliau. Teisingas žingsnis nuspalvinamas žaliai; suklydus parodomas teisingas žingsnis ir tęsiama nuo jo.</p>' +
-      '<p>Užduotį įveiki, jei klaidų ne daugiau nei leidžiama. Lygiai: IQ 90 — 5 žingsniai 5×5 tinkle, 8 orientyrai, 2 klaidos; IQ 100 — 7 žingsniai, 2 klaidos; IQ 110 — 9 žingsniai 6×6 tinkle, 1 klaida; IQ 120 — 11 žingsnių, 4 orientyrai; IQ 135 — 13 žingsnių 7×7 tinkle, 3 orientyrai; IQ 150 — 15 žingsnių, 2 orientyrai, o atkuriant žemėlapis <b>pasuktas arba apverstas</b> (orientuokis pagal orientyrus ir pradžios tašką). Kelias brėžiamas vis greičiau.</p>' +
+      '<p>Užduotį įveiki, jei klaidų ne daugiau nei leidžiama. Lygiai: 1 lygis — 5 žingsniai 5×5 tinkle, 8 orientyrai, 2 klaidos; 2 lygis — 7 žingsniai, 2 klaidos; 3 lygis — 9 žingsniai 6×6 tinkle, 1 klaida; 4 lygis — 11 žingsnių, 4 orientyrai; 5 lygis — 13 žingsnių 7×7 tinkle, 3 orientyrai; 6 lygis — 15 žingsnių, 2 orientyrai, o atkuriant žemėlapis <b>pasuktas arba apverstas</b> (orientuokis pagal orientyrus ir pradžios tašką). Kelias brėžiamas vis greičiau.</p>' +
       '<p>Klaviatūra: rodyklės — eiti į gretimą sankryžą, Enter — praleisti rodymą.</p>',
     unit: '%',
     icon: '<path d="M5 5h30v30H5zM5 20h30M20 5v30" opacity=".45"/><path d="M8 32V20h12V8h12" stroke-width="3"/><circle cx="8" cy="32" r="3" fill="currentColor"/>',

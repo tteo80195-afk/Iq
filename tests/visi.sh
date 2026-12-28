@@ -24,6 +24,7 @@ echo "== naujoko kelias"; r sritys-naujokas node tests/sritys-naujokas.js
 echo "== ribinės įvestys"; r sritys-ribos node tests/sritys-ribos.js
 echo "== klaviatūra"; r sritys-klaviatura node tests/sritys-klaviatura.js
 echo "== pratimų ekranai"; r sritys-ekranai node tests/sritys-ekranai.js
+echo "== lygių numeriai"; r lygiai node tests/lygiai.js
 echo "== telpa"; r telpa node tests/telpa.js
 echo "== liecimas"; r liecimas node tests/liecimas.js
 echo "== visi žaidimai"; kodas=0; out=$(node test.js 2>&1) || kodas=$?

@@ -10,7 +10,7 @@ IQ.register({
   <li><b>Vėliavėlė</b> — dešinysis pelės klavišas, ilgas paspaudimas telefone arba įjunk mygtuką „Žymėti vėliavėles“ (tada ilgas paspaudimas atveria).</li>
   <li><b>Akordas</b> — spustelėk atvertą skaičių, kai aplink jį pažymėta tiek pat vėliavėlių: atsivers visi likę kaimynai.</li>
   <li>Klaviatūra: rodyklės — judėti, Enter — atverti, F — vėliavėlė.</li></ul>
-  <p>Lygiai: IQ 90 — 8×8 (7–10 minų), IQ 100 — 9×9 (10–14), IQ 110 — 12×12 (20–28), IQ 120 — 16×16 (36–46), IQ 135 — 16×16 (46–56), IQ 150 — 30×16 (85–99); minų daugėja su kiekviena užduotimi. Rezultatas — sugaištas laikas (mažiau — geriau).</p>`,
+  <p>Lygiai: 1 lygis — 8×8 (7–10 minų), 2 lygis — 9×9 (10–14), 3 lygis — 12×12 (20–28), 4 lygis — 16×16 (36–46), 5 lygis — 16×16 (46–56), 6 lygis — 30×16 (85–99); minų daugėja su kiekviena užduotimi. Rezultatas — sugaištas laikas (mažiau — geriau).</p>`,
   lowerBetter: true,
   fmt: v => (v / 1000).toFixed(1) + ' s',
   icon: '<circle cx="20" cy="21" r="9" fill="currentColor"/><path d="M20 6v6M20 30v6M5 21h6M29 21h6M9.5 10.5l4 4M26.5 27.5l4 4M30.5 10.5l-4 4M13.5 27.5l-4 4"/>',

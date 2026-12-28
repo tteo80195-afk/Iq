@@ -46,7 +46,7 @@ IQ.register({
   skill: 'Tikimybės ir kortų skaičiavimas',
   rules: `<p>Naudojama viena 52 kortų kaladė, kortos atgal negrąžinamos. Kiekviename raunde parodoma korta, o tu spėji, ar <b>kita ištraukta</b> korta bus <b>didesnė</b>, <b>mažesnė</b> ar <b>lygi</b> (tokios pat vertės). Kortų eilė: 2 &lt; 3 &lt; … &lt; 10 &lt; J &lt; Q &lt; K &lt; A, rūšis nesvarbi. Abi raundo kortos (rodyta ir ištraukta) iškeliauja iš kaladės.</p>
   <p>Dalininkas dažnai rodo „gudrias“ kortas — tokias, kurioms geriausias atsakymas priklauso nuo to, kokios kortos jau išėjo. Todėl vertinama ne sėkmė, o <b>sprendimo kokybė</b>: ar pasirinkai atsakymą, kurio tikimybė (pagal likusias kortas) didžiausia. Po kiekvieno spėjimo parodoma, kiek kortų buvo didesnių, mažesnių ir lygių.</p>
-  <p><b>Lygiai</b> (raundai · reikalinga optimalių sprendimų dalis): IQ 90 — 15 · 70 % (rodomos tikimybės ir likusių kortų lentelė); IQ 100 — 15 · 75 % (tikimybės ir lentelė); IQ 110 — 20 · 80 % (tik lentelė); IQ 120 — 20 · 85 %; IQ 135 — 20 · 90 %; IQ 150 — 22 · 95 % (be jokios pagalbos — viską skaičiuok mintyse). Kuo aukštesnis lygis, tuo daugiau gudrių kortų.</p>
+  <p><b>Lygiai</b> (raundai · reikalinga optimalių sprendimų dalis): 1 lygis — 15 · 70 % (rodomos tikimybės ir likusių kortų lentelė); 2 lygis — 15 · 75 % (tikimybės ir lentelė); 3 lygis — 20 · 80 % (tik lentelė); 4 lygis — 20 · 85 %; 5 lygis — 20 · 90 %; 6 lygis — 22 · 95 % (be jokios pagalbos — viską skaičiuok mintyse). Kuo aukštesnis lygis, tuo daugiau gudrių kortų.</p>
   <p>Valdymas: mygtukai arba klaviatūra — ↑ didesnė, ↓ mažesnė, = lygi, Enter — toliau.</p>`,
   unit: '%',
   icon: '<rect x="7" y="9" width="15" height="22" rx="3"/><path d="M29 8l5 6h-10zM29 32l5-6h-10z" fill="currentColor"/>',

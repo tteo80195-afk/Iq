@@ -297,7 +297,7 @@ IQ.register({
   skill: 'Žodynas',
   rules: '<p>Klausimų rūšys:</p><ul><li><b>Sinonimas</b> — žodis, reiškiantis tą patį (pvz., <i>greitas — spartus</i>).</li><li><b>Antonimas</b> — priešingos reikšmės žodis (<i>greitas — lėtas</i>).</li>' +
     '<li><b>Kuris netinka?</b> — trys žodžiai priklauso vienai grupei (pvz., medžiai), vienas — ne.</li><li><b>Reikšmė sakinyje</b> — kuris žodis geriausiai pakeistų paryškintą žodį, išlaikydamas sakinio prasmę.</li></ul>' +
-    '<p>Spausk atsakymą arba 1–4. Užduotyje 8 klausimai; IQ 90–135 galima suklysti du kartus, IQ 150 — tik kartą. Aukštesniuose lygiuose retesni žodžiai, klastingesni variantai (pvz., antonimas tarp sinonimų) ir laiko limitas klausimui.</p>',
+    '<p>Spausk atsakymą arba 1–4. Užduotyje 8 klausimai; 1–5 lygiuose galima suklysti du kartus, 6 lygyje — tik kartą. Aukštesniuose lygiuose retesni žodžiai, klastingesni variantai (pvz., antonimas tarp sinonimų) ir laiko limitas klausimui.</p>',
   unit: 'tšk.',
   icon: '<path d="M6 12h12M6 18h9"/><path d="M22 22h12M25 28h9"/><path d="M20 8l4 4-4 4M20 24l-4 4 4 4"/>',
   brain: { r: ['temporal', 'pfc'], a: 'gc', a2: 'glr',

@@ -5,7 +5,7 @@ IQ.register({
   cat: 'demesys',
   desc: 'Kuo greičiau sujunk išmėtytus apskritimus iš eilės.',
   skill: 'Dėmesio perjungimas',
-  rules: '<p>Spausk apskritimus iš eilės — tarp jų nusities linija. Žemesniuose lygiuose: 1 → 2 → 3 …, nuo IQ 120 — pakaitomis skaičiai ir raidės: 1 → A → 2 → B → 3 → C … Neteisingas paspaudimas sumirksi raudonai ir prideda 1 s baudos.</p><p>Laikas pradedamas skaičiuoti paspaudus „Pradėti“; reikia spėti iki limito. Lygiai: IQ 90 — 1–12 per 40 s; IQ 100 — 1–15 per 35 s; IQ 110 — 1–25 per 45 s; IQ 120 — 1–8 ir A–G per 45 s; IQ 135 — 1–13 ir A–L per 70 s; IQ 150 — 1–13 ir A–L per 50 s. Paskesnėse lygio užduotyse limitas iki 12 % trumpesnis.</p>',
+  rules: '<p>Spausk apskritimus iš eilės — tarp jų nusities linija. Žemesniuose lygiuose: 1 → 2 → 3 …, nuo 4 lygio — pakaitomis skaičiai ir raidės: 1 → A → 2 → B → 3 → C … Neteisingas paspaudimas sumirksi raudonai ir prideda 1 s baudos.</p><p>Laikas pradedamas skaičiuoti paspaudus „Pradėti“; reikia spėti iki limito. Lygiai: 1 lygis — 1–12 per 40 s; 2 lygis — 1–15 per 35 s; 3 lygis — 1–25 per 45 s; 4 lygis — 1–8 ir A–G per 45 s; 5 lygis — 1–13 ir A–L per 70 s; 6 lygis — 1–13 ir A–L per 50 s. Paskesnėse lygio užduotyse limitas iki 12 % trumpesnis.</p>',
   lowerBetter: true,
   fmt: v => (v / 1000).toFixed(1).replace('.', ',') + ' s',
   icon: '<circle cx="9" cy="10" r="4"/><circle cx="30" cy="14" r="4"/><circle cx="14" cy="31" r="4"/><path d="M13 11l13 2M27 17l-10 11"/>',

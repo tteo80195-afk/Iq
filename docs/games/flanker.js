@@ -5,7 +5,7 @@ IQ.register({
   cat: 'demesys',
   desc: 'Nurodyk, kur rodo vidurinė strėlė, nekreipdamas dėmesio į kaimynes.',
   skill: 'Selektyvus dėmesys',
-  rules: '<p>Rodoma 5 strėlių eilė. Kuo greičiau nurodyk, į kurią pusę rodo <b>vidurinė</b> strėlė: klavišais <b>←</b> / <b>→</b> arba mygtukais. Šoninės strėlės kartais rodo ta pačia, kartais priešinga kryptimi — jos tik trukdo. Neatsakius laiku, bandymas laikomas klaida.</p><p>40 bandymų. Rezultatas — teisingų atsakymų per minutę atsakymo laiko; užduotis įveikta pasiekus tikslumo tikslą. Lygiai (laikas atsakyti, tikslumas): IQ 90 — 2,5 s, 80 %; IQ 100 — 2 s, 85 %; IQ 110 — 1,5 s, 90 %, daugiau trukdančių eilių; IQ 120 — 1,2 s, 90 %, strėlės šokinėja aukštyn ir žemyn; IQ 135 — 1 s, 92 %, šokinėja į visas puses; IQ 150 — 0,75 s, 95 %. Paskesnėse lygio užduotyse laikas atsakyti iki 10 % trumpesnis.</p>',
+  rules: '<p>Rodoma 5 strėlių eilė. Kuo greičiau nurodyk, į kurią pusę rodo <b>vidurinė</b> strėlė: klavišais <b>←</b> / <b>→</b> arba mygtukais. Šoninės strėlės kartais rodo ta pačia, kartais priešinga kryptimi — jos tik trukdo. Neatsakius laiku, bandymas laikomas klaida.</p><p>40 bandymų. Rezultatas — teisingų atsakymų per minutę atsakymo laiko; užduotis įveikta pasiekus tikslumo tikslą. Lygiai (laikas atsakyti, tikslumas): 1 lygis — 2,5 s, 80 %; 2 lygis — 2 s, 85 %; 3 lygis — 1,5 s, 90 %, daugiau trukdančių eilių; 4 lygis — 1,2 s, 90 %, strėlės šokinėja aukštyn ir žemyn; 5 lygis — 1 s, 92 %, šokinėja į visas puses; 6 lygis — 0,75 s, 95 %. Paskesnėse lygio užduotyse laikas atsakyti iki 10 % trumpesnis.</p>',
   unit: 'teis./min',
   icon: '<path d="M4 20h7M8 16l-4 4 4 4M15 20h10M21 15l5 5-5 5M29 20h7M32 16l4 4-4 4"/>',
   start(root, api) {

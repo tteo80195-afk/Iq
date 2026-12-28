@@ -99,7 +99,7 @@ IQ.register({
   rules: `<p>Kortos išdėliotos stulpeliais, visos atverstos. Apatinę (viršutinę) stulpelio kortą galima perkelti į atliekas, jei ji vienetu didesnė arba mažesnė už viršutinę atliekų kortą, nepaisant rūšies (pvz. ant 7 — 6 arba 8). Tūzas = 1, valetas = 11, dama = 12, karalius = 13. Kai tinkamų kortų nėra, spausk kaladę — nauja korta atsivers atliekose.</p>
   <p>Tikslas — išvalyti visus stulpelius. Rezultatas — kiek kortų liko stulpeliuose (kuo mažiau, tuo geriau).</p>
   <p>Valdymas: spustelėk stulpelio kortą — ji keliauja į atliekas. „Atšaukti“ (Z), „Užuomina“ (H) — sprendėjo siūlomas ėjimas, tarpas — versti kaladę.</p>
-  <p>Lygiai: IQ 90 — 6×4 kortos, karalius ir tūzas gretimi (K–A), pergalė, jei lieka ne daugiau 2 kortų; IQ 100 — 7×4, K–A, gali likti 1 korta; IQ 110 — 7×5, K–A, reikia išvalyti viską; IQ 120 — 7×5, K ir A nebegretimi; IQ 135 — 7×5, sudėtingi išdalijimai; IQ 150 — 8×5 (kaladėje tik 11 kortų). Kiekvienas išdalijimas patikrintas sprendėju — išvalyti visas kortas įmanoma.</p>`,
+  <p>Lygiai: 1 lygis — 6×4 kortos, karalius ir tūzas gretimi (K–A), pergalė, jei lieka ne daugiau 2 kortų; 2 lygis — 7×4, K–A, gali likti 1 korta; 3 lygis — 7×5, K–A, reikia išvalyti viską; 4 lygis — 7×5, K ir A nebegretimi; 5 lygis — 7×5, sudėtingi išdalijimai; 6 lygis — 8×5 (kaladėje tik 11 kortų). Kiekvienas išdalijimas patikrintas sprendėju — išvalyti visas kortas įmanoma.</p>`,
   unit: 'k.',
   lowerBetter: true,
   icon: '<path d="M12 34V6l14 6-14 6"/><path d="M6 34h22"/><circle cx="31" cy="30" r="3" fill="currentColor"/>',

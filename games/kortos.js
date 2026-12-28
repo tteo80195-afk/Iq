@@ -5,7 +5,7 @@ IQ.register({
   cat: 'atmintis',
   desc: 'Atversk kortas po dvi ir surask visas vienodas poras.',
   skill: 'Vaizdinė atmintis',
-  rules: '<p>Spausk kortą, kad ją atverstum, tada spausk antrą. Jei piešiniai (forma ir spalva) sutampa, pora lieka atversta, jei ne, kortos vėl užsiverčia. Surask visas poras neviršydamas ėjimų normos (vienas ėjimas = dvi atverstos kortos). Galima naudoti ir klaviatūrą: Tab ir Enter.</p><p>Lygiai: IQ 90 — 4×3 (6 poros), IQ 100 — 4×4 (8), IQ 110 — 5×4 (10), IQ 120 — 6×4 (12), IQ 135 — 6×5 (15), IQ 150 — 6×6 (18 porų, kai kurios formos kartojasi kitomis spalvomis). Kiekvienoje paskesnėje lygio užduotyje ėjimų norma šiek tiek griežtesnė.</p>',
+  rules: '<p>Spausk kortą, kad ją atverstum, tada spausk antrą. Jei piešiniai (forma ir spalva) sutampa, pora lieka atversta, jei ne, kortos vėl užsiverčia. Surask visas poras neviršydamas ėjimų normos (vienas ėjimas = dvi atverstos kortos). Galima naudoti ir klaviatūrą: Tab ir Enter.</p><p>Lygiai: 1 lygis — 4×3 (6 poros), 2 lygis — 4×4 (8), 3 lygis — 5×4 (10), 4 lygis — 6×4 (12), 5 lygis — 6×5 (15), 6 lygis — 6×6 (18 porų, kai kurios formos kartojasi kitomis spalvomis). Kiekvienoje paskesnėje lygio užduotyje ėjimų norma šiek tiek griežtesnė.</p>',
   unit: 'ėj.',
   lowerBetter: true,
   icon: '<rect x="5" y="8" width="13" height="18" rx="2"/><rect x="22" y="14" width="13" height="18" rx="2"/><circle cx="28.5" cy="23" r="3.5" fill="currentColor"/>',

@@ -6,8 +6,8 @@ IQ.register({
   desc: 'Sustabdyk nematomą laikmatį lygiai po nurodyto sekundžių skaičiaus.',
   skill: 'Laiko pojūtis',
   rules: '<p><b>Laiko atkarpa.</b> Paspausk „Pradėti“, o tada „Stop“, kai manai, kad praėjo nurodytas sekundžių skaičius. Laikmatis nerodomas — tik po bandymo pamatysi, kiek iš tiesų praėjo.</p>' +
-    '<p><b>Tęsk ritmą</b> (nuo IQ 120, 2-as ir 4-as bandymai). Metronomas skamba ir mirksi kelis kartus, tada nutyla. Tęsk bakstelėdamas tuo pačiu tempu nurodytą smūgių skaičių. Vertinama, kiek tavo smūgiai nukrypo nuo tikrojo tempo (pirmasis tavo smūgis — atskaitos taškas).</p>' +
-    '<p>Užduotį sudaro 5 bandymai; ją įveiki, jei vidutinė paklaida (procentais nuo laiko) neviršija ribos. Lygiai (sekundės · riba): IQ 90 — 3–5 s · 25 %; IQ 100 — 4–7 s · 20 %; IQ 110 — 5–10 s · 15 %; IQ 120 — 6–12 s · 11 % + ritmas 700 ms × 6; IQ 135 — 8–16 s · 8 % + ritmas 600 ms × 8; IQ 150 — 10–20 s · 5 % + ritmas 900 ms × 10. Kiekvienoje paskesnėje lygio užduotyje riba šiek tiek griežtesnė.</p>' +
+    '<p><b>Tęsk ritmą</b> (nuo 4 lygio, 2-as ir 4-as bandymai). Metronomas skamba ir mirksi kelis kartus, tada nutyla. Tęsk bakstelėdamas tuo pačiu tempu nurodytą smūgių skaičių. Vertinama, kiek tavo smūgiai nukrypo nuo tikrojo tempo (pirmasis tavo smūgis — atskaitos taškas).</p>' +
+    '<p>Užduotį sudaro 5 bandymai; ją įveiki, jei vidutinė paklaida (procentais nuo laiko) neviršija ribos. Lygiai (sekundės · riba): 1 lygis — 3–5 s · 25 %; 2 lygis — 4–7 s · 20 %; 3 lygis — 5–10 s · 15 %; 4 lygis — 6–12 s · 11 % + ritmas 700 ms × 6; 5 lygis — 8–16 s · 8 % + ritmas 600 ms × 8; 6 lygis — 10–20 s · 5 % + ritmas 900 ms × 10. Kiekvienoje paskesnėje lygio užduotyje riba šiek tiek griežtesnė.</p>' +
     '<p>Valdymas: didelis mygtukas arba <b>tarpas</b> / <b>Enter</b>.</p>',
   fmt: v => v.toFixed(1).replace('.', ',') + ' %',
   lowerBetter: true,

@@ -5,7 +5,7 @@ IQ.register({
   cat: 'atmintis',
   desc: 'Įsimink po vieną rodomus skaitmenis ir surink juos iš atminties.',
   skill: 'Trumpalaikė atmintis',
-  rules: '<p>Ekrane po vieną parodomi skaitmenys. Kai jie dingsta, surink juos ta pačia tvarka (IQ 135 ir IQ 150 lygiuose — <b>atvirkštine</b> tvarka, nuo paskutinio). Atsakymas pateikiamas automatiškai, kai surenki visus skaitmenis. Po teisingo atsakymo eilė pailgėja vienu skaitmeniu, po klaidos kartojamas tas pats ilgis. Po 2 klaidų žaidimas baigiasi.</p><p>Rink mygtukais arba klaviatūra (0–9, Backspace — ištrinti). Rezultatas — ilgiausia teisingai atkurta eilė. Tikslai: IQ 90 — 5, IQ 100 — 6, IQ 110 — 7, IQ 120 — 8 skaitmenys; IQ 135 — 6 atbulai, IQ 150 — 7 atbulai. Paskesnėse lygio užduotyse skaitmenys rodomi trumpiau.</p>',
+  rules: '<p>Ekrane po vieną parodomi skaitmenys. Kai jie dingsta, surink juos ta pačia tvarka (5 ir 6 lygiuose — <b>atvirkštine</b> tvarka, nuo paskutinio). Atsakymas pateikiamas automatiškai, kai surenki visus skaitmenis. Po teisingo atsakymo eilė pailgėja vienu skaitmeniu, po klaidos kartojamas tas pats ilgis. Po 2 klaidų žaidimas baigiasi.</p><p>Rink mygtukais arba klaviatūra (0–9, Backspace — ištrinti). Rezultatas — ilgiausia teisingai atkurta eilė. Tikslai: 1 lygis — 5, 2 lygis — 6, 3 lygis — 7, 4 lygis — 8 skaitmenys; 5 lygis — 6 atbulai, 6 lygis — 7 atbulai. Paskesnėse lygio užduotyse skaitmenys rodomi trumpiau.</p>',
   unit: 'sk.',
   icon: '<rect x="4" y="10" width="32" height="20" rx="4"/><text x="20" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" stroke="none">472</text>',
   start(root, api) {

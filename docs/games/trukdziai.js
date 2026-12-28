@@ -48,7 +48,7 @@
     desc: 'Išmok dvi žodžių porų eiles su tais pačiais pirmaisiais žodžiais ir nesupainiok, kas su kuo buvo.',
     skill: 'Atsparumas trukdžiams',
     rules: '<p>Pirmiausia parodomas <b style="color:var(--p2l)">1 sąrašas</b> — žodžių poros (pvz., KATĖ — obuolys). Tada <b style="color:var(--p1)">2 sąrašas</b>, kuriame dalis pirmųjų žodžių kartojasi, bet su <b>kitais</b> antraisiais žodžiais (KATĖ — laivas). Paskui klausiama: „1 sąrašas: KATĖ — ?“ arba „2 sąrašas: KATĖ — ?“. Pasirink žodį, kuris buvo poroje <b>būtent tame sąraše</b>.</p>' +
-      '<p>Užduotį įveiki atsakęs teisingai bent į 75 % klausimų. Lygiai: IQ 90 — 4 poros, 2 sąrašo žodžiai nesikartoja (silpnas trukdis); IQ 100 — 5 poros, kartojasi 2; IQ 110 — 6 poros, kartojasi 3; IQ 120 — kartojasi visi (stiprus trukdis), 5 variantai; IQ 135 — 7 poros, dalis antrųjų žodžių iš tos pačios grupės (obuolys — kriaušė), o prieš klausimus — 6 sudėties pavyzdžiai; IQ 150 — 8 poros, visi antrieji žodžiai panašūs, 8 pavyzdžiai ir 6 variantai. Poros rodomos vis trumpiau.</p>' +
+      '<p>Užduotį įveiki atsakęs teisingai bent į 75 % klausimų. Lygiai: 1 lygis — 4 poros, 2 sąrašo žodžiai nesikartoja (silpnas trukdis); 2 lygis — 5 poros, kartojasi 2; 3 lygis — 6 poros, kartojasi 3; 4 lygis — kartojasi visi (stiprus trukdis), 5 variantai; 5 lygis — 7 poros, dalis antrųjų žodžių iš tos pačios grupės (obuolys — kriaušė), o prieš klausimus — 6 sudėties pavyzdžiai; 6 lygis — 8 poros, visi antrieji žodžiai panašūs, 8 pavyzdžiai ir 6 variantai. Poros rodomos vis trumpiau.</p>' +
       '<p>Klaviatūra: 1–6 pasirenka atsakymą, Enter — kita pora.</p>',
     unit: '%',
     icon: '<path d="M5 12h12M23 12h12M5 28h12M23 28h12"/><path d="M17 12l6 16M17 28l6-16" stroke-dasharray="3 3"/>',

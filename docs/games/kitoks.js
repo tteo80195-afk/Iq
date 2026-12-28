@@ -6,7 +6,7 @@ IQ.register({
   desc: 'Rask figūrą, kuri netinka, arba trūkstamą matricos langelį.',
   skill: 'Abstraktus mąstymas',
   rules: '<p><b>Kas netinka:</b> visos figūros, išskyrus vieną, turi bendrą savybę (forma, spalva, kiekis, užpildas, dydis, veidrodinis atspindys, formos ir spalvos atitikimas, lyginis kiekis). Spausk tą vieną kitokią (arba jos numerį klaviatūra).</p>' +
-    '<p><b>Matricos (IQ 135–150):</b> 3×3 lentelėje kiekviena eilutė paklūsta toms pačioms taisyklėms (pvz., kiekis didėja, figūra sukasi, kiekvienoje eilutėje — visos trys formos). Iš 6 variantų pasirink, kas turi būti vietoje „?“ (klavišai 1–6).</p>' +
+    '<p><b>Matricos (5–6 lygiai):</b> 3×3 lentelėje kiekviena eilutė paklūsta toms pačioms taisyklėms (pvz., kiekis didėja, figūra sukasi, kiekvienoje eilutėje — visos trys formos). Iš 6 variantų pasirink, kas turi būti vietoje „?“ (klavišai 1–6).</p>' +
     '<p>Po atsakymo parodoma taisyklė; „Toliau“ arba Enter — kitas klausimas. Užduotyje 6 klausimai, reikia bent 5 teisingų.</p>',
   fmt: v => v + '/6',
   icon: '<circle cx="11" cy="11" r="5"/><circle cx="29" cy="11" r="5"/><circle cx="11" cy="29" r="5"/><rect x="24" y="24" width="10" height="10" fill="currentColor"/>',

@@ -7,7 +7,7 @@ IQ.register({
   skill: 'Dedukcija ir žodynas',
   rules: '<p>Atspėk paslėptą žodį (daiktavardį vardininku). Įvesk bet kokį tinkamo ilgio lietuviškų raidžių derinį ir spausk Enter — žodynas netikrinamas (žaidimo žodžių sąrašas nedidelis), bet spėti tikrais žodžiais naudingiau.</p>' +
     '<p>Po spėjimo langeliai nusidažo: <b style="color:var(--good)">žalia</b> — raidė savo vietoje, <b style="color:#c99700">geltona</b> — raidė žodyje yra, bet kitoje vietoje, pilka — tokios raidės (ar tiek jų) žodyje nėra. Pasikartojančios raidės vertinamos tiksliai: geltonai pažymima tiek kartų, kiek jų dar liko žodyje. Ekrano klaviatūra rodo raidžių būseną.</p>' +
-    '<p>IQ 90–120 — 5 raidžių žodžiai, IQ 135–150 — 6 raidžių. Nuo IQ 120 galioja „sunkus režimas“: atspėtas žalias raides privalai palikti vietoje, o geltonas — panaudoti. Klaviatūra: raidės, ĄČĘĖĮŠŲŪ — 1–8, Ž — „=“, Backspace, Enter. Rezultatas — panaudotų spėjimų skaičius (mažiau — geriau).</p>',
+    '<p>1–4 lygiai — 5 raidžių žodžiai, 5–6 lygiai — 6 raidžių. Nuo 4 lygio galioja „sunkus režimas“: atspėtas žalias raides privalai palikti vietoje, o geltonas — panaudoti. Klaviatūra: raidės, ĄČĘĖĮŠŲŪ — 1–8, Ž — „=“, Backspace, Enter. Rezultatas — panaudotų spėjimų skaičius (mažiau — geriau).</p>',
   fmt: v => v + ' spėj.',
   lowerBetter: true,
   icon: '<rect x="4" y="15" width="9" height="10" rx="1.5" fill="currentColor"/><rect x="15.5" y="15" width="9" height="10" rx="1.5"/><rect x="27" y="15" width="9" height="10" rx="1.5" fill="currentColor" opacity=".5"/>',

@@ -132,7 +132,7 @@ IQ.register({
     '<li><b>Priešinga siena:</b> kuri siena bus priešais pažymėtą (punktyru) sieną?</li><li><b>Kuris kubas?</b> Kuris iš kubų gaunamas sulankstant išklotinę? Svarbu ir tai, kurios sienos yra greta, ir kaip pasukti piešiniai.</li>' +
     '<li><b>Kuri išklotinė?</b> Iš kurios išklotinės galima sulankstyti parodytą kubą?</li></ul>' +
     '<p>Spausk atsakymą arba klavišus 1–4. Užduotyje 6 klausimai, galima suklysti vieną kartą. Aukštesniuose lygiuose yra laiko limitas klausimui ir dažnesni beveik vienodi variantai.</p>' +
-    '<p>IQ 90 — tik spalvos ir paprastos išklotinės, IQ 100 — visos 11 išklotinių, IQ 110 — atsiranda kryptingi piešiniai, IQ 120 — visi piešiniai kryptingi, IQ 135–150 — vienspalviai kubai, laikas ribotas.</p>',
+    '<p>1 lygis — tik spalvos ir paprastos išklotinės, 2 lygis — visos 11 išklotinių, 3 lygis — atsiranda kryptingi piešiniai, 4 lygis — visi piešiniai kryptingi, 5–6 lygiai — vienspalviai kubai, laikas ribotas.</p>',
   unit: 'tšk.',
   icon: '<path d="M14 6h8v8h8v8h-8v8h-8v-8H6v-8h8z"/><path d="M14 14h8v8h-8z"/>',
   brain: { r: ['parietal', 'occipital'], a: 'gv',

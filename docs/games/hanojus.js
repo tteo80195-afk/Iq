@@ -8,7 +8,7 @@ IQ.register({
   rules: `<p>Perkelk visus diskus nuo kairiojo strypo ant dešiniojo. Vienu ėjimu galima perkelti tik vieną viršutinį diską, o didesnio disko negalima dėti ant mažesnio.</p>
   <ul><li>Spustelėk strypą, iš kurio imsi diską, tada strypą, ant kurio dėsi (arba nutempk).</li>
   <li>Klaviatūra: 1, 2, 3 — strypų pasirinkimas, Esc — atšaukti pasirinkimą.</li></ul>
-  <p>Mažiausias galimas ėjimų skaičius su n diskų yra 2<sup>n</sup>−1. Kiekviena užduotis turi ėjimų ribą (minimumas + nedidelė atsarga); jei į ją nebeįmanoma tilpti, užduotis nepavyksta. Nuo IQ 120 diskai iš pradžių išmėtyti po visus strypus — vis tiek reikia surinkti visus ant dešiniojo.</p>
+  <p>Mažiausias galimas ėjimų skaičius su n diskų yra 2<sup>n</sup>−1. Kiekviena užduotis turi ėjimų ribą (minimumas + nedidelė atsarga); jei į ją nebeįmanoma tilpti, užduotis nepavyksta. Nuo 4 lygio diskai iš pradžių išmėtyti po visus strypus — vis tiek reikia surinkti visus ant dešiniojo.</p>
   <p>Rezultatas — ėjimų skaičius (mažiau — geriau).</p>`,
   lowerBetter: true,
   unit: 'ėj.',

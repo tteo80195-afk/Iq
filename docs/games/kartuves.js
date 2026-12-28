@@ -6,7 +6,7 @@ IQ.register({
   desc: 'Atspėk lietuvišką žodį raidė po raidės, kol nepakorė žmogeliuko.',
   skill: 'Žodynas ir logika',
   rules: '<p>Atspėk paslėptą daiktavardį. Spausk raides ekrano klaviatūroje arba fizinėje klaviatūroje. Raidės su diakritiniais ženklais (Ą, Č, Ę, Ė, Į, Š, Ų, Ū, Ž) yra atskiros raidės: A nėra tas pats kas Ą. Lietuviškoje klaviatūroje jas rinksi įprastai; kitoje gali naudoti klavišus 1–8 (Ą Č Ę Ė Į Š Ų Ū) ir „=“ (Ž).</p>' +
-    '<p>Kiekviena klaida prideda dalį piešinio. Kai piešinys baigtas — pralaimėjai. Žodžio tema rodoma kaip užuomina (IQ 150 lygyje — ne).</p>' +
+    '<p>Kiekviena klaida prideda dalį piešinio. Kai piešinys baigtas — pralaimėjai. Žodžio tema rodoma kaip užuomina (6 lygyje — ne).</p>' +
     '<p>Aukštesniuose lygiuose — ilgesni ir retesni žodžiai bei mažiau leistinų klaidų (piešinys pradedamas jau iš dalies nupieštas).</p>',
   fmt: v => v + ' ' + (v % 10 === 1 && v % 100 !== 11 ? 'klaida' : v % 10 >= 2 && (v % 100 < 10 || v % 100 > 20) ? 'klaidos' : 'klaidų'),
   lowerBetter: true,

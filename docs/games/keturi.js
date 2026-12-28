@@ -14,7 +14,7 @@ IQ.register({
     const W = 7, H = 6, ORDER = [3, 2, 4, 1, 5, 0, 6];
     // Lygiai IQ 90…150: paieškos gylis ir tyčinių klaidų tikimybė (užduotis 0..9 klaidas šiek tiek retina).
     const L = api.level, T = api.task;
-    const DEPTH = [1, 2, 4, 6, 8, 14][L]; // IQ 150: iki 14 ėjimų, ribojama ~0,7 s
+    const DEPTH = [1, 2, 4, 6, 8, 14][L]; // 6 lygis: iki 14 ėjimų, ribojama ~0,7 s
     const ERR = [0.4, 0.25, 0.12, 0.06, 0.02, 0][L] * (1 - T * 0.05);
     IQ.css('keturi', `
       .keturi-wrap{--s:min(12.4vw,62px);display:flex;flex-direction:column;align-items:center;gap:6px;touch-action:manipulation;user-select:none}

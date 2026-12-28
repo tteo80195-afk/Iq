@@ -136,6 +136,7 @@ footer.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut
 .abrow p{margin:2px 0 0}
 .gcom{padding:8px 0;border-bottom:1px solid var(--line)}
 .gcom p{margin:4px 0}
+.scroll{overflow-x:auto}
 .weeks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;height:120px;align-items:end;margin-top:10px}
 .wk{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:2px;font-size:12px}
 .wk i{display:block;width:100%;background:var(--brand);border-radius:6px 6px 2px 2px;min-height:2px}

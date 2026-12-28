@@ -152,7 +152,7 @@
     desc: 'Raidžių lentelėje surask ir išbraukyk visus paslėptus teminius žodžius.',
     skill: 'Regimoji paieška',
     rules: '<p>Lentelėje paslėpti žodžiai iš vienos temos. Rask juos ir pažymėk: <b>vilk pirštu ar pele</b> nuo pirmos iki paskutinės žodžio raidės arba <b>paliesk pirmą, tada paskutinę raidę</b>. Rastas žodis apibraukiamas ir išbraukiamas sąraše. Klaviatūra: rodyklės – judėti, Enter arba tarpas – pažymėti pradžią ir pabaigą.</p>' +
-      '<p>Kryptys priklauso nuo lygio: IQ 90 – tik → ir ↓; IQ 100 – dar ↘; IQ 110 – dar ↗; IQ 120 – ir atbulai ← ↑; IQ 135–150 – visos 8 kryptys, įskaitant atbulines įstrižaines. Nuo IQ 120 lentelėje yra apgaulingų „beveik žodžių“ (viena raide skiriasi arba trūksta paskutinės raidės). IQ 150 sąraše matyti tik pirmoji raidė ir ilgis.</p>' +
+      '<p>Kryptys priklauso nuo lygio: 1 lygis – tik → ir ↓; 2 lygis – dar ↘; 3 lygis – dar ↗; 4 lygis – ir atbulai ← ↑; 5–6 lygiai – visos 8 kryptys, įskaitant atbulines įstrižaines. Nuo 4 lygio lentelėje yra apgaulingų „beveik žodžių“ (viena raide skiriasi arba trūksta paskutinės raidės). 6 lygyje sąraše matyti tik pirmoji raidė ir ilgis.</p>' +
       '<p>Kiekvienas žodis lentelėje yra lygiai vieną kartą. Rezultatas – laikas.</p>',
     fmt: v => { const s = Math.round(v / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, lowerBetter: true,
     icon: '<rect x="5" y="5" width="30" height="30" rx="4"/><path d="M11 13h18" stroke-width="5" opacity=".35"/><path d="M11 29l16-14" stroke-width="5" opacity=".35"/><circle cx="12" cy="22" r="1.4" fill="currentColor"/><circle cx="20" cy="22" r="1.4" fill="currentColor"/><circle cx="28" cy="22" r="1.4" fill="currentColor"/>',

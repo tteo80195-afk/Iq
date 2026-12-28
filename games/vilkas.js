@@ -58,7 +58,7 @@ const E = (() => {
 })();
 
 /* 6 lygiai.
-   Kompiuteris-avys: rnd — atsitiktinis ėjimas, err — tikimybė pasirinkti geriausiai atrodantį, bet pralaimintį ėjimą (IQ 150: retai, beveik tobula išspręsta strategija).
+   Kompiuteris-avys: rnd — atsitiktinis ėjimas, err — tikimybė pasirinkti geriausiai atrodantį, bet pralaimintį ėjimą (6 lygis: retai, beveik tobula išspręsta strategija).
    Kompiuteris-vilkas: rnd — atsitiktinis ėjimas, solve — tikimybė pastebėti laimintį ėjimą, trap — spąstai (renkasi, kur avims lengviausia suklysti). */
 const SHEEP = [{ rnd: 0.3, err: 0.35 }, { rnd: 0.12, err: 0.2 }, { rnd: 0.04, err: 0.1 }, { rnd: 0, err: 0.05 }, { rnd: 0, err: 0.025 }, { rnd: 0, err: 0.01 }];
 const WOLF = [{ rnd: 0.4, solve: 0, noise: 3 }, { rnd: 0.2, solve: 0.35, noise: 2 }, { rnd: 0.08, solve: 0.7, noise: 1 }, { rnd: 0, solve: 1, noise: 1 }, { rnd: 0, solve: 1, trap: 1, noise: 0.5 }, { rnd: 0, solve: 1, trap: 1, noise: 0 }];
@@ -78,7 +78,7 @@ IQ.register({
   skill: 'Planavimas ir numatymas',
   rules: `<p>Žaidžiama 8×8 lentos tamsiuose langeliuose. Viršuje stovi 4 <b>avys</b>, apačioje — <b>vilkas</b>. Pirmas eina vilkas. Avys eina po vieną langelį įstrižai <b>tik žemyn</b> (pirmyn), vilkas — po vieną langelį įstrižai į bet kurią pusę. Niekas nieko nekerta, šokinėti negalima.</p>
   <p><b>Vilkas laimi</b>, kai pasiekia viršutinę eilę (iš kurios pradėjo avys), arba kai avys nebegali paeiti. <b>Avys laimi</b>, kai vilkas užspaustas ir nebegali paeiti.</p>
-  <p>Šis žaidimas išspręstas: jei avys žaidžia be klaidų, jos visada laimi; viena klaida dažnai leidžia vilkui prasmukti. Prieš kompiuterį pasirink pusę mygtukais virš lentos. Kompiuteris-vilkas IQ 90 lygyje dažnai eina atsitiktinai, o nuo IQ 120 tiksliai suskaičiuoja kiekvieną avių klaidą ir ja pasinaudoja. Kompiuteris-avys IQ 90 lygyje dažnai klysta, o IQ 150 žaidžia pagal išspręstą laimimą strategiją ir tik labai retai (maždaug kartą per 100 ėjimų) suklysta — vilku laimėti tada labai sunku.</p>
+  <p>Šis žaidimas išspręstas: jei avys žaidžia be klaidų, jos visada laimi; viena klaida dažnai leidžia vilkui prasmukti. Prieš kompiuterį pasirink pusę mygtukais virš lentos. Kompiuteris-vilkas 1 lygyje dažnai eina atsitiktinai, o nuo 4 lygio tiksliai suskaičiuoja kiekvieną avių klaidą ir ja pasinaudoja. Kompiuteris-avys 1 lygyje dažnai klysta, o 6 lygis žaidžia pagal išspręstą laimimą strategiją ir tik labai retai (maždaug kartą per 100 ėjimų) suklysta — vilku laimėti tada labai sunku.</p>
   <p><b>Valdymas:</b> bakstelėk avį, tada pažymėtą langelį; vilko eilėje galimi langeliai pažymimi iškart. Rezultatas — per kiek ėjimų laimėjai (mažiau — geriau).</p>
   <p><b>2 žaidėjai:</b> viršuje pasirink „2 žaidėjai“ — vienas valdo vilką, kitas avis, einate paeiliui tame pačiame įrenginyje.</p>`,
   unit: 'ėj.', lowerBetter: true,

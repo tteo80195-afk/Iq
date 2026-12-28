@@ -7,7 +7,7 @@ IQ.register({
   skill: 'Erdvinis mąstymas',
   rules: '<p>Viršuje — pavyzdinė figūra. Iš keturių variantų tik vienas yra <b>ta pati figūra, tik pasukta</b>. Kiti trys — veidrodiniai atspindžiai (taip pat pasukti), jų jokiu sukimu plokštumoje ar erdvėje nesutapdinsi su pavyzdžiu.</p>' +
     '<p>Spausk teisingą variantą arba klavišus 1–4. Vienoje užduotyje — 8 klausimai, reikia bent 6 teisingų; aukštesniuose lygiuose yra ir laiko limitas. Taškai: 100 už teisingą atsakymą minus sugaištos sekundės.</p>' +
-    '<p>IQ 90–100 — plokščios figūros sukamos 90° kampais, IQ 110 — 45°, IQ 120 — bet kokiu kampu, IQ 135–150 — erdvinės kubelių figūros (didesnės ir su laiko limitu).</p>',
+    '<p>1–2 lygiai — plokščios figūros sukamos 90° kampais, 3 lygis — 45°, 4 lygis — bet kokiu kampu, 5–6 lygiai — erdvinės kubelių figūros (didesnės ir su laiko limitu).</p>',
   unit: 'tšk.',
   icon: '<path d="M8 8h8v8h8v8H8z"/><path d="M32 14a10 10 0 0 1-6 16" /><path d="M26 30l-1-5M26 30l5-2"/>',
   start(root, api) {

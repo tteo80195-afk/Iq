@@ -204,7 +204,7 @@
     skill: 'Emocijų atpažinimas',
     rules: '<p>Parodomas veidas. Pasirink, kokią emociją jis rodo (spausk mygtuką arba skaičių klaviatūroje). Po atsakymo parodoma, iš kokių požymių emociją galima atpažinti.</p>' +
       '<p>Užduotyje 8 klausimai; tikslas nurodytas viršuje. Kylant lygiams emocija silpnėja (nuo 100 % iki 25 % stiprumo), daugėja variantų, atsiranda sudėtingos emocijos (susirūpinimas, gėda, pasididžiavimas, panieka).</p>' +
-      '<p><b>IQ 135–150:</b> veidas rodomas tik akimirką (0,7–0,3 s) – žiūrėk į „+“ ženklą ekrano centre. <b>IQ 150:</b> kartais reikia rasti du veidus, rodančius tą pačią emociją.</p>' +
+      '<p><b>5–6 lygiai:</b> veidas rodomas tik akimirką (0,7–0,3 s) – žiūrėk į „+“ ženklą ekrano centre. <b>6 lygis:</b> kartais reikia rasti du veidus, rodančius tą pačią emociją.</p>' +
       '<p>Patarimas: žiūrėk į tris zonas – antakius, akis (vokus) ir burnos kampučius.</p>',
     fmt: v => v + '/' + N,
     icon: '<circle cx="20" cy="20" r="15"/><path d="M13 24q7 7 14 0"/><path d="M12 14q3-2 6 0M22 14q3-2 6 0"/><circle cx="15" cy="18" r="1.4" fill="currentColor"/><circle cx="25" cy="18" r="1.4" fill="currentColor"/>',

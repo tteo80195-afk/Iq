@@ -28,7 +28,8 @@ Sudaryta 2026-12-28. Šis sąrašas galioja šakai `claude/7-puslapiai`.
 ## 4. Senoji svetainės dalis (110 žaidimų)
 
 - Ši užduotis jos turinio netikrino.
-- Pradžios puslapyje lygiai vadinami „IQ 90–150“ ir rodomas „treniruočių IQ lygis“. Ši skalė nėra standartizuota ir jos nepatikrino joks tyrimas su žmonėmis. Verta nuspręsti, ar taip vadinti.
+- Lygiai vadinami 1–6 (anksčiau „IQ 90–150“). Tai tik užduočių sunkumo eilė: ji nepatikrinta su žmonėmis ir nėra IQ matas. „Vidutinis lygis iš 6“ ir gebėjimų profilis skaičiuojami iš įveiktų užduočių ir irgi nėra joks testas.
+- Šeštasis lygis tebeturi paantraštę „Genijus“. Tai tik pavadinimas, ne žmogaus įvertinimas.
 
 ## 5. Šaltiniai, kurių viso teksto neskaitėme
 

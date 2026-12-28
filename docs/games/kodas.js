@@ -9,7 +9,7 @@ IQ.register({
   <ul><li><b>●</b> (pilnas taškas) — tiek spalvų yra teisingose vietose;</li>
   <li><b>○</b> (tuščias apskritimas) — tiek spalvų yra kode, bet ne savo vietose.</li></ul>
   <p>Kiekviena spalva pažymėta ir skaičiumi. Valdymas: spausk spalvą paletėje (ji įrašoma į pažymėtą langelį), spustelėk langelį, kad jį pasirinktum ar išvalytum. Klaviatūra: skaičiai — spalva, Backspace — trinti, Enter — tikrinti.</p>
-  <p>Lygiai: IQ 90 — 3 vietos / 5 spalvos; IQ 100 — 4/6; IQ 110 — 4/6, spalvos gali kartotis; IQ 120 — 4/8; IQ 135 ir IQ 150 — 5/8 su pasikartojimais. Bandymų skaičius ribotas ir aukštesniuose lygiuose mažėja. Rezultatas — bandymų skaičius.</p>`,
+  <p>Lygiai: 1 lygis — 3 vietos / 5 spalvos; 2 lygis — 4/6; 3 lygis — 4/6, spalvos gali kartotis; 4 lygis — 4/8; 5 ir 6 lygiai — 5/8 su pasikartojimais. Bandymų skaičius ribotas ir aukštesniuose lygiuose mažėja. Rezultatas — bandymų skaičius.</p>`,
   lowerBetter: true,
   unit: 'band.',
   icon: '<circle cx="9" cy="12" r="4" fill="currentColor"/><circle cx="20" cy="12" r="4"/><circle cx="31" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="28" r="2" fill="currentColor"/><circle cx="20" cy="28" r="2"/><circle cx="28" cy="28" r="2" fill="currentColor"/>',

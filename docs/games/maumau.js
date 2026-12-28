@@ -139,7 +139,7 @@ IQ.register({
   <li><b>Valetas (J)</b> — galima dėti ant bet kurios kortos, išskyrus kitą valetą; padėjęs pasirenki rūšį, kurią turės dėti kitas žaidėjas.</li>
   <li><b>Tūzas (A)</b> — eini dar kartą (dėk tinkamą kortą arba trauk).</li></ul>
   <p>Pirmoji atversta korta niekada nebūna ypatinga. Kai kaladė baigiasi, išmestos kortos (išskyrus viršutinę) sumaišomos. Jei kortų traukti nebėra ir niekas negali ėjimo padaryti, laimi turintis mažiausiai kortų.</p>
-  <p><b>Lygiai:</b> IQ 90 — 1 kompiuteris, žaidžia atsitiktinai (32 kortos, nuo septynetukų); IQ 100 — 1 kompiuteris, paprasta strategija; IQ 110 — 2 kompiuteriai; IQ 120 — 2 kompiuteriai, kurie įsimena, kokių rūšių tau trūksta; IQ 135 — 3 kompiuteriai (36 kortos, nuo šešetukų); IQ 150 — 3 kompiuteriai, kurie dar ir skaičiuoja išėjusias kortas. Užduotis įveikta, jei kortų atsikratai pirmas.</p>
+  <p><b>Lygiai:</b> 1 lygis — 1 kompiuteris, žaidžia atsitiktinai (32 kortos, nuo septynetukų); 2 lygis — 1 kompiuteris, paprasta strategija; 3 lygis — 2 kompiuteriai; 4 lygis — 2 kompiuteriai, kurie įsimena, kokių rūšių tau trūksta; 5 lygis — 3 kompiuteriai (36 kortos, nuo šešetukų); 6 lygis — 3 kompiuteriai, kurie dar ir skaičiuoja išėjusias kortas. Užduotis įveikta, jei kortų atsikratai pirmas.</p>
   <p>Valdymas: spausk tinkamą kortą (paryškintos); „Traukti“ — paimti kortą, „Praleisti“ — baigti ėjimą po traukimo. Klaviatūra: T — traukti, P — praleisti.</p>`,
   unit: 'kort.',
   icon: '<rect x="5" y="10" width="15" height="21" rx="3" transform="rotate(-8 12 20)"/><rect x="20" y="9" width="15" height="21" rx="3" transform="rotate(8 27 20)"/><path d="M11 20h3M27 17v6M24 20h6"/>',

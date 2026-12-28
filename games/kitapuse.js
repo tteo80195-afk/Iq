@@ -118,7 +118,7 @@ IQ.register({
   rules: '<p>Parodytas kubelių statinys (kiekvienas stulpelis stovi ant pagrindo langelio). Pažymėta, kur jo <b>priekis</b> ir <b>dešinė</b>. Pasirink, kaip statinys atrodo žiūrint tiesiai iš nurodytos pusės: matosi tik kontūras, kiekvienas stulpelis — tokio aukščio, kaip aukščiausias kubelis toje eilėje.</p>' +
     '<p>Žiūrint <b>iš galo</b> ar <b>iš kairės</b> vaizdas tarsi veidrodinis — kairė ir dešinė susikeičia. Vaizdas <b>iš viršaus</b> piešiamas taip, kad priekis būtų apačioje.</p>' +
     '<p>Aukštesniuose lygiuose statinys duodamas <b>planu</b> (skaičius langelyje — kubelių aukštis) arba atvirkščiai: pagal tris vaizdus (iš priekio, dešinės ir viršaus) reikia rasti statinį.</p>' +
-    '<p>Spausk atsakymą arba 1–4. Užduotyje 6 klausimai, galima suklysti kartą; IQ 135–150 — laiko limitas.</p>',
+    '<p>Spausk atsakymą arba 1–4. Užduotyje 6 klausimai, galima suklysti kartą; 5–6 lygiai — laiko limitas.</p>',
   unit: 'tšk.',
   icon: '<path d="M6 14l10-6 10 6-10 6z"/><path d="M6 14v12l10 6V20M26 14v12l-10 6"/><path d="M30 22h6v12h-6z" fill="currentColor"/>',
   brain: { r: ['parietal', 'occipital'], a: 'gv',

@@ -2,7 +2,7 @@
 
 Tikslas: aiškios zonos pradžioje, nauji žodžių galvosūkiai, žmogus prieš žmogų, pokeris su tikimybių skydeliu,
 kasdienė smegenų treniruotė ir protų dvikovos. Telefonas pirmiausia. Esami 81 žaidimas ir rekordai turi likti veikiantys.
-Sąžiningumas: niekur nežadama, kad žaidimai didina IQ ar gydo; „IQ lygiai“ – tik sunkumo skalė.
+Sąžiningumas: niekur nežadama, kad žaidimai didina IQ ar gydo; lygiai 1–6 – tik sunkumo skalė.
 
 Kiekvieno etapo pabaigoje: `node test.js` visiems žaidimams + etapo testai → commit → push → svetainė atnaujinama tik jei testai praeina.
 
@@ -311,3 +311,11 @@ Pilnas tests/visi.sh (kopija 12:57 UTC, prieš veidų pataisymą), tarpinė būs
   - pojuciai2-spr: POJUCIAI2 GENERATORIŲ TESTAI PRAĖJO
   - pojuciai2-ui: POJUCIAI2 SĄSAJOS TESTAI PRAĖJO
   - demskai2-spr: DEMSKAI2 GENERATORIŲ TESTAI PRAĖJO
+
+## Savininko prašymu: lygiai „IQ 90–150“ pervadinti į 1–6 (13:21–13:26 UTC)
+
+- [x] Lygių pavadinimai, žaidimų taisyklės, pradžios puslapis, apžvalga, README – numeriai 1–6
+- [x] Seni rezultatai (iq-v1) nepakitę: saugomi pagal lygio eilės numerį; tests/lygiai.js ir test-compat.js praėjo
+- [x] Apžvalgos „treniruočių IQ lygis“ → vidutinis lygis iš 6 (skaičiuojamas iš tų pačių duomenų)
+- [x] Sena klaida: apžvalgos rekordų lentelė 360 px slinko visą puslapį į šoną – dabar slenka tik lentelė
+- Paantraštė „Genijus“ 6 lygyje palikta (savininko sprendimui). Kodo komentaruose „IQ 90“ liko – naudotojas jų nemato.

@@ -5,7 +5,7 @@ IQ.register({
   cat: 'demesys',
   desc: 'Lauk, kol laukas taps žalias, ir spausk kuo greičiau.',
   skill: 'Reakcijos greitis',
-  rules: '<p>Palauk, kol pilkas laukas taps <b>žalias</b> (po 1,5–4 s), ir kuo greičiau spausk ant jo (pele, pirštu arba <b>tarpo</b> klavišu). Paspaudus per anksti, tai skaičiuojama kaip klaida ir bandymas kartojamas. Iš viso 5 matuojami bandymai, rezultatas — vidutinis reakcijos laikas.</p><p>Nuo IQ 120 lygio kartais laukas tampa <b>raudonas</b> — tada <b>nespausk</b> (susilaikymo užduotis). Viršijus leistiną klaidų skaičių užduotis iškart neįveikta.</p><p>Tikslai (vidurkis, leistinos klaidos): IQ 90 — iki 450 ms, 2; IQ 100 — iki 400 ms, 2; IQ 110 — iki 350 ms, 1; IQ 120 — iki 330 ms, 1, 2 raudoni; IQ 135 — iki 300 ms, 1, 3 raudoni; IQ 150 — iki 270 ms, 0, 3 raudoni. Paskesnėse lygio užduotyse laiko riba iki 11 ms griežtesnė.</p>',
+  rules: '<p>Palauk, kol pilkas laukas taps <b>žalias</b> (po 1,5–4 s), ir kuo greičiau spausk ant jo (pele, pirštu arba <b>tarpo</b> klavišu). Paspaudus per anksti, tai skaičiuojama kaip klaida ir bandymas kartojamas. Iš viso 5 matuojami bandymai, rezultatas — vidutinis reakcijos laikas.</p><p>Nuo 4 lygio kartais laukas tampa <b>raudonas</b> — tada <b>nespausk</b> (susilaikymo užduotis). Viršijus leistiną klaidų skaičių užduotis iškart neįveikta.</p><p>Tikslai (vidurkis, leistinos klaidos): 1 lygis — iki 450 ms, 2; 2 lygis — iki 400 ms, 2; 3 lygis — iki 350 ms, 1; 4 lygis — iki 330 ms, 1, 2 raudoni; 5 lygis — iki 300 ms, 1, 3 raudoni; 6 lygis — iki 270 ms, 0, 3 raudoni. Paskesnėse lygio užduotyse laiko riba iki 11 ms griežtesnė.</p>',
   lowerBetter: true,
   fmt: v => v + ' ms',
   icon: '<circle cx="20" cy="22" r="13"/><path d="M20 22l5-6M17 5h6M20 5v4"/>',

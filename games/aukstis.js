@@ -5,8 +5,8 @@ IQ.register({
   cat: 'klausa',
   desc: 'Išgirsk du tonus ir pasakyk, kuris aukštesnis — skirtumas vis mažėja.',
   skill: 'Tono skyrimas',
-  rules: '<p>Skamba du tonai vienas po kito. Atsakyk, kuris buvo <b>aukštesnis</b>: pirmas ar antras. Nuo IQ 120 kartais tonai būna <b>vienodi</b> — tada spausk „Vienodi“. Kiekvieną kartą tonų aukštis parenkamas atsitiktinai, todėl lygink tik du tonus tarpusavyje.</p>' +
-    '<p>Užduotį sudaro 10 (nuo IQ 120 — 12) bandymų; ją įveiki, jei atsakai teisingai bent 8 iš 10 (9 iš 12). Skirtumas matuojamas pustoniais ir centais (1 pustonis = 100 c). Lygiai: IQ 90 — 4→3 pustoniai; IQ 100 — 2,2→1,65; IQ 110 — 1,2→0,9; IQ 120 — 60→45 c ir „vienodi“; IQ 135 — 32→24 c; IQ 150 — 16→10 c. Aukštesniuose lygiuose tonai trumpesni, garsumas šiek tiek kinta, o pakartoti galima vis mažiau kartų.</p>' +
+  rules: '<p>Skamba du tonai vienas po kito. Atsakyk, kuris buvo <b>aukštesnis</b>: pirmas ar antras. Nuo 4 lygio kartais tonai būna <b>vienodi</b> — tada spausk „Vienodi“. Kiekvieną kartą tonų aukštis parenkamas atsitiktinai, todėl lygink tik du tonus tarpusavyje.</p>' +
+    '<p>Užduotį sudaro 10 (nuo 4 lygio — 12) bandymų; ją įveiki, jei atsakai teisingai bent 8 iš 10 (9 iš 12). Skirtumas matuojamas pustoniais ir centais (1 pustonis = 100 c). Lygiai: 1 lygis — 4→3 pustoniai; 2 lygis — 2,2→1,65; 3 lygis — 1,2→0,9; 4 lygis — 60→45 c ir „vienodi“; 5 lygis — 32→24 c; 6 lygis — 16→10 c. Aukštesniuose lygiuose tonai trumpesni, garsumas šiek tiek kinta, o pakartoti galima vis mažiau kartų.</p>' +
     '<p>Valdymas: mygtukai arba klavišai <b>1</b> (pirmas), <b>2</b> (antras), <b>3</b> (vienodi), <b>R</b> — klausyti dar kartą. Rekomenduojamos ausinės ir rami aplinka.</p>',
   unit: '%',
   icon: '<path d="M6 30h10M24 14h10"/><path d="M20 32V8M14 14l6-6 6 6"/>',

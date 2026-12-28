@@ -122,7 +122,7 @@ IQ.register({
   rules: `<p>104 kortos išdalytos į 10 stulpelių, likusios 50 laukia kaladėje. Tikslas — stulpeliuose sudėti vienos rūšies seką nuo karaliaus iki tūzo (K, Q, J, 10 … 2, A): tokia pilna seka pati iškeliauja į namus. Sudėk visas 8 sekas.</p>
   <p>Kortą galima dėti ant vienetu didesnės bet kurios rūšies kortos (pvz. 7 ant 8). Kartu perkelti galima tik <b>vienos rūšies</b> mažėjančią seką. Į tuščią stulpelį dedama bet kuri korta ar seka. Atidengta užversta korta atsiverčia. Paspaudus kaladę į kiekvieną stulpelį padedama po kortą (tik kai nėra tuščių stulpelių).</p>
   <p>Valdymas: spustelėk kortą (pažymima ji ir seka virš jos), tada stulpelį. Du kartus spustelėjus — seka keliauja į geriausią vietą (pirmiausia ant tos pačios rūšies). „Atšaukti“ (Z), „Užuomina“ (H) — sprendėjo siūlomas ėjimas, tarpas — dalinti iš kaladės.</p>
-  <p>Lygiai: IQ 90 — viena rūšis (♠), lengvas išdalijimas; IQ 100 — viena rūšis; IQ 110 — dvi rūšys (♠ ♥), lengvesnis išdalijimas; IQ 120 — dvi rūšys; IQ 135 — keturios rūšys; IQ 150 — keturios rūšys, painesni išdalijimai. Kiekvienas išdalijimas patikrintas sprendėju — laimėti įmanoma. Rezultatas — ėjimų skaičius.</p>`,
+  <p>Lygiai: 1 lygis — viena rūšis (♠), lengvas išdalijimas; 2 lygis — viena rūšis; 3 lygis — dvi rūšys (♠ ♥), lengvesnis išdalijimas; 4 lygis — dvi rūšys; 5 lygis — keturios rūšys; 6 lygis — keturios rūšys, painesni išdalijimai. Kiekvienas išdalijimas patikrintas sprendėju — laimėti įmanoma. Rezultatas — ėjimų skaičius.</p>`,
   unit: 'ėj.',
   lowerBetter: true,
   icon: '<circle cx="20" cy="21" r="5" fill="currentColor"/><circle cx="20" cy="13" r="3" fill="currentColor"/><path d="M15 18l-7-5-3 3M15 22l-8 0-3 4M16 25l-6 5-1 5M25 18l7-5 3 3M25 22l8 0 3 4M24 25l6 5 1 5"/>',

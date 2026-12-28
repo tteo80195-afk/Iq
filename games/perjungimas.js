@@ -35,7 +35,7 @@
     desc: 'Tas pats skaičius – kita taisyklė: greitai persijunk tarp „lyginis?“ ir „daugiau už 5?“.',
     skill: 'Kognityvinis lankstumas',
     rules: '<p>Virš skaičiaus parodoma <b>užuomina-klausimas</b>: „Lyginis?“, „Daugiau už 5?“, o aukštesniuose lygiuose ir „Apskritime?“ (ar skaičius nupieštas apskritime). Atsakyk <b>Taip</b> arba <b>Ne</b> pagal tuo metu galiojančią taisyklę. Skaičiaus 5 nebūna.</p>' +
-      '<p>IQ 90–100 taisyklės keičiasi nuspėjamai (po dvi iš eilės), nuo IQ 110 – atsitiktinai; aukštesniuose lygiuose užuomina parodoma vėliau, o nuo IQ 135 nebeturi spalvos. Užduotis įveikta, jei pasiekti abu tikslai: teisingų atsakymų dalis ir vidutinis laikas. Pabaigoje parodoma <b>perjungimo kaina</b> – kiek lėčiau atsakai, kai taisyklė ką tik pasikeitė.</p>' +
+      '<p>1–2 lygiuose taisyklės keičiasi nuspėjamai (po dvi iš eilės), nuo 3 lygio – atsitiktinai; aukštesniuose lygiuose užuomina parodoma vėliau, o nuo 5 lygio nebeturi spalvos. Užduotis įveikta, jei pasiekti abu tikslai: teisingų atsakymų dalis ir vidutinis laikas. Pabaigoje parodoma <b>perjungimo kaina</b> – kiek lėčiau atsakai, kai taisyklė ką tik pasikeitė.</p>' +
       '<p>Klaviatūra: ← arba T – taip, → arba N – ne, Enter – pradėti.</p>',
     icon: '<rect x="11" y="15" width="18" height="18" rx="9"/><text x="20" y="29" text-anchor="middle" font-size="12" fill="currentColor" stroke="none" font-weight="700">7</text><path d="M6 10h10M24 10h10"/><path d="M13 6l3 4-3 4M27 6l-3 4 3 4"/>',
     unit: 'ms', fmt: v => (v / 1000).toFixed(2).replace('.', ',') + ' s', lowerBetter: true,

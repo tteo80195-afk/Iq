@@ -6,7 +6,7 @@ IQ.register({
   desc: 'Užgesink visas lemputes — kiekvienas paspaudimas perjungia ir kaimynes.',
   skill: 'Sisteminis mąstymas',
   rules: `<p>Paspaudus lemputę perjungiama ji pati ir keturios jos kaimynės (viršuje, apačioje, kairėje, dešinėje): degančios užgęsta, užgesusios užsidega. Tikslas — užgesinti visas lemputes.</p>
-  <p>Kiekviena užduotis sugeneruota iš tuščios lentos atsitiktiniais paspaudimais, todėl visada išsprendžiama. Lygiuose IQ 90–110 mygtukas „Rodyti sprendimą“ pažymi, kurias lemputes reikia paspausti (tada rezultatas neįskaitomas). Nuo IQ 120 užuominos nėra, o paspaudimų skaičius ribotas.</p>
+  <p>Kiekviena užduotis sugeneruota iš tuščios lentos atsitiktiniais paspaudimais, todėl visada išsprendžiama. 1–3 lygiuose mygtukas „Rodyti sprendimą“ pažymi, kurias lemputes reikia paspausti (tada rezultatas neįskaitomas). Nuo 4 lygio užuominos nėra, o paspaudimų skaičius ribotas.</p>
   <p>Rezultatas — paspaudimų skaičius (mažiau — geriau). Valdymas: pele, pirštu arba Tab + Enter.</p>`,
   lowerBetter: true,
   unit: 'pasp.',

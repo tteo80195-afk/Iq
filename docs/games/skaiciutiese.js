@@ -51,7 +51,7 @@
     id: 'skaiciutiese', name: 'Skaičių tiesė', cat: 'skaiciai',
     desc: 'Padėk skaičių ant tiesės, kurioje pažymėti tik galai: sveikieji, neigiami, dešimtainiai, trupmenos.',
     skill: 'Skaičių dydžio jausmas',
-    rules: '<p>Viršuje parodytas skaičius. <b>Spustelėk arba tempk žymeklį</b> ant tiesės ten, kur, tavo manymu, tas skaičius yra, ir spausk <b>„Patvirtinti“</b>. Pažymėti tik tiesės galai (IQ 90–100 dar ir vidurys be skaičiaus).</p>' +
+    rules: '<p>Viršuje parodytas skaičius. <b>Spustelėk arba tempk žymeklį</b> ant tiesės ten, kur, tavo manymu, tas skaičius yra, ir spausk <b>„Patvirtinti“</b>. Pažymėti tik tiesės galai (1–2 lygiuose dar ir vidurys be skaičiaus).</p>' +
       '<p>Po kiekvieno atsakymo parodoma tikroji vieta ir klaida – atstumas procentais nuo viso tiesės ilgio. Užduotyje 8 skaičiai; ji įveikta, jei <b>vidutinė klaida</b> neviršija tikslo. Lygiai: 0–10 ir 0–100 → 0–1000 ir neigiami → dešimtainiai → trupmenos ir mišrieji skaičiai → neįprastos tiesės (pvz., 200–800, −3…2).</p>' +
       '<p>Klaviatūra: ← → perkelia žymeklį (su Shift – smulkiau), Enter – patvirtinti.</p>',
     icon: '<path d="M4 26h32M4 21v10M36 21v10M20 23v6"/><path d="M26 8l4 8h-8z" fill="currentColor"/><path d="M26 16v8"/>',

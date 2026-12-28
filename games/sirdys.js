@@ -155,7 +155,7 @@ const E = (() => {
 })();
 
 /* lygiai: IQ 90 atsitiktiniai ėjimai; 100 paprasta euristika; 110 gudrus perdavimas ir dama; 120 + skaičiuoja kortas ir tuščias rūšis;
-   135 Monte Karlo (24–40 sužaidimų); 150 Monte Karlo (70–120) — tikslas IQ 150: mažiausiai taškų ir ne daugiau kaip 4 */
+   135 Monte Karlo (24–40 sužaidimų); 150 Monte Karlo (70–120) — tikslas 6 lygis: mažiausiai taškų ir ne daugiau kaip 4 */
 const LV = [
   { rand: 1, rand9: 0.8, pass: 0 },
   { rand: 0.3, rand9: 0.12, pass: 1 },
@@ -183,7 +183,7 @@ IQ.register({
   <p><b>Perdavimas.</b> Prieš žaidimą kiekvienas perduoda 3 kortas: 1-oje, 5-oje, 9-oje užduotyje — kairėn, 2-oje, 6-oje, 10-oje — dešinėn, 3-ioje ir 7-oje — priešais, 4-oje ir 8-oje — neperduodama.</p>
   <p><b>Kirtimai.</b> Pirmą kirtimą pradeda turintis kryžių dvejetuką (2♣). Būtina dėti tos pačios rūšies kortą, kokia pradėta; jei jos neturi — dėk bet kurią. Kirtimą laimi aukščiausia pradėtos rūšies korta (kozirių nėra), jos savininkas pradeda kitą kirtimą. Pirmame kirtime negalima dėti širdžių ir pikų damos (nebent kitų kortų neturi). Širdimis pradėti negalima, kol jos „nesulaužytos“ (kol kas nors neatsikratė širdies; pikų dama jų nesulaužo), nebent turi tik širdis.</p>
   <p><b>Taškai.</b> Kiekviena širdis — 1 taškas, pikų dama (Q♠) — 13 taškų. Jei vienas žaidėjas surenka visus 26 taškus („nušauna mėnulį“), jis gauna 0, o visi kiti — po 26.</p>
-  <p><b>Užduotis</b> — viena dalis (13 kirtimų): įveikta, jei tavo taškų <b>mažiausiai</b> (lygybė tinka); IQ 150 lygyje dar ir ne daugiau kaip 4 taškai. Lygiai: IQ 90 — kompiuteriai žaidžia atsitiktinai; IQ 100 — paprastai; IQ 110 — gudriai perduoda ir saugosi damos; IQ 120 — skaičiuoja kortas ir įsimena, kas kokios rūšies neturi; IQ 135 ir 150 — kiekvieną ėjimą tikrina daugybe galimų kortų išdėstymų. IQ 90–110 gali žiūrėti išėjusių kortų lentelę.</p>
+  <p><b>Užduotis</b> — viena dalis (13 kirtimų): įveikta, jei tavo taškų <b>mažiausiai</b> (lygybė tinka); 6 lygyje dar ir ne daugiau kaip 4 taškai. Lygiai: 1 lygis — kompiuteriai žaidžia atsitiktinai; 2 lygis — paprastai; 3 lygis — gudriai perduoda ir saugosi damos; 4 lygis — skaičiuoja kortas ir įsimena, kas kokios rūšies neturi; 5 ir 6 lygiai — kiekvieną ėjimą tikrina daugybe galimų kortų išdėstymų. 1–3 lygiuose gali žiūrėti išėjusių kortų lentelę.</p>
   <p>Valdymas: spausk kortą (tinkamos paryškintos). Perduodant pažymėk 3 kortas ir spausk „Perduoti“.</p>`,
   unit: 'tšk.', lowerBetter: true,
   icon: '<path d="M20 33C9 25 6 19 6 14a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-3 11-14 19z"/>',

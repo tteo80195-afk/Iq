@@ -132,7 +132,7 @@
     desc: 'Palygink, suprastink ir išrikiuok trupmenas, mišriuosius skaičius, dešimtaines ir procentus.',
     skill: 'Racionalieji skaičiai',
     rules: '<p>Kiekvienas klausimas turi <b>lygiai vieną teisingą atsakymą</b> – spausk jį (arba klaviatūroje 1–4). Užduotyje 8 klausimai; po kiekvieno atsakymo parodoma, kuris buvo teisingas.</p>' +
-      '<p>Lygiai: IQ 90 – nuspalvintos dalys ir paprastas palyginimas; IQ 100 – skirtingi vardikliai ir lygios trupmenos; IQ 110 – suprastinimas iki galo ir rikiavimas; IQ 120 – mišrieji skaičiai ir trūkstamas skaitiklis; IQ 135 – dešimtainės trupmenos ir procentai; IQ 150 – labai artimos trupmenos, „kuri tarp“ ir mišrūs užrašai vienoje eilėje.</p><p>„Suprastink iki galo“: tinka tik nebesuprastinama trupmena, nors kitas variantas gali būti lygus.</p>',
+      '<p>Lygiai: 1 lygis – nuspalvintos dalys ir paprastas palyginimas; 2 lygis – skirtingi vardikliai ir lygios trupmenos; 3 lygis – suprastinimas iki galo ir rikiavimas; 4 lygis – mišrieji skaičiai ir trūkstamas skaitiklis; 5 lygis – dešimtainės trupmenos ir procentai; 6 lygis – labai artimos trupmenos, „kuri tarp“ ir mišrūs užrašai vienoje eilėje.</p><p>„Suprastink iki galo“: tinka tik nebesuprastinama trupmena, nors kitas variantas gali būti lygus.</p>',
     icon: '<circle cx="20" cy="20" r="15"/><path d="M20 20V5A15 15 0 0 1 35 20Z" fill="currentColor"/><path d="M20 20H5"/>',
     unit: 'ms', fmt: v => Math.round(v / 1000) + ' s', lowerBetter: true,
     brain: { r: ['parietal', 'pfc'], a: 'gq',

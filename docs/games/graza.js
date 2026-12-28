@@ -76,7 +76,7 @@
     desc: 'Sumokėk tiksliai arba atiduok grąžą eurais – kuo mažiau monetų ir banknotų.',
     skill: 'Praktinis skaičiavimas',
     rules: '<p><b>Sumokėk</b> nurodytą sumą arba <b>atiduok grąžą</b> pirkėjui, spausdamas monetas ir banknotus kasoje (apačioje). Suma turi būti <b>tiksli</b>, o vienetų – <b>kuo mažiau</b>. Paspaudus vienetą padėkle, jis grąžinamas į kasą. Tada spausk „Atiduoti“.</p>' +
-      '<p>Nuo IQ 110 grąžos sumą reikia apskaičiuoti pačiam (kaina ir pirkėjo duoti pinigai). Nuo IQ 110 kasoje ribotas kiekis (skaičius ant vieneto), kai kurių gali nebūti – tada „didžiausias pirmiausia“ ne visada geriausias, bet tiksli suma visada įmanoma. Nuo IQ 120 yra laiko riba.</p>' +
+      '<p>Nuo 3 lygio grąžos sumą reikia apskaičiuoti pačiam (kaina ir pirkėjo duoti pinigai). Nuo 3 lygio kasoje ribotas kiekis (skaičius ant vieneto), kai kurių gali nebūti – tada „didžiausias pirmiausia“ ne visada geriausias, bet tiksli suma visada įmanoma. Nuo 4 lygio yra laiko riba.</p>' +
       '<p>Užduotyje 5 pirkėjai: visos sumos turi būti tikslios, o mažiausiu vienetų skaičiumi – bent tiek, kiek nurodo tikslas. Pinigai mokomieji – jokių tikrų pinigų ar statymų.</p><p>Klaviatūra: Backspace – grąžinti paskutinį, Enter – atiduoti.</p>',
     icon: '<circle cx="14" cy="24" r="9"/><circle cx="14" cy="24" r="5"/><rect x="20" y="8" width="17" height="11" rx="2"/><path d="M24 13.5h9"/>',
     unit: 'ms', fmt: v => Math.round(v / 1000) + ' s', lowerBetter: true,

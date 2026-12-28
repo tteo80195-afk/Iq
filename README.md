@@ -1,6 +1,6 @@
 # IQ – proto treniruoklis
 
-110 loginių, atminties, erdvinio mąstymo, žodžių, klausos, motorikos ir kortų žaidimų, kiekvienas su 6 lygiais (IQ 90–150) po 10 užduočių. Yra smegenų treniruotė, protų dvikovos, žaidimai dviem žmonėms (PvP, taip pat dviem telefonais per WebRTC) ir vaikų skyrius (5–10 m.).
+110 loginių, atminties, erdvinio mąstymo, žodžių, klausos, motorikos ir kortų žaidimų, kiekvienas su 6 lygiais po 10 užduočių. Yra smegenų treniruotė, protų dvikovos, žaidimai dviem žmonėms (PvP, taip pat dviem telefonais per WebRTC) ir vaikų skyrius (5–10 m.).
 
 Žaidimai lavina konkrečius įgūdžius. Jie nežada padidinti IQ ir nieko negydo.
 

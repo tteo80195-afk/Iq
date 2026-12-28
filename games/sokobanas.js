@@ -9,7 +9,7 @@ IQ.register({
   <ul><li>Judėjimas: rodyklės arba WASD, ekrano mygtukai, braukimas pirštu.</li>
   <li>Spustelėjus laisvą langelį sandėlininkas nueina iki jo; spustelėjus gretimą dėžę — ją pastumia.</li>
   <li>„Atšaukti“ (arba Z, Backspace) grąžina ėjimą; „Iš naujo“ — pradeda lygį iš pradžių.</li></ul>
-  <p>Kiekviename IQ lygyje — 10 skirtingų sandėlių, nuo 1–2 dėžių (IQ 90) iki 4–5 dėžių ir ilgų sprendimų (IQ 150). Kiekvienas sandėlis patikrintas sprendėju; parodomas mažiausias reikalingas stūmimų skaičius. Rezultatas — ėjimų skaičius.</p>`,
+  <p>Kiekviename lygyje — 10 skirtingų sandėlių, nuo 1–2 dėžių (1 lygis) iki 4–5 dėžių ir ilgų sprendimų (6 lygis). Kiekvienas sandėlis patikrintas sprendėju; parodomas mažiausias reikalingas stūmimų skaičius. Rezultatas — ėjimų skaičius.</p>`,
   lowerBetter: true,
   unit: 'ėj.',
   icon: '<rect x="6" y="14" width="16" height="16" rx="2"/><path d="M6 14l16 16M22 14L6 30"/><circle cx="31" cy="12" r="4"/><path d="M31 16v10M27 20h8M31 26l-3 6M31 26l3 6"/>',

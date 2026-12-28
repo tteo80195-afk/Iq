@@ -1,7 +1,7 @@
 /* Žaidimų komentarai smegenų treniravimo skilčiai (įkeliama po brain.js).
    r — smegenų sritys (pagrindinė pirma), a — pagrindinis gebėjimas, a2 — papildomas gebėjimas,
    similar — žaidimai, lavinantys labai panašų mąstymą,
-   tiers — komentarai pasiekus IQ 90 / 100–110 / 120 / 135 / 150 lygį (tai užduočių sunkumo skalė, ne tikras IQ). */
+   tiers — komentarai pasiekus 1 / 2–3 / 4 / 5 / 6 lygį (tai užduočių sunkumo skalė, ne tikras IQ). */
 IQ_BRAIN.GAMES = {
   akis: { r:['pfc','parietal'], a:'plan', a2:'gwm',
     about:'21 lavina sprendimų priėmimą esant rizikai: kiekvienoje dalyje pasveri, kokia tikimybė perlenkti ir ką greičiausiai turi krupjė. Hi-Lo skaičiavimas papildomai treniruoja darbinę atmintį – einamąjį skaičių nuolat atnaujini galvoje. Toks įgūdis praverčia visur, kur reikia rinktis pagal tikimybes, o ne pagal nuojautą: investuojant, derantis, vertinant riziką darbe.',
@@ -411,7 +411,7 @@ IQ_BRAIN.GAMES = {
       'Vienintelis perėjimas per kaladę – kiekviena klaida lemtinga. Išskirtinis planavimas.'] },
 
   reakcija: { r:['cereb','acc'], a:'gp', a2:'ef',
-    about:'Reakcijos laikas matuoja, kaip greitai pastebi signalą ir paverti jį judesiu. Nuo IQ 120 atsiranda „nespausk“ signalai, todėl treniruojamas ir impulsų slopinimas – gebėjimas sustabdyti jau besiruošiantį judesį. Tai svarbu vairuojant, sportuojant ir visur, kur reikia reaguoti greitai, bet apgalvotai.',
+    about:'Reakcijos laikas matuoja, kaip greitai pastebi signalą ir paverti jį judesiu. Nuo 4 lygio atsiranda „nespausk“ signalai, todėl treniruojamas ir impulsų slopinimas – gebėjimas sustabdyti jau besiruošiantį judesį. Tai svarbu vairuojant, sportuojant ir visur, kur reikia reaguoti greitai, bet apgalvotai.',
     how:'Paprastą reakciją lemia regos signalo kelias, motorinė žievė ir smegenėlės, kurios tikslina judesio laiką. Susilaikymas („Go/No-Go“ paradigma) tyrimuose siejamas su juostine žieve ir dešiniąja apatine kaktinės skilties dalimi.',
     tip:'Laikyk pirštą atsipalaidavusį virš mygtuko ir žiūrėk į lauko centrą. Nebandyk atspėti, kada laukas pasikeis, – spėliojimas veda prie klaidų, o tikras greitis ateina iš ramaus laukimo.',
     similar:['flanker','stroop','schulte'],
@@ -545,7 +545,7 @@ IQ_BRAIN.GAMES = {
   stroop: { r:['acc','pfc'], a:'ef', a2:'gs',
     about:'Stroop testas treniruoja trukdžių slopinimą: reikia ignoruoti automatiškai perskaitytą žodį ir pasirinkti rašalo spalvą. Lavinamas gebėjimas sulaikyti įprastą reakciją ir išlaikyti dėmesį tikslui. Tai padeda kontroliuoti impulsus, nesiblaškyti ir išlikti susikaupusiam esant spaudimui.',
     how:'Stroop efektas (1935) – vienas labiausiai ištirtų psichologijos reiškinių. Kai žodis ir spalva nesutampa, tyrimuose stipriai aktyvuojasi priekinė juostinė žievė, aptinkanti konfliktą, ir šoninė prefrontalinė žievė, kuri jį išsprendžia.',
-    tip:'Žiūrėk į raidžių kraštus, o ne į žodžio prasmę, ir spalvą įvardyk sau prieš spausdamas. IQ 135 lygyje nekreipk dėmesio į mygtukų spalvas – skaityk tik užrašą ant jų.',
+    tip:'Žiūrėk į raidžių kraštus, o ne į žodžio prasmę, ir spalvą įvardyk sau prieš spausdamas. 5 lygyje nekreipk dėmesio į mygtukų spalvas – skaityk tik užrašą ant jų.',
     similar:['flanker','reakcija','takas'],
     tiers:['20 bandymų su 80 % tikslumu – Stroop efektą jau įveiki.',
       '30–35 atsakymai per minutę su 85–90 % tikslumu – gera dėmesio kontrolė.',
@@ -587,7 +587,7 @@ IQ_BRAIN.GAMES = {
       'Tiksliai ir per trumpesnį laiką – kaip stipriausi „Countdown“ žaidėjai. Išskirtinis rezultatas.'] },
 
   takas: { r:['occipital','pfc'], a:'gs', a2:'ef',
-    about:'Sujunk taškus – tai Trail Making testo variantas: reikia kuo greičiau surasti ir iš eilės sujungti taškus. Nuo IQ 120 skaičiai kaitaliojasi su raidėmis, todėl treniruojamas dėmesio perjungimas tarp dviejų sekų. Tai praverčia, kai reikia greitai persijungti tarp užduočių ir neprarasti tvarkos.',
+    about:'Sujunk taškus – tai Trail Making testo variantas: reikia kuo greičiau surasti ir iš eilės sujungti taškus. Nuo 4 lygio skaičiai kaitaliojasi su raidėmis, todėl treniruojamas dėmesio perjungimas tarp dviejų sekų. Tai praverčia, kai reikia greitai persijungti tarp užduočių ir neprarasti tvarkos.',
     how:'Trail Making testas plačiai naudojamas neuropsichologijoje: A dalis matuoja regimosios paieškos greitį, o B dalis – dėmesio perjungimą, siejamą su prefrontaline žieve. Pati regimoji paieška remiasi pakaušine ir momenine skiltimis.',
     tip:'Kol ranka juda į dabartinį tašką, akimis jau ieškok kito. Su raidėmis mintyse kartok porą („trys – C, keturi – D“), kad nepamestum, kurios sekos eilė.',
     similar:['schulte','taskeliai','flanker'],
