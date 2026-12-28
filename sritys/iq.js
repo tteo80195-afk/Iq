@@ -3,7 +3,7 @@
   'use strict';
   const PM = id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/';
   const SRC = {
-    ritchie: { ref: 'Ritchie, Tucker-Drob (2018), Psychological Science', url: PM(29911926), title: 'How Much Does Education Improve Intelligence? A Meta-Analysis', says: 'Metaanalizė (per 600 000 dalyvių): papildomi mokslo metai siejami su maždaug 1–5 IQ balais didesniais rezultatais. Tai apie tikrą mokymąsi mokykloje ar universitete, ne apie žaidimus.' },
+    ritchie: { ref: 'Ritchie, Tucker-Drob (2018), Psychological Science', url: PM(29911926), title: 'How Much Does Education Improve Intelligence? A Meta-Analysis', says: 'Metaanalizė (per 600 000 dalyvių): papildomi mokslo metai siejami su maždaug 1–5 IQ balais didesniais rezultatais. Kalbama apie tikrą mokymąsi mokykloje ar universitete, ne apie žaidimus.' },
     dunlosky: { ref: 'Dunlosky ir kt. (2013), Psychological Science in the Public Interest', url: PM(26173288), title: 'Improving Students’ Learning With Effective Learning Techniques', says: 'Apžvelgta 10 mokymosi būdų. Savęs tikrinimas ir paskirstytas mokymasis įvertinti kaip labai naudingi.' },
     nisbett: { ref: 'Nisbett ir kt. (1987), Science', url: PM(3672116), title: 'Teaching reasoning', says: 'Apžvalga: net trumpas formalus samprotavimo taisyklių mokymas gali padėti jas dažniau taikyti kasdieniams įvykiams vertinti.' }
   };
@@ -109,7 +109,7 @@
         x.el('figure', { html: shapeSvg(flip ? mirror(s) : s, t.a, 'lyginama figūra') + '<figcaption>Ar tai ji?</figcaption>' }));
       let timer = null, late = false; const t0 = Date.now();
       const p = x.ask(q, ['Ta pati, tik pasukta', 'Veidrodinė'], { correct, onPick: () => times.push((Date.now() - t0) / 1000), head: `Figūra ${i + 1} iš ${total}` + (L === 6 ? ' · 8 s vienai' : ''), why: flip ? 'Tai veidrodinis atvaizdas – jokiu pasukimu jo nesutapdinsi.' : 'Tai ta pati figūra, tik pasukta.' });
-      if (L === 6) timer = x.after(8000 * x.speed, () => { late = true; x.p('<b>Laikas baigėsi</b> – šis atsakymas neįskaitomas.', 'note'); });
+      if (L === 6) timer = x.after(8000 * x.speed, () => { late = true; x.p('<b>Laikas baigėsi</b> – šis atsakymas nebus įskaitytas.', 'note'); });
       const pick = await p; if (timer) x.cancel(timer);
       if (pick === correct && !late) score++;
     }
@@ -176,8 +176,8 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
   const HARD = [
     s => T(`Nebūna taip, kad ${s.p}, nebent ${s.q}.`, s.cards, [0, 3], '„Nebent“ nurodo išimtį. ' + viol(s.cards, 0, 3)),
     s => T(`Pakanka žinoti, kad ${s.p}, ir jau aišku: ${s.q}.`, s.cards, [0, 3], '„Pakanka“: iš pirmo seka antras, bet ne atvirkščiai. ' + viol(s.cards, 0, 3)),
-    s => T(`Būtina sąlyga, kad būtų „${s.p}“, yra ši: ${s.q}.`, s.cards, [0, 3], 'Būtina sąlyga turi būti visada, kai yra tai, ko ji sąlyga. ' + viol(s.cards, 0, 3)),
-    s => T(`Būtina sąlyga, kad būtų „${s.q}“, yra ši: ${s.p}.`, s.cards, [1, 2], 'Atkreipk dėmesį: čia būtina sąlyga yra kita pusė. ' + viol(s.cards, 2, 1)),
+    s => T(`„${cap(s.q)}“ yra būtina sąlyga, kad galiotų „${s.p}“.`, s.cards, [0, 3], 'Būtina sąlyga turi būti visada, kai yra tai, ko ji sąlyga. ' + viol(s.cards, 0, 3)),
+    s => T(`„${cap(s.p)}“ yra būtina sąlyga, kad galiotų „${s.q}“.`, s.cards, [1, 2], 'Atkreipk dėmesį: čia būtina sąlyga yra kita pusė. ' + viol(s.cards, 2, 1)),
     s => T(`${cap(s.p)} tada ir tik tada, kai ${s.q}.`, s.cards, [0, 1, 2, 3], '„Tada ir tik tada“ veikia į abi puses, todėl kiekviena kortelė gali atskleisti pažeidimą.')
   ];
   // 2 lygis: sugalvotos taisyklės be kasdienės patirties
@@ -307,7 +307,7 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
     await new Promise(res => {
       x.clear(); x.p(`Prisiminei <b>${first.length} iš ${count}</b>.`);
       const missed = words.filter(w => !first.includes(w));
-      if (missed.length) { x.p('Šių dar trūko – paskaityk juos kartą ir bandysime atgaminti visą sąrašą dar kartą:'); x.add(x.el('div', { class: 'sr-tags' }, missed.map(w => x.el('span', { class: 'sr-tag' }, w)))); }
+      if (missed.length) { x.p('Šių dar trūko – paskaityk juos kartą, ir bandysime atgaminti visą sąrašą dar kartą:'); x.add(x.el('div', { class: 'sr-tags' }, missed.map(w => x.el('span', { class: 'sr-tag' }, w)))); }
       if (extra.length) x.p('Šių sąraše nebuvo: ' + x.esc(extra.join(', ')) + '.', 'note');
       const nx = x.btn('Atgaminti dar kartą', res); x.row(nx); x.auto(() => nx);
     });
@@ -335,8 +335,8 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
     let set = null;
     if (last) await new Promise(res => {
       x.clear(); x.p('Ką kartosi?', 'sr-head');
-      x.p('Jei grįžai po pertraukos, verta pakartoti praėjusį rinkinį – būtent tarpai duoda naudą. Jei nori naujo, imk naujas korteles.', 'note');
-      const fresh = x.btn('Naujos kortelės', res), again = x.btn('Praėjęs rinkinys', () => { set = last; res(); }, 'alt');
+      x.p('Jei grįžai po pertraukos, verta pakartoti ankstesnį rinkinį – būtent tarpai duoda naudą. Jei nori naujo, imk naujas korteles.', 'note');
+      const fresh = x.btn('Naujos kortelės', res), again = x.btn('Ankstesnis rinkinys', () => { set = last; res(); }, 'alt');
       x.row(fresh, again); x.auto(() => fresh);
     });
     if (!set) set = x.draw('korteles' + x.level, d.c, d.size);
@@ -390,7 +390,7 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
         sources: [
           SRC.nisbett,
           { ref: 'Pásztor ir kt. (2022), Journal of Intelligence', url: PM(35997415), title: 'Online Assessment and Game-Based Development of Inductive Reasoning', says: 'Penktokams (intervencijos dalyje N = 122) skirtas internetinis induktyvaus samprotavimo žaidimas buvo apskritai veiksmingas (efekto dydis 0,38). Vienas iš šešių procesų reikšmingai nepagerėjo.' },
-          { ref: 'Hausknecht ir kt. (2007), Journal of Applied Psychology', url: PM(17371085), title: 'Retesting in selection: a meta-analysis of coaching and practice effects for tests of cognitive ability', says: 'Kartojant kognityvinių gebėjimų testus rezultatai vidutiniškai pagerėja (efektas 0,26), labiau – su instruktavimu ir identiškomis formomis. Todėl aukštesnis balas po pratybų dar nereiškia didesnio gebėjimo.' }
+          { ref: 'Hausknecht ir kt. (2007), Journal of Applied Psychology', url: PM(17371085), title: 'Retesting in selection: a meta-analysis of coaching and practice effects for tests of cognitive ability', says: 'Kartojant kognityvinių gebėjimų testus, rezultatai vidutiniškai pagerėja (efektas 0,26), labiau – su instruktavimu ir identiškomis formomis. Todėl aukštesnis balas po pratybų dar nereiškia didesnio gebėjimo.' }
         ],
         ex: { goal: 'Penkios 3×3 matricos. Rask, kas tinka vietoj klaustuko.', levels: ['vienas požymis (figūra).', 'du požymiai: figūra pagal eilutę, skaičius pagal stulpelį.', 'figūros išdėstytos be pasikartojimų.', 'figūros ir skaičius – be pasikartojimų.', 'trys požymiai, pridėtas užpildymas.', 'skaičių sudėtis ir dar du požymiai.'], run: runMatrix }
       },
@@ -425,12 +425,12 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
           { ref: 'Klaczynski, Gelfand, Reese (1989), Memory & Cognition', url: PM(2927318), title: 'Transfer of conditional reasoning: effects of explanations and initial problem types', says: 'Sprendimų paaiškinimai padėjo perkelti įgūdį į kitas Wasono užduotis, ypač to paties tipo.' },
           SRC.nisbett
         ],
-        ex: { goal: 'Keturios taisyklės. Pažymėk korteles, kurias būtina apversti.', levels: ['kasdienės taisyklės.', 'rečiau pasitaikančios sąlygos.', 'abstrakčios raidės ir skaičiai.', 'taisyklės su neiginiais.', '„tik jei“ ir „gali būti tik“.', '„nebent“, „būtina“, „pakanka“, „tada ir tik tada“.'], run: runCards }
+        ex: { goal: 'Keturios taisyklės. Pažymėk korteles, kurias būtina apversti.', levels: ['kasdienės taisyklės.', 'rečiau pasitaikančios sąlygos.', 'abstrakčios raidės ir skaičiai.', 'taisyklės su neiginiais.', '„tik jei“ ir „tik tada, kai“.', '„nebent“, „būtina“, „pakanka“, „tada ir tik tada“.'], run: runCards }
       },
       {
         id: 'natgal', title: 'Darbinė atmintis: n-atgal', sub: 'Atnaujinti, ką laikai galvoje, kai viskas keičiasi.', evidence: 'l',
-        evidenceWhy: 'Pati n-atgal užduotis išmokstama gerai, bet perkėlimas į samprotavimą ar intelektą, cituojamų apžvalgų (2015–2017 m.) duomenimis, labai mažas arba jo nėra. Metaanalizės tarpusavyje ginčijasi.',
-        what: '<p>Darbinė atmintis – tai „darbo stalas“, ant kurio laikai ir keiti informaciją: skaičiuodamas mintinai, sekdamas instrukciją, skaitydamas ilgą sakinį.</p><p>n-atgal pratime matai vis kitą langelį ir turi pasakyti, ar jis toks pat kaip buvęs prieš <i>n</i> žingsnių. Todėl reikia nuolat atnaujinti, ką laikai galvoje.</p><p>Šį pratimą verta rinktis, jei <b>patinka pats iššūkis</b>, o ne jei tikiesi aukštesnio IQ ar geresnio susikaupimo.</p>',
+        evidenceWhy: 'Pati n-atgal užduotis išmokstama gerai, bet perkėlimas į samprotavimą ar intelektą, cituojamų apžvalgų (2015–2017 m.) duomenimis, labai mažas arba jo nėra. Metaanalizių išvados nesutampa.',
+        what: '<p>Darbinė atmintis – tai „darbo stalas“, ant kurio laikai ir keiti informaciją: skaičiuodamas mintinai, sekdamas instrukciją, skaitydamas ilgą sakinį.</p><p>n-atgal pratime matai vis kitą pažymėtą langelį ir turi pasakyti, ar jis toje pačioje vietoje kaip buvęs prieš <i>n</i> žingsnių. Todėl reikia nuolat atnaujinti, ką laikai galvoje.</p><p>Šį pratimą verta rinktis, jei <b>patinka pats iššūkis</b>, o ne jei tikiesi aukštesnio IQ ar geresnio susikaupimo.</p>',
         steps: ['Pradėk nuo 1-atgal: lygink su ką tik matytu.', '2-atgal: tyliai kartok dviejų paskutinių vietų porą ir „stumk“ ją pirmyn.', 'Spausk tik tvirtai įsitikinęs – klaidingi paspaudimai irgi skaičiuojami.', 'Pametęs giją nesivyk: praleisk kelis žingsnius ir pradėk porą iš naujo.', 'Treniruokis 5–10 min., ne ilgiau, kol dėmesys šviežias.'],
         games: [['nback', 'N-atgal (ilgesnė versija)'], ['seka', 'Seka'], ['skaitmenys', 'Skaitmenys']],
         plan: ['1 lygis du kartus.', '2 lygis.', '3 lygis (2-atgal). Normalu, kad sunku.', 'Poilsis.', '3 lygis du kartus.', '3 lygis: stenkis mažinti klaidingus paspaudimus.', '4 lygis.', 'Poilsis arba žaidimas „Seka“.', '4 lygis du kartus.', '5 lygis (3-atgal).', '5 lygis.', 'Kasdienis bandymas: įsimink 4 pirkinius ir juos perrikiuok mintyse.', '5–6 lygis.', '3 lygis dar kartą ir palygink su 3 diena.'],
@@ -439,7 +439,7 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
         limits: '<p>Negydo dėmesio sutrikimų ir nepakeičia specialisto. Bendro „smegenų pagerėjimo“ tikėtis neverta.</p>',
         sources: [
           { ref: 'Au ir kt. (2015), Psychonomic Bulletin & Review', url: PM(25102926), title: 'Improving fluid intelligence with training on working memory: a meta-analysis', says: '20 n-atgal tyrimų metaanalizė rado mažą, bet reikšmingą teigiamą poveikį takiajam intelektui.' },
-          { ref: 'Melby-Lervåg, Redick, Hulme (2016), Perspectives on Psychological Science', url: PM(27474138), title: 'Working Memory Training Does Not Improve Performance on Measures of Intelligence or Other Measures of “Far Transfer”', says: '87 publikacijų metaanalizė: pagerėja darbinės atminties užduotys, bet įtikinamo poveikio intelektui, skaitymui ar aritmetikai, lyginant su aktyvia kontrole, nerasta.' },
+          { ref: 'Melby-Lervåg, Redick, Hulme (2016), Perspectives on Psychological Science', url: PM(27474138), title: 'Working Memory Training Does Not Improve Performance on Measures of Intelligence or Other Measures of “Far Transfer”', says: '87 publikacijų metaanalizė: pagerėja darbinės atminties užduočių rezultatai, bet įtikinamo poveikio intelektui, skaitymui ar aritmetikai, lyginant su aktyvia kontrole, nerasta.' },
           { ref: 'Soveri ir kt. (2017), Psychonomic Bulletin & Review', url: PM(28116702), title: 'Working memory training revisited: A multi-level meta-analysis of n-back training studies', says: '33 kontroliuoti tyrimai: kitose n-atgal užduotyse poveikis vidutinis, o takiajam intelektui ir kitiems gebėjimams – labai mažas.' }
         ],
         ex: { goal: 'Seka 3×3 lentelėje. Spausk „Sutampa“, kai vieta kartojasi po n žingsnių (apie 1 min.).', levels: ['1-atgal, lėtai.', '1-atgal, greičiau.', '2-atgal, lėtai.', '2-atgal, greičiau.', '3-atgal, lėtai.', '3-atgal, greitai.'], run: runNback }
@@ -447,7 +447,7 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
       {
         id: 'prisiminimas', title: 'Prisiminimo praktika', sub: 'Mokytis tikrinant save, o ne skaitant dar kartą.', evidence: 'v',
         evidenceWhy: 'Eksperimentas ir didelė mokymosi būdų apžvalga rodo, kad savęs tikrinimas padeda ilgiau prisiminti nei pakartotinis skaitymas. Metaanalizių čia necituojame, todėl aukščiausio įvertinimo neskiriame.',
-        what: '<p>Kai pats ištrauki informaciją iš atminties (užsimerkęs, užversta knyga), ji išlieka geriau, nei perskaičius dar kartą. Tai vadinama <b>testavimo efektu</b>.</p><p>Spąstai: pakartotinis skaitymas <i>jaučiasi</i> veiksmingesnis, nes tekstas atrodo pažįstamas. Po kelių dienų paaiškėja priešingai.</p><p>Tinka egzaminams, kalboms, vardams, darbo procedūroms.</p>',
+        what: '<p>Kai pats ištrauki informaciją iš atminties (užsimerkęs, užversta knyga), ji išlieka geriau, nei perskaičius dar kartą. Tai vadinama <b>testavimo efektu</b>.</p><p>Spąstai: pakartotinis skaitymas <i>atrodo</i> veiksmingesnis, nes tekstas tampa pažįstamas. Po kelių dienų paaiškėja priešingai.</p><p>Tinka egzaminams, kalboms, vardams, darbo procedūroms.</p>',
         steps: ['Perskaityk trumpą dalį (puslapį, sąrašą).', 'Užversk ir surašyk arba garsiai pasakyk viską, ką prisimeni.', 'Atsiversk ir pažymėk, ko trūko ar kas klaidinga.', 'Perskaityk tik tai, ko trūko.', 'Vėl atgamink viską nuo pradžios.', 'Grįžk po dienos ir po savaitės.', 'Vietoj pabraukimų rašyk sau klausimus paraštėje.'],
         games: [['istorija', 'Istorijos detalės'], ['pirkiniai', 'Pirkinių sąrašas'], ['veidai', 'Veidai ir vardai']],
         plan: ['1 lygis. Po valandos surašyk, ką prisimeni.', '2 lygis. Pasirink tikrą temą mokytis (straipsnį, kalbos žodžius).', 'Savo temą: skaityk 10 min., atgamink 5 min.', 'Atgamink 3 dienos medžiagą be peržiūros.', '3 lygis, susiek žodžius į istoriją.', 'Sukurk 10 klausimų apie savo temą.', 'Atsakyk į juos neatsivertęs.', '4 lygis: abstraktūs žodžiai.', 'Paaiškink temą kitam žmogui iš atminties.', 'Patikrink spragas ir pataisyk užrašus.', '5 lygis su trukdžiu.', 'Visos temos atgaminimas ant tuščio lapo.', '6 lygis.', 'Palygink: ką prisimeni iš 2 dienos? Surašyk be peržiūros.'],
@@ -474,7 +474,7 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
           { ref: 'Cepeda ir kt. (2006), Psychological Bulletin', url: PM(16719566), title: 'Distributed practice in verbal recall tasks: A review and quantitative synthesis', says: '317 eksperimentų sintezė: tinkamiausias tarpas tarp kartojimų priklauso nuo to, po kiek laiko reikės prisiminti – kuo ilgiau, tuo ilgesnis tarpas.' },
           SRC.dunlosky, SRC.ritchie
         ],
-        ex: { goal: 'Kortelės su trimis dėžutėmis: kartoji, kol visos „išmoktos“. Gali imti naujas arba pakartoti praėjusį rinkinį.', levels: ['6 sostinės.', '8 rečiau prisimenamos sostinės.', '8 elementų simboliai.', '10 angliškų žodžių.', '8 sąvokos ir mąstymo spąstai.', '12 kortelių atvirkštine kryptimi.'], run: runLeitner }
+        ex: { goal: 'Kortelės su trimis dėžutėmis: kartoji, kol visos „išmoktos“. Gali imti naujas arba pakartoti ankstesnį rinkinį.', levels: ['6 sostinės.', '8 rečiau prisimenamos sostinės.', '8 elementų simboliai.', '10 angliškų žodžių.', '8 sąvokos ir mąstymo spąstai.', '12 kortelių atvirkštine kryptimi.'], run: runLeitner }
       }
     ]
   });

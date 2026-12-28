@@ -65,7 +65,7 @@
     let trigger = '', body = '', need = '', power = 0, action = '';
     for (let r = 0; r < rounds; r++) {
       const groups = Object.keys(WORDS);
-      const g = groups[await x.ask(r ? 'Ar yra dar vienas, <b>kitas</b> jausmas tuo pat metu? Rink jo šeimą.' : 'Pagalvok, kaip jautiesi dabar (arba kaip jauteisi sunkesnę šios dienos akimirką). Kuri šeima arčiausiai?', groups, { grid: true, head: '1 žingsnis: šeima' })];
+      const g = groups[await x.ask(r ? 'Ar yra dar vienas, <b>kitas</b> jausmas tuo pat metu? Pasirink jo šeimą.' : 'Pagalvok, kaip jautiesi dabar (arba kaip jauteisi sunkesnę šios dienos akimirką). Kuri šeima arčiausiai?', groups, { grid: true, head: '1 žingsnis: šeima' })];
       const words = WORDS[g];
       const w = words[await x.ask(`${g}: koks žodis tiksliausias?`, words, { grid: true, head: '2 žingsnis: tikslesnis žodis' })];
       named.push(w);
@@ -102,7 +102,7 @@ Kolegė pataisė mano skaičiavimą.|Ji nori parodyti, kad nieko neišmanau.|Ger
 Negavau kvietimo į gimtadienį.|Niekas manęs nemėgsta.|Gal šventė tik šeimai; pasveikinsiu atskirai.
 Parduotuvės darbuotoja atsakė trumpai.|Jai aš nepatikau.|Galbūt jai buvo sunki pamaina.
 Lietus prasidėjo per išvyką.|Man niekada nesiseka.|Pakeisime planą ir eisime į muziejų.
-Vaikas nevalgė pietų.|Esu prasta virėja ar virėjas.|Gal nebuvo alkanas; paklausiu, kas nepatiko.
+Vaikas nevalgė pietų.|Esu prasta virėja ar prastas virėjas.|Gal nebuvo alkanas; paklausiu, kas nepatiko.
 Telefonas išsikrovė kelyje.|Viskas griūva vienu metu.|Kitą kartą pasiimsiu įkroviklį.
 Viršininkas paprašė pataisyti ataskaitą.|Jis mano, kad dirbu blogai.|Pataisymai parodo, ko iš tikrųjų reikia.
 Draugė atšaukė susitikimą.|Ji ieško priežasties manęs vengti.|Pasiūlysiu kitą dieną ir paklausiu, ar viskas gerai.
@@ -123,7 +123,7 @@ Mano pasiūlymą atidėjo kitam ketvirčiui.|Pasiūlymas palaidotas visam laikui
 Grupės pokalbyje po mano žinutės stojo tyla.|Visi mane smerkia.|Žmonės gali būti darbe ir atsakys vėliau.
 Šuo nuplėšė gėles balkone.|Namuose niekada nebus tvarkos.|Perkelsiu vazonus aukščiau.
 Darbo pokalbyje paklausė apie pertrauką karjeroje.|Jie jau nusprendė manęs nepriimti.|Galiu ramiai paaiškinti, ką tuo metu dariau.
-Partneris grįžo vėliau nei sakė.|Jam namai nesvarbūs.|Paklausiu, kas nutiko, prieš darydamas išvadas.
+Partneris grįžo vėliau, nei sakė.|Jam namai nesvarbūs.|Paklausiu, kas nutiko, prieš darydamas išvadas.
 Mokytoja paskambino dėl sūnaus.|Nutiko kažkas siaubingo.|Išklausysiu ir tik tada spręsiu.
 Kursų užduotis pareikalavo dvigubai daugiau laiko.|Šis dalykas ne man.|Pirmą kartą visada lėčiau; kitą planuosiu daugiau laiko.
 Vairuojant kažkas signalizavo.|Aš siaubingai vairuoju.|Patikrinsiu veidrodėlius ir važiuosiu toliau ramiai.
@@ -132,16 +132,16 @@ Projekto terminą sutrumpino savaite.|Neįmanoma, viskas žlugs.|Susirašysiu, k
 Kaimynė paprašė nutildyti muziką.|Ji manęs nekenčia.|Sumažinsiu garsą ir paklausiu, kada jai trukdo labiausiai.
 Draugai susitiko be manęs.|Esu jiems nereikalingas.|Galiu pats pakviesti juos kitą savaitę.
 Klientas paprašė nuolaidos.|Jis mano, kad mano darbas nieko vertas.|Derėtis įprasta; paaiškinsiu, kas įeina į kainą.
-Varžybose likau priešpaskutinis.|Man nėra ko ten daryti.|Užsirašysiu, kas pavyko, ir ką treniruoti.`.trim().split('\n');
+Varžybose likau priešpaskutinis.|Man nėra ko ten daryti.|Užsirašysiu, kas pavyko ir ką treniruoti.`.trim().split('\n');
   const HARDCASES = `
-Vadovas pasakė: „Ši dalis silpna.“|Vadovas mano, kad aš silpnas darbuotojas.|Pastaba skirta daliai, kurią galiu perrašyti.
+Vadovas pasakė: „Ši dalis silpna“.|Vadovas mano, kad aš silpnas darbuotojas.|Pastaba skirta daliai, kurią galiu perrašyti.
 Draugas pasakė, kad šiandien nenori kalbėtis.|Draugystė baigta.|Jis paprašė laiko; paklausiu po poros dienų.
-Per tris savaites gavau du atsisakymus dėl darbo.|Manęs niekur nepriims.|Peržiūrėsiu aprašą ir paprašysiu nuomonės.
-Kolega susirinkime sakė: „Mes tai jau bandėme.“|Jis specialiai mane menkina.|Paklausiu, kas tada nepavyko.
-Vaikas pasakė: „Tu nieko nesupranti.“|Praradau su juo ryšį.|Jam dabar sunku; grįšiu prie pokalbio vakare.
+Per tris savaites gavau du atsisakymus dėl darbo.|Manęs niekur nepriims.|Peržiūrėsiu savo gyvenimo aprašymą ir paprašysiu nuomonės.
+Kolega susirinkime sakė: „Mes tai jau bandėme“.|Jis specialiai mane menkina.|Paklausiu, kas tada nepavyko.
+Vaikas pasakė: „Tu nieko nesupranti“.|Praradau su juo ryšį.|Jam dabar sunku; grįšiu prie pokalbio vakare.
 Partnerė atsiduso, kai paklausiau apie savaitgalį.|Jai su manimi nuobodu.|Gal ji pavargusi; paklausiu, ko norėtų.
 Gydytoja skubėjo ir pertraukė mane.|Jai mano sveikata nerūpi.|Užsirašysiu klausimus ir paprašysiu minutės jiems.
-Mano darbą įvertino „patenkinamai“.|Esu vidutinybė visame kame.|Įvertinimas apie šį darbą; paklausiu kriterijų.
+Mano darbą įvertino „patenkinamai“.|Esu vidutinybė visame kame.|Įvertinimas skirtas šiam darbui; paklausiu kriterijų.
 Bendradarbis nepadėkojo už pagalbą.|Mane tik išnaudoja.|Kitą kartą aiškiai pasakysiu, kiek galiu padėti.
 Pašnekovas nesijuokė iš mano pokšto.|Įžeidžiau jį.|Paklausiu, ar viskas gerai.
 Sąskaitą už šildymą gavau didesnę nei pernai.|Neišgyvensime šios žiemos.|Palyginsiu suvartojimą ir kainą.
@@ -155,13 +155,13 @@ Per pamoką vienas mokinys žiovavo.|Mano pamoka niekam tikusi.|Vienas žiovulys
 Užsakovas tris dienas tyli po pasiūlymo.|Jis rado geresnį ir iš manęs juokiasi.|Penktadienį mandagiai pasiteirausiu.
 Įstrigau kamštyje prieš skrydį.|Viskas, kelionė žuvusi.|Paskambinsiu ir sužinosiu, kiek dar turiu laiko.
 Šeimos nariai aptarė planą be manęs.|Mano nuomonė šeimoje nieko nereiškia.|Pasakysiu, kad noriu dalyvauti.
-Instruktorius pakartojo tą pačią pastabą trečią kartą.|Aš neišmokomas.|Paprašysiu parodyti kitaip.
+Instruktorius pakartojo tą pačią pastabą trečią kartą.|Manęs neįmanoma išmokyti.|Paprašysiu parodyti kitaip.
 Pardavimai šį mėnesį krito dešimtadaliu.|Verslas pasmerktas.|Patikrinsiu, ar tai sezonas, ar pokytis.
 Vyresnysis brolis pasiūlė pagalbą.|Jis mano, kad pats nesusitvarkau.|Gal jis tiesiog nori prisidėti.
 Kaimynas pastatė tvorą.|Jis nenori manęs matyti.|Priežasčių gali būti daug; galiu paklausti.
 Per vaizdo skambutį man neveikė mikrofonas.|Visi mane laiko nevykėliu.|Tai nutinka daugeliui; parašiau į pokalbį.
-Draugas pavėluoja trečią kartą.|Jis tyčiojasi iš mano laiko.|Pasakysiu, kaip man tai, ir susitarsime.
-Atlyginimo pakėlimo šiemet neskyrė.|Esu niekam nereikalingas.|Paklausiu, ką reikėtų pasiekti, ir apsvarstysiu galimybes.
+Draugas pavėluoja trečią kartą.|Jis tyčiojasi iš mano laiko.|Pasakysiu, kaip dėl to jaučiuosi, ir susitarsime.
+Atlyginimo šiemet nepakėlė.|Esu niekam nereikalingas.|Paklausiu, ką reikėtų pasiekti, ir apsvarstysiu galimybes.
 Naujoje grupėje sunkiai įsiterpiu į pokalbį.|Manęs čia nenori.|Pradėsiu nuo vieno žmogaus ir vieno klausimo.
 Augalas nuvyto, nors laisčiau.|Aš sugadinu viską, ką liečiu.|Patikrinsiu šviesą ir drenažą.`.trim().split('\n');
   const L_PK = `
@@ -196,7 +196,7 @@ Nežinau, ką ji galvoja; galiu tik paklausti.
 Vėlavimas erzina, bet dabar turiu laiko paskaityti.
 Tai viena diena iš daugelio.`.trim().split('\n');
   const L_SU = `
-„Nieko nejaučiu, nieko nejaučiu“ – ir šypsausi sukandus dantis.
+„Nieko nejaučiu, nieko nejaučiu“ – ir šypsausi pro sukąstus dantis.
 Priverčiu save apie tai negalvoti, bet mintis grįžta.
 Nuryju ašaras ir apsimetu, kad viskas puiku.
 Sakau „man nesvarbu“, nors viduje verda.
@@ -250,7 +250,7 @@ Peržiūriu senas nuotraukas ir vis klausiu, kur suklydau.
 Repetuoju pasiteisinimą, kurio niekas neprašė.
 Vis iš naujo lyginu save su buvusiu bendraklasiu.
 Laukdamas atsakymo mintyse parašau dešimt blogų variantų.
-Grįžtu prie to, ką pasakė teta per šventę, jau mėnesį.
+Jau mėnesį grįžtu prie to, ką per šventę pasakė teta.
 Svarstau, ar turėjau tylėti, ir rytoj svarstysiu vėl.
 Galva ūžia nuo „kodėl“, o jokio „ką daryti“ nėra.
 Mintyse vis teisinuosi vadovui, kuris seniai pamiršo.
@@ -307,7 +307,7 @@ Gydytojas mano, kad išsigalvoju.
 Kolegos žino, kad nesusitvarkau, tik nesako.
 Jis nepaspaudė „patinka“, nes pavydi.
 Ji pažiūrėjo į laikrodį – norėjo, kad baigčiau.
-Uošvė galvoja, kad esu prasta šeimininkė ar šeimininkas.
+Uošvė galvoja, kad esu prasta šeimininkė ar prastas šeimininkas.
 Jie nusprendė, kad aš per senas šiam darbui.
 Draugas mano, kad jį apleidau.
 Klientė tikrai įsižeidė, nors nieko nesakė.
@@ -347,7 +347,7 @@ Jei pasakysiu nuomonę, visi nuo manęs nusisuks.
 Gavau pastabą – netrukus būsiu pirmas atleidžiamųjų sąraše.
 Kompiuteris užstrigo – praradau viską, ką kūriau metus.
 Ji paprašė pasikalbėti – vadinasi, skyrybos, ir liksiu be namų ir šeimos.
-Nepataikiau pirmo klausimo – egzaminas jau neišlaikytas.
+Suklydau pirmame klausime – egzaminas jau neišlaikytas.
 Susirgau prieš atostogas – poilsio nebus visus metus.
 Jei nespėsiu šiandien, viskas sugrius.`.trim().split('\n');
   const L_AS = `
@@ -460,7 +460,7 @@ Jis pamiršo raktus, nes aš jam nepriminiau.`.trim().split('\n');
       "Aprašyk šios dienos smulkmeną, už kurią esi dėkingas ar dėkinga.",
       "Kokia buvo tavo ryto nuotaika ir kas ją pakeitė?",
       "Parašyk apie šiandienos sprendimą ir kaip jauteisi jį priimdamas.",
-      "Kas šiandien erzino, ir kas už to erzulio galėjo slypėti?",
+      "Kas šiandien erzino, ir kas už to susierzinimo galėjo slypėti?",
       "Aprašyk vietą, kurioje šiandien jauteisi ramiausiai.",
       "Ko šiandien norėjosi, bet neįvyko?",
       "Jei šiandienai reikėtų pavadinimo, koks jis būtų ir kodėl?"
@@ -501,14 +501,14 @@ Jis pamiršo raktus, nes aš jam nepriminiau.`.trim().split('\n');
       "Ką norėtum prisiminti apie šį laikotarpį po dešimties metų?",
       "Kokio gyvenimo dalies norėtum skirti daugiau dėmesio ir kas trukdo?",
       "Parašyk, kuo didžiuojiesi, nors niekas to nematė.",
-      "Aprašyk, ko apie save išmokai iš vieno rūpesčio.",
+      "Aprašyk, ką apie save sužinojai iš vieno rūpesčio.",
       "Kas tau padeda, kai sunku, ir ką tai sako apie tavo poreikius?",
       "Parašyk apie žmogų, kurio pavyzdys tau svarbus, ir kodėl.",
       "Pagalvok apie dabartinį sunkumą: ką jame saugai ar gini?",
       "Jei galėtum pakeisti vieną dalyką, koks jis būtų ir ko tam reikėtų?"
     ],
     [
-      "Aprašyk sunkų įvykį, apie kurį jauti, kad jau gali rašyti: kas pasikeitė po jo?",
+      "Aprašyk sunkų įvykį, jei jauti, kad jau gali apie jį rašyti: kas pasikeitė po jo?",
       "Parašyk apie netektį ar pabaigą: ką ji atėmė ir kas liko.",
       "Aprašyk pokytį, kurio nesirinkai, ir kaip prie jo taikeisi.",
       "Kokį sunkų laikotarpį jau perėjai ir kas tau tada padėjo?",
@@ -554,7 +554,7 @@ Jis pamiršo raktus, nes aš jam nepriminiau.`.trim().split('\n');
       x.auto(() => ta.value ? end : { fill: ta, value: 'Šiandien jaučiuosi įvairiai ir bandau tai užrašyti' });
     });
     const after = await rate(x, 'O dabar kokia įtampa?');
-    x.done({ label: `${x.form(words, 'žodis', 'žodžiai', 'žodžių')}; įtampa prieš ${before}, po ${after}`, note: 'Tekstas ištrintas. Iškart po rašymo kartais jaučiamasi liūdniau – tai gali praeiti, bet jei sunkumas laikosi, pasikalbėk su žmogumi ar paskambink pagalbos linija.' });
+    x.done({ label: `${x.form(words, 'žodis', 'žodžiai', 'žodžių')}; įtampa prieš ${before}, po ${after}`, note: 'Tekstas ištrintas. Iškart po rašymo kartais jaučiamasi liūdniau – tai gali praeiti, bet jei sunkumas laikosi, pasikalbėk su žmogumi ar paskambink į pagalbos liniją.' });
   }
 
   /* ---------- 6. Atjauta sau ---------- */
@@ -573,7 +573,7 @@ Nespėjai į autobusą.|Susierzinau.|Ne aš vienas ar viena šiandien į jį nes
 Pamiršai nupirkti, ko prašė namiškiai.|Apmaudu, kad juos nuvyliau.|Ką nors iš sąrašo pamiršta kiekvienas.|Pasakysiu tiesiai ir užsuksiu vėliau arba rytoj.
 Per pamoką ar kursus atsakei neteisingai.|Kaista veidas.|Klausdami ir klysdami mokosi visi.|Pasižymėsiu teisingą atsakymą.
 Netyčia įsiterpei, kai kitas kalbėjo.|Jaučiuosi nemaloniai.|Pokalbyje taip nutinka daugeliui.|Pasakysiu „atsiprašau, tęsk“ ir išklausysiu.
-Augalas namie nudžiūvo.|Man liūdna.|Augalų prižiūrėti ne visiems pavyksta iš karto.|Pasidomėsiu, ko jam reikėjo, prieš sodindamas kitą.
+Augalas namie nudžiūvo.|Man liūdna.|Augalus prižiūrėti ne visiems pavyksta iš karto.|Pasidomėsiu, ko jam reikėjo, prieš sodindamas kitą.
 Išpylei kavą ant dokumentų.|Susinervinau.|Išlieti gėrimą gali kiekvienas.|Nusausinsiu, o svarbiausią lapą atspausdinsiu iš naujo.
 Praleidai draugo gimtadienį.|Man gėda ir gaila.|Datas pamiršta daug žmonių.|Paskambinsiu šiandien ir nuoširdžiai pasveikinsiu.
 Užmigai nepadaręs ar nepadariusi žadėto darbo.|Ryte apėmė nerimas.|Nuovargis nugali daugelį.|Parašysiu, kada tiksliai atliksiu, ir pradėsiu nuo mažos dalies.
@@ -594,7 +594,7 @@ Darbe padarei klaidą, kuri kainavo pinigų.|Išsigandau ir man gėda.|Profesion
 Pamiršai svarbią artimajam datą, ir jis įsiskaudino.|Gaila, kad jį įskaudinau.|Net mylintys žmonės kartais pamiršta.|Atsiprašysiu be pasiteisinimų ir surasiu laiko kartu.
 Projektas, kurį vedei, žlugo.|Jaučiu tuštumą ir apmaudą.|Nemaža dalis sumanymų nepavyksta.|Užsirašysiu tris pamokas ir pasikalbėsiu su komanda.
 Supratai, kad ilgai neskyrei dėmesio senam draugui.|Jaučiu ilgesį ir kaltę.|Ryšiai susilpnėja daugeliui, kai gyvenimas užgriūva.|Parašysiu trumpą žinutę šiandien.
-Netekai kantrybės su senu tėvu ar mama.|Man skaudu dėl savo tono.|Artimuosius slaugantys ir jiems padedantys žmonės dažnai pavargsta.|Atsiprašysiu ir pagalvosiu, kas galėtų padėti man.
+Netekai kantrybės su senu tėvu ar sena mama.|Man skaudu dėl savo tono.|Artimuosius slaugantys ir jiems padedantys žmonės dažnai pavargsta.|Atsiprašysiu ir pagalvosiu, kas galėtų padėti man.
 Nepavyko mesti žalingo įpročio.|Nusivyliau savimi.|Daugeliui prireikia ne vieno bandymo.|Aptarsiu su gydytoju ar specialistu, kokia pagalba yra.
 Viešai pasakei nesąmonę ir žmonės nusijuokė.|Gėda, norisi dingti.|Kiekvienas yra kada nors taip apsijuokęs.|Šyptelėsiu, pasitaisysiu ir kalbėsiu toliau.
 Nespėjai užbaigti darbo iki termino.|Jaučiu spaudimą ir kaltę.|Terminus praleidžia daug žmonių.|Iš anksto pranešiu, kas padaryta ir kada bus likusi dalis.
@@ -609,7 +609,7 @@ Turėjai viskuo pasirūpinti, bet susirgai ir nuvylei kitus.|Man apmaudu ir nera
 Kritika tavo kūrybai pasirodė labai skaudi.|Jaučiu nuoskaudą.|Kritika skaudina beveik visus kuriančius.|Palauksiu dieną, tada pasiimsiu vieną naudingą pastabą.
 Ilgai rengtas sumanymas sulaukė abejingumo.|Jaučiu nusivylimą.|Daug gerų sumanymų iš pradžių lieka nepastebėti.|Paklausiu dviejų žmonių, ko trūksta, ir nuspręsiu, ar tęsti.
 Per šventę pasakei dalyką, kuris įskaudino giminaitį.|Gaila ir nesmagu.|Žodžiai išsprūsta daugeliui.|Paskambinsiu ir atsiprašysiu atskirai.
-Tris savaites atidėliojai svarbų dokumentą, ir dabar skubu.|Panika ir pyktis ant savęs.|Su nemaloniais popieriais delsia daugelis.|Išskaidysiu į tris žingsnius ir pradėsiu nuo pirmo.
+Tris savaites atidėliojai svarbų dokumentą, ir dabar skubi.|Panika ir pyktis ant savęs.|Su nemaloniais popieriais delsia daugelis.|Išskaidysiu į tris žingsnius ir pradėsiu nuo pirmo.
 Pralaimėjai rungtynes dėl savo klaidos.|Gėda prieš komandą.|Lemiamų klaidų daro ir geriausi žaidėjai.|Pripažinsiu, padėkosiu komandai ir per treniruotę tą vietą pakartosiu.
 Pastebėjai, kad kelias dienas buvai irzlus su visais.|Jaučiu nuovargį ir kaltę.|Pervargus taip būna daugeliui.|Skirsiu vakarą poilsiui ir pasakysiu artimiesiems, kas vyksta.
 Tavęs nepriėmė į norimą programą ar mokyklą.|Man labai liūdna.|Konkursuose daug gerų kandidatų lieka už borto.|Pasidomėsiu kitais keliais ir kitų metų reikalavimais.
@@ -786,7 +786,7 @@ Supratai, kad ilgai klydai gindamas savo nuomonę.|Nesmagu pripažinti.|Klysti, 
       {
         id: 'kvepavimas', title: 'Dėmesingas lėtas kvėpavimas', sub: 'Sekti ritmą ir grįžti, kai mintys nuklysta.', evidence: 'v',
         evidenceWhy: 'Metaanalizės rodo mažą–vidutinį streso ir nerimo sumažėjimą; tyrimų kokybė nevienoda, o sąmoningumo meditacija nebuvo pranašesnė už kitus aktyvius gydymo būdus.',
-        what: '<p>Kelias minutes kvėpuoji lėčiau, ilgesniu iškvėpimu, ir sekdamas pažymi kiekvieną iškvėpimą. Kai mintys nuklysta – tai normalu; pastebėjai ir grįžai, tai ir yra pratimas.</p><p>Gali išbandyti prieš sunkų pokalbį ar egzaminą; ar toks trumpas pratimas tada padeda, cituojami tyrimai netikrino.</p><p><b>Saugumas:</b> kvėpuok be pastangų, sėdėdamas. Nedaryk vairuodamas ar vandenyje. Jei svaigsta galva, dilgčioja ar kyla panika – sustok. Turint kvėpavimo ar širdies ligų, pasitark su gydytoju.</p>',
+        what: '<p>Kelias minutes kvėpuoji lėčiau, ilgesniu iškvėpimu, ir sekdamas pažymi kiekvieną iškvėpimą. Kai mintys nuklysta – tai normalu; pastebėjai ir grįžai, tai ir yra pratimas.</p><p>Gali išbandyti prieš sunkų pokalbį ar egzaminą; ar toks trumpas pratimas tada padeda, cituojami tyrimai netikrino.</p><p><b>Saugumas:</b> kvėpuok be pastangų, sėdėdamas. Nedaryk vairuodamas ar vandenyje. Jei svaigsta galva, dilgčioja ar kyla panika – sustok. Jei turi kvėpavimo ar širdies ligų, pasitark su gydytoju.</p>',
         steps: ['Atsisėsk patogiai, pečius nuleisk.', 'Įkvėpk pro nosį ramiai, ne iki galo.', 'Iškvėpk ilgiau, nei įkvėpei.', 'Iškvėpdamas pažymėk mygtuku arba skaičiuok.', 'Nuklydus mintims – be priekaištų grįžk.', 'Baigęs pabūk minutę ir pastebėk kūną.'],
         plan: ['1 lygis (1 min.).', '1 lygis du kartus.', '2 lygis.', '2 lygis prieš miegą.', '3 lygis (2 min.).', '3 lygis.', '3 iškvėpimai prieš atsakant į erzinančią žinutę.', '4 lygis (3 min.).', '4 lygis.', '5 lygis (4 min.).', 'Pasivaikščiok ir 2 min. kvėpuok ritmu be ekrano.', '5 lygis.', '6 lygis (5 min.) be apskritimo.', 'Palygink įtampos skaičius nuo 1 dienos.'],
         measure: '<p>Įtampa 0–10 prieš ir po. Žymėk ir tai, ar pats prisiminei panaudoti kvėpavimą įtemptu metu.</p>',

@@ -345,4 +345,4 @@ Pilno tests/visi.sh (kopija 12:57 UTC, kodas prieš veidų pataisymą ir lygių 
 
 - [x] Senoji dalis: pašalinti nepagrįsti poveikio teiginiai ir išgalvoti palyginimai su „dauguma žmonių“; pridėta aiški pastaba (apžvalgoje ir prie kiekvieno žaidimo); smegenų sritys nebepateikiamos kaip išmatuotos; gramatika po lygių pervadinimo; apžvalgos „+0.3999999999999999“ klaida. tests/lygiai.js (110) ir test-compat praėjo
 - Palikta savininko sprendimui: ar apskritai rodyti smegenų žemėlapį ir lygių komentarus (brain.js, brain-games.js), liko žodis „išskirtinis“ 6 lygio komentaruose
-- [x] Kalbos korektūra SQ, AQ, CQ, PQ, MQ (du atskiri korektoriai; node --check, sritys-logika ir sritys testai praėjo)
+- [x] Kalbos korektūra: visi 7 puslapiai (trys atskiri korektoriai; node --check, sritys-logika ir sritys testai praėjo)

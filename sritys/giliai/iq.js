@@ -45,14 +45,14 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Viena dešimties minučių treniruotė</h3>
 <ol><li>Minutę peržiūrėk vakarykštę klaidą ir pasakyk, koks žingsnis tada nepavyko.</li><li>Keturias minutes spręsk vieną lygį neskubėdamas; prie kiekvienos užduoties taisyklę ištark visu sakiniu.</li><li>Dvi minutes skirk vienai klaidingai užduočiai: kuris variantas tave suviliojo ir kuo jis skyrėsi nuo teisingo.</li><li>Paskutines tris minutes nupiešk savo 3×3 lentelę pagal tą pačią taisyklę – sukurti sunkiau nei atpažinti.</li></ol>
 <h3>Ką užsirašyti</h3>
-<p>Pavyzdys: „pirmadienis, 3 lygis, 4 iš 5; klaida – nepatikrinau stulpelių“. Po savaitės peržiūrėk ne balus, o klaidų rūšis: jei kartojasi ta pati, rink pratimą jai, o ne tiesiog daugiau užduočių.</p>
+<p>Pavyzdys: „pirmadienis, 3 lygis, 4 iš 5; klaida – nepatikrinau stulpelių“. Po savaitės peržiūrėk ne balus, o klaidų rūšis: jei kartojasi ta pati, rinkis pratimą jai, o ne tiesiog daugiau užduočių.</p>
 <h3>Kada keisti lygį ar būdą</h3>
-<p>Aukštyn – kai dvi treniruotės iš eilės beveik be klaidų ir gali paaiškinti kiekvieną sprendimą. Žemyn – kai pradedi spėlioti. Jei tris savaites įdomumo neliko, imk kitą būdą: nauda iš nuobodaus spaudinėjimo abejotina.</p>`,
+<p>Aukštyn – kai dvi treniruotės iš eilės beveik be klaidų ir gali paaiškinti kiekvieną sprendimą. Žemyn – kai pradedi spėlioti. Jei jau tris savaites nebeįdomu, imk kitą būdą: nauda iš nuobodaus spaudinėjimo abejotina.</p>`,
     amziai: [
       `<p>Pradėk ne nuo ekrano: sagos, kaladėlės ar šaukštai leidžia taisyklę sudėlioti rankomis. Paprašyk vaiko ne tik parodyti atsakymą, bet ir pasakyti „kodėl“. Pratime pakanka 1–2 lygio ir kelių minučių. Jei vaikas spėlioja, grįžk prie vieno požymio. (Cituotas mokyklinis tyrimas buvo su penktokais; apie mažesnius vaikus jis nieko nesako.)</p>
 <p>Trys žaidimai be ekrano: sudėk karoliukų eilę su pasikartojimu ir leisk pratęsti; sukeisk vieną daiktą ir paklausk, kas netinka; apsikeiskite vaidmenimis – tegu vaikas sugalvoja taisyklę, o tu spėji ir kartais tyčia suklysti.</p>`,
       `<p>Rinkis lygį, kuriame išsprendi maždaug keturias užduotis iš penkių. Po klaidos vienu sakiniu užrašyk, ko nepastebėjai. Perkelk tą patį būdą į darbą: kai kartojasi gedimas ar klaida ataskaitoje, surašyk atvejus į lentelę ir tikrink po vieną požymį.</p>
-<p>Savaitės eksperimentas: pasirink vieną pasikartojančią smulkmeną (pavyzdžiui, kada pavargsti), tris dienas žymėk kelis požymius ir tik tada kelk hipotezę. Patikrink ją ketvirtą dieną, o ne ieškok patvirtinimų tarp jau užrašytų.</p>`,
+<p>Savaitės eksperimentas: pasirink vieną pasikartojančią smulkmeną (pavyzdžiui, kada pavargsti), tris dienas žymėk kelis požymius ir tik tada kelk hipotezę. Patikrink ją ketvirtą dieną, užuot ieškojęs patvirtinimų tarp jau užrašytų.</p>`,
       `<p>Skubėti nėra kur – laiko ribos šiame pratime nėra. Jei smulkūs paveikslėliai vargina akis, padidink naršyklės mastelį. Įdomiau, kai sprendžiama dviese ir taisyklė aptariama balsu. Staiga atsiradęs sunkumas atlikti anksčiau lengvas kasdienes užduotis yra priežastis kreiptis į gydytoją, o ne daugiau treniruotis.</p>
 <p>Jei patinka kryžiažodžiai ar sudoku, matricos bus artima veikla su kitokiu galvosūkiu. Spręsk rytą ar kai jautiesi žvalus, o nesėkmę vertink kaip informaciją apie užduotį, ne apie save.</p>`
     ],
@@ -68,7 +68,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     ],
     netinka: [
       'Jei tikslas – „pakelti IQ“: tam šis pratimas neturi pagrindo.',
-      'Jei reikia pasiruošti konkrečiam testui darbui ar studijoms: geriau susipažink su to testo forma, o ne tikėkis bendro poveikio; laikykis testo rengėjų taisyklių.',
+      'Jei reikia pasiruošti konkrečiam darbo ar studijų testui: geriau susipažink su to testo forma ir nesitikėk bendro poveikio; laikykis testo rengėjų taisyklių.',
       'Jei matricos tik erzina ir po jų lieka jausmas, kad esi „negabus“ – rinkis kitą būdą.',
       'Jei dėl regos sunku skirti smulkius užpildymo skirtumus.'
     ],
@@ -117,7 +117,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Figūra pasukta 45°. Įstrižai sunku pasakyti, kur „kairė“. Sprendimas: rask kotą, įsivaizduok, kad juo eini nuo galo su pėda į kitą galą, ir atsakyk, į kurią tavo ranką kyšo pėda. Šis klausimas nepriklauso nuo kampo, todėl 45°, 137° ar 300° sprendžiami vienodai. Patikrink antrą išsikišimą – jis turi būti priešingoje pusėje, kaip pavyzdyje. Jei abu išsikišimai susikeitė vietomis, prieš tave veidrodinė figūra.</p>
 <h3>Pabandyk pats</h3>
 <p>Imk languotą lapą ir nupiešk tris langelius stulpeliu bei vieną į dešinę nuo apačios (raidė L). <b>1.</b> Kaip ji atrodys pasukta 90° pagal laikrodį? <b>2.</b> O 180°? <b>3.</b> Nupiešk veidrodinę ir pabandyk pasukimais gauti pradinę.</p>
-<p><i>Atsakymai:</i> 1 – kotas guli horizontaliai, pėda buvusiame apatiniame gale dabar kairėje ir nukreipta žemyn. 2 – stulpelis vėl stačias, pėda viršuje ir rodo į kairę. 3 – nepavyks: veidrodinė L yra raidė J, ir jokiu pasukimu lape ji netampa L. Pasitikrink pasukdamas patį lapą.</p>
+<p><i>Atsakymai:</i> 1 – kotas guli horizontaliai, pėda buvusiame apatiniame gale dabar kairėje ir nukreipta žemyn. 2 – stulpelis vėl stačias, pėda viršuje ir rodo į kairę. 3 – nepavyks: veidrodinė L primena raidę J, ir jokiu pasukimu lape ji netampa L. Pasitikrink pasukdamas patį lapą.</p>
 <h3>Viena dešimties minučių treniruotė</h3>
 <ol><li>Minutę apšilk su popierine figūra: pasuk ir apversk, pasakyk, kas pasikeitė.</li><li>Penkias minutes spręsk vieną lygį; prieš spausdamas įvardyk atskaitos dalį.</li><li>Dvi minutes: klaidingą figūrą nupiešk languotame lape ir pasuk lapą.</li><li>Dvi minutes erdvinės veiklos be ekrano – dėlionė, lankstinys ar kambario planas iš atminties.</li></ol>
 <h3>Ką užsirašyti</h3>
@@ -127,29 +127,29 @@ window.SR_DEEP = window.SR_DEEP || {};
     amziai: [
       `<p>Geriausia pradėti daiktais: dėlionės, kaladėlės, lankstymas, „surask tą pačią detalę“. Ekrane – tik 1 lygis, be laiko ribos, ir tik kol įdomu. Klausk: „Kaip pasukei?“ – tegu parodo ranka. Šis patarimas neparemtas atskiru tyrimu šiai amžiaus grupei.</p>
 <p>Gera pradžia – „veidrodžio“ žaidimas: vienas rodo pozą, kitas pakartoja kaip veidrodyje, paskui – ne kaip veidrodyje. Vaikas kūnu pajunta skirtumą, kurį ekrane sunku paaiškinti žodžiais.</p>`,
-      `<p>Derink pratimą su tikra veikla: rink baldą pagal brėžinį neskubėdamas į vaizdo instrukciją, planuok, kaip sutilps daiktai automobilyje, prieš eidamas nupiešk maršrutą iš atminties. Treniruokis trumpai, bet kelias dienas per savaitę.</p>
+      `<p>Derink pratimą su tikra veikla: rink baldą pagal brėžinį neskubėdamas griebtis vaizdo instrukcijos, planuok, kaip sutilps daiktai automobilyje, prieš eidamas nupiešk maršrutą iš atminties. Treniruokis trumpai, bet kelias dienas per savaitę.</p>
 <p>Jei darbe ar pomėgiuose reikia erdvės – siuvimas, staliaus darbai, vairavimas su priekaba, – treniruokis būtent ten: prieš veiksmą pasakyk, kas kur atsidurs, o po veiksmo patikrink.</p>`,
       `<p>Rinkis lėtus lygius ir nesivaikyk 6 lygio laiko ribos. Naudingas derinys – pratimas ir pasivaikščiojimas nauju maršrutu su žemėlapiu. Jei pradėjai klysti pažįstamose vietose ar sunkiai randi kelią namo, tai gydytojo, o ne pratimų reikalas.</p>
-<p>Nauda čia labiausiai matoma iš to, kad lieka malonus galvosūkis. Jei vaizdas ekrane smulkus, pasuk telefoną horizontaliai dar prieš pradėdamas, o ne sprendimo metu.</p>`
+<p>Didžiausia nauda čia tikriausiai ta, kad lieka malonus galvosūkis. Jei vaizdas ekrane smulkus, pasuk telefoną horizontaliai dar prieš pradėdamas, o ne sprendimo metu.</p>`
     ],
     uzduotys: [
       'Prieš statydamas daiktus į spintą nuspręsk mintyse, kaip juos pasukti, kad tilptų, tik tada dėk.',
       'Žemėlapyje pažiūrėk maršrutą, užversk ir pasakyk posūkius „kairėn / dešinėn“ iš savo, einančio, pozicijos.',
       'Išardyk kartoninę dėžutę į išklotinę, bet prieš tai nupiešk, kaip ji atrodys.',
-      'Lankstyk popierių ir iškirpk skylutę; prieš išlankstydamas nupiešk, kur atsiras skylutės.',
+      'Sulankstyk popierių ir iškirpk skylutę; prieš išlankstydamas nupiešk, kur atsiras skylutės.',
       'Nupiešk savo virtuvės planą, o paskui – vaizdą nuo lango pusės.',
       'Žaisk „ką matai iš mano vietos“: apibūdink stalą taip, kaip jį mato sėdintis priešais.',
       'Surink ką nors pagal brėžinį be nuotraukos.',
       'Pabandyk parašytą ant stiklo žodį įsivaizduoti iš kitos pusės ir patikrink.',
-      'Kai kas nors klausia kelio, pabandyk jį paaiškinti iš einančiojo priešinga kryptimi pozicijos',
-      'Prieš atidarydamas sudėtingą pakuotę spėk, kurioje vietoje bus klijuota siūlė'
+      'Kai kas nors klausia kelio, pabandyk jį paaiškinti iš priešinga kryptimi einančiojo pozicijos.',
+      'Prieš atidarydamas sudėtingą pakuotę spėk, kurioje vietoje bus klijuota siūlė.'
     ],
     netinka: [
       'Kai nori bendro „smegenų stiprinimo“ – šio pratimo poveikis siejamas su erdvinėmis užduotimis.',
       'Jei sukimasis ekrane kelia galvos svaigimą ar pykinimą – sustok.',
       'Jei skubi ir spėlioji: su dviem variantais mokymosi beveik nebus.',
       'Kaip regos ar orientacijos sutrikimo patikra – tam reikia specialisto.',
-      'Sprendžiant, ar žmogus „tinka“ kokiai profesijai – pratimas nėra atrankos testas ir neturi normų'
+      'Sprendžiant, ar žmogus „tinka“ kokiai profesijai – pratimas nėra atrankos testas ir neturi normų.'
     ],
     duk: [
       ['Vienos figūros man lengvos, kitos – neįmanomos. Kodėl?', '<p>Skiriasi atskaitos aiškumas. Kai figūra turi ilgą kotą, kryptį nustatyti lengva; kai ji „kompaktiška“, pirma skirk kelias sekundes pasirinkti, nuo ko skaičiuosi.</p>'],
@@ -211,7 +211,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kada keisti lygį ar būdą</h3>
 <p>Aukštyn – kai 4 iš 4 ir paaiškinimas nenustebino. Jei klysti tik neiginiuose, lik 4 lygyje ir prie kiekvienos kortelės garsiai sakyk „tai yra“ arba „tai nėra“. Kai 6 lygis sekasi kelias dienas, pakanka retkarčiais grįžti.</p>`,
     amziai: [
-      `<p>Naudok jo pasaulio taisykles: „Jei eini į lauką, apsiauni batus“. Klausk: „Kada taisyklė sulaužyta?“ ir leisk suvaidinti. Korteles galima pasidaryti iš popieriaus. Nesitikėk, kad vaikas iškart spręs abstrakčius variantus – tai sunku ir daugeliui suaugusiųjų. Praktinis patarimas, be atskiro šaltinio.</p>
+      `<p>Naudok vaiko pasaulio taisykles: „Jei eini į lauką, apsiauni batus“. Klausk: „Kada taisyklė sulaužyta?“ ir leisk suvaidinti. Korteles galima pasidaryti iš popieriaus. Nesitikėk, kad vaikas iškart spręs abstrakčius variantus – tai sunku ir daugeliui suaugusiųjų. Praktinis patarimas, be atskiro šaltinio.</p>
 <p>Smagu žaisti „pagauk taisyklės laužytoją“: nupiešk keturias korteles su gyvūnais ir maistu, sugalvok taisyklę „jei katė, tai geria pieną“ ir leisk vaikui parodyti, ką reikia patikrinti. Jei sunku, pirma parodyk patį pažeidimo paveikslėlį.</p>`,
       `<p>Skaitydamas sutartį, akcijos sąlygas ar darbo instrukciją išsirašyk vieną „jei“ sakinį ir pasakyk, kas jį pažeistų. Ginče pastebėk, kada iš „jei A, tai B“ tyliai daroma išvada „B, vadinasi A“.</p>
 <p>Darbe tai praverčia tikrinant procesus: užuot peržiūrėjęs visus įrašus, patikrink tik tuos, kurie galėtų pažeisti taisyklę, pavyzdžiui, visas išmokėtas sumas (ar jos patvirtintos) ir visus nepatvirtintus prašymus (ar už juos nesumokėta).</p>`,
@@ -225,10 +225,10 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Prieš tikrindamas savo spėjimą sugalvok, kas jį paneigtų, ir ieškok būtent to.',
       'Susikurk taisyklę šaldytuvui ar įrankių dėžei ir patikrink tik tai, kas gali ją pažeisti.',
       'Instrukcijoje atskirk, kas būtina, o kas pakankama („būtina įjungti į tinklą“ – o ar to pakanka?).',
-      'Žaisk „atspėk mano taisyklę“: kitas rodo daiktus, tu sakai tinka ar ne; spėjantis turi mėginti ir „netinkančius“.',
+      'Žaisk „atspėk mano taisyklę“: kitas rodo daiktus, tu sakai, tinka ar ne; spėjantis turi mėginti ir „netinkančius“.',
       'Vieną savo įsitikinimą suformuluok su „jei“ ir užrašyk, koks faktas priverstų jį keisti.',
-      'Perskaitęs skelbimą „grąžiname pinigus, jei nepatiks“ surašyk, ką jis žada ir ko nežada',
-      'Ginčui pasibaigus užsirašyk, kurio teiginio niekas nepatikrino'
+      'Perskaitęs skelbimą „grąžiname pinigus, jei nepatiks“ surašyk, ką jis žada ir ko nežada.',
+      'Ginčui pasibaigus užsirašyk, kurio teiginio niekas nepatikrino.'
     ],
     netinka: [
       'Kai teiginys nėra griežta taisyklė („paprastai“, „dažnai“) – tada reikia tikimybių, o ne kortelių logikos.',
@@ -267,12 +267,12 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Au ir kolegos (2015) sujungė 20 tyrimų su sveikais 18–50 metų žmonėmis ir rado mažą, bet reikšmingą teigiamą n-atgal treniruotės poveikį takiajam intelektui (naujų problemų sprendimui). Skaityta santrauka.</p>
 <h3>Atsargesnės išvados</h3>
 <p>Soveri ir kolegos (2017) įtraukė 33 atsitiktinių imčių tyrimus ir 203 poveikio įverčius. Netreniruotose n-atgal užduotyse poveikis buvo vidutinis, o kitose darbinės atminties, takiojo intelekto ir kognityvinės kontrolės užduotyse – <b>labai mažas</b>. Amžius ir treniruotės apimtis to nepakeitė.</p>
-<p>Melby-Lervåg, Redickas ir Hulme (2016) – atvertas visas tekstas – nagrinėjo visas darbinės atminties treniruotes: 87 publikacijas, 145 palyginimus. Panašios atminties užduotys pagerėdavo trumpam (žodinės – po kelių mėnesių nebe), o intelektui, skaitymui ir aritmetikai, lyginant su kontrolinėmis grupėmis, kurios irgi kažką darė, įtikinamo poveikio nerasta. Kiek kas pagerino darbinę atmintį, nesusiję su tuo, kiek pagerėjo tolimieji rodikliai. Autorių manymu, dalį ankstesnių teigiamų rezultatų galėjo lemti maži tyrimai, pasyvios kontrolinės grupės ir publikavimo šališkumas.</p>
+<p>Melby-Lervåg, Redickas ir Hulme (2016) – atvertas visas tekstas – nagrinėjo visas darbinės atminties treniruotes: 87 publikacijas, 145 palyginimus. Panašių atminties užduočių rezultatai pagerėdavo trumpam (žodinių – po kelių mėnesių nebe), o intelektui, skaitymui ir aritmetikai, lyginant su kontrolinėmis grupėmis, kurios irgi kažką darė, įtikinamo poveikio nerasta. Kiek kas pagerino darbinę atmintį, nesusiję su tuo, kiek pagerėjo tolimieji rodikliai. Autorių manymu, dalį ankstesnių teigiamų rezultatų galėjo lemti maži tyrimai, pasyvios kontrolinės grupės ir publikavimo šališkumas.</p>
 <h3>Ką tai reiškia tau</h3>
 <p>Išmoksi šią užduotį ir panašias. Nesitikėk, kad tai pakeis, kaip sekasi mokytis ar dirbti.</p>
 <h3>Du terminai, be kurių sunku skaityti šiuos darbus</h3>
 <p><b>Artimas perkėlimas</b> – pagerėja užduotis, panaši į treniruotą (kita atminties užduotis). <b>Tolimas perkėlimas</b> – pagerėja tai, kas nepanašu: samprotavimas, skaitymas, aritmetika. Reklamoje dažniausiai žadamas tolimas, o tyrimuose patikimiau randamas tik artimas.</p>
-<p><b>Aktyvi kontrolinė grupė</b> daro kitą, panašiai įtraukiančią veiklą; pasyvi – nieko. Palyginus su pasyvia, į „poveikį“ patenka ir lūkesčiai bei motyvacija, todėl atrankiau žiūrima į palyginimus su aktyvia.</p>`,
+<p><b>Aktyvi kontrolinė grupė</b> daro kitą, panašiai įtraukiančią veiklą; pasyvi – nieko. Palyginus su pasyvia, į „poveikį“ patenka ir lūkesčiai bei motyvacija, todėl atidžiau žiūrima į palyginimus su aktyvia.</p>`,
     pavyzdys: `<p>2-atgal, padėtys sunumeruotos 1–9. Seka: <b>5, 2, 5, 7, 7, 7, 3, 7</b>.</p>
 <table><tr><th>Žingsnis</th><th>Padėtis</th><th>Prieš 2 žingsnius</th><th>Spausti?</th></tr>
 <tr><td>1</td><td>5</td><td>–</td><td>ne (dar nėra su kuo lyginti)</td></tr>
@@ -284,21 +284,21 @@ window.SR_DEEP = window.SR_DEEP || {};
 <tr><td>7</td><td>3</td><td>7</td><td>ne</td></tr>
 <tr><td>8</td><td>7</td><td>7</td><td><b>taip</b></td></tr></table>
 <p>5 žingsnis – tipiški spąstai: ta pati padėtis kaip ką tik, bet prieš du žingsnius buvo kita. Jei spaudi „nes matyta“, lavini įprotį, priešingą užduočiai.</p>
-<p>Gudrybė: mintyse laikyk porą skaičių ir ją slink – „5-2“, „2-5“, „5-7“, „7-7“… Naują skaičių lygini su pirmu poroje.</p>
+<p>Gudrybė: mintyse laikyk porą skaičių ir ją stumk – „5-2“, „2-5“, „5-7“, „7-7“… Naują skaičių lygini su pirmu poroje.</p>
 <h3>Kaip suskaičiuojamas rezultatas</h3>
 <p>Tarkime, 2-atgal serijoje yra 20 bandymų, kuriuose galima spręsti, iš jų 6 sutapimai. Paspaudei 7 kartus: 5 teisingai ir 2 be reikalo. Pataikymai – 5 iš 6. Klaidingi – 2. Teisingų sprendimų: 5 pataikymai ir 12 teisingų nepaspaudimų (14 nesutapimų minus 2 klaidingi), iš viso 17 iš 20. Skaičius atrodo aukštas, nes daug taškų duoda vien nespaudimas: visai nespaudęs surinktum 14 iš 20. Todėl vertink pataikymus ir klaidas atskirai.</p>
 <h3>Pabandyk pats popieriuje</h3>
 <p>Seka raidėmis: <b>K, M, K, R, K, R, R, M</b>. <b>1.</b> Kuriuose žingsniuose spaustum 2-atgal? <b>2.</b> O 1-atgal? <b>3.</b> 3-atgal?</p>
 <p><i>Atsakymai:</i> 2-atgal – 3 žingsnyje (K po dviejų), 5 (K) ir 6 (R). 1-atgal – tik 7 žingsnyje (R po R). 3-atgal – ieškome, kur raidė sutampa su buvusia prieš tris: 6 žingsnyje R lyginama su 3 (K) – ne; 8 žingsnyje M su 5 (K) – ne; 7 žingsnyje R su 4 (R) – taip. Taigi vienas. Ta pati seka, o atsakymai visai kiti – todėl svarbu nepamiršti, koks n.</p>
 <h3>Viena dešimties minučių treniruotė</h3>
-<ol><li>Pusę minutės nusiteik: nutildyk pranešimus ir nuspręsk, kokį n treniruosi.</li><li>Dvi serijos po minutę su trumpa pertrauka; antrojoje sąmoningai mažink klaidingus paspaudimus.</li><li>Viena serija lygiu aukščiau – tik pažiūrėti, kaip jaučiasi, rezultato nevertink.</li><li>Likusį laiką skirk kitam būdui iš šio puslapio, pavyzdžiui, prisiminimo praktikai.</li></ol>
+<ol><li>Pusę minutės nusiteik: nutildyk pranešimus ir nuspręsk, kokį n treniruosi.</li><li>Dvi serijos po minutę su trumpa pertrauka; antrojoje sąmoningai mažink klaidingus paspaudimus.</li><li>Viena serija lygiu aukščiau – tik pažiūrėti, koks jausmas, rezultato nevertink.</li><li>Likusį laiką skirk kitam būdui iš šio puslapio, pavyzdžiui, prisiminimo praktikai.</li></ol>
 <h3>Ką užsirašyti</h3>
 <p>Lygis, pataikymai, klaidingi paspaudimai ir strategija, kurią naudojai. Kai strategija pasikeičia, rezultato šuolis rodo ją, o ne „didesnę atmintį“.</p>
 <h3>Kada keisti lygį ar būdą</h3>
 <p>Aukštyn – kai pataikai bent 5 iš 6 su ne daugiau kaip 2 klaidomis. Šis slenkstis praktinis. Jei pratimas erzina ar vargina, mesk jį: pagal cituojamas apžvalgas, daug neprarasi.</p>`,
     amziai: [
       `<p>Geriau rinktis žaidimus, kuriuose atmintis natūrali: „eilutė į parduotuvę“, kortelių poros, judesių sekos. Jei vaikas nori n-atgal, pakanka 1 lygio ir vieno karto. Jei dėmesio sunkumai trukdo mokytis, kreipkis į specialistą – šis pratimas jų negydo. Praktinis patarimas.</p>
-<p>Vietoj ekrano – „plojimų atgal“: suaugusysis sako gyvūnus, vaikas suploja, kai gyvūnas pasikartoja. Vėliau – „pasikartojo per vieną“. Trys minutės ir pakanka.</p>`,
+<p>Vietoj ekrano – „plojimai atgal“: suaugusysis vardija gyvūnus, vaikas suploja, kai gyvūnas pasikartoja. Vėliau – „pasikartojo per vieną“. Trys minutės – ir pakanka.</p>`,
       `<p>Traktuok kaip sportinį iššūkį: patinka – daryk, erzina – mesk be sąžinės graužimo. Jei tikslas – geriau įsiminti darbo dalykus, daugiau duos prisiminimo praktika ir užrašai.</p>
 <p>Jei nori patikrinti, ar kas persikelia, prieš pradėdamas užsirašyk vieną kasdienį dalyką (kiek kartų per dieną grįžti to, ką pamiršai) ir po dviejų savaičių palygink. Nesitikėk skirtumo ir nenusivilk, jei jo nebus.</p>`,
       `<p>Pradėk nuo 1 lygio su lėtesniu tempu; tikslas – ramiai susikaupti, o ne įrodyti sau. Atsiradę ryškūs atminties pokyčiai kasdienybėje (pamirštami ką tik įvykę dalykai, pasimetama pažįstamoje aplinkoje) – priežastis apsilankyti pas gydytoją, ne treniruotis atkakliau.</p>
@@ -313,18 +313,18 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Pokalbyje pakartok pašnekovo mintį prieš atsakydamas.',
       'Skaičiuodamas pirkinių sumą mintinai, palygink su kvitu.',
       'Po žaidimo su kortomis pabandyk atkurti paskutines kelias iškritusias.',
-      'Žaidime ar virtuvėje sąmoningai pastebėk, kada norisi remtis „atrodo, jau buvo“, ir pasitikrink'
+      'Žaidime ar virtuvėje sąmoningai pastebėk, kada norisi remtis „atrodo, jau buvo“, ir pasitikrink.'
     ],
     netinka: [
       'Kaip dėmesio ar atminties sutrikimų gydymas ar patikra.',
       'Kai esi labai pavargęs ir klaidos ima pykdyti – geriau pailsėk.',
       'Jei tikiesi, kad pakels intelektą ar pažymius: naujausios iš cituojamų apžvalgų to nepatvirtina.',
       'Jei mirksintys kvadratai sukelia galvos skausmą.',
-      'Kaip „patikra“ prieš vairavimą ar kitą budrumo reikalaujantį darbą – pratimas to neparodo'
+      'Kaip „patikra“ prieš vairavimą ar kitą budrumo reikalaujantį darbą – pratimas to neparodo.'
     ],
     duk: [
-      ['Kiek laiko treniruotis?', '<p>Tyrimuose treniruotės paprastai trunka kelias savaites, bet net ilgesnė apimtis Soveri apžvalgoje poveikio kitoms užduotims nepadidino. Kelios minutės kelis kartus per savaitę – visiškai pakanka smalsumui.</p>'],
-      ['Aš staiga ėmiau daug geriau. Ar pagerėjo atmintis?', '<p>Greičiausiai radai strategiją. Pabandyk tą patį su kita medžiaga (pvz., raidėmis mintyse) – pamatysi, kiek persikėlė.</p>'],
+      ['Kiek laiko treniruotis?', '<p>Tyrimuose treniruotės paprastai trunka kelias savaites, bet net ilgesnė apimtis Soveri apžvalgoje poveikio kitoms užduotims nepadidino. Kelių minučių kelis kartus per savaitę smalsumui visiškai pakanka.</p>'],
+      ['Man staiga ėmė sektis daug geriau. Ar pagerėjo atmintis?', '<p>Greičiausiai radai strategiją. Pabandyk tą patį su kita medžiaga (pvz., raidėmis mintyse) – pamatysi, kiek persikėlė.</p>'],
       ['Kodėl apžvalgos nesutaria?', '<p>Skiriasi, kokius tyrimus įtraukia ir su kuo lygina. Kai kontrolinė grupė nieko nedaro, poveikis atrodo didesnis; kai ji daro kitą užduotį – mažesnis ar nulinis.</p>'],
       ['Ar geriau klausytis raidžių ir kartu žiūrėti į langelius (dvigubas n-atgal)?', '<p>Soveri apžvalgoje viengubos ir dvigubos užduoties poveikis reikšmingai nesiskyrė. Šiame puslapyje naudojama vienguba.</p>'],
       ['Ar verta mokėti už „smegenų treniravimo“ programas?', '<p>Remiantis čia cituojamomis apžvalgomis, pažadams apie tolimą poveikį pagrindo mažai. Prieš mokėdamas paklausk, su kuo lyginta ir kas išmatuota.</p>'],
@@ -338,7 +338,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 
   D['iq.prisiminimas'] = {
     veikimas: `<p>Įprasta mokytis skaitant dar kartą. Jausmas malonus: tekstas atrodo vis labiau pažįstamas. Tačiau pažįstamumas nėra tas pats, kas gebėjimas prisiminti, kai teksto prieš akis nebėra.</p>
-<p>Prisiminimo praktika daro atvirkščiai: užverti šaltinį ir <b>pats ištrauki</b> informaciją – surašai, papasakoji, atsakai į klausimą. Tai sunkiau ir nemaloniau, nes iškart matai spragas. Būtent tos spragos ir parodo, ką mokytis toliau.</p>
+<p>Prisiminimo praktika daro atvirkščiai: užverti šaltinį ir <b>pats ištrauki</b> informaciją – surašai, papasakoji, atsakai į klausimą. Tai sunkiau ir nemaloniau, nes iškart matai spragas. Būtent tos spragos ir parodo, ko mokytis toliau.</p>
 <p>Ciklas toks: perskaityk → užversk → atgamink → patikrink → pakartok tai, ko trūko → vėl atgamink. Paskutinis žingsnis svarbus: vien pažiūrėjus į praleistą žodį lieka tas pats pažįstamumas.</p>
 <p>Pratime tai matyti: po pirmo atgaminimo parodomi praleisti žodžiai, paskui atgamini dar kartą. 5 ir 6 lygiuose įterptas trumpas trukdis (sudėtis), kad negalėtum tiesiog laikyti paskutinių žodžių galvoje.</p>
 <p>Žodžiams įsiminti padeda ryšiai: susiek juos į keistą istoriją, įsivaizduok vienoje scenoje, sugrupuok (gyvūnai, namų daiktai). Abstrakčius žodžius (4 lygis) įsivaizduoti sunkiau – pabandyk kiekvienam sugalvoti konkretų atvejį.</p>
@@ -347,18 +347,18 @@ window.SR_DEEP = window.SR_DEEP || {};
 <ol><li><b>Atpažinimas</b> – renkiesi iš variantų. Lengviausia, mažiausiai pastangų.</li>
 <li><b>Atgaminimas su užuomina</b> – matai klausimą ar pirmą raidę.</li>
 <li><b>Laisvas atgaminimas</b> – tuščias lapas. Sunkiausia, bet parodo tikrąsias spragas.</li></ol>
-<p>Jei tuščias lapas lieka tuščias, pereik vienu laipteliu žemyn, o ne grįžk prie skaitymo. Šiame pratime naudojamas laisvas atgaminimas.</p>
+<p>Jei tuščias lapas lieka tuščias, pereik vienu laipteliu žemyn, o prie skaitymo negrįžk. Šiame pratime naudojamas laisvas atgaminimas.</p>
 <p>Grįžtamasis ryšys – patikrinimas po atgaminimo – apsaugo, kad neįsimintum klaidos. Žymėk ne tik tai, ko trūko, bet ir tai, ką prirašei be reikalo.</p>
 <h3>Kaip kurti klausimus iš teksto</h3>
 <p>Antraštę paversk klausimu („Kvėpavimo sistema“ → „Kokiu keliu oras patenka į plaučius?“). Kiekvienai pastraipai – vienas „kas“, vienas „kodėl“. Sąrašui – klausimas su skaičiumi („Kokios trys priežastys?“), kad žinotum, ar ką praleidai.</p>`,
     tyrimai: `<h3>Klasikinis eksperimentas</h3>
-<p>Roedigeris ir Karpicke (2006) davė studentams mokytis prozos ištraukas. Vieni jas dar kartą skaitė, kiti tiek pat kartų atlikdavo laisvo atgaminimo testą <b>be grįžtamojo ryšio</b>. Galutinis patikrinimas – po 5 minučių, 2 dienų arba savaitės. Po 5 minučių laimėjo pakartotinis skaitymas. Po 2 dienų ir savaitės tikrinęsi prisiminė <b>gerokai daugiau</b>, nors skaičiusieji labiau tikėjo, kad prisimins. Skaityta santrauka.</p>
+<p>Roedigeris ir Karpicke (2006) davė studentams mokytis prozos ištraukas. Vieni jas dar kartą skaitė, kiti tiek pat kartų atliko laisvo atgaminimo testą <b>be grįžtamojo ryšio</b>. Galutinis patikrinimas – po 5 minučių, 2 dienų arba savaitės. Po 5 minučių laimėjo pakartotinis skaitymas. Po 2 dienų ir savaitės tikrinęsi prisiminė <b>gerokai daugiau</b>, nors skaičiusieji labiau tikėjo, kad prisimins. Skaityta santrauka.</p>
 <h3>Plačioji apžvalga</h3>
 <p>Dunlosky ir kolegos (2013) įvertino dešimt mokymosi būdų pagal tai, ar nauda pasikartoja su įvairaus amžiaus mokiniais, skirtinga medžiaga, skirtingais patikrinimais ir tikromis pamokomis. Aukščiausią įvertinimą gavo <b>savęs tikrinimas</b> ir <b>paskirstytas mokymasis</b>. Vidutinį – klausimas „kodėl?“, aiškinimasis sau ir skirtingų tipų uždavinių maišymas.</p>
 <h3>Ribos</h3>
 <p>Tai mokymosi būdas, ne „atminties stiprinimas“: geriau prisimeni tai, ką tikrinaisi, o ne apskritai viską. Žodžių sąrašo atgaminimas šiame puslapyje yra mokomoji iliustracija – pats savaime jis niekur nepersikelia, persikelia tik įprotis taip mokytis, jei jį taikai.</p>
 <h3>Kodėl jausmas apgauna</h3>
-<p>Roedigerio ir Karpicke's eksperimente pakartotinai skaitę studentai labiau tikėjo, kad prisimins, nors po savaitės prisiminė mažiau. Todėl sprendimą, kaip mokytis, verta remti ne savijauta, o patikrinimu po kelių dienų.</p>`,
+<p>Roedigerio ir Karpicke eksperimente pakartotinai skaitę studentai labiau tikėjo, kad prisimins, nors po savaitės prisiminė mažiau. Todėl sprendimą, kaip mokytis, verta remti ne savijauta, o patikrinimu po kelių dienų.</p>`,
     pavyzdys: `<p>Šeši žodžiai: <b>tiltas, medus, varpas, ežys, skėtis, virvė</b>.</p>
 <ol><li><b>Ryšiai:</b> ant <i>tilto</i> <i>ežys</i> laiko <i>skėtį</i>, iš kurio varva <i>medus</i>; prie <i>virvės</i> pririštas <i>varpas</i> skamba. Scena keista – tai ir gerai.</li>
 <li><b>Užverčiu</b> ir surašau: tiltas, ežys, skėtis, medus, varpas. Penki iš šešių.</li>
@@ -373,7 +373,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Perskaityk vieną kartą: „Švyturys pastatytas ant uolos, jo lempą kas vakarą uždega sargas, o rūke skamba varpas.“ Užversk. <b>1.</b> Ant ko pastatytas švyturys? <b>2.</b> Kas uždega lempą? <b>3.</b> Kada skamba varpas?</p>
 <p><i>Atsakymai:</i> ant uolos; sargas; rūke. Dabar svarbiausia dalis: užsirašyk tris klausimus ir rytoj atsakyk į juos neperskaitęs sakinio. Jei „sargas“ virto „jūreiviu“, pažymėk klaidą – tokius pakeitimus lengva praleisti, todėl juos verta žymėti.</p>
 <h3>Viena dešimties minučių treniruotė</h3>
-<ol><li>Dvi minutes atgamink tai, ką mokeisi vakar, dar nieko neatsivertęs.</li><li>Trys minutės naujai medžiagai: skaityk ir sugalvok klausimus.</li><li>Trys minutės: užversk ir atsakyk raštu.</li><li>Dvi minutės: patikrink, pataisyk ir dar kartą atsakyk į tai, kur klydai.</li></ol>
+<ol><li>Dvi minutes atgamink tai, ko mokeisi vakar, dar nieko neatsivertęs.</li><li>Trys minutės naujai medžiagai: skaityk ir sugalvok klausimus.</li><li>Trys minutės: užversk ir atsakyk raštu.</li><li>Dvi minutės: patikrink, pataisyk ir dar kartą atsakyk į tai, kur klydai.</li></ol>
 <h3>Ką užsirašyti</h3>
 <p>Dvi eilutės: kiek klausimų atsakei iš atminties po paros ir po savaitės. Tai vienintelis skaičius, kuris parodo, ar lieka; atsakymai iškart po skaitymo jo nepakeičia.</p>
 <h3>Kada keisti lygį ar būdą</h3>
@@ -395,15 +395,15 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Papasakok kam nors, ką šiandien išmokai, neatsiversdamas šaltinio.',
       'Prieš naują pamoką surašyk, ką prisimeni iš praėjusios.',
       'Nupiešk iš atminties schemą (maršrutą, procesą), tada palygink su originalu ir pataisyk kita spalva.',
-      'Po filmo ar laidos prieš pokalbį mintyse atkurk tris scenas iš eilės',
-      'Išmok atmintinai vieną svarbų telefono numerį ir tikrink jį kas kelias dienas'
+      'Po filmo ar laidos prieš pokalbį mintyse atkurk tris scenas iš eilės.',
+      'Išmok atmintinai vieną svarbų telefono numerį ir tikrink jį kas kelias dienas.'
     ],
     netinka: [
       'Kai medžiagos dar visai nesupratai – pirma išsiaiškink, paskui tikrinkis.',
       'Saugumui svarbiai informacijai (vaistų dozės, alergijos) – laikyk raštu, ne atmintyje.',
       'Jei atgaminimas kelia didelį nerimą – pradėk nuo lengvos užuominos, ne tuščio lapo.',
       'Kaip atminties sutrikimų patikra.',
-      'Kai lygini save su kitais: pratimas neturi normų, o rezultatas priklauso nuo rašymo greičio ir žodžių pažįstamumo'
+      'Kai lygini save su kitais: pratimas neturi normų, o rezultatas priklauso nuo rašymo greičio ir žodžių pažįstamumo.'
     ],
     duk: [
       ['Kam tikrintis, jei dar nieko neprisimenu?', '<p>Bandymas atgaminti ir po jo matytas atsakymas vis tiek gali būti naudingas – tik nepalik klaidos nepatikrintos.</p>'],
@@ -442,9 +442,9 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kas dėl intelekto?</h3>
 <p>Ritchie ir Tucker-Drobo (2018) metaanalizė (42 duomenų rinkiniai, per 600 000 dalyvių) rado, kad papildomi <b>mokslo metai</b> siejami su maždaug 1–5 IQ balais aukštesniais rezultatais, ir poveikis išlieka. Tai apie tikrą mokymąsi mokykloje ar universitete – <b>ne apie korteles</b> ir ne apie šį puslapį. Cituojame todėl, kad parodytume, kur įrodymai stipriausi.</p>
 <h3>Ribos</h3>
-<p>Kortelės gerai moko faktų ir porų. Suprasti ryšius, spręsti uždavinius ar rašyti reikia kitokios praktikos.</p>
+<p>Kortelės gerai moko faktų ir porų. Norint suprasti ryšius, spręsti uždavinius ar rašyti, reikia kitokios praktikos.</p>
 <h3>Ko sintezė nesako</h3>
-<p>Cepedos darbas apie žodinės medžiagos atgaminimą: žodžių poras, faktus, sąrašus. Jis nenustato, kokie tarpai geriausi judėjimo įgūdžiams ar sudėtingam supratimui, ir nevertina konkrečiai Leitnerio dėžučių – tai tik patogus būdas tarpus įgyvendinti.</p>`,
+<p>Cepedos darbas apie žodinės medžiagos atgaminimą: žodžių porų, faktų, sąrašų. Jis nenustato, kokie tarpai geriausi judėjimo įgūdžiams ar sudėtingam supratimui, ir nevertina konkrečiai Leitnerio dėžučių – tai tik patogus būdas tarpus įgyvendinti.</p>`,
     pavyzdys: `<p>Trys kortelės: <b>A</b> Estija, <b>B</b> Latvija, <b>C</b> Moldova.</p>
 <table><tr><th>Diena</th><th>Kas kartojama</th><th>Rezultatas</th></tr>
 <tr><td>1</td><td>A, B, C (I dėžutė)</td><td>A žinojau → II; B žinojau → II; C nežinojau → I</td></tr>
@@ -478,7 +478,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Susiek kartojimą su įpročiu: po rytinės kavos – penkios kortelės.',
       'Naują kaimyno ar kolegos vardą pakartok po valandos, rytoj ir po savaitės.',
       'Po kurso paskaitos priminimuose pažymėk 1, 3 ir 10 dieną.',
-      'Recepto ar maršruto išmok dalimis per kelias dienas.',
+      'Receptą ar maršrutą išmok dalimis per kelias dienas.',
       'Kartą per savaitę peržiūrėk III dėžutę ir pamirštas grąžink į pradžią.',
       'Išmesk korteles, kurių nebereikia: kaladė turi būti gyva.'
     ],
@@ -487,14 +487,14 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Kai egzaminas rytoj: tarpams nebėra laiko, geriau tikrintis uždaviniais ir išsimiegoti.',
       'Įgūdžiams, kuriems reikia atlikimo (vairavimas, grojimas), vien kortelių nepakanka.',
       'Jei kaladė tampa kasdiene našta – sumažink ją.',
-      'Jei korteles nusikopijuoji nepatikrinęs – kartodamas klaidą ją tik įtvirtinsi'
+      'Jei korteles nusikopijuoji nepatikrinęs – kartodamas klaidą ją tik įtvirtinsi.'
     ],
     duk: [
       ['Kiek dėžučių reikia?', '<p>Pradžiai trijų pakanka. Daugiau dėžučių leidžia tiksliau reguliuoti tarpus, bet prideda rūpesčio.</p>'],
       ['Praleidau savaitę – viską pradėti iš naujo?', '<p>Ne. Kartok, ką turi, ir leisk taisyklei dirbti: pamirštos kortelės pačios grįš į pirmą dėžutę.</p>'],
       ['Ar geriau kortelės telefone, ar popierinės?', '<p>Cituojami šaltiniai to nelygina. Rinkis tas, kurias iš tikrųjų atsiversi.</p>'],
-      ['Kodėl pratime yra „naujos“ ir „praėjęs rinkinys“?', '<p>Paskirstytam kartojimui reikia grįžti prie tų pačių dalykų, o bankas leidžia kitą kartą imti naujų. Jei nori išmokti – rinkis praėjusį rinkinį, jei tik išbandyti mechanizmą – naujas.</p>'],
-      ['Ar galima mokytis iš nugaros į priekį?', '<p>Verta abiem kryptimis, jei abiejų reikės: atpažinti užsienio žodį ir jį pasakyti yra skirtingi dalykai. Tam skirtas 6 lygis.</p>'],
+      ['Kodėl pratime yra „naujos“ ir „ankstesnis rinkinys“?', '<p>Paskirstytam kartojimui reikia grįžti prie tų pačių dalykų, o bankas leidžia kitą kartą imti naujų. Jei nori išmokti – rinkis ankstesnį rinkinį, jei tik išbandyti mechanizmą – naujas.</p>'],
+      ['Ar galima mokytis ir atvirkštine kryptimi?', '<p>Verta abiem kryptimis, jei abiejų reikės: atpažinti užsienio žodį ir jį pasakyti yra skirtingi dalykai. Tam skirtas 6 lygis.</p>'],
       ['Ar verta kartoti tai, ką jau puikiai moku?', '<p>Retkarčiais – taip, nes ir tvirtai išmokti dalykai blėsta, bet tarpai gali būti labai ilgi. Daugiausia laiko skirk tam, kas dar braška.</p>'],
       ['Kortelė vis grįžta į pradžią. Ką daryti?', '<p>Dažniausiai kalta pati kortelė: ji per ilga, per panaši į kitą arba neturi prasmės. Suskaidyk ją, pridėk pavyzdį, paveikslėlį ar skiriamąjį požymį. Painiojamas poras verta mokytis kartu ir pasakyti, kuo jos skiriasi.</p>'],
       ['Kada geriausia kartoti?', '<p>Tada, kai tikrai tai darysi: autobuse, po pietų, prieš miegą. Pastovi vieta dienotvarkėje svarbiau už „idealią“ valandą. Konkretaus geriausio paros meto šiame puslapyje neteigiame.</p>'],
