@@ -11,7 +11,18 @@
   };
   const EVRULE = 'Abejojant parenkama žemesnė žyma. Vertinami tik puslapyje nurodyti šaltiniai ir pats būdas: nė vienas šios svetainės pratimas atskirai netirtas. Žymas priskyrė svetainę kūręs dirbtinis intelektas, žmogus ekspertas jų neperžiūrėjo; tai nėra oficiali klasifikacija.';
   let store = load();
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function obj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+  // svetimo ar sugadinto formato laukai išmetami, kad puslapis neliktų tuščias
+  function load() {
+    let v; try { v = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
+    if (!obj(v)) return {};
+    for (const k of ['lvl', 'plan', 'hist', 'data']) if (k in v && !obj(v[k])) delete v[k];
+    for (const k in v.hist || {}) v.hist[k] = Array.isArray(v.hist[k]) ? v.hist[k].filter(r => obj(r) && typeof r.d === 'string') : [];
+    return v;
+  }
+  // kitas skirtukas ar grįžimas „atgal“: perskaitome iš naujo, kad save() neperrašytų naujesnių įrašų sena kopija
+  window.addEventListener('pageshow', e => { if (e.persisted) store = load(); });
+  window.addEventListener('storage', e => { if (e.key === KEY || e.key === null) store = load(); });
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { } }
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
@@ -210,6 +221,7 @@
   let exBox = null;
   function openExercise(page, m, level, autostart) {
     stopRun();
+    level = Math.min(6, Math.max(1, Math.round(+level) || 1));
     store.lvl = store.lvl || {}; store.lvl[page.id + '.' + m.id] = level; save();
     const host = exBox, had = host.contains(document.activeElement); host.textContent = '';
     const chips = el('div', { class: 'sr-levels', role: 'group', 'aria-label': 'Lygis' },
@@ -274,6 +286,9 @@
     const secs = [];
     const sec = (id, title, ...kids) => { const s = el('section', { class: 'sr-sec', id: 's-' + id }, el('h2', { tabindex: '-1' }, title), ...kids); secs.push([id, title, s]); return s; };
     exBox = el('div', { class: 'sr-ex' });
+    // dvigubo paspaudimo antras smūgis neturi spausti ką tik toje vietoje atsiradusio mygtuko
+    let lastBtn = null;
+    exBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (e.detail > 1 && b !== lastBtn) { e.preventDefault(); e.stopPropagation(); return; } lastBtn = b; }, true);
     w.append(sec('pratimas', 'Pratimas', exBox));
     w.append(el('p', null, badge(m.evidence), ' ', m.evidenceWhy));
     w.append(el('details', { class: 'sr-evrule' }, el('summary', null, 'Kaip priskiriama įrodymų žyma?'),
@@ -291,7 +306,7 @@
     count();
     w.append(sec('planas', '14 dienų planas', el('ul', { class: 'sr-plan' }, m.plan.map((t, d) => {
       const c = el('input', { type: 'checkbox' }); c.checked = !!done[d];
-      c.onchange = () => { done[d] = c.checked; save(); count(); };
+      c.onchange = () => { const cur = ((store.plan = store.plan || {})[key] = store.plan[key] || {}); done[d] = cur[d] = c.checked; save(); count(); };
       return el('li', null, el('label', null, c, el('span', { html: '<b>' + (d + 1) + ' diena.</b> ' + t })));
     })), counter));
     const hist = el('div', { id: 'sr-hist' }); drawHist(hist, key);
@@ -332,7 +347,7 @@
   function route() {
     stopRun();
     const root = document.getElementById('sr'); root.textContent = '';
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id = location.hash.slice(1); try { id = decodeURIComponent(id); } catch (e) { }
     const i = PAGE.methods.findIndex(m => m.id === id);
     if (i >= 0) methodView(PAGE, PAGE.methods[i], i, root); else overview(PAGE, root);
     window.scrollTo(0, 0);

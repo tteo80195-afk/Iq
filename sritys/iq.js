@@ -260,6 +260,7 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
     let i = -1, pressed = false, hits = 0, fa = 0;
     const match = x.btn('Sutampa', () => { if (i < n || pressed) return; pressed = true; const ok = targets.has(i); ok ? hits++ : fa++; sr.textContent = ok ? 'Pataikyta' : 'Klaidingas paspaudimas'; }, 'iq-match');
     x.row(match);
+    match.scrollIntoView({ block: 'nearest' });
     x.auto(() => i >= n && targets.has(i) && !pressed ? match : null);
     await x.wait(1200);
     for (i = 0; i < len; i++) {

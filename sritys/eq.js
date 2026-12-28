@@ -432,17 +432,18 @@ Jis pamiršo raktus, nes aš jam nepriminiau.`.trim().split('\n');
     const circle = x.el('div', { class: 'eq-circle' + (L === 6 ? ' plain' : '') }), word = x.el('b', null, 'Pasiruošk');
     x.add(x.el('div', { class: 'eq-breath' }, circle, word));
     const info = x.p('', 'sr-head');
-    let phase = '', tapped = false, hits = 0, stop = false;
+    let phase = '', tapped = false, hits = 0, stop = false, quit; const quitting = new Promise(res => { quit = res; });
     const tap = x.btn('Iškvėpiau', () => { if (phase === 'out' && !tapped) { tapped = true; hits++; tap.classList.add('alt'); } }, 'iq-match');
-    const end = x.btn('Baigti anksčiau', () => { stop = true; }, 'alt');
+    const end = x.btn('Baigti anksčiau', () => { stop = true; quit(); }, 'alt');
     x.row(tap); x.row(end);
+    end.scrollIntoView({ block: 'nearest' });
     x.auto(() => phase === 'out' && !tapped ? tap : null);
     await x.wait(1500);
     let c = 0;
     for (; c < cycles && !stop; c++) {
       info.textContent = L >= 5 ? 'Skaičiuok kvėpavimus mintyse.' : `${c + 1} iš ${cycles}`;
-      phase = 'in'; word.textContent = 'Įkvėpk'; circle.style.transition = `transform ${inh / x.speed}s linear`; circle.style.transform = 'scale(1)'; await x.wait(inh * 1000);
-      tapped = false; tap.classList.remove('alt'); phase = 'out'; word.textContent = 'Iškvėpk'; circle.style.transition = `transform ${exh / x.speed}s linear`; circle.style.transform = 'scale(.45)'; await x.wait(exh * 1000);
+      phase = 'in'; word.textContent = 'Įkvėpk'; circle.style.transition = `transform ${inh / x.speed}s linear`; circle.style.transform = 'scale(1)'; await Promise.race([x.wait(inh * 1000), quitting]); if (stop) break;
+      tapped = false; tap.classList.remove('alt'); phase = 'out'; word.textContent = 'Iškvėpk'; circle.style.transition = `transform ${exh / x.speed}s linear`; circle.style.transform = 'scale(.45)'; await Promise.race([x.wait(exh * 1000), quitting]);
     }
     phase = '';
     const after = await rate(x, 'O dabar kokia įtampa?');

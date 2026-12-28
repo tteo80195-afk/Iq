@@ -95,6 +95,7 @@
 .iq-rot figcaption{font-size:14px}
 .iq-card{min-height:84px;font-weight:700}
 .iq-nb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(240px,100%);margin:10px auto}
+@media(max-height:700px){.iq-nb{width:min(170px,100%)}}
 .iq-nb i{aspect-ratio:1;border-radius:12px;background:var(--card2)}
 .iq-nb i.on{background:var(--p2l)}
 .iq-match{min-height:64px;min-width:220px!important;font-size:20px}
