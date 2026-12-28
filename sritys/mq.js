@@ -74,7 +74,7 @@
       x.clear();
       x.p(`Tavo svoriai: <b>${d.o[0]} – ${sums[0]}</b>, <b>${d.o[1]} – ${sums[1]}</b>.`, 'sr-q');
       x.p(agree ? 'Sprendimas sutampa su tavo svoriais.' : 'Pasirinkai pusę, kuriai davei mažiau svorio. Gal yra svarstymas, kurio neįvardijai?', 'sr-fb');
-      if (other) x.p(`Stipriausias svarstymas prieš tavo sprendimą: <b>${other[0][1]}</b>. Ką jam atsakytum?`);
+      if (other) x.p(`Stipriausias svarstymas prieš tavo sprendimą: <b>${other[0][1]}</b>. Pagalvok, ką jam atsakytum, ir tada spausk „Toliau“.`);
       if (changed != null) x.p(changed ? 'Naujas faktas pakeitė tavo sprendimą – pagalvok, kuris principas čia lėmė.' : 'Naujas faktas sprendimo nepakeitė – koks faktas pakeistų?');
       x.p('Teisingo atsakymo čia nėra.', 'note');
       notes.push(`${d.o[pick]} (svoriai ${sums[0]} : ${sums[1]})`);
@@ -190,6 +190,7 @@
       const roles = v.roles.slice(0, n), total = v.total;
       const share = () => new Promise(res => {
         x.clear(); x.p(v.t, 'sr-q'); x.p('<b>Kol kas nežinai, kuris būsi.</b>' + (n < 4 ? ` Šiame lygyje dalyvauja ${n}.` : ''), 'note');
+        x.p(`Paskirstyk: įrašyk skaičių prie kiekvieno dalyvio. Iš viso turi būti ${total} ${v.unit}.`, 'note');
         const sum = x.el('p', { class: 'note', role: 'status' });
         const ins = roles.map(r => { const i = x.el('input', { type: 'number', min: '0', max: String(total), step: String(v.step), inputmode: 'numeric', 'aria-label': r[0] }); x.add(x.el('label', { class: 'f' }, r[0] + (L >= 4 ? ' – ' + r[1] : ''), i)); return i; });
         const draw = () => { const s = ins.reduce((a, i) => a + (+i.value || 0), 0); sum.textContent = `Paskirstyta ${s} iš ${total} ${v.unit}`; return s; };
@@ -202,10 +203,10 @@
       const again = await x.ask(`Burtai: tau teko – <b>${roles[me][0]}</b> (${roles[me][1]}).<br>Tau tenka ${parts[me]} ${v.unit}${v.unit === '€' ? '.' : ''} Ar dalybos vis dar atrodo teisingos?`, ['Taip, palikčiau', 'Ne, keisčiau'], { grid: true, head: 'Šydas nukrenta' });
       if (again === 1) { x.clear(); x.p('Perskirstyk taip, kad sutiktum būti <b>bet kuriuo</b> iš jų.', 'sr-q'); await next(x); parts = await share(); }
       const worst = v.good === 'mažiau' ? parts.indexOf(Math.max(...parts)) : parts.indexOf(Math.min(...parts));
-      notes.push(`Daugiausia sunkumų tenka: ${roles[worst][0]} (${parts[worst]} ${v.unit}). ${again === 1 ? 'Sužinojęs vaidmenį keitei.' : 'Sužinojęs vaidmenį nekeitei.'}`);
+      notes.push(`${Math.max(...parts) === Math.min(...parts) ? 'Visiems po lygiai.' : `Daugiausia sunkumų tenka: ${roles[worst][0]} (${parts[worst]} ${v.unit}).`} ${again === 1 ? 'Sužinojęs vaidmenį keitei.' : 'Sužinojęs vaidmenį nekeitei.'}`);
     }
     if (L === 6) notes.push('Mano principas: ' + x.esc(await write(x, 'Principas', 'Suformuluok taisyklę, pagal kurią dalijai – tokią, kurią priimtų visi.', { min: 5 })));
-    x.done({ label: 'Paskirstyta', note: notes.join('<br>') });
+    x.done({ label: 'Paskirstyta', note: notes.join('<br>') + '<br>Ar sutiktum su šiomis dalybomis, jei galėtum būti bet kuris dalyvis?' });
   }
 
   /* ---------- 4. Nuoseklumas: tas pats poelgis, kiti veikėjai ---------- */
@@ -376,7 +377,7 @@
     await q(2, 'Kieno tai reikalas?', who, who[1], 'Kai stebėtojų daug, kiekvienas linkęs laukti kito.');
     await q(3, 'Koks saugus veiksmas?', [s.help, s.risky, 'Nufilmuoti ir įkelti į internetą'], s.help, 'Pirmiausia – savo ir kitų saugumas. Pagalba gali būti ir netiesioginė.');
     const mine = await write(x, STEPS[4], 'Kokius tikslius žodžius pasakytum pirmiausia?', { min: 3 });
-    x.done({ score, total: 4, label: `Laipteliai: ${score} iš 4`, note: 'Tavo pirmi žodžiai: „' + x.esc(mine) + '“. Jei gresia pavojus gyvybei – 112.' });
+    x.done({ score, total: 4, label: `Tinkamų pasirinkimų: ${score} iš 4`, note: 'Tavo pirmi žodžiai: „' + x.esc(mine) + '“. Jei gresia pavojus gyvybei – 112.' });
   }
 
   /* ---------- 6. Atstumas: aš ir draugas ---------- */

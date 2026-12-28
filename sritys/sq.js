@@ -89,11 +89,11 @@
     for (let i = 0; i < t.turns.length; i++) {
       const [say, good, advice, dis] = t.turns[i];
       const opts = x.shuffle([good, advice, dis]), correct = opts.indexOf(good);
-      const q = x.el('div', null, x.el('p', { class: 'sq-bubble' }, x.el('b', null, t.who + ': '), say), x.el('p', { class: 'note' }, 'Atvirumas: ' + '●'.repeat(trust) + '○'.repeat(6 - trust)));
+      const q = x.el('div', null, x.el('p', { class: 'sq-bubble' }, x.el('b', null, t.who + ': '), say), x.el('p', { class: 'note' }, 'Atvirumas (kuo daugiau pilnų taškų, tuo atviriau kalba): ' + '●'.repeat(trust) + '○'.repeat(6 - trust)));
       const pick = await x.ask(q, opts, { correct, head: `Replika ${i + 1} iš ${t.turns.length}`, why: k => opts[k] === good ? 'Atspindėjai jausmą ar paklausei – žmogus gali tęsti.' : opts[k] === advice ? 'Per greitas patarimas ar tavo istorija nukreipia dėmesį nuo kalbančiojo.' : 'Nuvertinimas ar temos keitimas dažniausiai pokalbį uždaro.' });
       if (pick === correct) { score++; trust = Math.min(6, trust + 1); } else trust = Math.max(0, trust - 1);
     }
-    x.done({ score, total: t.turns.length, label: `Klausymosi atsakymų: ${score} iš ${t.turns.length}`, note: x.level === 6 ? 'Apie savižudybę paklausti tiesiai yra gerai. Jei kyla pavojus – 112; emocinė parama – 116 123.' : 'Tikrame pokalbyje nėra vieno teisingo sakinio – svarbu, kad kitas jaustųsi išgirstas.' });
+    x.done({ score, total: t.turns.length, label: `Gerų klausymosi atsakymų: ${score} iš ${t.turns.length}`, note: x.level === 6 ? 'Apie savižudybę paklausti tiesiai yra gerai. Jei kyla pavojus – 112; emocinė parama – 116 123.' : 'Tikrame pokalbyje nėra vieno teisingo sakinio – svarbu, kad kitas jaustųsi išgirstas.' });
   }
 
   /* ---------- 2. Tęstiniai klausimai: tikrinamas parašytas klausimas ---------- */
@@ -239,9 +239,9 @@ Kelintą šiandien atsikėlei?|Septintą.`.split('\n').filter(Boolean).map(l => 
   }
   async function runAskDontGuess(x) {
     const p = makePerson(x, x.level);
-    const guess = title => new Promise(res => {
+    const guess = (title, prev) => new Promise(res => {
       x.clear(); x.p(title, 'sr-head'); x.p(`${x.esc(p.name)}: ${x.esc(p.topic)}. Kiek tinka kiekvienas teiginys? (0 – visai ne, 10 – labai)`, 'sr-q');
-      const rs = p.dims.map(([d]) => { const out = x.el('b', null, ' 5'); const r = x.el('input', { type: 'range', min: '0', max: '10', value: '5', 'aria-label': d }); r.oninput = () => out.textContent = ' ' + r.value; x.add(x.el('label', { class: 'f' }, d + ':', out, r)); return r; });
+      const rs = p.dims.map(([d], i) => { if (prev) d += ` (pirmas spėjimas: ${prev[i]})`; const out = x.el('b', null, ' 5'); const r = x.el('input', { type: 'range', min: '0', max: '10', value: '5', 'aria-label': d }); r.oninput = () => out.textContent = ' ' + r.value; x.add(x.el('label', { class: 'f' }, d + ':', out, r)); return r; });
       const ok = x.btn('Spėju', () => res(rs.map(r => +r.value))); x.row(ok); x.auto(() => ok);
     });
     const first = await guess('1 spėjimas – dar nieko nežinai');
@@ -255,11 +255,11 @@ Kelintą šiandien atsikėlei?|Septintą.`.split('\n').filter(Boolean).map(l => 
       show(); x.add(x.el('div', { class: 'sr-opts' }, btns), log); x.row(go);
       x.auto(() => left ? btns.find(b => !b.disabled) : go);
     });
-    const second = await guess('2 spėjimas – po klausimų');
+    const second = await guess('2 spėjimas – po klausimų', first);
     const err = g => g.reduce((s, v, i) => s + Math.abs(v - p.dims[i][1]), 0) / p.dims.length;
     const score = second.filter((v, i) => Math.abs(v - p.dims[i][1]) <= 2).length;
     const f = v => v.toFixed(1).replace('.', ',');
-    x.done({ score, total: p.dims.length, label: `Vidutinė paklaida: prieš ${f(err(first))}, po ${f(err(second))}`, note: `Tikslūs atsakymai: ${p.dims.map(([d, v]) => x.esc(d) + ' – ' + v).join('; ')}. Pataikyta (±2): ${score} iš ${p.dims.length}.` });
+    x.done({ score, total: p.dims.length, label: `Vidutinė paklaida: prieš ${f(err(first))}, po ${f(err(second))}`, note: `Kuo mažesnė paklaida, tuo tiksliau spėjai. Tikslūs atsakymai: ${p.dims.map(([d, v]) => x.esc(d) + ' – ' + v).join('; ')}. Pataikyta (±2): ${score} iš ${p.dims.length}.` });
   }
 
   /* ---------- 4. „Aš“ teiginiai: dėlioti dalis ---------- */
@@ -305,13 +305,16 @@ Kolega kalba garsiai telefonu bendrame kabinete.|Suprantu, kad klientai skambina
       const bad = x.sample(BAD, [0, 1, 2, 2, 3, 4][L - 1]);
       await new Promise(res => {
         x.clear(); x.p(`Situacija ${i + 1} iš 3`, 'sr-head'); x.p(x.esc(sit), 'sr-q');
-        x.p(`Bakstelėk dalis tokia tvarka, kokia sakytum: ${withUnderstand ? 'kito pusės supratimas → ' : ''}faktas → jausmas → kodėl svarbu → prašymas. Netinkamų dalių neimk.`, 'note');
+        x.p(`Bakstelėk dalis tokia tvarka, kokia sakytum: ${withUnderstand ? 'kito pusės supratimas → ' : ''}faktas → jausmas → kodėl svarbu → prašymas.${bad.length ? ' Netinkamų dalių neimk.' : ''}`, 'note');
         const picked = []; const out = x.el('p', { class: 'sq-bubble' }, '…');
         const draw = () => out.textContent = picked.length ? picked.map(p => p.t).join(' ') : '…';
         const btns = x.shuffle(good.concat(bad)).map(t => { const b = x.el('button', { type: 'button', class: 'sr-opt' }, t.trim()); const item = { t: t.trim(), raw: t, b }; b.onclick = () => { picked.push(item); b.disabled = true; draw(); }; return item; });
         x.add(out, x.el('div', { class: 'sr-opts' }, btns.map(z => z.b)));
         const undo = x.btn('Atšaukti', () => { const p = picked.pop(); if (p) { p.b.disabled = false; draw(); } }, 'alt');
+        const warn = x.el('p', { class: 'note', role: 'status' }); x.add(warn);
         const check = x.btn('Tikrinti', () => {
+          if (!picked.length) { warn.textContent = 'Pirma sudėk sakinį iš dalių.'; return; }
+          warn.textContent = '';
           let ok = 0; good.forEach((g, k) => { if (picked[k] && picked[k].raw === g) ok++; });
           ok = Math.max(0, ok - picked.filter(p => bad.includes(p.raw)).length); score += ok; total += good.length;
           btns.forEach(z => z.b.disabled = true); undo.remove(); check.remove();
@@ -322,7 +325,7 @@ Kolega kalba garsiai telefonu bendrame kabinete.|Suprantu, kad klientai skambina
         x.auto(() => { const next = good[picked.length]; return next ? btns.find(z => z.raw === next).b : check; });
       });
     }
-    x.done({ score, total, label: `Dalių savo vietoje: ${score} iš ${total}` });
+    x.done({ score, total, label: `Dalių savo vietoje: ${score} iš ${total}`, note: 'Tvarka: faktas, jausmas, kodėl svarbu, prašymas. Jei sunku, pabandyk šį lygį dar kartą.' });
   }
 
   /* ---------- 5. Atsakas į gerą naujieną: 2×2 ---------- */
@@ -362,6 +365,11 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
   async function runNews(x) {
     const L = x.level, n = [4, 6, 8, 8, 10, 10][L - 1];
     const items = x.draw('atsakai' + L, REPLIES, n); let score = 0;
+    await new Promise(res => {
+      x.clear(); x.p('Keturi atsako į gerą naujieną tipai', 'sr-q');
+      x.add(x.el('ul', null, ['Susidomi, klausia, džiaugiasi kartu.', 'Palaiko, bet trumpai ir be susidomėjimo.', 'Įsitraukia, bet ieško trūkumų.', 'Praleidžia naujieną pro ausis ar kalba apie save.'].map((t, k) => x.el('li', null, x.el('b', null, Q[k] + ': '), t))));
+      const go = x.btn('Pradėti klausimus', res); x.row(go); x.auto(() => go);
+    });
     for (let i = 0; i < n; i++) {
       const it = items[i];
       const q = x.el('div', null, x.el('p', { class: 'sq-bubble' }, x.el('b', null, 'Naujiena: '), it.news), L < 5 ? null : x.el('p', { class: 'note' }, 'Įsivaizduok šį atsakymą ramiu balsu, be šypsenos ženklų.'), x.el('p', { class: 'sr-q' }, '„' + it.r + '“'));
@@ -469,7 +477,7 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
     const names = ['Pradžia', 'Tęsinys', 'Pabaiga'];
     for (let k = 0; k < 3; k++) {
       const good = s[k + 1][0], opts = x.shuffle(s[k + 1]);
-      const pick = await x.ask(`${x.esc(s[0])} <br>Ką pasakytum?`, opts, { correct: opts.indexOf(good), head: names[k], why: 'Šiltas, su situacija susijęs ir nespaudžiantis sakinys palieka kitam laisvę atsakyti ar ne.' });
+      const pick = await x.ask(`${x.esc(s[0])} <br>Ką pasakytum?`, opts, { correct: opts.indexOf(good), head: names[k], why: k => (opts[k] === good ? 'Šiltas, su situacija susijęs ir nespaudžiantis sakinys' : 'Jis šiltas, susijęs su situacija ir nespaudžia – toks sakinys') + ' palieka kitam laisvę atsakyti ar ne.' });
       if (pick === opts.indexOf(good)) score++;
     }
     await x.ask(`Tikra užduotis: <b>${x.esc(s[4])}</b><br>Gerbk kito norą: jei žmogus atsako trumpai ar nusisuka – baik.`, ['Išsaugoti užduotį'], { head: 'Gyvenime' });
@@ -528,7 +536,7 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
           { ref: 'Eyal, Steffel, Epley (2018), Journal of Personality and Social Psychology', url: PM(29620401), title: 'Perspective mistaking: Accurately understanding the mind of another requires getting perspective, not taking perspective', says: '25 eksperimentai: nurodymas įsijausti į kito padėtį nuosekliai nedidino tikslumo; pokalbis, kuriame sužinoma kito nuomonė, – padidino.' },
           { ref: 'Kumar, Epley (2018), Psychological Science', url: PM(29949445), title: 'Undervaluing Gratitude: Expressers Misunderstand the Consequences of Showing Appreciation', says: 'Pavyzdys, kaip klystame spėdami: rašę padėkos laiškus nuvertino, kaip maloniai pasijus gavėjai, ir pervertino jų nejaukumą.' }
         ],
-        ex: { goal: 'Spėk, užduok ribotą skaičių klausimų, spėk dar kartą.', levels: ['3 teiginiai, 1 pašalinis klausimas.', '3 teiginiai, nauja tema.', '3 teiginiai, 2 pašaliniai klausimai.', '4 teiginiai, 2 pašaliniai.', '4 teiginiai, 3 pašaliniai.', '4 teiginiai, tik 2 klausimai.'], run: runAskDontGuess }
+        ex: { goal: 'Spėk, užduok ribotą skaičių klausimų, spėk dar kartą.', levels: ['3 teiginiai, 1 nenaudingas klausimas.', '3 teiginiai, nauja tema.', '3 teiginiai, 2 nenaudingi klausimai.', '4 teiginiai, 2 nenaudingi.', '4 teiginiai, 3 nenaudingi.', '4 teiginiai, tik 2 klausimai.'], run: runAskDontGuess }
       },
       {
         id: 'as-teiginiai', title: '„Aš“ teiginiai konflikte', sub: 'Faktas, jausmas, kas svarbu, prašymas – be „tu visada“.', evidence: 'l',

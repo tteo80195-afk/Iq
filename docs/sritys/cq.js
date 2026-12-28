@@ -16,7 +16,7 @@
       let timer = null, over = false;
       const finish = () => { if (over) return; over = true; if (timer) timer.stop(); res(list); };
       const add = x.btn('Pridėti', () => { const v = inp.value.trim(); if (!v) { msg.textContent = 'Įrašyk idėją į laukelį. Idėjų: ' + list.length; return; } if (list.some(t => low(t) === low(v))) { msg.textContent = 'Tokia jau yra.'; inp.value = ''; return; } if (x.unsure(v, msg)) return; list.push(v); inp.value = ''; draw(); inp.focus(); });
-      inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add.onclick(); } };
+      inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add.click(); } };
       if (o.sec) timer = x.countdown(o.sec, finish, 'Liko');
       const end = x.btn('Baigti', finish, 'alt');
       x.add(inp); x.row(add, end); x.add(msg, ul); draw();
@@ -47,6 +47,7 @@
       const used = await mark(x, 'Kokių skirtingų rūšių idėjų turi? Pažymėk.', cats, 'Toliau');
       extra = `; rūšių: ${used.length}`;
     }
+    if (L < 3 && list.length) note = 'Tavo idėjos: ' + x.esc(list.join('; ')) + '.<br>' + note;
     if (L >= 3 && list.length) { const best = await mark(x, 'Dabar įvertink: pažymėk iki 2 originaliausių ir naudingiausių.', list, 'Baigti', 2); if (best.length) note = 'Tavo atrinktos: ' + x.esc(best.join('; ')) + '.'; }
     x.done({ label: `Idėjų: ${list.length} per ${sec} s${extra}`, note });
   }
@@ -135,7 +136,7 @@ sodas|obelys, suoliukas, gėlynas`.split('\n').filter(Boolean).map(l => { const 
       const n = L === 3 ? 5 : 4, set = x.draw('trejetai' + L, TRIADS, n); let score = 0;
       for (let i = 0; i < n; i++) {
         const [w, a] = set[i], q = `Kas sieja: <b>${w.map(x.esc).join(' · ')}</b>?`;
-        if (L === 1) { const opts = x.shuffle([a].concat(x.sample(DECOY, 3))); if (await x.ask(q, opts, { grid: true, correct: opts.indexOf(a), head: `${i + 1} iš ${n}` }) === opts.indexOf(a)) score++; }
+        if (L === 1) { const opts = x.shuffle([a].concat(x.sample(DECOY, 3))); if (await x.ask(q, opts, { grid: true, correct: opts.indexOf(a), head: `${i + 1} iš ${n}`, why: `„${a}“ sieja visus tris: ${w.join(', ')}.` }) === opts.indexOf(a)) score++; }
         else await new Promise(res => {
           x.clear(); x.p(`${i + 1} iš ${n}`, 'sr-head'); x.p(q, 'sr-q'); if (L === 2) x.p(`Prasideda raide „${a[0].toUpperCase()}“.`, 'note');
           const inp = x.el('input', { type: 'text', autocomplete: 'off', 'aria-label': 'Siejantis žodis' }); x.add(inp);
@@ -144,7 +145,7 @@ sodas|obelys, suoliukas, gėlynas`.split('\n').filter(Boolean).map(l => { const 
             x.p(ok ? '<b>Taip.</b>' : `Sumanytas žodis: <b>${a}</b>. Jei tavo žodis irgi sieja visus tris – ir tai gera asociacija.`, 'sr-fb');
             const nx = x.btn('Toliau', res); x.row(nx); x.auto(() => nx);
           });
-          inp.onkeydown = e => { if (e.key === 'Enter' && !inp.disabled) check.onclick(); };
+          inp.onkeydown = e => { if (e.key === 'Enter' && !inp.disabled) check.click(); };
           x.row(check); x.auto(() => inp.value ? check : { fill: inp, value: a });
         });
       }
@@ -192,10 +193,11 @@ sodas|obelys, suoliukas, gėlynas`.split('\n').filter(Boolean).map(l => { const 
         x.clear(); x.p(`${i + 1} iš 3`, 'sr-head'); x.p(t.q, 'sr-q'); x.p(`Tema (laisvai pasirinktina): apie <b>${topic}</b>.`, 'note');
         const inp = x.el('textarea', { rows: '3', 'aria-label': 'Tekstas' }); x.add(inp);
         const lis = t.rules.map(r => x.el('li', null, '✗ ' + r[0])); x.add(x.el('ul', { class: 'cq-rules' }, lis));
+        const counted = x.p('Žodžių dabar: 0', 'note');
         const msg = x.p('', 'note');
         const ok = x.btn('Priimti', () => { if (x.unsure(inp.value, msg)) return; out.push(inp.value.trim()); res(); }); ok.disabled = true;
         const skip = x.btn('Praleisti', res, 'alt');
-        inp.oninput = () => { let all = true; t.rules.forEach((r, j) => { const v = inp.value.trim() !== '' && r[1](inp.value); all = all && v; lis[j].textContent = (v ? '✓ ' : '✗ ') + r[0]; }); ok.disabled = !all; };
+        inp.oninput = () => { counted.textContent = 'Žodžių dabar: ' + toks(inp.value).length; let all = true; t.rules.forEach((r, j) => { const v = inp.value.trim() !== '' && r[1](inp.value); all = all && v; lis[j].textContent = (v ? '✓ ' : '✗ ') + r[0]; }); ok.disabled = !all; };
         x.row(ok, skip);
         x.auto(() => !ok.disabled ? ok : { fill: inp, value: t.sample });
       });

@@ -68,9 +68,12 @@
   const ASK = { empty: 'Laukelis dar beveik tuščias.', odd: 'Panašu, kad tai dar ne žodžiai.', repeat: 'Panašu, kad kartojasi tas pats žodis.', dup: 'Tą patį jau rašei.' };
 
   function makeCtx(page, m, level, box) {
-    const me = { dead: false, timers: [], cleanup: [], forced: false };
+    const me = { dead: false, timers: [], cleanup: [], forced: false, touched: false };
     run = me;
     const said = []; let asked = '';
+    // ar šiame ekrane žmogus jau ką nors spaudė (tada naujai atsiradusius mygtukus prisukame į matomą vietą)
+    const touch = () => { me.touched = true; };
+    box.addEventListener('click', touch, true); box.addEventListener('keydown', touch, true);
     const x = {
       level, box, el, esc, rnd, shuffle, sample, form, speed: SPEED,
       // traukia n užduočių kaip iš kaladės: nesikartoja, kol neišdalytas visas bankas
@@ -99,11 +102,12 @@
         asked = ''; said.push(...list); msg.classList.remove('sr-ask'); msg.textContent = ''; return false;
       },
       get forced() { return me.forced; },
-      clear() { box.textContent = ''; return box; },
+      // naujas ekranas: jei pratimo viršus liko aukščiau matomos srities, grąžiname į jį
+      clear() { box.textContent = ''; me.touched = false; if (box.getBoundingClientRect().top < 0) box.scrollIntoView(); return box; },
       add(...n) { box.append(...n.flat().filter(Boolean)); return n[0]; },
       p(html, cls) { return x.add(el('p', { class: cls, html })); },
       btn(label, fn, cls) { return el('button', { type: 'button', class: 'btn ' + (cls || ''), onclick: fn }, label); },
-      row(...b) { return x.add(el('div', { class: 'sr-row' }, ...b)); },
+      row(...b) { const d = x.add(el('div', { class: 'sr-row' }, ...b)); if (me.touched) d.scrollIntoView({ block: 'nearest' }); return d; },
       after(ms, fn) { const t = setTimeout(() => { if (!me.dead) fn(); }, ms / SPEED); me.timers.push(t); return t; },
       every(ms, fn) { const t = setInterval(() => { if (!me.dead) fn(); else clearInterval(t); }, ms / SPEED); me.timers.push(t); return t; },
       cancel(t) { clearTimeout(t); clearInterval(t); },
@@ -133,9 +137,17 @@
             b.onclick = () => {
               btns.forEach(z => z.disabled = true);
               if (opt.correct == null) return res(i);
-              b.classList.add(i === opt.correct ? 'ok' : 'no'); btns[opt.correct].classList.add('ok');
+              if (opt.onPick) opt.onPick(i);
+              const right = i === opt.correct;
+              b.classList.add(right ? 'ok' : 'no'); btns[opt.correct].classList.add('ok');
               const why = typeof opt.why === 'function' ? opt.why(i) : opt.why;
-              if (why) x.p((i === opt.correct ? '<b>Taip.</b> ' : '<b>Ne.</b> ') + why, 'sr-fb');
+              // teisingas atsakymas pasakomas ir žodžiais, ne vien spalva
+              let said2 = right ? '<b>Taip.</b> ' : '<b>Ne.</b> ';
+              if (!right) {
+                const t = btns[opt.correct].textContent.trim().replace(/\s+/g, ' ').replace(/^„(.*)“$/, '$1').replace(/\.$/, '');
+                said2 += t && t.length <= 160 ? `Teisingas atsakymas: „${esc(t)}“. ` : 'Teisingas atsakymas pažymėtas žaliai. ';
+              }
+              x.p(said2 + (why || ''), 'sr-fb');
               const next = x.btn('Toliau', () => res(i), 'sr-next'); x.row(next); x.auto(() => next);
             };
             list.append(b); return b;

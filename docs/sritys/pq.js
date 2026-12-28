@@ -187,7 +187,7 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
         x.clear(); x.p(`Atkarpa ${i + 1} iš ${phases.length}: ${x.form(bpm, 'žingsnis', 'žingsniai', 'žingsnių')} per minutę`, 'sr-head');
         const dot = x.el('div', { class: 'pq-beat', 'aria-hidden': 'true' }); x.add(dot);
         let left = false, over = false;
-        const beat = x.every(60000 / bpm, () => { left = !left; dot.textContent = left ? 'K' : 'D'; dot.classList.toggle('on', left); if (ac) click(ac); });
+        const beat = x.every(60000 / bpm, () => { left = !left; dot.textContent = left ? 'Kairė' : 'Dešinė'; dot.classList.toggle('on', left); if (ac) click(ac); });
         const finish = () => { if (over) return; over = true; x.cancel(beat); t.stop(); walked += min * 60 - t.left; res(); };
         const t = x.countdown(min * 60, finish, 'Liko');
         const end = x.btn('Baigti anksčiau', () => { stopped = true; finish(); }, 'alt'); x.row(end); x.auto(() => end);
@@ -221,7 +221,7 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
     }
     const feel = ['Lengva', 'Vidutiniškai', 'Sunku'];
     const r = await x.ask('Kaip buvo?', feel, { grid: true, head: 'Pabaiga', auto: 1 });
-    x.done({ score: done, total, label: `Atlikta ${done} iš ${total} serijų dalių; ${feel[r].toLowerCase()}`, note: ['Jei taip bus kelis kartus iš eilės, bandyk kitą lygį.', 'Geras krūvis – lik šiame lygyje savaitę ar dvi.', 'Kitą kartą rinkis žemesnį lygį.'][r] + ' Tarp jėgos treniruočių palik bent vieną poilsio dieną.' });
+    x.done({ score: done, total, label: `Atlikta pratimų: ${done} iš ${total}; ${feel[r].toLowerCase()}`, note: ['Jei taip bus kelis kartus iš eilės, bandyk kitą lygį.', 'Geras krūvis – lik šiame lygyje savaitę ar dvi.', 'Kitą kartą rinkis žemesnį lygį.'][r] + ' Tarp jėgos treniruočių palik bent vieną poilsio dieną.' });
   }
 
   /* ---------- 3. Pusiausvyra: laikyk ir matuok ---------- */
@@ -233,22 +233,28 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
     return new Promise(res => {
       x.clear(); x.p(label, 'sr-q'); x.p(`Tikslas ${target} s. Paspausk ir laikyk mygtuką; atleisk, kai prireikia atramos ar pajudini pėdą.`, 'note');
       const out = x.el('div', { class: 'sr-clock' }, '0 s'); const b = x.el('button', { type: 'button', class: 'pq-hold' }, 'Laikyti');
+      const warn = x.el('p', { class: 'note', role: 'status' });
       let t0 = 0, tick = null, over = false;
       const secs = () => Math.min(target, (Date.now() - t0) / 1000 * x.speed);
       const down = e => { if (e) e.preventDefault(); if (t0 || over) return; t0 = Date.now(); b.classList.add('on'); tick = x.every(200, () => { out.textContent = Math.floor(secs()) + ' s'; if (secs() >= target) up(); }); };
-      const up = () => { if (!t0 || over) return; over = true; x.cancel(tick); const v = Math.round(secs()); out.textContent = v + ' s'; b.disabled = true; b.classList.remove('on'); const nx = x.btn('Toliau', () => res(v)); x.row(nx); x.auto(() => nx); };
+      const up = () => {
+        if (!t0 || over) return;
+        // trumpas bakstelėjimas neįrašomas kaip 0 s
+        if (secs() < 1) { x.cancel(tick); t0 = 0; b.classList.remove('on'); out.textContent = '0 s'; warn.textContent = 'Laikyk mygtuką nuspaustą, kol išlaikai pozą.'; return; }
+        warn.textContent = ''; over = true; x.cancel(tick); const v = Math.round(secs()); out.textContent = v + ' s'; b.disabled = true; b.classList.remove('on'); const nx = x.btn('Toliau', () => res(v)); x.row(nx); x.auto(() => nx); };
       b.onpointerdown = e => { down(e); try { b.setPointerCapture(e.pointerId); } catch (_) { /* testo įvykiai */ } };
       b.onpointerup = up; b.onpointercancel = up; b.oncontextmenu = e => e.preventDefault();
       b.onkeydown = e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) down(e); };
       b.onkeyup = e => { if (e.key === ' ' || e.key === 'Enter') up(); };
-      x.add(out, b); x.auto(() => over ? null : { hold: b, ms: 300 });
+      x.add(out, b, warn); x.auto(() => over ? null : { hold: b, ms: 300 });
     });
   }
   async function runBalance(x) {
     const [name, how, target] = POSES[x.level - 1];
     await new Promise(res => { x.clear(); x.p(`<b>${name}.</b> ${how}`, 'sr-q'); x.p('Stovėk prie sienos, stalviršio ar kito tvirto daikto, ant neslidžių grindų, kad bet kada galėtum įsikibti.', 'sr-fb'); x.p('Šio karto užuomina: ' + x.draw('pusiausvyra' + x.level, BALTIPS, 1)[0], 'note'); const ok = x.btn('Atrama šalia', res); x.row(ok); x.auto(() => ok); });
     const res = [];
-    for (const side of ['Pirma pusė (kairė koja priekyje ar atraminė)', 'Antra pusė (dešinė)']) res.push(await hold(x, side, target));
+    const sides = name === 'Pėdos kartu' ? ['Pirmas bandymas', 'Antras bandymas'] : ['Pirma pusė (kairė koja priekyje ar atraminė)', 'Antra pusė (dešinė)'];
+    for (const side of sides) res.push(await hold(x, side, target));
     const best = x.get('best' + x.level) || 0, now = sum(res); if (now > best) x.set('best' + x.level, now);
     x.done({ score: now, total: target * 2, label: `Išlaikyta: ${res[0]} s ir ${res[1]} s (tikslas po ${target} s)`, note: best ? `Ankstesnė geriausia suma šiame lygyje: ${best} s.` : 'Pirmas matavimas šiame lygyje – palygink po savaitės.' });
   }

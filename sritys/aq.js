@@ -100,6 +100,7 @@ laiptinėje trinktels durys`.split('\n').filter(Boolean);
     await new Promise(res => {
       x.clear(); x.p('Įsimink šiuos planus:', 'sr-q');
       x.add(x.el('ul', null, plans.map(p => x.el('li', { html: `<b>Jei</b> ${x.esc(p[0])}, <b>tai</b> ${x.esc(p[1])}.` }))));
+      if (L === 6) x.p('Šiame lygyje atsakyk per 5 sekundes.', 'note');
       const own = x.el('input', { type: 'text', autocomplete: 'off', 'aria-label': 'Mano planas', placeholder: 'Jei…, tai…', value: x.get('own') || '' });
       x.add(x.el('label', { class: 'f' }, 'Savo planas (nebūtina, išliks šioje naršyklėje)', own));
       const msg = x.p('', 'note');
@@ -119,6 +120,11 @@ laiptinėje trinktels durys`.split('\n').filter(Boolean);
       const pick = await p; if (timer) x.cancel(timer);
       times.push((Date.now() - t0) / 1000);
       if (opts[pick] === answer && !late) score++;
+      else await new Promise(res => {
+        x.clear();
+        x.p(late && opts[pick] === answer ? '<b>Teisingai, bet per lėtai</b> (riba 5 s).' : '<b>Ne.</b> ' + (answer === 'Planas netaikomas' ? 'Šiam signalui plano nebuvo – teisingas atsakymas „Planas netaikomas“.' : `Planas buvo: „Jei ${x.esc(cue)}, tai ${x.esc(answer)}“.`), 'sr-fb');
+        const nx = x.btn('Toliau', res); x.row(nx); x.auto(() => nx);
+      });
     }
     x.done({ score, total: cues.length, label: `Teisingai ir laiku: ${score} iš ${cues.length}`, note: `Vidutinis atsako laikas: ${(times.reduce((a, b) => a + b, 0) / times.length).toFixed(1).replace('.', ',')} s. Tikslas – kad signalas pats primintų veiksmą.` });
   }
@@ -147,7 +153,7 @@ laiptinėje trinktels durys`.split('\n').filter(Boolean);
     for (let k = 0; k < (L === 6 ? 2 : 1); k++) {
       const ob = await text(x, k ? 'Antra kliūtis' : 'O – vidinė kliūtis (Obstacle)', 'Kas <b>tavyje</b> labiausiai trukdys: įprotis, mintis, jausmas, nuovargis?', words(L >= 3 ? 3 : 2), k ? 'vakarinis telefono naršymas' : 'vakare jaučiu nuovargį');
       if (L >= 3) await x.ask(`„${x.esc(ob)}“ – ar tai tavo mintis, jausmas ar įprotis (ne kiti žmonės ar oras)?`, ['Taip, tai vidinė kliūtis', 'Išorinė, bet galiu pasiruošti'], { head: 'Patikra' });
-      const plan = await text(x, 'P – planas (Plan)', 'Parašyk: „Jei [kliūtis], tai [veiksmas].“', v => L >= 4 ? (/^jei(gu)?(?![\p{L}]).+(?<![\p{L}])tai(?![\p{L}])/iu.test(v) ? '' : 'Pradėk „Jei“ ir įrašyk „tai“.') : words(3)(v), 'Jei vakare jausiu nuovargį, tai mankštinsiuosi 5 minutes');
+      const plan = await text(x, 'P – planas (Plan)', `Tavo kliūtis: „${x.esc(ob)}“.<br>Parašyk: „Jei [kliūtis], tai [veiksmas].“`, v => L >= 4 ? (/^jei(gu)?(?![\p{L}]).+(?<![\p{L}])tai(?![\p{L}])/iu.test(v) ? '' : 'Pradėk „Jei“ ir įrašyk „tai“.') : words(3)(v), 'Jei vakare jausiu nuovargį, tai mankštinsiuosi 5 minutes');
       obstacles.push(ob); plans.push(plan);
     }
     x.set('last', { plan: plans.join(' ') });
@@ -324,7 +330,7 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
         const msg = x.el('p', { class: 'note', role: 'status' }, '0 iš ' + steps.length);
         const btns = x.shuffle(steps.concat(junk)).map(s => { const b = x.el('button', { type: 'button', class: 'sr-opt' }, s); b.onclick = () => {
           if (s === steps[at]) { at++; done.append(x.el('li', null, s)); b.remove(); bar.firstChild.style.width = (100 * at / steps.length) + '%'; msg.textContent = at + ' iš ' + steps.length; if (at === steps.length) finish(); }
-          else { errors++; b.classList.add('no'); msg.textContent = 'Dar ne šis. ' + at + ' iš ' + steps.length; x.after(600, () => b.classList.remove('no')); }
+          else { errors++; b.classList.add('no'); msg.textContent = 'Dar ne šis. Pagalvok, ką reikia padaryti prieš tai. ' + at + ' iš ' + steps.length; x.after(600, () => b.classList.remove('no')); }
         }; return { s, b }; });
         const list = x.el('div', { class: 'sr-opts' }, btns.map(z => z.b));
         x.add(bar, msg, done, list);
@@ -380,7 +386,8 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
   function number(x, q, onTry) {
     const inp = x.el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'Atsakymas' });
     x.add(x.el('label', { class: 'f' }, 'Tavo atsakymas (skaičius)', inp));
-    const b = x.btn('Bandyti', () => { const v = inp.value.trim().replace(',', '.'); if (v === '' || isNaN(+v)) return; onTry(+v, inp, b); }); x.row(b);
+    const warn = x.p('', 'note');
+    const b = x.btn('Bandyti', () => { const v = inp.value.trim().replace(',', '.'); if (v === '' || isNaN(+v)) { warn.textContent = 'Pirma parašyk skaičių.'; return; } warn.textContent = ''; onTry(+v, inp, b); }); x.row(b);
     return { inp, b };
   }
   async function runTryFirst(x) {
@@ -397,7 +404,7 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
     let right = false;
     await new Promise(res => {
       x.clear(); x.p('3 dalis: naujas uždavinys', 'sr-head'); x.p(x.esc(p.q2), 'sr-q');
-      const f = number(x, p.q2, (v, inp, b) => { right = v === p.a2; inp.disabled = true; b.remove(); x.p(right ? '<b>Teisingai.</b>' : `<b>Ne.</b> Atsakymas: ${p.a2}.`, 'sr-fb'); const nx = x.btn('Baigti', res); x.row(nx); x.auto(() => nx); });
+      const f = number(x, p.q2, (v, inp, b) => { right = v === p.a2; inp.disabled = true; b.remove(); x.p(right ? '<b>Teisingai.</b>' : `<b>Ne.</b> Atsakymas: ${p.a2}. Taikyk tą patį būdą: ${x.esc(p.m)}`, 'sr-fb'); const nx = x.btn('Baigti', res); x.row(nx); x.auto(() => nx); });
       x.auto(() => f.inp.value ? f.b : { fill: f.inp, value: String(p.a2) });
     });
     x.done({ score: right ? 1 : 0, total: 1, label: `Bandymų prieš paaiškinimą: ${tries}; naujas uždavinys ${right ? 'išspręstas' : 'neišspręstas'}` });
@@ -409,7 +416,7 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
     const scale = q => new Promise(res => { x.clear(); x.p(q, 'sr-q'); const out = x.el('div', { class: 'sr-stage' }, '5'); const r = x.el('input', { type: 'range', min: '0', max: '10', value: '5', 'aria-label': q }); r.oninput = () => out.textContent = r.value; x.add(out, r); const ok = x.btn('Toliau', () => res(+r.value)); x.row(ok); x.auto(() => ok); });
     const before = await scale('Tuoj skaičiuosi su laiko riba. Kokia įtampa dabar? (0–10)');
     await x.ask('Širdis plaka greičiau? Tai kūnas ruošiasi veikti. Pasirink, ką sau pasakysi:', ['„Aš nekantrauju ir esu pasiruošęs.“', '„Ši energija man padės susikaupti.“', '„Įtampa – ženklas, kad man svarbu.“'], { head: 'Perkainojimas prieš užduotį' });
-    let score = 0;
+    let score = 0, last = '';
     for (let i = 0; i < n; i++) {
       let a, b, res, sym;
       if (L <= 2) { a = 11 + x.rnd(60); b = 4 + x.rnd(30); sym = '+'; res = a + b; }
@@ -419,14 +426,17 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
       const opts = x.shuffle([...set]);
       let late = false;
       const p = x.ask(`<span class="aq-sum">${a} ${sym} ${b} = ?</span>`, opts.map(String), { grid: true, head: `${i + 1} iš ${n} · ${sec} s`, auto: opts.indexOf(res) });
+      if (last) x.p(last, 'note');
       const bar = x.el('div', { class: 'aq-bar' }, x.el('i', { style: 'width:100%' })); x.add(bar);
       const timer = x.after(sec * 1000, () => { late = true; bar.firstChild.style.width = '0'; x.p('Laikas! Pasirink vis tiek ir judėk toliau.', 'note'); });
       requestAnimationFrame(() => { bar.firstChild.style.transition = `width ${sec / x.speed}s linear`; bar.firstChild.style.width = '0'; });
       const pick = await p; x.cancel(timer);
-      if (opts[pick] === res && !late) score++;
+      const right = opts[pick] === res;
+      if (right && !late) score++;
+      last = 'Ankstesnis: ' + (right ? (late ? 'teisingai, bet po laiko.' : '✓ teisingai.') : `✗ ne, ${a} ${sym} ${b} = ${res}.`);
     }
     const after = await scale('Kokia įtampa dabar?');
-    x.done({ score, total: n, label: `Teisingai ir laiku: ${score} iš ${n}. Įtampa prieš ${before}, po ${after}` });
+    x.done({ score, total: n, label: `Teisingai ir laiku: ${score} iš ${n}. Įtampa prieš ${before}, po ${after}`, note: last.replace('Ankstesnis', 'Paskutinis') + ' Jei sunku, lik šiame lygyje ir pabandyk dar kartą.' });
   }
 
   const S = {

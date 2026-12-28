@@ -12,6 +12,7 @@ for t in atmintis2-spr atmintis2-ui erdve2-spr erdve2-ui pojuciai2-spr pojuciai2
 echo "== 7 sričių puslapiai"; node tests/sritys-logika.js | tail -1; node tests/sritys.js | tail -1
 echo "== teksto įvestys"; node tests/sritys-tekstas.js | tail -1
 echo "== pradžios puslapis"; node tests/sritys-pradzia.js | tail -1
+echo "== naujoko kelias"; node tests/sritys-naujokas.js | tail -1
 echo "== telpa"; node tests/telpa.js | tail -1
 echo "== liecimas"; node tests/liecimas.js | tail -1
 echo "== visi žaidimai"; node test.js | grep -v '^ok' || true

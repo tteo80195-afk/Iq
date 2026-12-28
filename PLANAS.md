@@ -241,7 +241,7 @@ Kiekvienam iš 42 būdų ~1500 žodžių (7 suskleidžiami skyriai, pratimas vir
 - 11:00 UTC – Pilnas `sh tests/visi.sh` praėjo (EXIT 0, 110 žaidimų) su 018eacb kopija; vėlesnius PQ/MQ teksto taisymus (f790785) patikrino sritys-logika ir sritys.js.
 
 ## Užduotis Nr. 3 (10:45 UTC): naujoko akimis
-- [ ] Naujoko perėjimas: atskiras tikrintojas 360×640 pereina 42 pratimus, svarbiausios vietos pataisytos
+- [x] Naujoko perėjimas: atskiras tikrintojas 360×640 pereina 42 pratimus, svarbiausios vietos pataisytos (testas tests/sritys-naujokas.js)
 - [x] Teksto pratimai nebegiria už beprasmį tekstą (testas tests/sritys-tekstas.js)
 - [x] Pradžioje „Mano savaitė“ ir paieška per 42 būdus (testas tests/sritys-pradzia.js)
 
@@ -249,3 +249,8 @@ Sprendimai:
 - Beprasmis tekstas: pirmą kartą švelniai perklausiama, antrą kartą tas pats tekstas priimamas (žmogus neblokuojamas), o rezultatas pasako, kad toks bandymas nieko nerodo. Atpažinimas paprastas (tuščia, raidžių kratinys, kartojimasis), todėl kai kurį kratinį praleis.
 - „Mano savaitė“: kiekvienai sričiai parenkamas seniausiai ar dar niekada bandytas būdas; planas 7 dienas nesikeičia ir saugomas atskirai (iq-savaite-v1). iq-sritys-v1 tik skaitomas, iq-v1 neliečiamas.
 - Pradžioje patamsinta „Žmogus prieš žmogų“ kortelės spalva: baltas tekstas turėjo tik 3,1 kontrastą.
+
+Naujoko perėjimo radiniai (visi 42 pratimai pereiti iki rezultato):
+- Pataisyta: po „Toliau“ naujas ekranas likdavo virš matomos srities; „Enter“ mesdavo JS klaidą (cq); eq#ivardijimas 1 lygio tuščias žingsnis; po atsakymo paaiškinimas ir „Toliau“ už ekrano; teisingas atsakymas nepasakomas žodžiais; tylūs ar tuštumą už klaidą skaičiuojantys mygtukai; pusiausvyros bakstelėjimas įrašydavo 0 s; neaiškūs rezultatai ir užrašai (K/D, „pašalinis klausimas“ ir kt.).
+- Palikta: sq#uzkalbink kaimynas neatsako tarp replikų (reikėtų naujo turinio); aq#itampa antraštėje nerodomas mažėjantis laikas (rodo juosta); telefono klaviatūra netikrinta tikrame įrenginyje.
+- 11:24 UTC – Užduotis Nr. 3 baigta: sritys.js (7 puslapiai, 6 lygiai), sritys-logika, sritys-tekstas, sritys-pradzia ir sritys-naujokas praėjo; docs/ perrinkta.

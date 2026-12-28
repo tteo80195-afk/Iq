@@ -70,8 +70,9 @@
       named.push(w);
     }
     if (L >= 3) body = BODY[await x.ask('Kur ir kaip tai jauti kūne?', BODY, { grid: true, head: 'Kūno signalas' })];
-    await new Promise(res => {
-      x.clear(); x.p('Užbaik aprašą savais žodžiais. Tekstas niekur nesiunčiamas ir neišsaugomas.', 'sr-head');
+    // 1 lygyje čia nebūtų ko pildyti, todėl žingsnis rodomas tik nuo 2 lygio
+    if (L >= 2) await new Promise(res => {
+      x.clear(); x.p(L >= 4 ? 'Užbaik aprašą savais žodžiais. Tekstas niekur nesiunčiamas ir neišsaugomas.' : 'Pažymėk, koks stiprus šis jausmas, ir spausk „Užbaigti“.', 'sr-head');
       const fields = [];
       const field = (label, type) => { const i = type === 'range' ? x.el('input', { type: 'range', min: '1', max: '10', value: '5', 'aria-label': label }) : x.el('input', { type: 'text', autocomplete: 'off', 'aria-label': label }); const out = x.el('b', null, type === 'range' ? ' 5 iš 10' : ''); if (type === 'range') i.oninput = () => out.textContent = ' ' + i.value + ' iš 10'; x.add(x.el('label', { class: 'f' }, label, out, i)); fields.push(i); return i; };
       const pw = L >= 2 ? field('Stiprumas:', 'range') : null;
@@ -381,12 +382,20 @@ Jis pamiršo raktus, nes aš jam nepriminiau.`.trim().split('\n');
     { cats: [TN, MS, KT, AS], mix: [[TN, 2, quote(L_TN)], [MS, 2, quote(L_MS)], [KT, 2, quote(L_KT)], [AS, 2, quote(L_AS)]] },
     { cats: [F, A, R], write: true, mix: [[F, 3, part(HARDCASES, 0)], [A, 3, part(HARDCASES, 1)], [R, 2, part(HARDCASES, 2)]] }
   ];
+  const CAT = {
+    [F]: 'Faktas – tai, ką galėtų užfiksuoti kamera.', [A]: 'Aiškinimas – tai, ką apie įvykį manai ar spėji.',
+    [R]: 'Naudingesnis požiūris – kitas tikėtinas paaiškinimas, kuris neneigia faktų ir padeda veikti.',
+    [SU]: 'Slopinimas – jausmo slėpimas ar stūmimas šalin.', [RU]: 'Malimas ratu – ta pati mintis sukasi, o sprendimo nėra.',
+    [PK]: 'Perkainojimas – į tą patį įvykį pažiūrima kitaip.', [TN]: 'Viskas arba nieko – vertinimas be vidurio.',
+    [MS]: 'Minčių skaitymas – spėjimas, ką galvoja kitas, lyg tai būtų žinoma.', [KT]: 'Katastrofizavimas – laukiama blogiausios baigties.',
+    [AS]: 'Kaltės prisiėmimas – sau priskiriama kaltė už tai, kas priklauso ne tik nuo tavęs.'
+  };
   async function runReappraise(x) {
     const s = SETS[x.level - 1]; let score = 0;
     const items = x.shuffle(s.mix.flatMap(([cat, n, bank], k) => x.draw('k' + x.level + '-' + k, bank, n).map(t => [t, cat])));
     for (let i = 0; i < items.length; i++) {
       const [text, cat] = items[i];
-      const p = await x.ask(`<span class="eq-thought">${x.esc(text)}</span>`, s.cats, { correct: s.cats.indexOf(cat), head: `Kortelė ${i + 1} iš ${items.length}: kam priskirtum?`, why: 'Tai – „' + cat + '“.' });
+      const p = await x.ask(`<span class="eq-thought">${x.esc(text)}</span>`, s.cats, { correct: s.cats.indexOf(cat), head: `Kortelė ${i + 1} iš ${items.length}: kam priskirtum?`, why: CAT[cat] });
       if (p === s.cats.indexOf(cat)) score++;
     }
     let own = false;
@@ -710,7 +719,7 @@ Supratai, kad ilgai klydai gindamas savo nuomonę.|Nesmagu pripažinti.|Klysti, 
         const ok = x.btn('Baigti', () => { if (x.unsure(ta.value, msg)) return; ta.value = ''; res(); }); x.row(ok); x.auto(() => ta.value ? ok : { fill: ta, value: 'Man sunku, ir tai suprantama.' });
       });
     }
-    x.done({ score, total, label: `Atjaučiančių pasirinkimų: ${score} iš ${total}` });
+    x.done({ score, total, label: `Atjaučiančių pasirinkimų: ${score} iš ${total}`, note: 'Rinkis sakinį, kurį pasakytum geram draugui. Jei sunku, lik šiame lygyje ir pabandyk dar kartą.' });
   }
 
   const S = {

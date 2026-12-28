@@ -108,13 +108,12 @@
         x.el('figure', { html: shapeSvg(s, 0, 'pradinė figūra') + '<figcaption>Pavyzdys</figcaption>' }),
         x.el('figure', { html: shapeSvg(flip ? mirror(s) : s, t.a, 'lyginama figūra') + '<figcaption>Ar tai ji?</figcaption>' }));
       let timer = null, late = false; const t0 = Date.now();
-      const p = x.ask(q, ['Ta pati, tik pasukta', 'Veidrodinė'], { correct, head: `Figūra ${i + 1} iš ${total}` + (L === 6 ? ' · 8 s vienai' : ''), why: flip ? 'Tai veidrodinis atvaizdas – jokiu pasukimu jo nesutapdinsi.' : 'Tai ta pati figūra, tik pasukta.' });
+      const p = x.ask(q, ['Ta pati, tik pasukta', 'Veidrodinė'], { correct, onPick: () => times.push((Date.now() - t0) / 1000), head: `Figūra ${i + 1} iš ${total}` + (L === 6 ? ' · 8 s vienai' : ''), why: flip ? 'Tai veidrodinis atvaizdas – jokiu pasukimu jo nesutapdinsi.' : 'Tai ta pati figūra, tik pasukta.' });
       if (L === 6) timer = x.after(8000 * x.speed, () => { late = true; x.p('<b>Laikas baigėsi</b> – šis atsakymas neįskaitomas.', 'note'); });
       const pick = await p; if (timer) x.cancel(timer);
-      times.push((Date.now() - t0) / 1000);
       if (pick === correct && !late) score++;
     }
-    x.done({ score, total, label: `Teisingai ${score} iš ${total}`, note: `Vidutinis laikas vienai figūrai (su paaiškinimu): ${(times.reduce((a, b) => a + b, 0) / total).toFixed(1).replace('.', ',')} s.` });
+    x.done({ score, total, label: `Teisingai ${score} iš ${total}`, note: `Vidutinis laikas iki atsakymo: ${(times.reduce((a, b) => a + b, 0) / total).toFixed(1).replace('.', ',')} s.` });
   }
 
   /* ---------- 3. Sąlyginė logika ---------- */
@@ -231,7 +230,10 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
         x.p('Kiekviena kortelė turi dvi puses, matai tik vieną. Pažymėk <b>visas ir tik tas</b> korteles, kurias būtina apversti, kad patikrintum, ar taisyklė nepažeista.', 'note');
         const btns = order.map(k => { const b = x.el('button', { type: 'button', class: 'sr-opt iq-card', 'aria-pressed': 'false' }, t.cards[k]); b.onclick = () => { sel.has(k) ? sel.delete(k) : sel.add(k); b.classList.toggle('sel', sel.has(k)); b.setAttribute('aria-pressed', String(sel.has(k))); }; return b; });
         x.add(x.el('div', { class: 'sr-opts grid' }, btns));
+        const warn = x.el('p', { class: 'note', role: 'status' }); x.add(warn);
         const check = x.btn('Tikrinti', () => {
+          if (!sel.size) { warn.textContent = 'Pirma pažymėk bent vieną kortelę.'; return; }
+          warn.textContent = '';
           const ok = sel.size === t.need.length && t.need.every(k => sel.has(k)); if (ok) score++;
           btns.forEach((b, j) => { b.disabled = true; b.classList.remove('sel'); const k = order[j]; if (t.need.includes(k)) b.classList.add('ok'); else if (sel.has(k)) b.classList.add('no'); });
           check.remove();
@@ -254,14 +256,14 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
     x.p(`Spausk <b>„Sutampa“</b>, kai langelis užsidega ten pat, kur degė prieš <b>${n}</b> ${n === 1 ? 'žingsnį' : 'žingsnius'}. Jei nesutampa – nespausk nieko.`);
     const cells = Array.from({ length: 9 }, () => x.el('i'));
     const grid = x.add(x.el('div', { class: 'iq-nb', 'aria-hidden': 'true' }, cells));
-    const info = x.p('Pasiruošk…', 'sr-head'); const sr = x.add(x.el('p', { class: 'note', 'aria-live': 'off' }, ''));
+    const info = x.p('Pasiruošk…', 'sr-head'); const sr = x.add(x.el('p', { class: 'note iq-nbmsg', 'aria-live': 'off' }, ''));
     let i = -1, pressed = false, hits = 0, fa = 0;
     const match = x.btn('Sutampa', () => { if (i < n || pressed) return; pressed = true; const ok = targets.has(i); ok ? hits++ : fa++; sr.textContent = ok ? 'Pataikyta' : 'Klaidingas paspaudimas'; }, 'iq-match');
     x.row(match);
     x.auto(() => i >= n && targets.has(i) && !pressed ? match : null);
     await x.wait(1200);
     for (i = 0; i < len; i++) {
-      pressed = false; sr.textContent = ''; info.textContent = `${i + 1} iš ${len}`;
+      sr.textContent = i > 0 && targets.has(i - 1) && !pressed ? 'Praleidai sutapimą' : ''; pressed = false; info.textContent = `${i + 1} iš ${len}`;
       cells[seq[i]].className = 'on'; x.after(ms * .6, () => cells.forEach(c => c.className = ''));
       await x.wait(ms);
     }
@@ -289,6 +291,7 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
         await x.ask(`Trumpas trukdis: <b>${a} + ${b} = ?</b>`, opts.map(String), { auto: opts.indexOf(r), head: `Trukdis ${k + 1} iš 3` });
       }
     }
+    let extra = [];
     const recall = (round) => new Promise(res => {
       const got = [];
       x.clear(); x.p(`<b>${round} atgaminimas.</b> Surašyk po vieną visus žodžius, kuriuos prisimeni. Tvarka nesvarbi, galima rašyti ir be lietuviškų ženklų (pvz., „upe“).`);
@@ -297,7 +300,7 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
       const addWord = () => { const v = input.value.trim(); if (!v) return; if (!got.some(g => plain(g) === plain(v))) { got.push(v); list.append(x.el('span', { class: 'sr-tag' }, v)); } input.value = ''; input.focus(); };
       const add = x.el('button', { type: 'submit', class: 'btn alt' }, 'Pridėti');
       x.add(x.el('form', { onsubmit: e => { e.preventDefault(); addWord(); } }, input, x.el('div', { class: 'sr-row' }, add)), list);
-      const fin = x.btn('Baigiau', () => { addWord(); res(words.filter(w => got.some(g => plain(g) === plain(w)))); }); x.row(fin);
+      const fin = x.btn('Baigiau', () => { addWord(); extra = got.filter(g => !words.some(w => plain(w) === plain(g))); res(words.filter(w => got.some(g => plain(g) === plain(w)))); }); x.row(fin);
       x.auto(() => input.value ? add : got.length < 2 ? { fill: input, value: words[got.length] } : fin);
     });
     const first = await recall('Pirmas');
@@ -305,6 +308,7 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
       x.clear(); x.p(`Prisiminei <b>${first.length} iš ${count}</b>.`);
       const missed = words.filter(w => !first.includes(w));
       if (missed.length) { x.p('Šių dar trūko – paskaityk juos kartą ir bandysime atgaminti visą sąrašą dar kartą:'); x.add(x.el('div', { class: 'sr-tags' }, missed.map(w => x.el('span', { class: 'sr-tag' }, w)))); }
+      if (extra.length) x.p('Šių sąraše nebuvo: ' + x.esc(extra.join(', ')) + '.', 'note');
       const nx = x.btn('Atgaminti dar kartą', res); x.row(nx); x.auto(() => nx);
     });
     const second = await recall('Antras');
@@ -347,6 +351,7 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
         x.p(`${x.esc(d.n)} · dėžutės: I – ${cnt[0]}, II – ${cnt[1]}, išmokta – ${cnt[2]}`, 'sr-head');
         x.add(x.el('div', { class: 'sr-stage iq-flash' }, card.f));
         x.p('Pasakyk atsakymą mintyse (ar garsiai) ir tik tada atversk.', 'note');
+        x.p('„Žinojau“ – kortelė keliauja toliau (I → II → išmokta); „Nežinojau“ – grįžta į I.', 'note');
         const show = x.btn('Rodyti atsakymą', () => {
           show.remove();
           x.add(x.el('p', { class: 'sr-fb sr-q' }, card.b));
