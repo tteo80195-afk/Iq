@@ -15,6 +15,10 @@ Sudaryta 2026-12-28. Šis sąrašas galioja šakai `claude/7-puslapiai`.
 - Testuota tik su Chromium, imituojančiu 360×640 ir 390×800 ekraną bei klaviatūrą.
 - Netikrinta: tikras telefonas, iPhone (Safari), Android (Chrome), Firefox, ekrane iškylanti klaviatūra, garsas telefone, ekrano skaitytuvai (VoiceOver, TalkBack).
 - Niekas, nepažįstantis svetainės, jos realiai neišbandė: „naujoko perėjimą“ atliko dirbtinio intelekto tikrintojas.
+- Automatiniai testai laikmačius paspartina 25 kartus: tikra pratimų trukmė (kelių minučių laikmačiai, ekrano užmigimas, perjungta programėlė) ranka neišbandyta.
+- Pratimų vidinių ekranų išvaizda (šriftas, kontrastas, mygtukų dydis, šoninis slinkimas) tikrinta 1 ir 6 lygiuose; 2–5 lygiuose tikrinta tik, ar pratimas pereinamas iki galo.
+- Klaviatūra tikrinta automatiškai 1 ir 6 lygiuose, be ekrano skaitytuvo.
+- Teksto ir skaičių įvesties patikra yra paprastos taisyklės: ji gali praleisti beprasmį tekstą arba be reikalo perklausti.
 
 ## 3. Saugumas ir pagalbos numeriai
 

@@ -15,7 +15,8 @@
   };
   // v – atsitiktiniai veido bruožai, kad piešiniai nesikartotų
   const variant = x => ({ rx: 84 + x.rnd(9), ry: 88 + x.rnd(7), hair: x.rnd(5), sp: 28 + x.rnd(9), ew: 10 + x.rnd(5), nl: x.rnd(9) - 4, mw: x.rnd(9) - 4, gl: x.rnd(4) === 0 ? 1 : 0 });
-  const HAIR = ['', 'M52 30Q100 2 148 30', 'M46 36Q70 8 100 24Q130 6 154 36', 'M80 10q8 14 0 20M100 9q8 15 0 22M120 10q8 14 0 20', 'M30 70Q28 8 100 9Q172 8 170 70'];
+  // nupiešta 92×92 spindulio veidui ir keičiama kartu su juo; visos linijos lieka kontūro viduje
+  const HAIR = ['', 'M52 32Q100 6 148 32', 'M48 40Q70 16 100 30Q130 14 152 40', 'M80 20q7 9 0 18M100 18q7 10 0 20M120 20q7 9 0 18', 'M24 74Q26 20 100 18Q174 20 176 74'];
   function face(key, k, f) {
     f = f || { rx: 92, ry: 92, hair: 0, sp: 32, ew: 12, nl: 0, mw: 0, gl: 0 };
     const e = EMO[key].p, v = (name, base) => base + ((e[name] == null ? base : e[name]) - base) * k;
@@ -24,7 +25,7 @@
     const top = mh + curve * 24 - open * 20, bot = mh + curve * 24 + open * 30;
     const brow = (xo, xi) => `M${xo} ${ly - bo * 10}Q${(xo + xi) / 2} ${ly - (bo + bi) * 5 - 6} ${xi} ${ly - bi * 12}`;
     return `<svg class="eq-face" viewBox="0 0 200 200" role="img" aria-label="nupieštas veidas" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="100" cy="100" rx="${f.rx}" ry="${f.ry}" stroke-width="3"/>${f.hair ? `<path d="${HAIR[f.hair]}" stroke-width="3"/>` : ''}
+      <ellipse cx="100" cy="100" rx="${f.rx}" ry="${f.ry}" stroke-width="3"/>${f.hair ? `<path transform="translate(100 100) scale(${(f.rx / 92).toFixed(3)} ${(f.ry / 92).toFixed(3)}) translate(-100 -100)" d="${HAIR[f.hair]}" stroke-width="3"/>` : ''}
       ${f.gl ? `<g stroke-width="2"><ellipse cx="${100 - f.sp}" cy="88" rx="${f.ew + 6}" ry="16"/><ellipse cx="${100 + f.sp}" cy="88" rx="${f.ew + 6}" ry="16"/><path d="M${106 - f.sp + f.ew} 86h${2 * f.sp - 2 * f.ew - 12}"/></g>` : ''}
       <path d="${brow(48, 84)}"/><path d="${brow(152, 116)}"/>
       <ellipse cx="${100 - f.sp}" cy="88" rx="${f.ew}" ry="${(8 * eye).toFixed(1)}" stroke-width="3"/><ellipse cx="${100 + f.sp}" cy="88" rx="${f.ew}" ry="${(8 * eye).toFixed(1)}" stroke-width="3"/>

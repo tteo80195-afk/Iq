@@ -271,3 +271,11 @@ Sprendimai:
 - 12:47 UTC – Pilnas tests/visi.sh (kopija prieš 594a87f): 110 žaidimų ir visi blokai praėjo, išskyrus du: naujoko testą (3; tos klaidos pataisytos 594a87f ir testas praėjo) ir p2p-dist (leido tik vieną .md dist kopijoje; testas pritaikytas NEPATIKRINTA.md ir praėjo). Pastaba: visi.sh baigiasi EXIT 0 net nepavykus blokui, todėl skaityti kiekvieno bloko eilutę.
 - 12:54 UTC – Patikros kas pusvalandį (iki 13:45). Ratas 1: nauja tests/sritys-ekranai.js (pratimų vidiniai ekranai, abi temos) – pirmas ėjimas 2397 ekranų be klaidų; antro apsilankymo dalis dar tikrinama. tests/visi.sh dabar baigiasi klaida ir išvardija nepavykusius blokus (visas rinkinys su juo dar nepaleistas).
 - 12:56 UTC – Ratas 1 baigtas: patikra pagauna tyčia įterptas klaidas (5 iš 5); su antru apsilankymu 3609 ekranai be klaidų. Paleistas pilnas rinkinys su nauju visi.sh.
+
+## Užduotis Nr. 5 (patikra Nr. 3, c6dd3ca): be naujų funkcijų
+
+- [ ] tests/visi.sh kiekvieno bloko rezultatas įrašytas
+- [x] eq#veidai: plaukų linijos nebekerta veido kontūro (buvo 2 iš 4 variantų; dabar mažiausias tarpas 4,2 vnt.)
+- [ ] docs/ perrinkta, NEPATIKRINTA.md atnaujintas, commit ir push iki 13:40 UTC
+
+- 13:02 UTC – Po veidų pataisymo praėjo sritys.js eq (6 lygiai), ekranai eq (683), klaviatūra eq, sritys-logika.
