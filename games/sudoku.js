@@ -30,6 +30,8 @@ function digitGame(root, api, o) {
     at[c.r + ',' + c.c] = i; R = Math.max(R, c.r + 1); W = Math.max(W, c.c + 1);
     c.v = c.given ? c.sol : 0; c.m = 0;
     c.el.classList.add(P + '-cell');
+    c.el.setAttribute('role', 'button');
+    c.el.addEventListener('focus', () => { if (sel !== i) { sel = i; paint(); } });
     c.el.addEventListener('click', () => { sel = i; paint(); });
   });
   const t0 = Date.now(), time = () => Date.now() - t0 + hints * HINT_MS;
@@ -52,6 +54,8 @@ function digitGame(root, api, o) {
       cl.toggle(P + '-giv', !!c.given); cl.toggle(P + '-hint', !!c.hint);
       cl.toggle(P + '-err', chk && !!c.v && c.v !== c.sol);
       (c.box || c.el).innerHTML = c.v ? String(c.v) : c.m ? '<span class="' + P + '-mk">' + marks(c.m) + '</span>' : '';
+      c.el.setAttribute('aria-label', `${c.r + 1} eilutė, ${c.c + 1} stulpelis: ${c.v || (c.m ? 'kandidatai' : 'tuščia')}${c.given ? ', duota' : ''}`);
+      c.el.tabIndex = i === sel ? 0 : -1;
     });
     btns.forEach((b, d) => b.classList.toggle(P + '-full', !!o.full && cnt[d + 1] >= o.full));
     if (bPen) bPen.classList.toggle('on', pen);
@@ -68,7 +72,7 @@ function digitGame(root, api, o) {
   }
   function move(dr, dc) {
     let r = C[sel].r, c = C[sel].c;
-    for (let s = 0; s < 40; s++) { r += dr; c += dc; if (r < 0 || c < 0 || r >= R || c >= W) return; const j = at[r + ',' + c]; if (j != null) { sel = j; return paint(); } }
+    for (let s = 0; s < 40; s++) { r += dr; c += dc; if (r < 0 || c < 0 || r >= R || c >= W) return; const j = at[r + ',' + c]; if (j != null) { const had = C.some(x => x.el === document.activeElement); sel = j; paint(); if (had) C[j].el.focus(); return; } }
   }
   function hint() {
     if (over) return;
@@ -198,7 +202,7 @@ IQ.register({
     IQ.css('sd', `.sd-b{display:grid;grid-template-columns:repeat(9,1fr);width:min(94vw,500px);gap:1px;background:var(--line);border:2.5px solid var(--ink);border-radius:8px;overflow:hidden;font-size:calc(min(94vw,500px)/9*.56)}
 .sd-b .sd-cell{aspect-ratio:1}.sd-b .sd-R{border-right:2px solid var(--ink)}.sd-b .sd-D{border-bottom:2px solid var(--ink)}`);
     const { g, sol } = gen(api.level, api.task);
-    const board = h('div', { class: 'sd-b', role: 'grid', 'aria-label': 'Sudoku lenta' });
+    const board = h('div', { class: 'sd-b', role: 'group', 'aria-label': 'Sudoku lenta' });
     const cells = sol.map((v, i) => {
       const r = (i / 9) | 0, c = i % 9;
       const el = h('div', { class: (c % 3 === 2 && c < 8 ? 'sd-R ' : '') + (r % 3 === 2 && r < 8 ? 'sd-D' : '') });

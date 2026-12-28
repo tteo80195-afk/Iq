@@ -179,7 +179,7 @@ Grįžau į darbą po vaiko priežiūros atostogų.|Kaip jautiesi grįžęs į d
       const [said, model] = items[i];
       await new Promise(res => {
         x.clear(); x.p(`Teiginys ${i + 1} iš ${n}`, 'sr-head'); x.p('<b>Pašnekovas:</b> ' + x.esc(said), 'sq-bubble');
-        const inp = x.el('input', { type: 'text', autocomplete: 'off', 'aria-label': 'Tavo tęstinis klausimas', placeholder: 'Tavo klausimas…' });
+        const inp = x.el('input', { type: 'text', autocomplete: 'off', placeholder: 'Tavo klausimas…' });
         x.add(x.el('label', { class: 'f' }, 'Parašyk tęstinį klausimą', inp));
         x.add(x.el('ul', { class: 'note' }, rules.map(r => x.el('li', null, CHECKS[r][0]))));
         const msg = x.p('', 'note');

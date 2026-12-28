@@ -45,6 +45,13 @@
   // lietuviškas daiktavardžio derinimas su skaičiumi: form(n, 'idėja', 'idėjos', 'idėjų')
   const form = (n, one, few, many) => { const a = Math.abs(n) % 10, b = Math.abs(n) % 100; return n + ' ' + (a === 1 && b !== 11 ? one : (a >= 2 && (b < 11 || b > 19)) ? few : many); };
 
+  /* ---------- pranešimas ekrano skaitytuvui ---------- */
+  let liveEl = null, sayT = 0;
+  function say(t) {
+    if (!liveEl) { liveEl = el('div', { class: 'vh', role: 'status', 'aria-atomic': 'true' }); document.body.append(liveEl); }
+    liveEl.textContent = ''; clearTimeout(sayT); sayT = setTimeout(() => { liveEl.textContent = t; }, 150);
+  }
+
   /* ---------- pratimo vykdymas ---------- */
   let run = null;
   function stopRun() { if (!run) return; run.dead = true; run.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); run.cleanup.forEach(f => f()); run = null; }
@@ -136,7 +143,7 @@
         if (had) keepFocus(box); return box;
       },
       add(...n) { box.append(...n.flat().filter(Boolean)); return n[0]; },
-      p(html, cls) { return x.add(el('p', { class: cls, html })); },
+      p(html, cls) { const n = x.add(el('p', { class: cls, html })); if (cls === 'sr-fb') say(n.textContent); return n; },
       btn(label, fn, cls) { return el('button', { type: 'button', class: 'btn ' + (cls || ''), onclick: fn }, label); },
       row(...b) {
         const d = x.add(el('div', { class: 'sr-row' }, ...b));
@@ -160,7 +167,7 @@
         let left = sec; const out = el('div', { class: 'sr-clock', role: 'timer' });
         const draw = () => { out.textContent = (label ? label + ' ' : '') + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); };
         draw(); x.add(out);
-        const t = x.every(1000, () => { left--; draw(); if (left <= 0) { x.cancel(t); onEnd(); } });
+        const t = x.every(1000, () => { left--; draw(); if (left <= 0) { x.cancel(t); say('Laikas baigėsi'); onEnd(); } });
         return { el: out, stop() { x.cancel(t); }, get left() { return left; } };
       },
       // klausimas su variantais; grąžina Promise su pasirinkto varianto numeriu
@@ -168,8 +175,8 @@
         opt = opt || {};
         return new Promise(res => {
           x.clear(); if (opt.head) x.p(opt.head, 'sr-head');
-          x.add(typeof q === 'string' ? el('p', { class: 'sr-q', html: q }) : q);
-          const list = el('div', { class: 'sr-opts' + (opt.grid ? ' grid' : '') });
+          const qEl = typeof q === 'string' ? el('p', { class: 'sr-q', html: q }) : q; qEl.id = 'sr-q'; x.add(qEl);
+          const list = el('div', { class: 'sr-opts' + (opt.grid ? ' grid' : ''), role: 'group', 'aria-labelledby': 'sr-q' });
           const btns = options.map((o, i) => {
             const b = el('button', { type: 'button', class: 'sr-opt' });
             if (typeof o === 'string') b.innerHTML = o; else b.append(o);
@@ -209,7 +216,7 @@
           r.label ? el('p', { class: 'sr-big' }, r.label) : null,
           r.note ? el('p', { html: r.note }) : null,
           me.forced ? el('p', { class: 'sr-ask' }, 'Dalį atsakymų priėmiau tokius, kokie yra. Jei tai buvo tik bandymas, šis rezultatas nieko nesako – pratimas veikia, kai rašai savais žodžiais.') : null);
-        x.add(res);
+        x.add(res); say(res.textContent);
         x.row(x.btn('Dar kartą', () => start(level), 'alt'), level < 6 ? x.btn('Kitas lygis →', () => start(level + 1)) : null);
         const hist = document.querySelector('#sr-hist'); if (hist) drawHist(hist, key);
       }
@@ -226,7 +233,7 @@
     const host = exBox, had = host.contains(document.activeElement); host.textContent = '';
     const chips = el('div', { class: 'sr-levels', role: 'group', 'aria-label': 'Lygis' },
       [1, 2, 3, 4, 5, 6].map(n => el('button', { type: 'button', class: 'sr-lv' + (n === level ? ' on' : ''), 'aria-pressed': String(n === level), 'aria-label': n + ' lygis', onclick: () => openExercise(page, m, n) }, String(n))));
-    const box = el('div', { class: 'sr-box' });
+    const box = el('div', { class: 'sr-box', role: 'group', 'aria-label': 'Pratimas' });
     host.append(el('p', { class: 'note sr-lvn' }, 'Pasirink lygį (1 – lengviausias):'), chips, el('p', { class: 'sr-lvd' }, el('b', null, level + ' lygis: '), m.ex.levels[level - 1]), box);
     const go = el('button', { type: 'button', class: 'btn sr-start' }, 'Pradėti');
     const begin = () => { const focused = had || box.contains(document.activeElement); const { x } = makeCtx(page, m, level, box); box.textContent = ''; if (focused) keepFocus(box); m.ex.run(x); if (!box.contains(document.activeElement) || document.activeElement === box) box.scrollIntoView({ block: 'nearest' }); };
@@ -343,7 +350,7 @@
     openExercise(page, m, (store.lvl || {})[key] || 1);
   }
 
-  let PAGE = null;
+  let PAGE = null, routed = false;
   function route() {
     stopRun();
     const root = document.getElementById('sr'); root.textContent = '';
@@ -351,6 +358,8 @@
     const i = PAGE.methods.findIndex(m => m.id === id);
     if (i >= 0) methodView(PAGE, PAGE.methods[i], i, root); else overview(PAGE, root);
     window.scrollTo(0, 0);
+    const h1 = root.querySelector('h1'); if (routed && h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
+    routed = true;
   }
 
   window.SR = {

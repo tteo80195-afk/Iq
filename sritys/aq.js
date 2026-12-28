@@ -101,7 +101,7 @@ laiptinėje trinktels durys`.split('\n').filter(Boolean);
       x.clear(); x.p('Įsimink šiuos planus:', 'sr-q');
       x.add(x.el('ul', null, plans.map(p => x.el('li', { html: `<b>Jei</b> ${x.esc(p[0])}, <b>tai</b> ${x.esc(p[1])}.` }))));
       if (L === 6) x.p('Šiame lygyje atsakyk per 5 sekundes.', 'note');
-      const own = x.el('input', { type: 'text', autocomplete: 'off', 'aria-label': 'Mano planas', placeholder: 'Jei…, tai…', value: x.get('own') || '' });
+      const own = x.el('input', { type: 'text', autocomplete: 'off', placeholder: 'Jei…, tai…', value: x.get('own') || '' });
       x.add(x.el('label', { class: 'f' }, 'Savo planas (nebūtina, išliks šioje naršyklėje)', own));
       const msg = x.p('', 'note');
       const go = x.btn('Pradėti treniruotę', () => { if (own.value.trim() && x.unsure(own.value, msg)) return; x.set('own', own.value.trim()); res(); }); x.row(go); x.auto(() => go);
@@ -384,7 +384,7 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
       return { nums: [a, b, c, d], q: `Kiek iš viso kvadratų (visų dydžių) yra ${a}×${b} langelių lentoje?`, a: squareCount(a, b), m: `Skaičiuok pagal dydį: kvadratų, kurių kraštinė k, telpa (${a} − k + 1) × (${b} − k + 1). Iš eilės: ${Array.from({ length: a }, (_, i) => (a - i) * (b - i)).join(' + ')} = ${squareCount(a, b)}.`, q2: `O ${c}×${d} lentoje?`, a2: squareCount(c, d) }; }
   ];
   function number(x, q, onTry) {
-    const inp = x.el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'Atsakymas' });
+    const inp = x.el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off' });
     x.add(x.el('label', { class: 'f' }, 'Tavo atsakymas (skaičius)', inp));
     const warn = x.p('', 'note');
     const b = x.btn('Bandyti', () => { const v = inp.value.trim(); if (!/^\d{1,9}$/.test(v)) { warn.textContent = v === '' ? 'Pirma parašyk skaičių.' : 'Įrašyk sveikąjį skaičių be ženklų, pvz., 12.'; return; } warn.textContent = ''; onTry(+v, inp, b); }); x.row(b);

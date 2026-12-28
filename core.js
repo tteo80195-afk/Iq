@@ -218,6 +218,7 @@ function home(){
   const totalWins = Object.values(S.wins).reduce((a,b)=>a+b,0);
   const A = adult(); const kidsN = games.length - A.length;
   app.innerHTML = `
+  <h1 class="vh">Proto treniruoklis</h1>
   <div class="wrap zonetop">${areaTiles()}<h2 class="zt">Kur nori žaisti?</h2>${zoneTiles()}</div>
   <section class="hero"><svg class="heroart" viewBox="0 0 8 8" aria-hidden="true">${Array.from({length:64},(_, i)=>(i%8+(i>>3))%2?`<rect x="${i%8}" y="${i>>3}" width="1" height="1" fill="#fff"/>`:'').join('')}</svg>
    <div class="wrap">
@@ -449,7 +450,7 @@ function play(g){
   function finish(won, text, score){
     if(ended) return; ended = true;
     if(pvp){ // dviejų žaidėjų partija: be XP, rekordų ir progreso
-      const ov = h('div',{class:'overlay',role:'dialog','aria-modal':'true'},
+      const ov = h('div',{class:'overlay',role:'dialog','aria-modal':'true','aria-label':'Partija baigta'},
         h('div',{class:'box'}, h('h2',null,'Partija baigta'), h('div',{class:'sc'}, text||''),
           h('div',{class:'row'}, h('button',{class:'btn',onclick:()=>{ov.remove(); start();}},'Žaisti dar'),
             h('button',{class:'btn alt',onclick:()=>{ov.remove();}},'Peržiūrėti'),
@@ -477,7 +478,7 @@ function play(g){
       : h('button',{class:'btn',onclick:()=>{ov.remove(); start();}},'Bandyti dar');
     const i = info(g), v = est(g.id);
     const comment = levelDone && i && i.tiers && !g.kids ? i.tiers[tierOf(lvl+1)] : null;
-    const ov = h('div',{class:'overlay',role:'dialog','aria-modal':'true'},
+    const ov = h('div',{class:'overlay',role:'dialog','aria-modal':'true','aria-label':levelDone?'Lygis įveiktas!':(won?'Puiku!':(won===false?'Nepavyko':'Pabaiga'))},
       h('div',{class:'box'},
         h('h2',null, levelDone?'Lygis įveiktas!':(won?(g.kids?'Šaunuolis!':'Puiku!'):(won===false?(g.kids?'Beveik!':'Nepavyko'):'Pabaiga'))),
         h('div',{class:'sc'}, text||'',
@@ -538,6 +539,7 @@ function route(){
   else home();
   window.scrollTo(0,0);
 }
-window.addEventListener('hashchange', route);
+// po perėjimo į kitą vaizdą fokusas – ant antraštės, kad ekrano skaitytuvas žinotų, kur atsidūrė
+window.addEventListener('hashchange', ()=>{ route(); const t = app.querySelector('h1'); if(t && document.activeElement===document.body){ t.tabIndex = -1; t.focus({preventScroll:true}); } });
 window.addEventListener('DOMContentLoaded', route);
 })();

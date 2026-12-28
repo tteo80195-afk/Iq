@@ -57,7 +57,7 @@
     while (opts.length < 6) { const c = vary(); if (!seen.has(ckey(c))) { seen.add(ckey(c)); opts.push(c); } }
     const order = x.shuffle(opts);
     const grid = x.el('div', { class: 'iq-matrix' });
-    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) grid.append(x.el('div', { html: r === 2 && c === 2 ? '<b aria-label="trūkstamas langelis">?</b>' : cellSvg(at(r, c)) }));
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) grid.append(x.el('div', { html: r === 2 && c === 2 ? '<b aria-hidden="true">?</b><span class="vh">trūkstamas langelis</span>' : cellSvg(at(r, c)) }));
     const key = [0, 1, 2].map(r => [0, 1, 2].map(c => ckey(at(r, c))).join()).join(';');
     return { key, grid, options: order.map(cellSvg), correct: order.indexOf(ans), why: 'Taisyklė: ' + rules[level - 1] };
   }
@@ -409,7 +409,7 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
           { ref: 'Uttal ir kt. (2013), Psychological Bulletin', url: PM(22663761), title: 'The malleability of spatial skills: a meta-analysis of training studies', says: '217 tyrimų metaanalizė: vidutinis treniruočių efektas 0,47 (tyrimuose su kontroline grupe – apie 0,4); poveikis buvo stabilus ir persikėlė į netreniruotas erdvines užduotis.' },
           { ref: 'Wright ir kt. (2008), Psychonomic Bulletin & Review', url: PM(18792502), title: 'Training generalized spatial skills', says: '31 dalyvis 21 dieną treniravosi mintinio sukimo ar popieriaus lankstymo užduotimis; pagerėjimas persikėlė į naujas figūras ir į kitą erdvinę užduotį.' }
         ],
-        ex: { goal: 'Aštuonios figūros: ar ta pati (pasukta), ar veidrodinė?', levels: ['4–5 kvadratėliai, pasukimas 90°.', '5 kvadratėliai, iki 180°.', '6 kvadratėliai.', '7 kvadratėliai, pasukimai po 45°.', '7 kvadratėliai, pasukimai po 30°.', '8 kvadratėliai, bet koks kampas, 8 s limitas.'], run: runRotation }
+        ex: { goal: 'Aštuonios figūros: ar ta pati (pasukta), ar veidrodinė? Šiam pratimui reikia matyti piešinį; su ekrano skaitytuvu jo atlikti nepavyks.', levels: ['4–5 kvadratėliai, pasukimas 90°.', '5 kvadratėliai, iki 180°.', '6 kvadratėliai.', '7 kvadratėliai, pasukimai po 45°.', '7 kvadratėliai, pasukimai po 30°.', '8 kvadratėliai, bet koks kampas, 8 s limitas.'], run: runRotation }
       },
       {
         id: 'salygos', title: 'Sąlyginė logika', sub: '„Jei…, tai…“: ką iš tikrųjų reikia patikrinti?', evidence: 'l',
@@ -443,7 +443,7 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
           { ref: 'Melby-Lervåg, Redick, Hulme (2016), Perspectives on Psychological Science', url: PM(27474138), title: 'Working Memory Training Does Not Improve Performance on Measures of Intelligence or Other Measures of “Far Transfer”', says: '87 publikacijų metaanalizė: pagerėja darbinės atminties užduočių rezultatai, bet įtikinamo poveikio intelektui, skaitymui ar aritmetikai, lyginant su aktyvia kontrole, nerasta.' },
           { ref: 'Soveri ir kt. (2017), Psychonomic Bulletin & Review', url: PM(28116702), title: 'Working memory training revisited: A multi-level meta-analysis of n-back training studies', says: '33 kontroliuoti tyrimai: kitose n-atgal užduotyse poveikis vidutinis, o takiajam intelektui ir kitiems gebėjimams – labai mažas.' }
         ],
-        ex: { goal: 'Seka 3×3 lentelėje. Spausk „Sutampa“, kai vieta kartojasi po n žingsnių (apie 1 min.).', levels: ['1-atgal, lėtai.', '1-atgal, greičiau.', '2-atgal, lėtai.', '2-atgal, greičiau.', '3-atgal, lėtai.', '3-atgal, greitai.'], run: runNback }
+        ex: { goal: 'Seka 3×3 lentelėje. Spausk „Sutampa“, kai vieta kartojasi po n žingsnių (apie 1 min.). Šiam pratimui reikia matyti piešinį; su ekrano skaitytuvu jo atlikti nepavyks.', levels: ['1-atgal, lėtai.', '1-atgal, greičiau.', '2-atgal, lėtai.', '2-atgal, greičiau.', '3-atgal, lėtai.', '3-atgal, greitai.'], run: runNback }
       },
       {
         id: 'prisiminimas', title: 'Prisiminimo praktika', sub: 'Mokytis tikrinant save, o ne skaitant dar kartą.', evidence: 'v',

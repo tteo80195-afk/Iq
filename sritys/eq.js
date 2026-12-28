@@ -403,7 +403,7 @@ Jis pamiršo raktus, nes aš jam nepriminiau.`.trim().split('\n');
     if (s.write) {
       await new Promise(res => {
         x.clear(); x.p('Dabar savo pavyzdys. Parašyk vieną nemalonią mintį ir bent vieną kitą galimą paaiškinimą. Tekstas neišsaugomas.', 'sr-head');
-        const a = x.el('input', { type: 'text', 'aria-label': 'Nemaloni mintis' }), b = x.el('input', { type: 'text', 'aria-label': 'Kitas paaiškinimas' });
+        const a = x.el('input', { type: 'text' }), b = x.el('input', { type: 'text' });
         x.add(x.el('label', { class: 'f' }, 'Mintis', a), x.el('label', { class: 'f' }, 'Kaip dar galima į tai pažiūrėti?', b));
         const msg = x.p('', 'note');
         const ok = x.btn('Baigti', () => { if (x.unsure([a.value, b.value], msg)) return; own = !!b.value.trim(); res(); }); x.row(ok);
@@ -750,7 +750,7 @@ Supratai, kad ilgai klydai gindamas savo nuomonę.|Nesmagu pripažinti.|Klysti, 
           { ref: 'Schoeneman Patel ir kt. (2022), Frontiers in Psychiatry', url: PM(36424990), title: 'Social cognition training improves recognition of distinct facial emotions and decreases misattribution errors in healthy individuals', says: '55 suaugusieji, atsitiktinės imtys, 10,5 val. per 2–3 savaites: treniruotės grupės tikslumas atpažįstant piktus ir neutralius veidus pagerėjo, kontrolinės – ne; tiesiogiai lyginant grupes, reikšmingas skirtumas nurodytas tik neutralių veidų atpažinimo greičiui.' },
           { ref: 'Barrett ir kt. (2019), Psychological Science in the Public Interest', url: PM(31313636), title: 'Emotional Expressions Reconsidered: Challenges to Inferring Emotion From Human Facial Movements', says: 'Didelė apžvalga: veido judesiai su emocijomis siejasi dažniau nei atsitiktinai, bet labai skiriasi tarp žmonių, situacijų ir kultūrų, tad vienareikšmiškai „perskaityti“ jų negalima.' }
         ],
-        ex: { goal: 'Aštuoni nupiešti veidai. Kokia emocija?', levels: ['4 emocijos, ryškios.', '6 emocijos.', '7 (su neutralia).', 'silpnesnės išraiškos.', 'dar silpnesnės.', 'silpnos ir matomos tik 2,5 sekundės.'], run: runFaces }
+        ex: { goal: 'Aštuoni nupiešti veidai. Kokia emocija? Šiam pratimui reikia matyti piešinį; su ekrano skaitytuvu jo atlikti nepavyks.', levels: ['4 emocijos, ryškios.', '6 emocijos.', '7 (su neutralia).', 'silpnesnės išraiškos.', 'dar silpnesnės.', 'silpnos ir matomos tik 2,5 sekundės.'], run: runFaces }
       },
       {
         id: 'ivardijimas', title: 'Tikslus emocijos įvardijimas', sub: 'Ne „blogai“, o „nusivylęs“ ar „įsitempęs“.', evidence: 'l',
