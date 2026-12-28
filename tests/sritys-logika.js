@@ -32,4 +32,14 @@ TASKS.forEach((mk, i) => { for (let k = 0; k < 200; k++) { const t = mk(rx); con
 eval(block(src('cq.js'), 'const TRIADS', 'async function runBridge'));
 ok(TRIADS.every(t => !DECOY.includes(t[1]) && !t[0].includes(t[1])), 'CQ trejetai: atsakymas tarp klaidinančių ar pačiame trejete');
 
+// PQ: dienotvarkės uždavinys visada išsprendžiamas; miego skaičiai
+eval(block(src('pq.js'), 'const DAY', 'async function runBreaks').replace(/const slot[^\n]*\n/, ''));
+for (let lv = 0; lv < 6; lv++) for (let k = 0; k < 2000; k++) {
+  const busy = new Set(); while (busy.size < BUSY[lv]) { const i = 1 + Math.floor(Math.random() * (DAY - 2)); if (![i - 1, i, i + 1].some(j => busy.has(j))) busy.add(i); }
+  const sol = greedy(busy, LIMIT[lv]);
+  if (longest(sol) > LIMIT[lv] || [...sol].some(i => busy.has(i))) { ok(false, 'PQ ' + (lv + 1) + ' lygis neišsprendžiamas: ' + [...busy]); break; }
+}
+eval(block(src('pq.js'), 'const min = ', 'function form'));
+ok(diff('23:00', '07:00') === 480 && diff('01:00', '08:30') === 450 && clock(min('07:00') - 470) === '23:10' && hm(450) === '7 val. 30 min.', 'PQ laiko skaičiavimai');
+
 console.log(fails ? 'NEPAVYKO: ' + fails : 'TURINIO PATIKROS PRAĖJO'); process.exit(fails ? 1 : 0);
