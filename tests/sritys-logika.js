@@ -78,4 +78,18 @@ for (let n = 1; n <= 10; n++) for (const size of [10 * n, 10 * n + 3, 13 * n]) f
   }
 }
 
+// MQ: bankų dydžiai ir nuoseklumas (dėl kaladės: bankas ≥ 10 × daugiausia traukiamų)
+eval(block(src('mq.js'), 'const DIL', 'async function runDilemma'));
+ok(DIL.length >= 24 && new Set(DIL.map(d => d.t)).size === DIL.length && DIL.every(d => d.o.length === 2 && d.tw && d.c.length === 6 && d.c.filter(c => c[0] === 0).length === 3), 'MQ dilemos');
+eval(block(src('mq.js'), 'const CL', 'async function runCounter'));
+ok(CL.length >= 40 && new Set(CL.map(c => c[0])).size === CL.length && CL.every(c => c.length === 4 && new Set(c).size === 4), 'MQ teiginiai');
+eval(block(src('mq.js'), 'const VEIL', 'async function runVeil'));
+ok(VEIL.length >= 20 && new Set(VEIL.map(v => v.t)).size === VEIL.length && VEIL.every(v => v.roles.length === 4 && v.roles.every(r => r.length === 2) && v.total % v.step === 0 && /^(mažiau|daugiau)$/.test(v.good)), 'MQ dalybos');
+eval(block(src('mq.js'), 'const SW', 'const SCALE'));
+ok(SW.length >= 80 && new Set(SW.map(w => w[0])).size === SW.length && SW.every(w => w[1] !== w[2] && (w[1] !== 'Tu' || w[3]) && w[2] !== 'Tu'), 'MQ poelgių poros');
+eval(block(src('mq.js'), 'const SC = [', 'async function runBystander'));
+ok(SC.length === 3 && SC.every(g => g.length >= 10 && g.every(c => c.t && c.clue && c.wait && c.help && c.risky && c.help !== c.risky)) && new Set(SC.flat().map(c => c.t)).size === SC.flat().length, 'MQ stebėtojo scenarijai');
+eval(block(src('mq.js'), 'const SIT', 'const MARKS'));
+ok(SIT.length >= 30 && new Set(SIT).size === SIT.length, 'MQ situacijos');
+
 console.log(fails ? 'NEPAVYKO: ' + fails : 'TURINIO PATIKROS PRAĖJO'); process.exit(fails ? 1 : 0);
