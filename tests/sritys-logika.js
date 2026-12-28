@@ -12,9 +12,13 @@ ok(!CHECKS.open[1]('Ar tau patiko?'), 'uždaras „ar“ klausimas neturi būti 
 for (const q of ['Ką jautei?', 'Kokią spalvą rinkaisi?', 'O ką veikei?']) ok(CHECKS.open[1](q), 'atviras klausimas neatpažintas: ' + q);
 ok(!CHECKS.other[1]('Kaip aš atrodau?'), '„aš“ klausimas turi būti atpažintas');
 
-// IQ: sąlyginės logikos kortelės
-eval(block(src('iq.js'), "const T = (rule", 'async function runCards'));
-RULES.forEach((set, i) => { ok(set.length >= 4, 'IQ lygiui ' + (i + 1) + ' reikia ≥ 4 taisyklių'); set.forEach(t => ok(t.cards.length === 4 && t.need.length >= 2 && t.need.every(k => k >= 0 && k < 4) && t.why, 'IQ taisyklė: ' + t.rule)); });
+// IQ: sąlyginės logikos kortelės (situacijos ir generatoriai)
+eval(block(src('iq.js'), 'const SCEN = ', 'async function runCards'));
+const xs = { rnd: n => Math.floor(Math.random() * n), shuffle: a => a.slice().sort(() => Math.random() - .5) };
+const goodRule = t => t.rule && t.why && t.cards.length === 4 && new Set(t.cards).size === 4 && t.cards.every(Boolean) && t.need.length >= 2 && t.need.every(k => k >= 0 && k < 4);
+ok(SCEN.length >= 40, 'IQ situacijų per mažai: ' + SCEN.length);
+for (const s of SCEN) for (const t of [FWD(s), ONLY(s, xs), ...HARD.map(f => f(s))]) ok(s.p && s.q && goodRule(t), 'IQ taisyklė: ' + t.rule);
+for (const gen of [genArbitrary, genAbstract, genNegation]) for (let k = 0; k < 2000; k++) { const t = gen(xs); if (!goodRule(t)) { ok(false, 'IQ generatorius: ' + t.rule + ' ' + t.cards); break; } }
 
 // AQ: uždavinių atsakymai perskaičiuojami nepriklausomai
 eval(block(src('aq.js'), 'const PUZZLES', 'function number'));
@@ -50,9 +54,8 @@ for (let n = 1; n <= 10; n++) for (const size of [10 * n, 10 * n + 3, 13 * n]) f
   for (let run = 0; run < 25; run++) { const r = deal(used, size, n, mix); used = r.used; got.push(r.pick); }
   for (let from = 0; from + 10 <= got.length; from++) {
     const inRun = got.slice(from, from + 10);
-    if (inRun.some(p => new Set(p).size !== n)) { ok(false, 'kaladė: dublikatas viename kartojime'); from = 99; }
-    // garantija galioja kaladės rate: pirmi 10 kartų nuo pradžios
-    if (from === 0 && new Set(inRun.flat()).size !== 10 * n) { ok(false, `kaladė: pasikartojimas per 10 kartų (n=${n}, bankas ${size})`); from = 99; }
+    if (inRun.some(p => new Set(p).size !== n)) { ok(false, 'kaladė: dublikatas viename kartojime'); break; }
+    if (new Set(inRun.flat()).size !== 10 * n) { ok(false, `kaladė: pasikartojimas per 10 kartų (n=${n}, bankas ${size})`); break; }
   }
 }
 

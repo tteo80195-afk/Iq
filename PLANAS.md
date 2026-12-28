@@ -220,10 +220,11 @@ Niekur nežadama, kad svetainė pakels IQ ar EQ arba gydys. SQ, AQ, CQ, PQ, MQ n
 
 Kiekvienam iš 42 būdų ~1500 žodžių (7 suskleidžiami skyriai, pratimas viršuje), atviri pilni tekstai, pratimų bankai ≥ 3× ir be pasikartojimų per 10 kartų (tikrina testas), nauji teiginiai – atskiram tikrintojui. Po vieną puslapį.
 
-- [ ] Gilinimas: IQ
+- [x] Gilinimas: IQ
 - [ ] Gilinimas: EQ
 - [ ] Gilinimas: SQ
 - [ ] Gilinimas: AQ
 - [ ] Gilinimas: CQ
 - [ ] Gilinimas: PQ
 - [ ] Gilinimas: MQ
+- 09:09 UTC – 09:09 UTC: IQ gilinimas – 6 būdai po 1615–1887 žodžius (skaičiuota visas būdo puslapis); pilnai skaityti 2 šaltiniai; bankai: sąlygos 5–6 → 49 situacijos ir generatoriai, žodžiai 52 → 354, kortelės 52 → 423 + atvirkštinės; matricos ir figūros 10 kartų iš eilės nesikartoja. Pataisyta: „Pagal amžių“ ir „Klausimai“ buvo rodomi kaip [object…].

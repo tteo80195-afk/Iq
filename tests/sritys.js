@@ -75,11 +75,12 @@ const audit = () => {
       }
       await collect(p);
       if (deepOn) {
-        // suskleidžiami skyriai: visi 7, apie 1500 žodžių puslapyje; atidaryti irgi telpa
+        // suskleidžiami skyriai: visi 7, apie 1500 žodžių būdui; atidaryti irgi telpa
         const d = await p.evaluate(() => { const all = [...document.querySelectorAll('.sr-more')]; const words = document.querySelector('.sr-main').textContent.split(/\s+/).filter(w => /\p{L}/u.test(w)).length;
           const top = document.querySelector('.sr-sec').id; return { n: all.length, words, top }; });
         if (d.n !== 7) bad(`${id}#${m} suskleidžiamų skyrių ${d.n}, turi būti 7`);
-        if (d.words < 1500) bad(`${id}#${m} tik ${d.words} žodžių`);
+        if (await p.evaluate(() => /\[object |undefined|NaN/.test(document.querySelector('.sr-main').textContent))) bad(`${id}#${m} puslapyje matyti „[object…]“, „undefined“ ar „NaN“`);
+          if (d.words < 1500) bad(`${id}#${m} tik ${d.words} žodžių`);
         if (d.top !== 's-pratimas') bad(`${id}#${m} pratimas ne viršuje`);
         for (const pg of [p, dark]) { await pg.$$eval('.sr-more', a => a.forEach(x => x.open = true)); await check(pg, `${id}#${m} išskleista ${pg === p ? '360' : '390 tamsi'}`); await pg.$$eval('.sr-more', a => a.forEach(x => x.open = false)); }
         await collect(p);

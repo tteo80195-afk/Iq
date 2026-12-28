@@ -40,9 +40,11 @@
   // used – jau išdalytų numerių sąrašas; grąžina naują pasirinkimą ir sąrašą
   function deal(used, size, n, mix) {
     const all = Array.from({ length: size }, (_, i) => i);
-    let gone = used.filter(i => i < size), pick = mix(all.filter(i => !gone.includes(i))).slice(0, n);
-    if (pick.length < n) { pick = pick.concat(mix(all.filter(i => !pick.includes(i))).slice(0, n - pick.length)); gone = []; }
-    return { pick, used: gone.concat(pick) };
+    // neimami paskutiniai bent 9 × n, todėl per 10 kartų iš eilės nesikartoja, kai bankas ≥ 10 × n
+    const keep = Math.max(0, Math.min(size - n, Math.max(9 * n, Math.floor(size * .7))));
+    const recent = keep ? used.filter(i => i < size).slice(-keep) : [];
+    const pick = mix(all.filter(i => !recent.includes(i))).slice(0, n);
+    return { pick, used: recent.concat(pick) };
   }
 
   function makeCtx(page, m, level, box) {
@@ -57,12 +59,12 @@
         (window.SR_DRAWN = window.SR_DRAWN || []).push({ id: page.id + '.' + m.id, name, n, size: arr.length, unique: new Set(arr.map(v => JSON.stringify(v))).size });
         return r.pick.map(i => arr[i]);
       },
-      // sugeneruota užduotis, kurios nebuvo tarp paskutinių 30
+      // sugeneruota užduotis, kurios nebuvo tarp paskutinių 120 (10 kartų iš eilės)
       fresh(name, make, key) {
         const k = page.id + '.' + m.id + '.seen.' + name, data = (store.data = store.data || {});
         const seen = data[k] || []; let v, t = 0;
         do v = make(); while (seen.includes(String(key(v))) && ++t < 300);
-        data[k] = seen.concat(String(key(v))).slice(-30); save(); return v;
+        data[k] = seen.concat(String(key(v))).slice(-120); save(); return v;
       },
       get dead() { return me.dead; },
       clear() { box.textContent = ''; return box; },
@@ -223,7 +225,7 @@
       el('p', { class: 'note' }, 'Šaltiniai anglų kalba. Jei skaityta tik santrauka, viso straipsnio turinys nepatikrintas.')));
     // ilgi suskleidžiami skyriai
     const more = (id, title, ...kids) => {
-      const d = el('details', { class: 'sr-sec sr-more', id: 's-' + id }, el('summary', null, el('h2', { tabindex: '-1' }, title)), ...kids);
+      const d = el('details', { class: 'sr-sec sr-more', id: 's-' + id }, el('summary', null, el('h2', { tabindex: '-1' }, title)), ...kids.flat(Infinity));
       secs.push([id, title, d]); w.insertBefore(d, before); return d;
     };
     const before = document.getElementById('s-planas');
