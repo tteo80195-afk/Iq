@@ -134,3 +134,75 @@ Kiekvienam: 6 lygiai × 10 užduočių, taisyklės, tilpimo testas (360×640 ir 
 ## Juostos pataisos (patikra)
 - [x] Patarimas „Lygis, užduotys ir taisyklės – mygtuke ☰“ rodomas tik vieną kartą per visą naudojimą ir juostos viduje (neuždengia klausimo ar lentos)
 - [x] Telefono juosta: pavadinimas visas pirmoje eilutėje, būsena – antroje mažoje (iki 2 eilučių), juosta ≤ 56 px; `tests/telpa.js` tikrina visus 110 žaidimų prieš ir po pradžios
+
+# Ketvirta iteracija: 7 lavinimo puslapiai (šaka `claude/7-puslapiai`, pradėta 2026-12-28)
+
+Tikslas: 7 atskiri puslapiai, kiekviename 6 skirtingi treniravimo būdai (iš viso 42). Terminas: 2026-12-28 13:45 UTC.
+Į `main` suliejama tik tada, kai savininkas (per savo pokalbį) parašo, kad patikrino.
+
+Taisyklės kiekvienam būdui: kas tai ir kodėl; žingsniai; interaktyvus pratimas su 6 lygiais; 14 dienų planas;
+pažangos matavimas; dažnos klaidos; įrodymų stiprumas; ≥ 2 atverti tikri šaltiniai su nuoroda ir data; ko nepatikrinta – „nepatikrinta“.
+Niekur nežadama, kad svetainė pakels IQ ar EQ arba gydys. SQ, AQ, CQ, PQ, MQ nėra tokie pripažinti matai kaip IQ.
+
+## 42 būdai
+
+| Puslapis | Nr. | Būdas (id) | Pratimo mechanika |
+|---|---|---|---|
+| IQ loginis mąstymas (`iq.html`) | 1 | Induktyvus samprotavimas (`desningumai`) | matricos dėsnis: rinktis trūkstamą langelį |
+| | 2 | Mintinis sukimas (`sukimas`) | pasukta ar veidrodinė figūra |
+| | 3 | Sąlyginė logika (`salygos`) | pažymėti korteles, kurias būtina apversti |
+| | 4 | Darbinė atmintis n-atgal (`natgal`) | srautas: spausti, kai sutampa |
+| | 5 | Prisiminimo praktika (`prisiminimas`) | laisvas atgaminimas rašant |
+| | 6 | Paskirstytas kartojimas (`kartojimas`) | kortelės Leitnerio dėžutėse |
+| EQ emocinis (`eq.html`) | 1 | Emocijų atpažinimas (`veidai`) | veido išraiška → emocija |
+| | 2 | Tikslus įvardijimas (`ivardijimas`) | trijų žingsnių susiaurinimas ir sakinys |
+| | 3 | Perkainojimas (`perkainojimas`) | minčių rūšiavimas į grupes |
+| | 4 | Dėmesingas kvėpavimas (`kvepavimas`) | kvėpavimo ritmas ir iškvėpimų skaičiavimas |
+| | 5 | Išraiškingas rašymas (`rasymas`) | rašymas su laikmačiu |
+| | 6 | Atjauta sau (`atjauta`) | atsakymo sudėjimas iš trijų dalių |
+| SQ socialinis (`sq.html`) | 1 | Aktyvus klausymasis (`klausymas`) | šakotas pokalbis |
+| | 2 | Tęstiniai klausimai (`klausimai`) | rašyti klausimą, tikrina taisyklės |
+| | 3 | Paklausk, o ne spėk (`paklausk`) | riboti klausimai ir spėjimo slankikliai |
+| | 4 | „Aš“ teiginiai (`as-teiginiai`) | dėlioti dalis į eilę |
+| | 5 | Atsakas į gerą naujieną (`naujienos`) | 2×2 lentelė |
+| | 6 | Pirmas žingsnis pokalbyje (`uzkalbink`) | prognozė, pokalbio grandinė, užduotis |
+| AQ atkaklumas (`aq.html`) | 1 | Jeigu–tai planai (`jeigu-tai`) | signalo ir atsako reakcijos pratimas |
+| | 2 | WOOP (`woop`) | keturių žingsnių vedlys |
+| | 3 | Augimo nuostata (`augimas`) | frazės perrašymas |
+| | 4 | Skaidymas ir stebėjimas (`zingsniai`) | tikslo medis ir varnelės |
+| | 5 | Pirma pabandyk (`bandymai`) | galvosūkis prieš paaiškinimą |
+| | 6 | Įtampos perkainojimas (`itampa`) | skaičiavimas laikui su įsivertinimu |
+| CQ kūrybiškumas (`cq.html`) | 1 | Alternatyvūs panaudojimai (`panaudojimai`) | idėjų sąrašas laikui |
+| | 2 | Tolimos asociacijos (`asociacijos`) | jungiantis žodis |
+| | 3 | Kūryba su apribojimais (`apribojimai`) | rašymas su gyvu tikrinimu |
+| | 4 | Inkubacija (`inkubacija`) | dvi fazės su pertrauka |
+| | 5 | SCAMPER (`scamper`) | septynių klausimų kortos |
+| | 6 | Analogijos (`analogijos`) | struktūros porų jungimas |
+| PQ kūnas (`pq.html`) | 1 | Ėjimas (`ejimas`) | ritmo metronomas |
+| | 2 | Jėgos pratimai (`jega`) | serijos ir poilsis |
+| | 3 | Pusiausvyra (`pusiausvyra`) | laikyti ir matuoti |
+| | 4 | Miego ritmas (`miegas`) | laikų įvedimas ir skaičiavimas |
+| | 5 | Raumenų atpalaidavimas (`atpalaidavimas`) | įtempk ir atleisk pagal kūno schemą |
+| | 6 | Sėdėjimo pertraukos (`pertraukos`) | dienos laiko juosta |
+| MQ moralinis sprendimas (`mq.html`) | 1 | Dilemos svarstymas (`dilemos`) | argumentų svorių vertinimas |
+| | 2 | Priešingos pusės stiprinimas (`priesinga`) | stipriausio prieštaravimo paieška |
+| | 3 | Nežinojimo šydas (`sydas`) | išteklių dalijimas nežinant vaidmens |
+| | 4 | Nuoseklumo patikra (`nuoseklumas`) | veikėjų sukeitimas |
+| | 5 | Stebėtojo laiptai (`stebetojas`) | penkių pakopų sprendimas |
+| | 6 | Žvilgsnis iš šalies (`atstumas`) | „aš“ ir „draugas“ palyginimas |
+
+## Etapai
+- [ ] Karkasas (`sritys/`), 7 kortelės pradžios puslapyje, `build-dist.sh`, testas `tests/sritys.js`
+- [ ] IQ puslapis (6/6)
+- [ ] EQ puslapis (6/6), pagalbos numeriai patikrinti oficialiuose puslapiuose
+- [ ] SQ puslapis (6/6)
+- [ ] AQ puslapis (6/6)
+- [ ] CQ puslapis (6/6)
+- [ ] PQ puslapis (6/6)
+- [ ] MQ puslapis (6/6)
+- [ ] Visas `sh tests/visi.sh` (seni 110 žaidimų ir rekordai)
+
+## Žurnalas ir sprendimai
+- 07:48 UTC – darbas perimtas. Šaka `claude/7-puslapiai` nuo `main` (3a61d63).
+- 07:55 UTC – sprendimas: puslapiai `iq.html` … `mq.html` šaknyje, bendri failai `sritys/`; nauja pažanga saugoma atskirai (`iq-sritys-v1`), `iq-v1` neliečiamas.
+- 07:55 UTC – sprendimas: šaltiniai tikrinami per PubMed santraukas (ir oficialius puslapius); puslapyje nurodoma, kas buvo atverta (santrauka ar puslapis), ne visas straipsnis.
