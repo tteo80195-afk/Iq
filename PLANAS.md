@@ -197,7 +197,7 @@ Niekur nežadama, kad svetainė pakels IQ ar EQ arba gydys. SQ, AQ, CQ, PQ, MQ n
 - [x] EQ puslapis (6/6), pagalbos numeriai patikrinti oficialiuose puslapiuose
 - [x] SQ puslapis (6/6)
 - [x] AQ puslapis (6/6)
-- [ ] CQ puslapis (6/6)
+- [x] CQ puslapis (6/6)
 - [ ] PQ puslapis (6/6)
 - [ ] MQ puslapis (6/6)
 - [ ] Visas `sh tests/visi.sh` (seni 110 žaidimų ir rekordai)
@@ -210,3 +210,4 @@ Niekur nežadama, kad svetainė pakels IQ ar EQ arba gydys. SQ, AQ, CQ, PQ, MQ n
 - 08:08 UTC – EQ puslapis paruoštas; testas praėjo (6×6). Pagalbos numeriai patikrinti 112.lt, viltieslinija.lt, jaunimolinija.lt, vaikulinija.lt, pagalbosmoterimslinija.lt. Vaikų linijos darbo valandų puslapyje nerasta – jų nenurodau.
 - 08:12 UTC – SQ puslapis paruoštas; testas praėjo (6×6). Huang ir kt. 2017 straipsniui 2025 m. paskelbta pataisa – nurodyta. Pridėtas tests/sritys-logika.js (rado, kad \b neatpažįsta lietuviškų raidžių – pataisyta).
 - 08:15 UTC – AQ puslapis paruoštas; testas praėjo (6×6), uždavinių atsakymai perskaičiuoti atskirai. Prieš įkeliant pataisytas Kapur 2023 aprašymas (buvo parašytas neatsiverčius santraukos).
+- 08:21 UTC – CQ puslapis paruoštas; testas praėjo (6×6). Kai kurie CQ šaltiniai yra iš ERIC (skaitytos santraukos), ne iš PubMed; ten, kur įrodymai silpni ar prieštaringi, taip ir parašyta (pvz., SCAMPER tyrimas su gabiais mokiniais poveikio nerado).

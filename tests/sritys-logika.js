@@ -24,4 +24,12 @@ const half = days => days - 1;
 const want = [[pairs(6), pairs(10)], [(110 - 100) / 2, (12 - 10) / 2], [half(30), 12 - 2], [snail(10, 3, 2), snail(12, 4, 3)], [100 / 10 + 1, (6 - 1) * 4], [squares(3), squares(5)]];
 PUZZLES.forEach((p, i) => ok(p.a === want[i][0] && p.a2 === want[i][1], 'AQ uždavinys ' + (i + 1) + ': ' + [p.a, p.a2] + ' ≠ ' + want[i]));
 
+// CQ: apribojimų pavyzdžiai tenkina savo taisykles (daug atsitiktinių variantų)
+eval(block(src('cq.js'), 'const low', '// Idėjų'));
+eval(block(src('cq.js'), 'const toks', 'async function runConstraint'));
+const rx = { sample: (a, n) => a.slice().sort(() => Math.random() - .5).slice(0, n) };
+TASKS.forEach((mk, i) => { for (let k = 0; k < 200; k++) { const t = mk(rx); const bad = t.rules.filter(r => !r[1](t.sample)); ok(!bad.length, 'CQ ' + (i + 1) + ' lygis: pavyzdys netenkina „' + (bad[0] || [''])[0] + '“: ' + t.sample); if (bad.length) break; } });
+eval(block(src('cq.js'), 'const TRIADS', 'async function runBridge'));
+ok(TRIADS.every(t => !DECOY.includes(t[1]) && !t[0].includes(t[1])), 'CQ trejetai: atsakymas tarp klaidinančių ar pačiame trejete');
+
 console.log(fails ? 'NEPAVYKO: ' + fails : 'TURINIO PATIKROS PRAĖJO'); process.exit(fails ? 1 : 0);

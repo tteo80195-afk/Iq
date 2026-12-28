@@ -114,3 +114,13 @@ body.sr header.top .nav{width:auto;margin-left:auto;padding-bottom:0}
 .aq-check{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0}
 .aq-check input{width:28px;height:28px;flex:none;margin:0}
 .aq-sum{font-size:30px}
+
+/* CQ */
+.cq-check{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0}
+.cq-check input{width:28px;height:28px;flex:none;margin:0}
+.cq-rules{list-style:none;padding:0;font-size:14px}
+.cq-stage{position:relative;height:220px;border:1px dashed var(--line);border-radius:12px;background:var(--card2)}
+.cq-dot{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:var(--p2l);cursor:pointer}
+.cq-card{display:flex;align-items:center;gap:14px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--card2)}
+.cq-card b{font-size:40px}
+.sr-box input[type=text]+input[type=text]{margin-top:8px}
