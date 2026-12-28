@@ -44,7 +44,7 @@ Pabaigoje palygink savijautą su ta, kuri buvo pradžioje.`.split('\n').filter(B
 Žiūrėk į vieną nejudantį tašką akių aukštyje.
 Kvėpuok ramiai, nesulaikyk kvapo.
 Švelniai įtempk pilvą.
-Kelių neužrakink, palik minkštus.
+Kelių iki galo netiesk, palik minkštus.
 Pėdą jausk trimis taškais: kulnu ir dviem pagalvėlėmis.
 Pečius leisk žemyn.
 Jei svyri, pirma pasinaudok pirštais ir tik paskui visa ranka.
@@ -58,11 +58,11 @@ Pasitrauk nuo aštrių baldų kampų.
 Jei šiandien sekasi prasčiau, tai įprasta – neskubėk.
 Įsivaizduok, kad pėda įsišaknija grindyse.
 Atpalaiduok rankų pirštus.
-Liemenį laikyk tiesų, nelinkęs į šoną.
+Liemenį laikyk tiesų, nepalinkdamas į šoną.
 Pradėk tada, kai jauti, kad stovi tvirtai.
 Įsitikink, kad po kojomis nėra laidų ar žaislų.
 Įjunk šviesą: tamsoje pusiausvyra prastesnė.
-Žvilgsnio nebėgiok po kambarį.
+Žvilgsniu nebėgiok po kambarį.
 Lengvai įtempk sėdmenis.
 Jei pavargo pėda, papurtyk ją prieš antrą pusę.
 Stovėk šonu į atramą, kad ją būtų lengva pasiekti.
@@ -118,7 +118,7 @@ Rašydamas rašiklį laikyk lengviau.
 Sėdėdamas patikrink, ar nesusuki kojų į mazgą.
 Išgirdęs telefono garsą, pastebėk, kas įsitempia.
 Gamindamas nuleisk alkūnes ir pečius.
-Važiuodamas autobusu atleisk rankeną tiek, kiek saugu.
+Važiuodamas autobusu rankeną spausk tik tiek, kiek reikia saugumui.
 Atsikėlęs ryte pasirąžyk neskubėdamas.
 Laukdamas, kol užvirs vanduo, tris kartus ramiai iškvėpk.
 Prie ekrano kartais pažvelk į tolį ir atleisk akis.
@@ -258,7 +258,7 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
   }
   async function runBalance(x) {
     const [name, how, target] = POSES[x.level - 1];
-    await new Promise(res => { x.clear(); x.p(`<b>${name}.</b> ${how}`, 'sr-q'); safe(x, 'stovėk prie sienos, stalviršio ar kito tvirto daikto, ant neslidžių grindų, kad bet kada galėtum įsikibti. Vaikus prižiūri suaugęs. Senjorams ir jau griuvusiems – tik su atrama po ranka, geriausia kai kas nors šalia.' + (x.level === 6 ? ' <b>Užsimerkus nedaryk be šalia stovinčio žmogaus.</b>' : '')); x.p('Šio karto užuomina: ' + x.draw('pusiausvyra' + x.level, BALTIPS, 1)[0], 'note'); const ok = x.btn('Atrama šalia', res); x.row(ok); x.auto(() => ok); });
+    await new Promise(res => { x.clear(); x.p(`<b>${name}.</b> ${how}`, 'sr-q'); safe(x, 'stovėk prie sienos, stalviršio ar kito tvirto daikto, ant neslidžių grindų, kad bet kada galėtum įsikibti. Vaikus prižiūri suaugęs. Senjorams ir jau griuvusiems – tik su atrama po ranka, geriausia, kai kas nors šalia.' + (x.level === 6 ? ' <b>Užsimerkus nedaryk be šalia stovinčio žmogaus.</b>' : '')); x.p('Šio karto užuomina: ' + x.draw('pusiausvyra' + x.level, BALTIPS, 1)[0], 'note'); const ok = x.btn('Atrama šalia', res); x.row(ok); x.auto(() => ok); });
     const res = [];
     const sides = name === 'Pėdos kartu' ? ['Pirmas bandymas', 'Antras bandymas'] : ['Pirma pusė (kairė koja priekyje ar atraminė)', 'Antra pusė (dešinė)'];
     for (const side of sides) res.push(await hold(x, side, target));

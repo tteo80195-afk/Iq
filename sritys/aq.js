@@ -33,8 +33,8 @@ suklysiu grodamas|pakartosiu tik tą taktą lėtai
 pavėluosiu atsikelti|padarysiu trumpąją rytinės rutinos versiją
 pajusiu nuobodulį mokydamasis|pakeisiu būdą: užsiversiu knygą ir papasakosiu
 vaikas išlies sultis|įkvėpsiu ir paduosiu šluostę
-eidamas miegoti vis suksiu tą patį rūpestį|užsirašysiu jį ant lapelio rytdienai
-susėsiu vakarieniauti|telefoną paliksiu prieškambaryje
+eidamas miegoti vis suksiu galvoje tą patį rūpestį|užsirašysiu jį ant lapelio rytdienai
+sėsiu vakarieniauti|telefoną paliksiu prieškambaryje
 man pasiūlys papildomą darbą|pasakysiu, kad atsakysiu rytoj
 pamatysiu laiptus šalia lifto|lipsiu bent du aukštus
 baigsis kalbų pamokėlė programėlėje|pasakysiu garsiai tris naujus žodžius
@@ -203,7 +203,7 @@ Nesugebu anksti keltis.|Kol kas sunku; gultis eisiu penkiolika minučių anksči
 Man nesiseka darbo pokalbiuose.|Atsakymai dar padriki; repetuosiu tris dažnus klausimus.|Mane priims iškart be klausimų.|Darbdaviams aš niekada netiksiu.
 Skaityti storas knygas neįstengiu.|Dėmesys dar trumpas; skaitysiu po dešimt puslapių.|Perskaitysiu tris tomus per naktį.|Aš ne skaitytojas.
 Šito žaidimo taisyklių niekaip neperprantu.|Dar painioju ėjimus; sužaisiu bandomąją partiją ir klausiu.|Taisyklės man aiškios be skaitymo.|Žaidimai ne mano protui.
-Negaliu nustoti atidėlioti.|Dar atidedu; įsijungsiu laikmatį penkioms minutėms ir pradėsiu.|Nuo rytojaus nieko nebeatidėsiu.|Aš tinginys iš prigimties.
+Negaliu nustoti atidėlioti.|Dar atidėlioju; įsijungsiu laikmatį penkioms minutėms ir pradėsiu.|Nuo rytojaus nieko nebeatidėsiu.|Aš tinginys iš prigimties.
 Fotografuoti nemoku.|Kadrai dar neryškūs; pasimokysiu vieno dalyko – šviesos.|Mano nuotraukos vertos parodos.|Meninės akies neturiu.
 Su komandos programa nesusitvarkau.|Funkcijų dar nežinau; kasdien išmėginsiu po vieną.|Viską moku geriau už kūrėjus.|Naujovės ne man.
 Sunkius pokalbius visada sugadinu.|Dar sunku išlikti ramiam; pasiruošiu pirmą sakinį ir pauzę.|Kiekvieną ginčą laimėsiu.|Kalbėtis aš nemoku ir nemokėsiu.
@@ -222,8 +222,8 @@ Mokytis sulaukus šešiasdešimties per sunku.|Dar sekasi lėtai; kartosiu dažn
 Šio uždavinio aš neįveiksiu.|Dar neradau kelio; nusibraižysiu brėžinį ir pabandysiu mažesnį atvejį.|Įveiksiu jį nė neskaitęs.|Sunkūs uždaviniai ne man.
 Negaliu įprasti gerti pakankamai vandens.|Kol kas pamirštu; pasistatysiu stiklinę ant darbo stalo.|Nuo šiol gersiu tiksliai pagal laikrodį.|Įpročių pakeisti neįmanoma.
 Kiti tėvai viską spėja, o aš ne.|Dar nesuderinau dienos; surašysiu, ką galiu perleisti kitiems.|Aš spėju daugiau už visus.|Esu prastesnis už juos.
-Mano anketos niekas neatsako.|Atsakymų dar nėra; pataisysiu aprašymą ir paprašysiu jį peržiūrėti.|Rytoj sulauksiu šimto pasiūlymų.|Manęs niekam nereikia.
-Plaukti suaugęs neišmoksiu.|Dar nesilaikau vandenyje; užsirašysiu pas trenerį į pradinę grupę.|Perplauksiu ežerą jau šiandien.|Vaikystėje neišmokau – viskas.
+Į mano anketą niekas neatsako.|Atsakymų dar nėra; pataisysiu aprašymą ir paprašysiu jį peržiūrėti.|Rytoj sulauksiu šimto pasiūlymų.|Manęs niekam nereikia.
+Plaukti suaugęs neišmoksiu.|Dar nesilaikau ant vandens; užsirašysiu pas trenerį į pradinę grupę.|Perplauksiu ežerą jau šiandien.|Vaikystėje neišmokau – viskas.
 Megzti man nervų neužtenka.|Akys dar krenta; numegsiu trumpą juostelę ir tik tada šaliką.|Megztinį baigsiu per vakarą.|Tam reikia kitokio būdo žmogaus.
 Kalbėti telefonu su įstaigomis bijau.|Dar neramu; užsirašysiu klausimus ir paskambinsiu rytą.|Skambučiai man vieni juokai.|Aš tokių dalykų negaliu.
 Negaliu išlaikyti tvarkos.|Sistema dar neveikia; kas vakarą padėsiu į vietą penkis daiktus.|Namai blizgės amžinai.|Netvarka – mano prigimtis.
@@ -369,13 +369,13 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
   const snailDay = (h, up, down) => Math.ceil((h - up) / (up - down)) + 1;
   const squareCount = (a, b) => Array.from({ length: Math.min(a, b) }, (_, i) => (a - i) * (b - i)).reduce((s, v) => s + v, 0);
   const PUZZLES = [
-    r => { const n = 5 + r(12), m = 8 + r(13); const [where, who, verb, noun] = pick(r, [['Kambaryje', 'žmonių', 'pasisveikina rankos paspaudimu', 'paspaudimų'], ['Vakarėlyje', 'svečių', 'susidaužia taurėmis', 'susidaužimų'], ['Stovykloje', 'vaikų', 'apsikeičia po vieną bendrą nuotrauką (dviese)', 'nuotraukų'], ['Klube', 'narių', 'sužaidžia vieną partiją', 'partijų']]);
-      return { nums: [n, m], q: `${where} susirinko ${who}: ${n}. Kiekvienas su kiekvienu vieną kartą ${verb}. Kiek iš viso ${noun}?`, a: n * (n - 1) / 2, m: `Kiekvienas iš ${n} turi porų: ${n - 1}: ${n} × ${n - 1} = ${n * (n - 1)}, bet kiekviena pora suskaičiuota du kartus: ${n * (n - 1)} : 2 = ${n * (n - 1) / 2}.`, q2: `Turnyre komandų yra ${m}, kiekviena su kiekviena žaidžia po kartą. Kiek rungtynių?`, a2: m * (m - 1) / 2 }; },
+    r => { const n = 5 + r(12), m = 8 + r(13); const [where, who, verb, noun] = pick(r, [['Kambaryje', 'žmonių', 'pasisveikina rankos paspaudimu', 'paspaudimų'], ['Vakarėlyje', 'svečių', 'susidaužia taurėmis', 'susidaužimų'], ['Stovykloje', 'vaikų', 'nusifotografuoja dviese', 'nuotraukų'], ['Klube', 'narių', 'sužaidžia vieną partiją', 'partijų']]);
+      return { nums: [n, m], q: `${where} susirinko ${who}: ${n}. Kiekvienas su kiekvienu vieną kartą ${verb}. Kiek iš viso ${noun}?`, a: n * (n - 1) / 2, m: `Kiekvienas iš ${n} turi porų: ${n - 1}. Sudauginus ${n} × ${n - 1} = ${n * (n - 1)}, bet kiekviena pora suskaičiuota du kartus: ${n * (n - 1)} : 2 = ${n * (n - 1) / 2}.`, q2: `Turnyre komandų yra ${m}, kiekviena su kiekviena žaidžia po kartą. Kiek rungtynių?`, a2: m * (m - 1) / 2 }; },
     r => { const k = 2 + r(19), d = 50 + 10 * r(16), e = 1 + r(9), f = 6 + 2 * r(10);
       const [one, two, two2, one2] = pick(r, [['Raketė ir kamuoliukas', 'kamuoliukas', 'raketė', 'kamuoliuką'], ['Sąsiuvinis ir trintukas', 'trintukas', 'sąsiuvinis', 'trintuką'], ['Puodelis ir lėkštutė', 'lėkštutė', 'puodelis', 'lėkštutę'], ['Skėtis ir maišelis', 'maišelis', 'skėtis', 'maišelį']]);
-      return { nums: [k, d, e, f], q: `${one} kartu kainuoja ${d + 2 * k} ct. Vienas daiktas (${two2}) brangesnis už kitą (${one2}) ${d} ct. Kiek centų kainuoja ${two}?`, a: k, m: `Jei pigesnis daiktas kainuoja x, brangesnis x + ${d}. Kartu 2x + ${d} = ${d + 2 * k}, taigi x = ${k} ct. Pirmas „akivaizdus“ atsakymas ${2 * k} ct netinka.`, q2: `Knyga ir žymeklis kartu kainuoja ${f + 2 * e} €. Knyga brangesnė už žymeklį ${f} €. Kiek eurų kainuoja žymeklis?`, a2: e }; },
+      return { nums: [k, d, e, f], q: `${one} kartu kainuoja ${d + 2 * k} ct. Vienas daiktas (${two2}) brangesnis už kitą (${one2}) ${d} ct. Kiek centų kainuoja ${two}?`, a: k, m: `Jei pigesnis daiktas kainuoja x, brangesnis x + ${d}. Kartu 2x + ${d} = ${d + 2 * k}, taigi x = ${k} ct. Pirmas „akivaizdus“ atsakymas ${2 * k} ct netinka.`, q2: `Knyga ir skirtukas kartu kainuoja ${f + 2 * e} €. Knyga brangesnė už skirtuką ${f} €. Kiek eurų kainuoja skirtukas?`, a2: e }; },
     r => { const d = 15 + r(36), h = 8 + r(25); const [what, where] = pick(r, [['Vandens lelijos', 'tvenkinio'], ['Ančiuplūdės', 'kūdros'], ['Dumbliai', 'baseino']]);
-      return { nums: [d, h], q: `${what} kasdien uždengia dvigubai daugiau ${where}. Visą uždengia per ${d} d. Kelintą dieną uždengta pusė?`, a: d - 1, m: `Galvok nuo galo: jei ${d}-${d % 10 === 3 && d % 100 !== 13 ? 'ią' : 'ą'} dieną pilna, dieną anksčiau buvo perpus mažiau. Atsakymas: ${d - 1}.`, q2: `Bakterijų skaičius kas valandą padvigubėja; indas tampa pilnas po ${h} val. Po kiek valandų jis buvo pilnas ketvirtį?`, a2: h - 2 }; },
+      return { nums: [d, h], q: `${what} kasdien uždengia dvigubai daugiau ${where}. Visą uždengia per ${d} d. Kelintą dieną uždengta pusė?`, a: d - 1, m: `Galvok nuo galo: jei ${d}-${d % 10 === 3 && d % 100 !== 13 ? 'ią' : 'ą'} dieną pilna, dieną anksčiau buvo perpus mažiau. Atsakymas: ${d - 1}.`, q2: `Bakterijų skaičius kas valandą padvigubėja; indas tampa pilnas po ${h} val. Po kiek valandų buvo užpildytas ketvirtis indo?`, a2: h - 2 }; },
     r => { const make = () => { const up = 3 + r(4), down = 1 + r(up - 1), h = up + (up - down) * (3 + r(7)) - r(up - down); return { h, up, down }; }; const s = make(), t = make();
       return { nums: [s.h, s.up, s.down, t.h, t.up, t.down], q: `Sraigė ${s.h} m gylio šulinyje dieną pakyla ${s.up} m, naktį nuslysta ${s.down} m. Kurią dieną ji išlips?`, a: snailDay(s.h, s.up, s.down), m: `Per parą ji pakyla ${s.up - s.down} m, bet paskutinę dieną nebenuslysta. Reikia sužinoti, po kelių parų iki viršaus liks ne daugiau kaip ${s.up} m: po ${snailDay(s.h, s.up, s.down) - 1}. Kitą dieną ji išlipa – tai ${snailDay(s.h, s.up, s.down)}-a diena.`, q2: `Šulinio gylis ${t.h} m: dieną sraigė pakyla ${t.up} m, naktį nuslysta ${t.down} m. Kurią dieną ji išlips?`, a2: snailDay(t.h, t.up, t.down) }; },
     r => { const step = pick(r, [2, 4, 5, 8, 10, 20]), gaps = 6 + r(20), parts = 4 + r(9), min = 2 + r(7); const [line, post] = pick(r, [['tvoros atkarpoje stulpai statomi', 'stulpų'], ['alėjoje medžiai sodinami', 'medžių'], ['kelio ruože žibintai statomi', 'žibintų'], ['takelyje suoliukai statomi', 'suoliukų']]);
@@ -482,14 +482,14 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
           { ref: 'Wang, Wang, Gai (2021), Frontiers in Psychology', url: PM(34054628), title: 'A Meta-Analysis of the Effects of Mental Contrasting With Implementation Intentions on Goal Attainment', says: '24 efektai iš 21 tyrimo (15 907 dalyviai): g = 0,336; poveikis stipresnis, kai mokė žmogus, silpnesnis – pildant raštu.' },
           S.harkin
         ],
-        ex: { goal: 'Keturių žingsnių vedlys tavo tikram tikslui.', levels: ['4 žingsniai.', '+ laiko ribos.', '+ vidinės kliūties patikra.', '+ tiksli „Jei…, tai…“ forma.', '+ 30 s vaizduotė.', 'dvi kliūtys ir du planai.'], run: runWoop }
+        ex: { goal: 'Keturių žingsnių vedlys tavo tikram tikslui.', levels: ['4 žingsniai.', '+ noro laikotarpis.', '+ vidinės kliūties patikra.', '+ tiksli „Jei…, tai…“ forma.', '+ 30 s vaizduotė.', 'dvi kliūtys ir du planai.'], run: runWoop }
       },
       {
         id: 'augimas', title: 'Augimo nuostatos frazės', sub: '„Nemoku“ pakeisti į „dar nemoku – štai ką bandysiu“.', evidence: 'l',
         evidenceWhy: 'Didelės metaanalizės rodo silpną poveikį pasiekimams; kai kurioms grupėms (pvz., silpniau besimokantiems) nauda didesnė.',
         what: '<p>Augimo nuostata – įsitikinimas, kad gebėjimus galima lavinti pastangomis, gerais būdais ir pagalba. Tai <b>ne</b> tikėjimas, kad „galiu viską“.</p><p>Pratime perrašai beviltiškas frazes taip, kad liktų sąžiningumas ir atsirastų veiksmas.</p>',
         steps: ['Pagauk frazę su „niekada“, „visada“, „toks jau esu“.', 'Pridėk „dar“ ar „kol kas“.', 'Įvardyk kitą būdą (ne tik „daugiau stengtis“).', 'Pasirink, ko paklausti ar paprašyti.', 'Padaryk tą veiksmą ir pažymėk rezultatą.'],
-        plan: ['1 lygis.', 'Užrašyk 3 savo frazes.', '2 lygis.', 'Vieną perrašyk ir atlik veiksmą.', '3 lygis.', 'Paklausk žmogaus, kaip jis išmoko tai, ko tu nemoki.', 'Savaitės apžvalga.', '4 lygis: rašyk pats.', 'Pagirk kitą už būdą, ne už „talentą“.', '5 lygis.', 'Pabandyk naują strategiją įstrigusioje veikloje.', '5 lygis.', '6 lygis.', 'Palygink savo frazes su 2 dienos.'],
+        plan: ['1 lygis.', 'Užrašyk 3 savo frazes.', '2 lygis.', 'Vieną perrašyk ir atlik veiksmą.', '3 lygis.', 'Paklausk žmogaus, kaip jis išmoko tai, ko tu nemoki.', 'Savaitės apžvalga.', '4 lygis: rašyk pats.', 'Pagirk kitą už būdą, ne už „talentą“.', '5 lygis.', 'Pabandyk naują strategiją įstrigusioje veikloje.', '5 lygis.', '6 lygis.', 'Palygink savo frazes su tomis, kurias užrašei 2 dieną.'],
         measure: '<p>Skaičiuok atvejus, kai po „nemoku“ sekė konkretus bandymas. Frazės be veiksmo neskaičiuok.</p>',
         mistakes: ['Giri tik pastangas, nors būdas neveikia.', 'Kaltini save, kad turi „fiksuotą“ nuostatą.', 'Tiki, kad nuostata pakeis aplinkybes.'],
         limits: '<p>Nuostata nepakeičia gero mokymo, laiko ir išteklių. Plačiai reklamuojamas didelis poveikis tyrimais nepasitvirtina.</p>',

@@ -34,7 +34,7 @@
   }
 
   /* ---------- 1. Alternatyvūs panaudojimai ---------- */
-  const THINGS = `plyta, laikraštis, sąvaržėlė, plastikinis butelis, kojinė, kartoninė dėžė, šakutė, sena padanga, šaukštas, skėtis, pieštukas, stiklainis, virvė, segtukas drabužiams, kempinė, dantų šepetėlis, rankšluostis, pagalvė, kėdė, kopėčios, kibiras, sietelis, tarka, muilas, žvakė, degtukų dėžutė, pirštinė, kepurė, šalikas, diržas, batraištis, saga, adata, siūlų ritė, popierinis puodelis, kiaušinių dėklas, tualetinio popieriaus ritinėlis, kompaktinis diskas, sena klaviatūra, telefono pakrovimo laidas, akiniai, monetos, raktų žiedas, veidrodėlis, šukos, gumytė, lipni juosta, aliuminio folija, kepimo popierius, maisto plėvelė, puodo dangtis, keptuvė, kočėlas, samtis, piltuvas, ledukų formelė, arbatinukas, padėklas, staltiesė, užuolaida, pledas, maišas, kuprinė, lagaminas, vežimėlio ratas, dviračio grandinė, sodo žarna, laistytuvas, vazonas, grėblys, šluota, semtuvėlis, lentjuostė, vinis, kamštis, skardinė, medinė lentelė, žemėlapis, kalendorius, atvirukas`.split(', ');
+  const THINGS = `plyta, laikraštis, sąvaržėlė, plastikinis butelis, kojinė, kartoninė dėžė, šakutė, sena padanga, šaukštas, skėtis, pieštukas, stiklainis, virvė, segtukas drabužiams, kempinė, dantų šepetėlis, rankšluostis, pagalvė, kėdė, kopėčios, kibiras, sietelis, tarka, muilas, žvakė, degtukų dėžutė, pirštinė, kepurė, šalikas, diržas, batraištis, saga, adata, siūlų ritė, popierinis puodelis, kiaušinių dėklas, tualetinio popieriaus ritinėlis, kompaktinis diskas, sena klaviatūra, telefono įkrovimo laidas, akiniai, monetos, raktų žiedas, veidrodėlis, šukos, gumytė, lipni juosta, aliuminio folija, kepimo popierius, maisto plėvelė, puodo dangtis, keptuvė, kočėlas, samtis, piltuvas, ledukų formelė, arbatinukas, padėklas, staltiesė, užuolaida, pledas, maišas, kuprinė, lagaminas, vežimėlio ratas, dviračio grandinė, sodo žarna, laistytuvas, vazonas, grėblys, šluota, semtuvėlis, lentjuostė, vinis, kamštis, skardinė, medinė lentelė, žemėlapis, kalendorius, atvirukas`.split(', ');
   async function runUses(x) {
     const L = x.level, sec = [60, 90, 90, 90, 120, 120][L - 1];
     const things = x.draw('daiktai' + L, THINGS, L === 6 ? 2 : 1), thing = things.join(' ir ');
@@ -251,7 +251,7 @@ Kaip surengti šventę, į kurią ateitų ir drovūs?
 Kaip savaitgalį praleisti neišleidžiant pinigų?
 Kaip išlaikyti tvarką vaiko kuprinėje?
 Kaip palaikyti draugą, gyvenantį toli?
-Kaip lengviau atsiminti slaptažodžius saugiai?
+Kaip saugiai ir lengviau atsiminti slaptažodžius?
 Kaip padaryti laiptus patrauklesnius už liftą?
 Kaip sutaupyti šilumos senuose namuose?
 Kaip vaikus sudominti gamta mieste?
@@ -344,7 +344,7 @@ Pašalinti kliūtį, o ne stumti stipriau|Stalčius nesidaro ne todėl, kad trau
 Ankstyvas signalas leidžia suspėti|Dūmų detektorius supypsi, kol ugnis dar maža.|Gydytojo patikra kartais parodo problemą anksčiau, nei žmogus ją pajunta.|Gaisrininkas nuplauna mašiną.
 Ankstyvas signalas leidžia suspėti|Automobilio degalų lemputė užsidega dar tuomet, kai bake šiek tiek likę.|Mokytoja po pirmos savaitės paklausia, kas neaišku, kad nereikėtų taisyti egzamino išvakarėse.|Vairuotojas nusiplauna automobilį.
 Sudėtingą padalyti į nepriklausomas dalis|Laivo korpusas padalytas pertvaromis: prakiurus vienam skyriui, kiti lieka sausi.|Elektros instaliacija namuose suskirstyta į grupes, kad gedimas vienoje neišjungtų visų.|Laivo įgula pietauja.
-Sudėtingą padalyti į nepriklausomas dalis|Vadovėlis suskirstytas į skyrius, kuriuos galima mokytis atskirai.|Virtuvėje vienas pjausto, kitas verda, trečias dengia stalą ir vienas kitam netrukdo.|Mokinys apvynioja vadovėlį.
+Sudėtingą padalyti į nepriklausomas dalis|Vadovėlis suskirstytas į skyrius, kurių galima mokytis atskirai.|Virtuvėje vienas pjausto, kitas verda, trečias dengia stalą ir vienas kitam netrukdo.|Mokinys apvynioja vadovėlį.
 Mažas pastovus indėlis susikaupia|Lašas po lašo iš varvančio čiaupo per parą pripildo kibirą.|Kasdien po dešimt minučių skaitant per metus perskaitoma ne viena knyga.|Santechnikas atneša naują kibirą.
 Mažas pastovus indėlis susikaupia|Upė per šimtmečius išgraužia gilų slėnį.|Kas mėnesį atidedama maža suma po kelerių metų tampa rimta santaupa.|Turistas nufotografuoja upę.
 Tinklas tuo vertingesnis, kuo daugiau dalyvių|Vienas telefonas nenaudingas; kai juos turi visi, kiekvienas gali susisiekti su kiekvienu.|Kaimynų daiktų mainų grupė tampa naudinga, kai joje daug žmonių.|Kažkas nusiperka telefono dėklą.
@@ -370,7 +370,7 @@ Sustiprinantis ratas: kuo daugiau, tuo dar daugiau|Mikrofonas pagauna garsiakalb
 Laikina atrama nuimama, kai konstrukcija laiko pati|Statant arką po ja laikomi mediniai ramsčiai, o įstačius paskutinį akmenį jie išimami.|Vaikas važiuoja su pagalbiniais ratukais, kol išmoksta laikyti pusiausvyrą.|Statybininkas neša lentą.
 Laikina atrama nuimama, kai konstrukcija laiko pati|Jaunas medelis pririšamas prie kuolo, kol sutvirtėja kamienas.|Naujas darbuotojas pirmas savaites dirba su globėju, o vėliau savarankiškai.|Sodininkas palaisto medelį.
 Vieninga sąsaja leidžia keisti dalis|Į tą patį lizdą galima įsukti bet kurio gamintojo tinkamo dydžio lemputę.|Vienodo dydžio maisto indų dangčiai tinka visiems indeliams, tad nereikia ieškoti poros.|Lemputė perdega.
-Vieninga sąsaja leidžia keisti dalis|Geležinkelio vienodas vėžės plotis leidžia įvairiems traukiniams važiuoti tais pačiais bėgiais.|Sutartas receptų lapo formatas leidžia bet kuriam šeimos nariui pridėti savo patiekalą į bendrą knygą.|Mašinistas pasižiūri į tvarkaraštį.
+Vieninga sąsaja leidžia keisti dalis|Vienodas geležinkelio vėžės plotis leidžia įvairiems traukiniams važiuoti tais pačiais bėgiais.|Sutartas receptų lapo formatas leidžia bet kuriam šeimos nariui pridėti savo patiekalą į bendrą knygą.|Mašinistas pasižiūri į tvarkaraštį.
 Užmaskavimas: susilieti su aplinka|Chameleonas keičia spalvą ir tampa sunkiai pastebimas tarp lapų.|Telefono ryšio bokštas apipavidalinamas kaip medis, kad negadintų kraštovaizdžio.|Chameleonas pagauna musę.
 Užmaskavimas: susilieti su aplinka|Žiemą baltas kiškis sunkiai matomas sniege.|Elektros skydinė nudažoma sienos spalva, kad nekristų į akis.|Kiškis nugraužia žievę.
 Laisvos vietos paliekamos augti|Sodinant obelis tarpai paliekami dideli, nes suaugusių medžių vainikai išsiplės.|Kalendoriuje paliekama neužimtų valandų, kad netikėti darbai neišstumtų suplanuotų.|Sodininkas parduoda obuolius.
@@ -480,7 +480,7 @@ Aktorius pasižiūri į afišą.`.split('\n').filter(Boolean);
         measure: '<p>Idėjų skaičius per tą patį laiką, skirtingų rūšių skaičius ir kiek idėjų pats laikai originaliomis.</p>',
         mistakes: ['Cenzūruoji idėją, dar jos neužrašęs.', 'Rašai to paties panaudojimo variantus.', 'Džiaugiesi vien skaičiumi ir nė vienos neišbandai.'],
         limits: '<p>Užduotis matuoja tik vieną kūrybos dalį. Gerai atlikti ją – dar ne sukurti vertingą dalyką.</p>',
-        sources: [S.stevenson, { ref: 'Harrington (1975), Journal of Personality', url: PM(1185489), title: 'Effects of explicit instructions to "be creative" on the psychological meaning of divergent thinking test scores', says: 'Aiškiai paprašius sugalvoti <i>kūrybiškas</i> paskirtis (ne vien daug), kūrybiškų atsakymų skaičius stipriau siejosi su savo kūrybiškumo vertinimu.' }],
+        sources: [S.stevenson, { ref: 'Harrington (1975), Journal of Personality', url: PM(1185489), title: 'Effects of explicit instructions to "be creative" on the psychological meaning of divergent thinking test scores', says: 'Aiškiai paprašius sugalvoti <i>kūrybiškas</i> paskirtis (ne vien daug), kūrybiškų atsakymų skaičius stipriau siejosi su kūrybiškumo įsivertinimu.' }],
         ex: { goal: 'Sugalvok kuo daugiau panaudojimų, paskui atsirink.', levels: ['60 s, vienas daiktas.', '90 s.', '90 s ir geriausių atranka.', '+ rūšių skaičiavimas.', '120 s, įprasta paskirtis draudžiama.', '120 s, du daiktai kartu.'], run: runUses }
       },
       {
@@ -496,7 +496,7 @@ Aktorius pasižiūri į afišą.`.split('\n').filter(Boolean);
           { ref: 'Beaty ir kt. (2014), Memory & Cognition', url: PM(24898118), title: 'The roles of associative and executive processes in creative cognition', says: 'Du tyrimai: kuo tolimesnės pagal prasmę žmogaus asociacijos, tuo kūrybiškesnės jo idėjos; svarbūs ir vykdomieji gebėjimai. Tai ryšys, ne treniruotės poveikis.' },
           { ref: 'Olson ir kt. (2021), PNAS', url: PM(34140408), title: 'Naming unrelated words predicts creativity', says: '8914 dalyvių: prašant vardyti kuo skirtingesnius žodžius, jų prasminis nuotolis siejosi su kitais kūrybiškumo matais.' }
         ],
-        ex: { goal: 'Rask siejantį žodį arba nutiesk tiltą.', levels: ['trejetai, 4 pasirinkimai.', 'trejetai, rašai su pirmąja raide.', '5 trejetai be užuominų.', 'tiltai per 2 žodžius.', 'tiltai per 3 žodžius.', 'tiltai per 4 žodžius.'], run: runBridge }
+        ex: { goal: 'Rask siejantį žodį arba nutiesk tiltą.', levels: ['trejetai, 4 pasirinkimai.', 'trejetai, rašai pats, duota pirma raidė.', '5 trejetai be užuominų.', 'tiltai per 2 žodžius.', 'tiltai per 3 žodžius.', 'tiltai per 4 žodžius.'], run: runBridge }
       },
       {
         id: 'apribojimai', title: 'Rašymas su apribojimais', sub: 'Taisyklės, kurios priverčia ieškoti kito kelio.', evidence: 'l',
@@ -505,7 +505,7 @@ Aktorius pasižiūri į afišą.`.split('\n').filter(Boolean);
         steps: ['Perskaityk visas taisykles.', 'Surašyk tinkamus žodžius į sąrašą.', 'Sudėk juos į prasmingą sakinį.', 'Perrašyk, kad būtų įdomiau.', 'Perskaityk garsiai.'],
         games: [['zodle', 'Žodlė'], ['anagramos', 'Anagramos']],
         plan: ['1 lygis.', '1 lygis: tris kartus apie tą patį.', '2 lygis.', 'SMS be jungtuko „ir“.', '3 lygis.', '3 lygis su kita raide.', 'Poilsis.', '4 lygis.', 'Trijų sakinių laiškas su viena savo taisykle.', '5 lygis.', '5 lygis.', '6 lygis.', 'Sugalvok taisyklę draugui.', 'Parašyk 50 žodžių istoriją.'],
-        measure: '<p>Įvykdytų užduočių skaičius ir ar rezultatas prasmingas; išsisaugok mėgstamiausius.</p>',
+        measure: '<p>Įvykdytų užduočių skaičius ir ar rezultatas prasmingas; pasilik mėgstamiausius.</p>',
         mistakes: ['Laikaisi taisyklės, bet sakinys beprasmis.', 'Taisyklių tiek, kad nebenori nieko daryti.', 'Netaisai pirmo juodraščio.'],
         limits: '<p>Griežtesni apribojimai gali sumažinti sėkmingai sukurtų idėjų skaičių.</p>',
         sources: [

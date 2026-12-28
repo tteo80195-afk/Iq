@@ -5,9 +5,9 @@
   const KEY = 'iq-sritys-v1';
   const SPEED = Number(window.SR_SPEED) || 1;           // testai pagreitina laikmačius
   const EV = {
-    s: ['stiprūs', 'Bent dvi nepriklausomos metaanalizės ar sisteminės kontroliuotų tyrimų apžvalgos nuosekliai rodo ne menką poveikį būtent tam, ką būdas žada.'],
-    v: ['vidutiniai', 'Bent viena metaanalizė ar keli kontroliuoti tyrimai rodo poveikį, bet jis nedidelis ar nevienodas, tyrimų kokybė ribota arba tirta kiek kitokia forma ar kiti žmonės.'],
-    l: ['silpni', 'Tyrimai pavieniai, netiesioginiai, koreliaciniai ar prieštaringi, arba poveikis už pačios užduoties neparodytas. Išbandyk, bet daug nesitikėk.']
+    s: ['stiprūs', 'Bent dvi nepriklausomos metaanalizės ar sisteminės kontroliuotų tyrimų apžvalgos nuosekliai rodo nemenką poveikį būtent tam, ką būdas žada.'],
+    v: ['vidutiniai', 'Bent viena metaanalizė ar keli kontroliuoti tyrimai rodo poveikį, bet jis nedidelis ar nevienodas, tyrimų kokybė ribota arba tirta kiek kitokia forma ar su kitais žmonėmis.'],
+    l: ['silpni', 'Tyrimai pavieniai, netiesioginiai, koreliaciniai ar prieštaringi, arba poveikis už pačios užduoties ribų neparodytas. Išbandyk, bet daug nesitikėk.']
   };
   const EVRULE = 'Abejojant parenkama žemesnė žyma. Vertinami tik puslapyje nurodyti šaltiniai ir pats būdas: nė vienas šios svetainės pratimas atskirai netirtas. Žymas priskyrė svetainę kūręs dirbtinis intelektas, žmogus ekspertas jų neperžiūrėjo; tai nėra oficiali klasifikacija.';
   let store = load();

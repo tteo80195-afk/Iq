@@ -11,7 +11,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <tr><td>Atsarginis</td><td>–</td><td>„jei lyja, pasimankštinsiu prie lango“</td></tr></table>
 <p>Geras signalas yra toks, kurį pastebėtum net išsiblaškęs: vieta, laikas, kito veiksmo pabaiga, matomas daiktas. Jausmas („užsinorėjau saldaus“) irgi tinka, jei išmoksti jį pagauti.</p>
 <h3>Ką treniruoja pratimas</h3>
-<p>Pratime signalai pasirodo sumaišyti, o aukštesniuose lygiuose įterpiami pašaliniai, į kuriuos atsakyti nereikia. Tai primena gyvenimą: svarbu ne tik prisiminti veiksmą, bet ir nesupainioti, kada planas netaikomas. Planai imami iš 48 pavyzdžių rinkinio ir iš eilės nesikartoja, todėl kiekvienąkart įsimeni iš naujo. Tai įsiminimo ir atpažinimo pratyba – tikrasis plano išbandymas vyksta tik gyvenime.</p>
+<p>Pratime signalai pasirodo sumaišyti, o aukštesniuose lygiuose įterpiami pašaliniai – jiems spausk „Planas netaikomas“. Tai primena gyvenimą: svarbu ne tik prisiminti veiksmą, bet ir nesupainioti, kada planas netaikomas. Planai imami iš 48 pavyzdžių rinkinio ir iš eilės nesikartoja, todėl kiekvienąkart įsimeni iš naujo. Tai įsiminimo ir atpažinimo pratyba – tikrasis plano išbandymas vyksta tik gyvenime.</p>
 <h3>Kai planas neveikia</h3>
 <p>Patikrink tris dalykus. Ar signalas išvis pasirodė? Jei ne, rink dažnesnį. Ar jį pastebėjai? Jei ne, pridėk matomą priminimą. Ar pastebėjai, bet nepadarei? Tada veiksmas per didelis arba tikslas šiuo metu tau nėra svarbus – sumažink veiksmą arba sąžiningai permąstyk tikslą.</p>
 <h3>Vienas signalas – vienas veiksmas</h3>
@@ -38,7 +38,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Perrašyk tris miglotus ketinimus: <b>1.</b> „Daugiau gersiu vandens.“ <b>2.</b> „Nebepyksiu ant vaikų.“ <b>3.</b> „Reikia mokytis kalbos.“</p>
 <p><i>Galimi atsakymai:</i> 1 – „Jei atsisėsiu prie darbo stalo, tai pirma prisipilsiu stiklinę.“ 2 – „Jei pajusiu, kad keliu balsą, tai nutilsiu ir tris kartus iškvėpsiu.“ 3 – „Jei po pusryčių užsiplikysiu kavos, tai pakartosiu dešimt žodžių.“</p>
 <h3>Viena dešimties minučių treniruotė (praktinis patarimas)</h3>
-<p>Dvi minutes rašyk vieną tikslą ir momentą, kada jis sugriūva. Tris minutes formuluok planą ir atsarginį variantą. Dvi minutes užsimerkęs pergyvenk sceną: matai signalą, darai veiksmą. Likusį laiką paruošk aplinką – padėk daiktą ten, kur jo reikės.</p>
+<p>Dvi minutes rašyk vieną tikslą ir momentą, kada jis sugriūva. Tris minutes formuluok planą ir atsarginį variantą. Dvi minutes užsimerkęs mintyse išgyvenk sceną: matai signalą, darai veiksmą. Likusį laiką paruošk aplinką – padėk daiktą ten, kur jo reikės.</p>
 <h3>Antras pavyzdys: pyktis</h3>
 <p>Tėtis pastebi, kad vakarais, kai vaikai ginčijasi, jis pradeda šaukti. Signalas – ne „kai supyksiu“ (per vėlu), o „kai išgirsiu antrą kartą ‚tai mano‘“. Veiksmas – atsisėsti šalia ir vienu sakiniu pasakyti, ką matau. Atsarginis planas: jei jau pakėliau balsą, tai nutilsiu, atsiprašysiu ir pradėsiu iš naujo. Po savaitės paaiškėja, kad signalas pastebimas, bet ne visada spėjama atsisėsti; veiksmas sutrumpinamas iki vieno iškvėpimo prieš kalbant.</p>`,
     amziai: [
@@ -46,7 +46,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Padeda ir pačių suaugusiųjų pavyzdys: „jei paimsiu telefoną prie stalo, tai tu man priminsi“.</p>`,
       `<p><i>Praktinis patarimas.</i> Darbe naudingi planai pertraukimams ir atidėliojimui: „jei kas pertrauks, užsirašysiu, kur sustojau“. Neapsikraukite – du trys veikiantys planai vertingesni už dvidešimt surašytų.</p>
 <p>Po savaitės peržiūrėkite planus kartu su kolega ar artimuoju – iš šalies dažnai matyti, kad signalas per platus.</p>`,
-      `<p><i>Praktinis patarimas.</i> Vaistus, pratimus ar skambučius patogu sieti su nusistovėjusiais dienos įvykiais (pusryčiais, žinių laida). Vaistų vartojimo tvarką nustato gydytojas ar vaistininkas; planas tik padeda jos nepamiršti, o nuo dėl užmaršumo dukart išgertos dozės padeda apsisaugoti vaistų dėžutė.</p>
+      `<p><i>Praktinis patarimas.</i> Vaistus, pratimus ar skambučius patogu sieti su nusistovėjusiais dienos įvykiais (pusryčiais, žinių laida). Vaistų vartojimo tvarką nustato gydytojas ar vaistininkas; planas tik padeda jos nepamiršti, o vaistų dėžutė padeda apsisaugoti, kad dėl užmaršumo neišgertum dozės dukart.</p>
 <p>Planą verta parašyti stambiomis raidėmis ir laikyti ten, kur atliekamas veiksmas.</p>`
     ],
     uzduotys: [
@@ -83,7 +83,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 
   D['aq.woop'] = {
     veikimas: `<p>Keturios raidės – keturi klausimai: <b>noras</b> (ko noriu?), <b>geriausias rezultatas</b> (kas bus gera, jei pavyks?), <b>kliūtis</b> (kas manyje trukdys?) ir <b>planas</b> (jei kliūtis, tai ką darysiu?). Pirmi trys žingsniai – mintinis kontrastavimas: svajonė sustatoma šalia tikrovės. Ketvirtas – „jei–tai“ planas.</p>
-<p>Eiliškumas svarbus. Jei sustoji ties rezultatu, lieki maloniai pasvajojęs. Jei pradedi nuo kliūties, lengva nuleisti rankas. Kai pirma pajunti, ko sieki, o tada pamatai, kas stoja skersai kelio, atsiranda aišku, ką spręsti.</p>
+<p>Eiliškumas svarbus. Jei sustoji ties rezultatu, lieki maloniai pasvajojęs. Jei pradedi nuo kliūties, lengva nuleisti rankas. Kai pirma pajunti, ko sieki, o tada pamatai, kas stoja skersai kelio, tampa aišku, ką spręsti.</p>
 <table><tr><th>Žingsnis</th><th>Geras pavyzdys</th><th>Dažna klaida</th></tr>
 <tr><td>Noras</td><td>„šią savaitę tris kartus pasivaikščioti po 20 min.“</td><td>„būti sveikas“</td></tr>
 <tr><td>Rezultatas</td><td>„vakare jausiuosi žvalesnis“</td><td>„visi nustebs“</td></tr>
@@ -148,7 +148,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     ],
     duk: [
       ['Kuo tai skiriasi nuo pozityvaus mąstymo?', '<p>Pozityvus svajojimas sustoja ties rezultatu. Čia šalia jo pastatoma kliūtis ir planas.</p>'],
-      ['Ar reikia rašyti?', '<p>Galima ir mintyse, bet užrašytą planą lengviau patikrinti. Metaanalizėje žmogaus mokyti dalyviai gavo didesnį poveikį nei pildę vien medžiagą.</p>'],
+      ['Ar reikia rašyti?', '<p>Galima ir mintyse, bet užrašytą planą lengviau patikrinti. Metaanalizėje poveikis buvo didesnis, kai dalyvius mokė žmogus, nei kai jie patys pildė medžiagą.</p>'],
       ['Kiek kartų per dieną?', '<p>Nustatytos dozės šaltiniuose neatvertėme. Praktiškai – kartą per dieną vienam norui.</p>'],
       ['O jei kliūčių daug?', '<p>Imk svarbiausią. 6 lygyje pratimas leidžia dvi.</p>'],
       ['Ar kliūtis gali būti liga ar skurdas?', '<p>Tai tikros aplinkybės, ne „vidinė silpnybė“. WOOP jų nepanaikina; gali padėti tik pasirinkti, kas šiomis sąlygomis įmanoma.</p>'],
@@ -235,7 +235,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Ar talentas neegzistuoja?', '<p>Žmonių skirtumai tikri. Nuostata kalba apie tai, ar verta lavintis, ne apie tai, kad visi pasieks vienodai.</p>'],
       ['Kodėl pratimas reikalauja žodžio „dar“?', '<p>Tai paprastas formos požymis, kurį kompiuteris gali patikrinti. Gyvenime tinka ir kiti žodžiai.</p>'],
       ['Ką daryti, jei bandžiau daug kartų ir nesiseka?', '<p>Keisk būdą, ieškok mokytojo arba nuspręsk, kad šis tikslas nėra vertas kainos. Visi trys sprendimai protingi.</p>'],
-      ['Ar galima tai taikyti santykiams?', '<p>Galima mokytis kalbėtis, bet kito žmogaus pakeisti tavo nuostata neturi galios.</p>'],
+      ['Ar galima tai taikyti santykiams?', '<p>Galima mokytis kalbėtis, bet tavo nuostata neturi galios pakeisti kito žmogaus.</p>'],
       ['Ar vaikus reikia mokyti „augimo frazių“ mintinai?', '<p>Svarbiau, kaip kalba suaugusieji ir ar vaikas gauna tikrą pagalbą. Išmokta frazė be jos tuščia. Praktinis patarimas.</p>'],
       ['Ar negatyvios mintys žalingos?', '<p>Jos įprastos. Tikslas ne jų neturėti, o nelikti ties jomis, kai yra ką daryti.</p>'],
       ['Kodėl pratimas man atrodo per paprastas?', '<p>Aukštesniuose lygiuose frazę rašai pats. Sunkiausia dalis – atlikti parašytą veiksmą gyvenime.</p>'],
@@ -285,7 +285,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p><b>Stebėjimas:</b> lapas su šešiais langeliais ant šaldytuvo ir kas penktadienį žinutė draugui „padaryta N iš 6“.</p>
 <p><b>Kas gali nutikti (išgalvotas pavyzdys):</b> antrą savaitę stringa ties aprašymu. Žingsnis buvo per didelis. Skaidoma: „aprašyti pareigas paskutiniame darbe“, „surašyti tris pasiekimus“, „pasirinkti šabloną“.</p>
 <h3>Pabandyk pats</h3>
-<p>Suskaidyk „suorganizuoti šeimos išvyką“ į šešis žingsnius ir pažymėk, kurie priklauso nuo kitų. <i>Pavyzdys:</i> sutarti datą (priklauso) → išsirinkti vietą → patikrinti transportą → rezervuoti → surašyti daiktus → susikrauti.</p>
+<p>Suskaidyk „suorganizuoti šeimos išvyką“ į šešis žingsnius ir pažymėk, kurie priklauso nuo kitų. <i>Pavyzdys:</i> sutarti datą (nuo jos priklauso kiti žingsniai) → išsirinkti vietą → patikrinti transportą → rezervuoti → surašyti daiktus → susikrauti.</p>
 <h3>Viena dešimties minučių treniruotė (praktinis patarimas)</h3>
 <p>Pasirink vieną atidėliojamą darbą. Penkias minutes surašyk žingsnius neredaguodamas, dvi – sudėk eilės tvarka ir išbrauk tariamus darbus, tris minutes iškart daryk pirmą.</p>
 <h3>Antras pavyzdys: kambario dažymas</h3>
@@ -365,14 +365,14 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p><b>Bandymas 1:</b> 8 × 8 = 64. Netinka: su savimi nesidaužiama.</p>
 <p><b>Bandymas 2:</b> 8 × 7 = 56. Patikrinu mažu atveju: 2 žmonės, 2 × 1 = 2, o susidaužimas vienas. Vadinasi, skaičiuoju du kartus.</p>
 <p><b>Bandymas 3:</b> pirmas daužiasi su 7, antras – su likusiais 6, trečias – su 5… 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28.</p>
-<p><b>Metodas:</b> 8 × 7 : 2 = 28. Dabar aiškiai matyti, kodėl dalinama iš dviejų – būtent dėl 2-ojo bandymo klaidos.</p>
+<p><b>Metodas:</b> 8 × 7 : 2 = 28. Dabar aiškiai matyti, kodėl dalijama iš dviejų – būtent dėl 2-ojo bandymo klaidos.</p>
 <p><b>Naujas uždavinys:</b> turnyre 11 komandų, kiekviena su kiekviena po kartą. 11 × 10 : 2 = 55.</p>
 <h3>Pabandyk pats</h3>
 <p>Po kelių dienų be peržiūros išspręsk: „Dėžėje 5 spalvų pieštukai, renkamės dvi skirtingas spalvas. Kiek porų?“ <i>Atsakymas:</i> 5 × 4 : 2 = 10 – ta pati mintis kitame apvalkale.</p>
 <h3>Viena dešimties minučių treniruotė (praktinis patarimas)</h3>
 <p>Šešias minutes spręsk naują galvosūkį bent dviem būdais, raštu. Dvi minutes skaityk sprendimą ir pažymėk, kuri tavo mintis buvo teisingo kelio pradžia. Dvi minutes sugalvok savo panašų uždavinį.</p>
 <h3>Antras pavyzdys: sraigė</h3>
-<p>Šulinys 9 m, dieną +3 m, naktį −1 m. Skubus atsakymas: 9 : 2 = 4,5, taigi 5 dienos. Patikrinu po vieną: 1-ą dieną pasiekia 3, naktį lieka 2; 2-ą – 5, lieka 4; 3-ią – 7, lieka 6; 4-ą – pakyla iki 9 ir išlipa. Teisingai 4 dienos: paskutinę dieną nuslydimo nebėra. Metodas, kurį verta įsiminti, – „atskirai patikrink paskutinį žingsnį“. Jis tinka ir ten, kur sraigių nėra.</p>
+<p>Šulinys 9 m, dieną +3 m, naktį −1 m. Skubus atsakymas: 9 : 2 = 4,5, taigi 5 dienos. Patikrinu po vieną: 1-ą dieną pasiekia 3, naktį lieka 2; 2-ą – 5, lieka 4; 3-ią – 7, lieka 6; 4-ą – pakyla iki 9 ir išlipa. Teisingai – 4 dienos: paskutinę dieną nuslydimo nebėra. Metodas, kurį verta įsiminti, – „atskirai patikrink paskutinį žingsnį“. Jis tinka ir ten, kur sraigių nėra.</p>
 <h3>Kaip atrodo bandymų lapas</h3>
 <p>„1) 8 × 8 – per daug, įskaičiavau susidaužimą su savimi. 2) 8 × 7 – patikrinau su dviem žmonėmis, gavau dvigubai. 3) Sumavau po vieną – 28, veikia, bet su šimtu žmonių užtruktų.“ Perskaičius metodą matyti, kad antras ir trečias bandymai kartu jau beveik jį sudarė: trūko tik padalyti pusiau. Būtent tokį ryšį verta pastebėti ir pasakyti sau balsu, nes jis padeda metodą prisiminti vėliau. Lapą gali pasilikti ir po savaitės peržiūrėti prieš naują uždavinį.</p>`,
     amziai: [
@@ -440,7 +440,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>„Aš nekantrauju“</h3>
 <p>Brooks (2014) – atversta santrauka. Keliuose tyrimuose (dainavimas, viešas kalbėjimas, matematika) žmonės, savo nerimą pervadinę pakiliu jauduliu, pavyzdžiui, garsiai pasakę „aš nekantrauju“, pasirodė geriau nei bandę nurimti.</p>
 <h3>Atsparumo mokymai – platesnis dalykas</h3>
-<p>Joyce ir kolegos (2018) – atvertas visas tekstas. Iš 17 apžvelgtų tyrimų 11 atsitiktinių imčių įtraukti į metaanalizę; kognityvine elgesio terapija ir sąmoningumu pagrįstos programos pagerino atsparumo skalių rodiklius (0,44). Mokymai truko nuo 2 iki 28 valandų, daugiausia gyvai. Autoriai pabrėžia, kad netikrinta, kaip dalyviams sekėsi per tikrus išbandymus, o dauguma palyginimų – su laukiančiaisiais.</p>
+<p>Joyce ir kolegos (2018) – atvertas visas tekstas. Iš 17 apžvelgtų tyrimų į metaanalizę įtraukta 11 atsitiktinių imčių tyrimų; kognityvine elgesio terapija ir sąmoningumu pagrįstos programos pagerino atsparumo skalių rodiklius (0,44). Mokymai truko nuo 2 iki 28 valandų, daugiausia gyvai. Autoriai pabrėžia, kad netikrinta, kaip dalyviams sekėsi per tikrus išbandymus, o dauguma palyginimų – su laukiančiaisiais.</p>
 <h3>Kam rezultatų taikyti negalima</h3>
 <p>Metaanalizės dalyviai buvo jauni, daugiausia studentai, ir nė viena imtis nebuvo klinikinė. Vyresniems žmonėms, sergantiesiems ar patiriantiems ilgalaikį stresą šie skaičiai nieko nežada.</p>`,
     pavyzdys: `<p><b>Situacija.</b> Po valandos – pristatymas darbe.</p>
@@ -462,7 +462,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Parodykite savo pavyzdį: „aš irgi jaudinuosi prieš svarbius dalykus“.</p>`,
       `<p><i>Praktinis patarimas.</i> Darbe frazę derink su pasiruošimu: repetuok balsu, turėk pirmą sakinį ir planą, ką darysi pametęs mintį. Nuolatinis krūvis be poilsio nėra „energija“ – tai signalas keisti sąlygas.</p>
 <p>Prieš darbo pokalbį frazę galima pasakyti einant į patalpą, o ne visą rytą.</p>`,
-      `<p><i>Praktinis patarimas.</i> Jei sergi širdies liga ar turi aukštą kraujospūdį, stiprų širdies plakimą, krūtinės skausmą ar dusulį aiškinti „jauduliu“ negalima – skambink 112. Perkainojimas tinka tik įprastam jauduliui.</p>
+      `<p><i>Praktinis patarimas.</i> Jei sergi širdies liga ar turi aukštą kraujospūdį, tai stiprų širdies plakimą, krūtinės skausmą ar dusulį aiškinti „jauduliu“ negalima – skambink 112. Perkainojimas tinka tik įprastam jauduliui.</p>
 <p>Prieš viešą pasirodymą chore ar bendruomenėje padeda atvykti anksčiau ir apsiprasti su vieta.</p>`
     ],
     uzduotys: [
