@@ -274,7 +274,7 @@ Sprendimai:
 
 ## Užduotis Nr. 5 (patikra Nr. 3, c6dd3ca): be naujų funkcijų
 
-- [x] tests/visi.sh blokų rezultatai įrašyti (žr. žemiau; test.js ant senos kopijos dar vyko)
+- [x] tests/visi.sh blokų rezultatai įrašyti (žr. žemiau)
 - [x] eq#veidai: plaukų linijos nebekerta veido kontūro (buvo 2 iš 4 variantų; dabar mažiausias tarpas 4,2 vnt.)
 - [x] docs/ perrinkta, NEPATIKRINTA.md atnaujintas, commit ir push iki 13:40 UTC
 
@@ -335,4 +335,7 @@ Pilno tests/visi.sh (kopija 12:57 UTC, kodas prieš veidų pataisymą ir lygių 
   - pratimų ekranai: EKRANŲ TESTAI PRAĖJO (3600 ekranų)
   - telpa: TILPIMO TESTAI PRAĖJO
   - liecimas: LIETIMO IR KORTŲ TESTAI PRAĖJO
-  - visi žaidimai (test.js): DAR VYKSTA ant šios kopijos; ant naujo kodo (9c77b44) praėjo 13:33 UTC
+  - visi žaidimai (test.js): ant naujo kodo (9c77b44) praėjo 13:33 UTC; ant šios kopijos – žr. toliau
+  - visi žaidimai (test.js): Registruota žaidimų: 110, klaidų nėra
+  - GALUTINAI 13:39 UTC: VISI BLOKAI PRAĖJO (EXIT 0). Kopija be veidų pataisymo, lygių pervadinimo ir aprašymo pakeitimo; jie patikrinti atskirai (žr. aukščiau).
+- [x] Patikra Nr. 4: index.html claude:search aprašymas be „IQ 90–150“ ir „IQ testo ataskaitos“ (d13c15f); test-compat po pakeitimo praėjo
