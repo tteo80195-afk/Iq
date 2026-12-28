@@ -199,7 +199,7 @@ Niekur nežadama, kad svetainė pakels IQ ar EQ arba gydys. SQ, AQ, CQ, PQ, MQ n
 - [x] AQ puslapis (6/6)
 - [x] CQ puslapis (6/6)
 - [x] PQ puslapis (6/6)
-- [ ] MQ puslapis (6/6)
+- [x] MQ puslapis (6/6)
 - [ ] Visas `sh tests/visi.sh` (seni 110 žaidimų ir rekordai)
 
 ## Žurnalas ir sprendimai
@@ -212,3 +212,4 @@ Niekur nežadama, kad svetainė pakels IQ ar EQ arba gydys. SQ, AQ, CQ, PQ, MQ n
 - 08:15 UTC – AQ puslapis paruoštas; testas praėjo (6×6), uždavinių atsakymai perskaičiuoti atskirai. Prieš įkeliant pataisytas Kapur 2023 aprašymas (buvo parašytas neatsiverčius santraukos).
 - 08:21 UTC – CQ puslapis paruoštas; testas praėjo (6×6). Kai kurie CQ šaltiniai yra iš ERIC (skaitytos santraukos), ne iš PubMed; ten, kur įrodymai silpni ar prieštaringi, taip ir parašyta (pvz., SCAMPER tyrimas su gabiais mokiniais poveikio nerado).
 - 08:38 UTC – PQ puslapis paruoštas; testas praėjo (6×6). Turinio testas rado begalinį ciklą „Sėdėjimo pertraukų“ susitikimų parinkime – pataisyta prieš įkeliant. Miego valandų skaičius cituojamas tik iš NHLBI puslapio (konsensuso santraukoje jo nėra). Jokių dietų, kalorijų, svorio tikslų.
+- 08:42 UTC – MQ puslapis paruoštas; testas praėjo (6×6). Dilemos be teisingo atsakymo ir be politikos; prie „stebėtojo“ būdo pridėti pagalbos numeriai; penkių žingsnių modelio pirminis šaltinis pažymėtas „nepatikrinta“. Kelių iš atminties spėtų PubMed numerių patikra parodė, kad jie veda į kitus straipsnius – į puslapį pateko tik atsiversti.

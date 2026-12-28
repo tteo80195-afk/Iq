@@ -64,7 +64,7 @@
 .sr-clock{text-align:center;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
 .sr-big{font-size:22px;font-weight:700}
 .sr-result{text-align:center}
-.sr-box input[type=text],.sr-box input[type=time],.sr-box textarea,.sr-box select{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.sr-box input[type=text],.sr-box input[type=number],.sr-box input[type=time],.sr-box textarea,.sr-box select{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .sr-box textarea{min-height:120px;resize:vertical}
 .sr-box input[type=range]{width:100%;min-height:32px;accent-color:var(--p2)}
 .sr-box label.f{display:block;margin:10px 0;font-weight:600;font-size:15px}
@@ -140,3 +140,13 @@ body.sr header.top .nav{width:auto;margin-left:auto;padding-bottom:0}
 .pq-slot span{display:block;font-size:14px}
 .pq-slot[aria-pressed=true]{background:#0a5b80;color:#fff;border-color:transparent}
 .pq-slot:disabled{border-style:dashed;color:var(--muted)}
+
+/* MQ */
+.mq-row{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0}
+.mq-row p{margin:0 0 6px}
+.mq-row div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mq-w{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink);font:inherit}
+.mq-w[aria-pressed=true]{background:#4a3aa7;color:#fff;border-color:transparent}
+.mq-check{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0}
+.mq-check input{width:28px;height:28px;flex:none;margin:0}
+.sr-box label.f input{display:block;margin-top:4px;font-weight:400}
