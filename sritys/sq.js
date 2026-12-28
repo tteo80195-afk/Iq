@@ -7,15 +7,15 @@
   // kiekvienas žingsnis: [ką sako draugas, geras atsakymas, patarimas/savo istorija, nuvertinimas]
   const TALKS = [
     { who: 'Rūta', turns: [
-      ['Šiandien darbe vėl viską perkėlė man. Jau nebežinau…', 'Skamba, kad krūvis tiesiog neįmanomas. Kas šiandien buvo sunkiausia?', 'Tiesiog pasakyk vadovui „ne“.', 'Visiems dabar daug darbo.'],
-      ['Sunkiausia, kad niekas nė nepaklausė, ar spėsiu.', 'Tau skaudu, kad nebuvo paklausta, lyg tavo laikas nesvarbus?', 'Man irgi taip buvo, klausyk, kaip aš išsisukau…', 'Nu, čia smulkmena.'],
+      ['Šiandien darbe vėl viską perkėlė man. Jau nebežinau…', 'Panašu, kad krūvis tiesiog neįmanomas. Kas šiandien buvo sunkiausia?', 'Tiesiog pasakyk vadovui „ne“.', 'Visiems dabar daug darbo.'],
+      ['Sunkiausia, kad niekas nė nepaklausė, ar spėsiu.', 'Tau skaudu, kad nebuvo paklausta, lyg tavo laikas nesvarbus?', 'Man irgi taip buvo, klausyk, kaip aš išsisukau…', 'Na, čia smulkmena.'],
       ['Taip… ir vakare neturiu jėgų net su vaikais pabūti.', 'Ir tai turbūt skaudžiausia – kad nelieka jėgų tiems, kas tau brangiausi.', 'Reikėtų anksčiau eiti miegoti.', 'Vaikai supras, neimk į galvą.'],
       ['Nežinau, ką daryti.', 'Ar norėtum kartu pagalvoti, ar dabar svarbiau tiesiog išsikalbėti?', 'Išeik iš darbo, ir viskas.', 'Kaip nors susitvarkys.'] ] },
     { who: 'Tomas', turns: [
       ['Neišlaikiau vairavimo egzamino. Trečią kartą.', 'Trečias kartas – suprantu, kaip apmaudu. Kas nutiko šįkart?', 'Daugiau praktikuokis, ir išlaikysi.', 'Nieko tokio, daug kas neišlaiko.'],
       ['Aikštelėje viskas gerai, o mieste pasimetu.', 'Vadinasi, sunkiausia tampa, kai aplink daug visko vienu metu?', 'Paimk kitą instruktorių.', 'Aš išlaikiau iš pirmo karto.'],
       ['Turbūt aš tiesiog ne vairuotojas.', 'Po trijų bandymų taip atrodyti gali. Ką tau reiškia gauti teises?', 'Nesąmonė, nekalbėk taip.', 'Na, ne visi turi vairuoti.'],
-      ['Norėčiau pats nuvežti mamą pas gydytojus.', 'Tai labai svarbi priežastis. Kas padėtų prieš kitą kartą?', 'Geriau nupirk mamai taksi.', 'Gerai, gerai. Klausyk, ar matei vakar rungtynes?'] ] },
+      ['Norėčiau pats nuvežti mamą pas gydytojus.', 'Tai labai svarbi priežastis. Kas padėtų prieš kitą kartą?', 'Geriau iškviesk mamai taksi.', 'Gerai, gerai. Klausyk, ar matei vakar rungtynes?'] ] },
     { who: 'Kaimynė Ona', turns: [
       ['Anūkai žadėjo atvažiuoti, bet vėl atšaukė.', 'Jūs tikriausiai labai laukėte. Ką buvote suplanavusi?', 'Paskambinkite ir pasakykite, kad taip negalima.', 'Jaunimas visada užsiėmęs.'],
       ['Iškepiau pyragą, lovas paklojau…', 'Tiek pasiruošimo… Turbūt namai dabar atrodo ypač tylūs?', 'Užšaldykite pyragą, nesuges.', 'Na, bus kitas kartas.'],
@@ -24,15 +24,15 @@
     { who: 'Kolega Marius', turns: [
       ['Susirinkime mane nutraukė, kai tik pradėjau.', 'Matau, kad tai įstrigo. Ką norėjai pasakyti?', 'Kitą kartą kalbėk garsiau.', 'Aš nieko nepastebėjau.'],
       ['Turėjau sprendimą, o dabar jis bus pristatytas kaip kito.', 'Tau svarbu, kad tavo indėlis būtų matomas. Ar teisingai suprantu?', 'Parašyk visiems laišką su priekaištais.', 'Idėjos visada bendros.'],
-      ['Taip, bet nenoriu atrodyti, kad skundžiuosi.', 'Norisi ir apginti save, ir nesugadinti santykių – nelengva.', 'Tai tylėk ir kentėk.', 'Per daug galvoji.'],
-      ['Gal pasikalbėsiu su juo asmeniškai.', 'Skamba kaip ramus būdas. Ką norėtum, kad jis suprastų?', 'Ne, eik tiesiai pas vadovą.', 'Na, kaip nori.'] ] },
+      ['Taip, bet nenoriu, kad atrodytų, jog skundžiuosi.', 'Norisi ir apginti save, ir nesugadinti santykių – nelengva.', 'Tai tylėk ir kentėk.', 'Per daug galvoji.'],
+      ['Gal pasikalbėsiu su juo asmeniškai.', 'Panašu, kad tai ramus būdas. Ką norėtum, kad jis suprastų?', 'Ne, eik tiesiai pas vadovą.', 'Na, kaip nori.'] ] },
     { who: 'Sesė Ieva', turns: [
       ['Nežinau, ar priimti tą darbą kitame mieste.', 'Didelis sprendimas. Kas tave traukia, o kas stabdo?', 'Priimk, tokia proga!', 'Kaip nuspręsi, taip bus gerai.'],
       ['Atlyginimas geras, bet palikčiau draugus.', 'Vienoje pusėje – galimybė, kitoje – žmonės, su kuriais jauti ryšį.', 'Draugų susirasi naujų.', 'Aš tai neičiau.'],
       ['Ir mama liks viena.', 'Panašu, kad rūpestis dėl mamos sveria daug. Ar kalbėjaisi su ja?', 'Mama suaugusi, susitvarkys.', 'Nedramatizuok.'],
       ['Ne, bijau, kad ji atkalbės.', 'Bijai, kad jos baimė taps tavo sprendimu?', 'Tada nesakyk, kol nepasirašei.', 'Tai gal ir neverta važiuoti.'] ] },
     { who: 'Draugas Paulius', turns: [
-      ['Pastaruoju metu niekas nebedžiugina.', 'Ačiū, kad pasakei. Nuo kada maždaug taip jautiesi?', 'Pradėk sportuoti, padeda.', 'Visiems būna žiema.'],
+      ['Pastaruoju metu niekas nebedžiugina.', 'Ačiū, kad pasakei. Nuo kada maždaug taip jautiesi?', 'Pradėk sportuoti, padeda.', 'Visiems žiemą taip būna.'],
       ['Gal porą mėnesių. Net į žvejybą nebenoriu.', 'Du mėnesiai – ilgas laikas, ir net mėgstami dalykai nebetraukia. Kaip miegi?', 'Aš tai žinau puikų papildą.', 'Susiimk, tau viskas gerai.'],
       ['Blogai. Kartais atrodo, kad nėra prasmės.', 'Kai sakai „nėra prasmės“ – ar būna minčių apie savižudybę? Klausiu, nes man rūpi.', 'Nekalbėk nesąmonių.', 'Rytoj bus geriau.'],
       ['Ne, iki to ne… bet sunku.', 'Gerai, kad pasakei. Paieškokime kartu pagalbos – šeimos gydytojo ar linijos 116 123. Gerai?', 'Na, tai viskas gerai tada.', 'Laikykis, aš turiu eiti.'] ] }
@@ -58,7 +58,7 @@
     ['Nuo pirmadienio keičiu darbą.', 'Kas naujame darbe tau atrodo įdomiausia?'],
     ['Visą vasarą auginau pomidorus balkone.', 'Kaip tau sekėsi su pomidorais ir kas patiko labiausiai?'],
     ['Buvau kalnuose ir pirmą kartą pamačiau ledyną.', 'Ką jautei, kai pamatei ledyną pirmą kartą?'],
-    ['Sūnus išėjo mokytis į kitą miestą.', 'Kaip jautiesi, kai sūnus mokosi kitame mieste?']
+    ['Sūnus išvažiavo mokytis į kitą miestą.', 'Kaip jautiesi, kai sūnus mokosi kitame mieste?']
   ];
   const OPENW = /^(o\s+)?(kaip|ką|kas|kodėl|kur|kada|koks|kokia|kokį|kokią|kokie|kokios|kokias|kokiu|kuo|kiek|kuris|kuri|kurį|kurią|kam|papasakok|iš kur|nuo ko|su kuo|apie ką)(?![\p{L}])/iu;
   const stemHit = (q, s) => { const words = s.toLowerCase().match(/[\p{L}]{4,}/gu) || []; const ql = q.toLowerCase(); return words.some(w => ql.includes(w.slice(0, Math.max(3, Math.min(w.length - 2, 5))))); };
@@ -96,7 +96,7 @@
         x.auto(() => inp.value ? check : { fill: inp, value: model });
       });
     }
-    x.done({ score, total, label: `Atitikta taisyklių: ${score} iš ${total}`, note: 'Kompiuteris tikrina tik klausimo formą. Ar klausimas tikrai įdomus pašnekovui, parodys tik jis pats.' });
+    x.done({ score, total, label: `Įvykdyta taisyklių: ${score} iš ${total}`, note: 'Kompiuteris tikrina tik klausimo formą. Ar klausimas tikrai įdomus pašnekovui, parodys tik jis pats.' });
   }
 
   /* ---------- 3. Paklausk, o ne spėk ---------- */
@@ -106,7 +106,7 @@
     { name: 'Senelis Jonas', topic: 'savaitgalio pagalba', dims: [['Nori, kad darbus padarytum už jį', 2], ['Nori dirbti kartu', 9], ['Svarbiausia – pabendrauti', 8]], qs: [['Ką norėtum nuveikti šeštadienį?', 'Sodą apgenėti, tik kartu – dar pats galiu.'], ['Kuo galiu būti naudingiausias?', 'Palaikyk kopėčias ir papasakok, kas naujo.'], ['Gal aš vienas viską padarysiu, o tu pailsėsi?', 'Ne, aš ne ligonis.'], ['Koks vakar buvo oras?', 'Lijo.'], ['Kiek metų tavo obelims?', 'Gal dvidešimt.']], ask: 3 },
     { name: 'Kolegė Lina', topic: 'kaip jai teikti grįžtamąjį ryšį', dims: [['Nori viešo pagyrimo', 2], ['Nori konkrečių pastabų', 9], ['Nori pastabų raštu', 7], ['Nori jų iškart', 3]], qs: [['Kaip tau patogiausia gauti pastabas?', 'Raštu, kad galėčiau apgalvoti.'], ['Kas tau naudingiausia atsiliepimuose?', 'Konkretūs pavyzdžiai, ne „šaunuolė“.'], ['Kaip jautiesi, kai giria prie visų?', 'Nejaukiai.'], ['Kada geriausias metas?', 'Kitą dieną, ne tuoj po pristatymo.'], ['Ar mėgsti kavą?', 'Taip.'], ['Kur sėdėsi naujame biure?', 'Prie lango.']], ask: 3 },
     { name: 'Paauglys Kajus', topic: 'atostogos', dims: [['Nori aktyvių užsiėmimų', 8], ['Nori laiko su tėvais', 5], ['Nori pasikviesti draugą', 9], ['Nori muziejų', 1]], qs: [['Kas per atostogas būtų smagiausia?', 'Baidarės ir kad Lukas važiuotų kartu.'], ['Kiek laiko norėtum praleisti su mumis?', 'Vakarus – gerai, bet ne visą dieną.'], ['Ko tikrai nenorėtum?', 'Tempimosi po muziejus.'], ['Kaip sekasi matematika?', 'Normaliai.'], ['Kokį telefoną turi draugas?', 'Nežinau.'], ['Ar išsivalei kambarį?', '…']], ask: 2 },
-    { name: 'Nauja kaimynė Vaida', topic: 'kaip bendrauti', dims: [['Nori dažnų vizitų', 2], ['Mielai padėtų kaimynams', 8], ['Nori būti pakviesta į kiemo šventę', 7], ['Patinka netikėti užsukimai', 1]], qs: [['Kaip jums patogiausia susisiekti?', 'Žinute; be įspėjimo neužsukite.'], ['Ar įdomios kiemo šventės?', 'Taip, kartą kitą per metus – su malonumu.'], ['Gal prireiktų pagalbos ar galėtumėte padėti?', 'Galiu palaistyti gėles, kai išvyksite.'], ['Kaip dažnai mėgstate svečius?', 'Retai, dirbu iš namų.'], ['Kiek kainavo butas?', 'Nenorėčiau sakyti.'], ['Kokį automobilį turite?', 'Mažą.']], ask: 2 }
+    { name: 'Nauja kaimynė Vaida', topic: 'kaip bendrauti', dims: [['Nori dažnų vizitų', 2], ['Mielai padėtų kaimynams', 8], ['Nori būti pakviesta į kiemo šventę', 7], ['Patinka netikėti užsukimai', 1]], qs: [['Kaip jums patogiausia susisiekti?', 'Žinute; be įspėjimo neužsukite.'], ['Ar įdomios kiemo šventės?', 'Taip, kartą kitą per metus – su malonumu.'], ['Gal prireiktų pagalbos ar galėtumėte padėti?', 'Galiu palaistyti gėles, kai išvyksite.'], ['Kaip dažnai mėgstate sulaukti svečių?', 'Retai, dirbu iš namų.'], ['Kiek kainavo butas?', 'Nenorėčiau sakyti.'], ['Kokį automobilį turite?', 'Mažą.']], ask: 2 }
   ];
   async function runAskDontGuess(x) {
     const p = PEOPLE[x.level - 1];
@@ -135,11 +135,11 @@
 
   /* ---------- 4. „Aš“ teiginiai: dėlioti dalis ---------- */
   const IST = [
-    ['Draugas trečią kartą pavėlavo.', 'Suprantu, kad kamščių nenuspėsi', 'Kai lauki pusvalandį be žinios,', 'aš susierzinu,', 'nes man svarbu galėti planuoti vakarą.', 'Ar galėtum parašyti, jei vėluosi?'],
+    ['Draugas trečią kartą pavėlavo.', 'Suprantu, kad kamščių nenuspėsi', 'Kai laukiu pusvalandį be žinios,', 'aš susierzinu,', 'nes man svarbu galėti planuoti vakarą.', 'Ar galėtum parašyti, jei vėluosi?'],
     ['Sugyventinis palieka indus kriauklėje.', 'Suprantu, kad grįžti pavargęs', 'Kai vakare randu pilną kriauklę,', 'jaučiuosi nusivylęs,', 'nes man svarbu, kad darbus dalytumėmės.', 'Gal susitarkime, kas plauna kuriomis dienomis?'],
     ['Kolega pertraukia per susirinkimus.', 'Suprantu, kad tema tau įdomi', 'Kai nutraukiama mano mintis,', 'aš suglumstu,', 'nes noriu ją pasakyti iki galo.', 'Ar gali palaukti, kol baigsiu?'],
-    ['Mama skambina darbo metu.', 'Suprantu, kad nori pasikalbėti', 'Kai skambutis užklumpa per susitikimą,', 'įsitempiu,', 'nes negaliu tau skirti dėmesio.', 'Gal paskambinkime po šeštos?'],
-    ['Paauglė negrįžo sutartu laiku.', 'Suprantu, kad su draugais smagu', 'Kai sutarta valanda praeina ir nėra žinios,', 'aš labai sunerimstu,', 'nes man svarbu, kad esi saugi.', 'Ar parašysi, jei užtruksi?'],
+    ['Mama skambina darbo metu.', 'Suprantu, kad nori pasikalbėti', 'Kai skambutis užklumpa per susitikimą,', 'įsitempiu,', 'nes negaliu tau skirti dėmesio.', 'Gal pasiskambinkime po šeštos?'],
+    ['Paauglė negrįžo sutartu laiku.', 'Suprantu, kad su draugais smagu', 'Kai sutarta valanda praeina ir nėra žinios,', 'aš labai sunerimstu,', 'nes man svarbu, kad būtum saugi.', 'Ar parašysi, jei užtruksi?'],
     ['Kaimynas vėlai vakare leidžia garsią muziką.', 'Suprantu, kad norisi atsipalaiduoti', 'Kai po dešimtos girdžiu bosą,', 'pykstu,', 'nes man reikia išsimiegoti.', 'Ar galėtumėte po dešimtos pritildyti?']
   ];
   const BAD = ['Tu visada taip darai,', 'tau visiškai nerūpi,', 'normalūs žmonės taip nesielgia,', 'ir privalai tai pakeisti.', 'kitaip pamatysi.', 'nes esi egoistas.'];
@@ -175,7 +175,7 @@
   const Q = ['Aktyviai ir palaikančiai', 'Pasyviai ir palaikančiai', 'Aktyviai ir menkinančiai', 'Pasyviai ir menkinančiai'];
   const NEWS = [
     ['Gavau paaukštinimą!', ['Oho! Sveikinu! Kaip sužinojai? Kas labiausiai džiugina?', 'Šaunu.', 'O viršvalandžių neprisidės? Ar tikrai susitvarkysi?', 'Aha. Žinai, mano mašina vėl sugedo.']],
-    ['Mano piešinį priėmė į parodą.', ['Tavo piešinį! Kurį? Noriu pamatyti, kada atidarymas?', 'Gerai tau.', 'Į tas parodas turbūt visus priima.', 'Ką šiandien valgysim?']],
+    ['Mano piešinį priėmė į parodą.', ['Tavo piešinį! Kurį? Noriu pamatyti. Kada atidarymas?', 'Gerai tau.', 'Į tas parodas turbūt visus priima.', 'Ką šiandien valgysim?']],
     ['Nubėgau dešimt kilometrų be sustojimo!', ['Dešimt! Kaip jauteisi finiše? Kiek laiko tam ruošeisi?', 'Puiku.', 'Atsargiai, keliai to nemėgsta.', 'O aš šiandien taip neišsimiegojau…']],
     ['Vaikas pirmą kartą pats perskaitė knygelę.', ['Kaip smagu! Kokią knygelę? Kaip jis atrodė perskaitęs?', 'Oi, gražu.', 'Mūsiškis skaitė dar anksčiau.', 'Aha. Ar matei mano raktus?']],
     ['Išlaikiau egzaminą!', ['Valio! Kuris klausimas buvo sunkiausias? Reikia atšvęsti!', 'Sveikinu.', 'Na, teorija lengva, pamatysi praktikoje.', 'Gerai. Išnešk šiukšles.']],
@@ -207,7 +207,7 @@
     ['Kaimynas laiptinėje, kurį matai kasdien.', ['Labas rytas! Atrodo, šiandien pagaliau šilčiau?', 'Kiek uždirbate?', 'Jūs visada taip triukšmaujate.'], ['O kaip jums šitas kiemo remontas?', 'Aš tai turiu daug problemų, papasakosiu.', '…'], ['Geros dienos!', '(nusisukti nieko nesakius)', 'Tai duokit savo numerį. Dabar.'], 'Šiandien pasisveikink su kaimynu ir pridėk vieną sakinį.'],
     ['Kolega virtuvėlėje, su kuriuo beveik nekalbi.', ['Kaip kvepia! Ką šiandien atsinešei?', 'Girdėjau, tavęs niekas nemėgsta.', 'Atsitrauk, man reikia virdulio.'], ['Pats gamini? Koks mėgstamiausias patiekalas?', 'Aš tai nemėgstu gaminti. Viskas.', 'Man nuobodu.'], ['Skanaus, buvo smagu pakalbėti.', '(išeiti vidury jo sakinio)', 'Rytoj irgi čia būk 12.00.'], 'Šiandien užduok kolegai vieną klausimą ne apie darbą.'],
     ['Žmogus šalia tavęs kursuose ar treniruotėje.', ['Pirmą kartą čia? Aš dar tik pratinuosi.', 'Jums turbūt labai sunkiai sekasi.', 'Kodėl taip keistai atrodai?'], ['Kas paskatino ateiti?', 'Aš tai seniai viską moku.', '…'], ['Iki kito karto!', '(tylėdamas nueiti)', 'Eisim kartu namo, ar ne?'], 'Prisistatyk vardu vienam žmogui, kurį matai reguliariai.'],
-    ['Eilė kavinėje, šalia stovintis žmogus žiūri į meniu.', ['Gal jau bandėte – kuo čia skaniausia?', 'Greičiau rinkitės.', 'Iš kur tokie batai, už kiek?'], ['O, verta pabandyti. Dažnai čia užsukate?', 'Aš tai geriu tik namie, čia apgaulė.', '…'], ['Ačiū už patarimą, gero vakaro!', '(sekti iš paskos)', 'Tai sėdam prie vieno stalo, neklausiu.'], 'Pasakyk ką nors draugiško pardavėjui ar kasininkei.'],
+    ['Eilė kavinėje, šalia stovintis žmogus žiūri į meniu.', ['Gal jau bandėte – kas čia skaniausia?', 'Greičiau rinkitės.', 'Iš kur tokie batai, už kiek?'], ['O, verta pabandyti. Dažnai čia užsukate?', 'Aš tai geriu tik namie, čia apgaulė.', '…'], ['Ačiū už patarimą, gero vakaro!', '(sekti iš paskos)', 'Tai sėdam prie vieno stalo, neklausiu.'], 'Pasakyk ką nors draugiško pardavėjui ar kasininkei.'],
     ['Renginyje stovi vienas žmogus.', ['Sveiki, aš irgi nieko čia nepažįstu. Aš Rasa.', 'Atrodote apgailėtinai vienas.', 'Ar galiu pasiskolinti pinigų?'], ['Kas jus čia atviliojo?', 'Šitas renginys – laiko švaistymas, ar ne?', 'Aš, aš, aš – klausykit, kas man nutiko.'], ['Buvo malonu, gal dar pasimatysim.', '(dingti be žodžio)', 'Duokit telefoną, patikrinsiu, kas jūs.'], 'Užkalbink vieną žmogų, kuris stovi vienas.'],
     ['Bendrakeleivis traukinyje pakėlė akis nuo knygos.', ['Atrodo įdomi knyga – ar rekomenduotumėte?', 'Kodėl skaitot tokią storą?', '(atsisėsti labai arti)'], ['Kas jus joje labiausiai traukia?', 'Aš knygų neskaitau, kam jos.', 'O kur gyvenate tiksliai?'], ['Netrukdysiu, gero skaitymo!', '(kalbėti toliau, nors jis vėl skaito)', 'Važiuoju su jumis iki galo.'], 'Jei žmogus atviras pokalbiui – pasikalbėk 2 minutes su nepažįstamuoju; jei ne – pagarbiai baik.']
   ];
@@ -236,7 +236,7 @@
       const pick = await x.ask(`${x.esc(s[0])} <br>Ką pasakytum?`, opts, { correct: opts.indexOf(good), head: names[k], why: 'Šiltas, su situacija susijęs ir nespaudžiantis sakinys palieka kitam laisvę atsakyti ar ne.' });
       if (pick === opts.indexOf(good)) score++;
     }
-    await x.ask(`Tikra užduotis: <b>${x.esc(s[4])}</b><br>Gerbk kito norą: jei žmogus trumpas ar nusisuka – baik.`, ['Išsaugoti užduotį'], { head: 'Gyvenime' });
+    await x.ask(`Tikra užduotis: <b>${x.esc(s[4])}</b><br>Gerbk kito norą: jei žmogus atsako trumpai ar nusisuka – baik.`, ['Išsaugoti užduotį'], { head: 'Gyvenime' });
     x.set('plan', { task: s[4], pred });
     x.done({ score, total: 3, label: `Repeticija: ${score} iš 3. Spėtas nejaukumas: ${pred}`, note: 'Atlikęs užduotį, paleisk pratimą dar kartą ir palygink spėjimą su tikrove.' });
   }
@@ -250,7 +250,7 @@
       {
         id: 'klausymas', title: 'Aktyvus klausymasis', sub: 'Atspindėti, paklausti, neskubėti patarti.', evidence: 'v',
         evidenceWhy: 'Eksperimentai rodo, kad geras klausymasis keičia, kaip kalbėtojas jaučiasi ir mąsto. Dauguma tyrimų trumpi ir laboratoriniai; mokymų poveikio tyrimų kokybė nevienoda.',
-        what: '<p>Aktyvus klausymasis – kai visą dėmesį skiri kalbančiajam, savais žodžiais atspindi, ką išgirdai („Skamba, kad…“), ir klausi, užuot iškart siūlęs sprendimus.</p><p>Žmogui, kuris jaučiasi išgirstas, lengviau pačiam susivokti ir mažiau reikia gintis.</p>',
+        what: '<p>Aktyvus klausymasis – kai visą dėmesį skiri kalbančiajam, savais žodžiais atspindi, ką išgirdai („Panašu, kad…“), ir klausi, užuot iškart siūlęs sprendimus.</p><p>Žmogui, kuris jaučiasi išgirstas, lengviau pačiam susivokti ir mažiau reikia gintis.</p>',
         steps: ['Padėk telefoną ekranu žemyn.', 'Leisk baigti mintį; skaičiuok iki dviejų prieš atsakydamas.', 'Atspindėk: „Jei teisingai suprantu, …“.', 'Įvardyk jausmą atsargiai, kaip spėjimą: „panašu, kad apmaudu?“', 'Klausk atvirai.', 'Patarimą siūlyk tik paklaustas arba atsiklausęs.'],
         games: [['situacijos', 'Situacijos']],
         plan: ['1 lygis. Vieną pokalbį šiandien nepertrauk.', '2 lygis.', 'Vakarienės metu 3 kartus atspindėk, ką išgirdai.', '3 lygis.', 'Pokalbyje pasakyk „papasakok daugiau“.', '4 lygis.', 'Pastebėk, kiek kartų norėjai įterpti savo istoriją.', '5 lygis.', 'Paklausk artimo: „ar jauteisi išgirstas?“', '6 lygis: sunkus pokalbis.', 'Vieną nesutarimą pradėk perpasakodamas kito poziciją.', 'Pakartok 3 lygį.', 'Išklausyk žmogų 10 minučių be patarimų.', 'Užsirašyk, kas pasikeitė pokalbiuose.'],
@@ -262,7 +262,7 @@
           { ref: 'Itzchakov ir kt. (2024), Journal of Personality and Social Psychology', url: PM(37917499), title: 'Listening to understand: The role of high-quality listening on speakers’ attitude depolarization during disagreements', says: 'Keturi eksperimentai: nesutariant, gerai klausomas kalbėtojas mažiau gynėsi, o jo nuomonė tapo ne tokia kraštutinė.' },
           { ref: 'Gilligan ir kt. (2021), Cochrane Database of Systematic Reviews', url: PM(33559127), title: 'Interventions for improving medical students’ interpersonal communication in medical consultations', says: '76 tyrimai su medicinos studentais: bendravimo mokymai dažniausiai davė teigiamą, bet paprastai nedidelį poveikį; įrodymų kokybė – nuo vidutinės iki labai žemos.' }
         ],
-        ex: { goal: 'Šakotas pokalbis: rink atsakymą ir stebėk, kaip kinta atvirumas.', levels: ['krūvis darbe.', 'neišlaikytas egzaminas.', 'vienišumas.', 'nuoskauda susirinkime.', 'sunkus sprendimas.', 'rimta bloga savijauta.'], run: runListen }
+        ex: { goal: 'Šakotas pokalbis: rink atsakymą ir stebėk, kaip kinta atvirumas.', levels: ['krūvis darbe.', 'neišlaikytas egzaminas.', 'vienišumas.', 'nuoskauda susirinkime.', 'sunkus sprendimas.', 'labai bloga savijauta.'], run: runListen }
       },
       {
         id: 'klausimai', title: 'Tęstiniai klausimai', sub: 'Klausti apie tai, ką žmogus ką tik pasakė.', evidence: 'v',
@@ -282,8 +282,8 @@
       {
         id: 'paklausk', title: 'Paklausk, o ne spėk', sub: 'Kitą suprasti padeda jo atsakymai, ne spėliojimas.', evidence: 'v',
         evidenceWhy: 'Serija eksperimentų rodo: vien „įsivaizduok save jo vietoje“ tikslumo nepadidino, o gauti informaciją iš paties žmogaus – padidino.',
-        what: '<p>Dažnai patariama „įsijausti į kito kailį“. Tyrimai rodo, kad tai nebūtinai padeda atspėti, ką žmogus galvoja ar nori – spėjame pagal save.</p><p>Patikimiau yra <b>paklausti</b>. Pratime spėji prieš ir po klausimų ir matai, kiek pasikeičia paklaida.</p>',
-        steps: ['Užsirašyk, ką manai, kad žmogus nori.', 'Sugalvok klausimus, kurie galėtų tavo spėjimą paneigti.', 'Klausk atvirai ir neperšamai.', 'Pakartok, ką supratai, ir leisk pataisyti.', 'Elkis pagal atsakymą, ne pagal pirmą spėjimą.'],
+        what: '<p>Dažnai patariama „pabūti kito kailyje“. Tyrimai rodo, kad tai nebūtinai padeda atspėti, ką žmogus galvoja ar ko nori – spėjame pagal save.</p><p>Patikimiau yra <b>paklausti</b>. Pratime spėji prieš ir po klausimų ir matai, kiek pasikeičia paklaida.</p>',
+        steps: ['Užsirašyk, ką manai, kad žmogus nori.', 'Sugalvok klausimus, kurie galėtų tavo spėjimą paneigti.', 'Klausk atvirai ir neįkyriai.', 'Pakartok, ką supratai, ir leisk pataisyti.', 'Elkis pagal atsakymą, ne pagal pirmą spėjimą.'],
         plan: ['1 lygis.', '2 lygis.', 'Prieš darydamas ką nors „dėl kito“, paklausk, ar jis to nori.', '3 lygis.', 'Spėk, ko artimas nori vakarienei, tada paklausk.', '4 lygis.', 'Užsirašyk vieną klaidingą spėjimą apie žmogų.', '5 lygis: tik 2 klausimai.', 'Paklausk kolegos, kaip jam patogiau gauti pastabas.', '5 lygis.', '6 lygis.', 'Paklausk draugo, ko jam reikia, kai sunku.', 'Pakartok 1 lygį.', 'Peržiūrėk: kur dar gyveni pagal neperklaustą spėjimą?'],
         measure: '<p>Paklaida prieš ir po klausimų (rodoma po pratimo). Gyvenime – kiek kartų atsakymas tave nustebino.</p>',
         mistakes: ['Klausi klausimų, kurie nieko nesako apie temą.', 'Užduodi klausimą su įdėtu atsakymu („tu juk nori vakarėlio?“).', 'Po atsakymo vis tiek darai savaip.'],
@@ -335,9 +335,9 @@
         mistakes: ['Lauki tobulos frazės.', 'Po vieno trumpo atsakymo darai išvadą „manęs niekas nenori“.', 'Nepaisai aiškių „nenoriu kalbėti“ ženklų.'],
         limits: '<p>Stiprus, gyvenimą ribojantis socialinis nerimas – ne šio pratimo, o specialisto sritis.</p>',
         sources: [
-          { ref: 'Schroeder, Lyons, Epley (2022), Journal of Experimental Psychology: General', url: PM(34618536), title: 'Hello, stranger? Pleasant conversations are preceded by concerns about starting one', says: 'Traukinių keleiviai, paprašyti pakalbinti nepažįstamąjį, patyrė malonesnę kelionę; vengiama dėl klaidingo spėjimo, kad kitiems neįdomu.' },
+          { ref: 'Schroeder, Lyons, Epley (2022), Journal of Experimental Psychology: General', url: PM(34618536), title: 'Hello, stranger? Pleasant conversations are preceded by concerns about starting one', says: 'Traukinių keleiviai, paprašyti pakalbinti nepažįstamąjį, patyrė malonesnę kelionę; pokalbių vengiama dėl klaidingo spėjimo, kad kitiems neįdomu.' },
           { ref: 'Boothby ir kt. (2018), Psychological Science', url: PM(30183512), title: 'The Liking Gap in Conversations: Do People Like Us More Than We Think?', says: 'Po pokalbių žmonės sistemingai nuvertindavo, kiek patiko pašnekovui.' },
-          { ref: 'Sandstrom, Dunn (2014), Personality and Social Psychology Bulletin', url: PM(24769739), title: 'Social Interactions and Well-Being: The Surprising Power of Weak Ties', says: 'Dienomis, kai daugiau bendrauta su mažiau artimais žmonėmis, dalyviai jautėsi laimingesni ir labiau priklausantys (ryšys, ne priežasties įrodymas).' }
+          { ref: 'Sandstrom, Dunn (2014), Personality and Social Psychology Bulletin', url: PM(24769739), title: 'Social Interactions and Well-Being: The Surprising Power of Weak Ties', says: 'Dienomis, kai daugiau bendrauta su mažiau artimais žmonėmis, dalyviai jautėsi laimingesni ir labiau priklausantys bendruomenei (ryšys, ne priežasties įrodymas).' }
         ],
         ex: { goal: 'Spėk nejaukumą, parepetuok pokalbį ir gauk tikrą užduotį.', levels: ['kaimynas.', 'kolega.', 'kursų dalyvis.', 'eilė kavinėje.', 'renginys.', 'bendrakeleivis.'], run: runApproach }
       }

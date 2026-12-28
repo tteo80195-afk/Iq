@@ -5,11 +5,11 @@
 
   /* ---------- 1. Jeigu–tai: signalo ir atsako pratimas ---------- */
   const PLANS = [
-    ['grįžęs namo atsisėsiu ant sofos', 'persiausiu sportinius batelius'],
+    ['grįžęs namo atsisėsiu ant sofos', 'apsiausiu sportinius batelius'],
     ['ranka sieks telefono dirbant', 'apversiu jį ir tęsiu dar 5 minutes'],
     ['norėsiu atidėti sunkią užduotį', 'padarysiu tik pirmą 2 minučių žingsnį'],
     ['kažkas sukritikuos mano darbą', 'paklausiu, ką konkrečiai keisti'],
-    ['vakare užsinorėsiu „dar vienos serijos“', 'išjungsiu ekraną ir pasidėsiu knygą'],
+    ['vakare užsinorėsiu „dar vienos serijos“', 'išjungsiu ekraną ir pasiimsiu knygą'],
     ['praleisiu vieną treniruotę', 'rytoj padarysiu trumpą, bet padarysiu'],
     ['pajusiu, kad pykstu', 'tris kartus lėtai iškvėpsiu'],
     ['įstrigsiu ties uždaviniu 10 minučių', 'užrašysiu, ko tiksliai nežinau']
@@ -56,9 +56,9 @@
   async function runWoop(x) {
     const L = x.level;
     const prev = x.get('last');
-    if (prev) await x.ask(`Praėjęs planas: <br><b>${x.esc(prev.plan)}</b><br>Ar jis suveikė?`, ['Taip', 'Iš dalies', 'Ne / nebuvo progos'], { head: 'Prieš pradedant' });
+    if (prev) await x.ask(`Ankstesnis planas: <br><b>${x.esc(prev.plan)}</b><br>Ar jis suveikė?`, ['Taip', 'Iš dalies', 'Ne / nebuvo progos'], { head: 'Prieš pradedant' });
     const horizon = L >= 2 ? ['šiandien', 'šią savaitę', 'šį mėnesį'][await x.ask('Kokiam laikui noras?', ['Šiandien', 'Šią savaitę', 'Šį mėnesį'], { grid: true, head: 'Pasiruošimas' })] : 'artimiausiu metu';
-    const wish = await text(x, 'W – noras (ang. Wish)', `Ko nori ${horizon}? Tikroviškas, bet ne per lengvas tikslas.`, words(2), 'tris kartus pasimankštinti');
+    const wish = await text(x, 'W – noras (angl. Wish)', `Ko nori ${horizon}? Tikroviškas, bet ne per lengvas tikslas.`, words(2), 'tris kartus pasimankštinti');
     const outcome = await text(x, 'O – geriausias rezultatas (Outcome)', 'Kas bus geriausia, jei pavyks? Kaip jausiesi?', words(2), 'jausiuosi žvalesnis');
     if (L >= 5) {
       await new Promise(res => { x.clear(); x.p('Užmerk akis ir 30 sekundžių įsivaizduok tą rezultatą kuo ryškiau.', 'sr-q'); const t = x.countdown(30, res); const s = x.btn('Praleisti', () => { t.stop(); res(); }, 'alt'); x.row(s); x.auto(() => s); });
@@ -77,7 +77,7 @@
   /* ---------- 3. Augimo nuostata: frazės perrašymas ---------- */
   const FIX = [
     ['Man matematika neina.', 'Šito dar nemoku – pabandysiu kitą būdą ir paklausiu, kur stringu.', 'Aš matematikos genijus!', 'Vieni tam gimę, o aš ne.'],
-    ['Nemoku kalbėti prieš žmones.', 'Dar nedrąsu; repetuosiu trumpą įžangą ir paprašysiu pastabų.', 'Viskas bus tobula, nereikia ruoštis.', 'Toks mano charakteris.'],
+    ['Nemoku kalbėti viešai.', 'Dar nedrąsu; repetuosiu trumpą įžangą ir paprašysiu pastabų.', 'Viskas bus tobula, nereikia ruoštis.', 'Toks mano charakteris.'],
     ['Vėl klaida – esu negabus.', 'Klaida rodo, ką dar patikrinti kitą kartą.', 'Klaidos visai nesvarbios.', 'Protingi žmonės neklysta.'],
     ['Niekada neišmoksiu kalbos.', 'Kol kas moku mažai; kasdien po 10 minučių kartosiu žodžius.', 'Kalbą išmoksiu per savaitę vien noru.', 'Po tam tikro amžiaus jau nebeverta.'],
     ['Kitiems sekasi lengvai, o man ne.', 'Nežinau, kiek jie įdėjo; pasiklausiu, kaip mokėsi.', 'Aš už juos geresnis.', 'Vadinasi, man neduota.'],
@@ -142,7 +142,7 @@
         const list = x.el('div', { class: 'sr-opts' }, btns.map(z => z.b));
         x.add(bar, msg, done, list);
         x.auto(() => at < steps.length ? btns.find(z => z.s === steps[at]).b : null);
-        const finish = () => { const ok = Math.max(0, steps.length - errors); score += ok; total += steps.length; list.remove(); x.p(`Klaidingų bandymų: ${errors}. Pažanga, kurią matai juostoje, ir yra stebėjimas.`, 'sr-fb'); const nx = x.btn('Toliau', res); x.row(nx); x.auto(() => nx); };
+        const finish = () => { const ok = Math.max(0, steps.length - errors); score += ok; total += steps.length; list.remove(); x.p(`Klaidingų bandymų: ${errors}. Tai, kad juostoje matai pažangą, ir yra stebėjimas.`, 'sr-fb'); const nx = x.btn('Toliau', res); x.row(nx); x.auto(() => nx); };
       });
     }
     x.done({ score, total, label: `Be klaidų sudėta: ${score} iš ${total} žingsnių` });
@@ -167,14 +167,14 @@
       x.auto(() => boxes.find(c => !c.checked) || ok);
     });
     const d = data ? data.s.filter(s => s.d).length : 0;
-    x.done({ score: d, total: 4, label: data ? `Padaryta ${d} iš 4 žingsnių` : 'Tikslas išvalytas', note: 'Grįžk rytoj ir pažymėk kitą žingsnį.' });
+    x.done({ score: d, total: 4, label: data ? `Padaryta ${d} iš 4 žingsnių` : 'Tikslas ištrintas', note: 'Grįžk rytoj ir pažymėk kitą žingsnį.' });
   }
 
   /* ---------- 5. Pirma pabandyk: uždavinys prieš paaiškinimą ---------- */
   const PUZZLES = [
-    { q: 'Kambaryje 6 žmonės, kiekvienas su kiekvienu paspaudžia ranką po kartą. Kiek paspaudimų?', a: 15, m: 'Kiekvienas iš 6 paspaudžia 5 rankas: 6 × 5 = 30, bet kiekvienas paspaudimas suskaičiuotas du kartus: 30 : 2 = 15.', q2: 'Turnyre 10 komandų, kiekviena su kiekviena žaidžia po kartą. Kiek rungtynių?', a2: 45 },
+    { q: 'Kambaryje 6 žmonės, kiekvienas su kiekvienu vieną kartą pasisveikina rankos paspaudimu. Kiek paspaudimų?', a: 15, m: 'Kiekvienas iš 6 paspaudžia 5 rankas: 6 × 5 = 30, bet kiekvienas paspaudimas suskaičiuotas du kartus: 30 : 2 = 15.', q2: 'Turnyre 10 komandų, kiekviena su kiekviena žaidžia po kartą. Kiek rungtynių?', a2: 45 },
     { q: 'Raketė ir kamuoliukas kartu kainuoja 1,10 €. Raketė brangesnė už kamuoliuką 1 €. Kiek centų kainuoja kamuoliukas?', a: 5, m: 'Jei kamuoliukas k, raketė k + 100 ct. Kartu 2k + 100 = 110, taigi k = 5 ct. Pirmas „akivaizdus“ atsakymas 10 ct netinka.', q2: 'Knyga ir žymeklis kartu kainuoja 12 €. Knyga brangesnė už žymeklį 10 €. Kiek eurų kainuoja žymeklis?', a2: 1 },
-    { q: 'Vandens lelijos kasdien uždengia dvigubai daugiau tvenkinio. Visą uždengia per 30 dienų. Po kelių dienų uždengta pusė?', a: 29, m: 'Galvok nuo galo: jei 30-ą dieną pilna, dieną anksčiau buvo perpus mažiau – 29-ą dieną.', q2: 'Bakterijų kas valandą padvigubėja; indas pilnas po 12 valandų. Po kelių valandų pilnas ketvirtis?', a2: 10 },
+    { q: 'Vandens lelijos kasdien uždengia dvigubai daugiau tvenkinio. Visą uždengia per 30 dienų. Po kelių dienų uždengta pusė?', a: 29, m: 'Galvok nuo galo: jei 30-ą dieną pilna, dieną anksčiau buvo perpus mažiau – 29-ą dieną.', q2: 'Bakterijų skaičius kas valandą padvigubėja; indas pilnas po 12 valandų. Po kelių valandų pilnas ketvirtis?', a2: 10 },
     { q: 'Sraigė 10 m gylio šulinyje dieną pakyla 3 m, naktį nuslysta 2 m. Kurią dieną ji išlips?', a: 8, m: 'Po 7 parų ji 7 m aukštyje. 8-ą dieną pakyla 3 m ir pasiekia 10 m – nebenuslysta.', q2: 'Šulinys 12 m: dieną +4 m, naktį −3 m. Kurią dieną sraigė išlips?', a2: 9 },
     { q: '100 m tvoros atkarpoje stulpai statomi kas 10 m, abiejuose galuose taip pat. Kiek stulpų?', a: 11, m: 'Tarpų 100 : 10 = 10, o stulpų visada vienu daugiau nei tarpų: 11.', q2: 'Rąstą reikia supjaustyti į 6 dalis, vienas pjūvis trunka 4 minutes. Kiek minučių?', a2: 20 },
     { q: 'Kiek iš viso kvadratų (visų dydžių) yra 3×3 langelių lentoje?', a: 14, m: 'Skaičiuok pagal dydį: 1×1 – 9, 2×2 – 4, 3×3 – 1. Iš viso 14.', q2: 'O 5×5 lentoje?', a2: 55 }
@@ -209,7 +209,7 @@
   async function runPressure(x) {
     const L = x.level, n = [6, 8, 10, 10, 12, 12][L - 1], sec = [15, 12, 10, 8, 7, 6][L - 1];
     const scale = q => new Promise(res => { x.clear(); x.p(q, 'sr-q'); const out = x.el('div', { class: 'sr-stage' }, '5'); const r = x.el('input', { type: 'range', min: '0', max: '10', value: '5', 'aria-label': q }); r.oninput = () => out.textContent = r.value; x.add(out, r); const ok = x.btn('Toliau', () => res(+r.value)); x.row(ok); x.auto(() => ok); });
-    const before = await scale('Tuoj skaičiuosi laikui. Kokia įtampa dabar? (0–10)');
+    const before = await scale('Tuoj skaičiuosi su laiko riba. Kokia įtampa dabar? (0–10)');
     await x.ask('Širdis plaka greičiau? Tai kūnas ruošiasi veikti. Pasirink, ką sau pasakysi:', ['„Aš susijaudinęs ir pasiruošęs.“', '„Ši energija man padės susikaupti.“', '„Įtampa – ženklas, kad man svarbu.“'], { head: 'Perkainojimas prieš užduotį' });
     let score = 0;
     for (let i = 0; i < n; i++) {
@@ -239,7 +239,7 @@
   window.SR.page({
     id: 'aq',
     warnings: [window.SR_HELP],
-    intro: 'Šeši būdai nepasiduoti: planuoti kliūtis, kalbėtis su savimi naudingai, matyti pažangą ir mokytis iš nesėkmių.',
+    intro: 'Šeši būdai nepasiduoti: numatyti kliūtis, kalbėtis su savimi naudingai, matyti pažangą ir mokytis iš nesėkmių.',
     honest: '<b>Sąžiningai.</b> „AQ“ (angl. <i>adversity quotient</i>) <b>nėra toks pripažintas matas kaip IQ</b> – čia tai tik srities pavadinimas. Jokio „tavo AQ“ balo nebus. Atkaklumas nereiškia kentėti bet kokia kaina: kartais išmintingiausia sustoti ar paprašyti pagalbos.',
     howto: '<h2>Kaip naudotis</h2><ol><li>Išsirink vieną tikrą tikslą dviem savaitėms.</li><li>Sudaryk WOOP planą ir stebėk žingsnius.</li><li>Kitus pratimus naudok kaip treniruotę įtampai ir nesėkmėms.</li></ol><p>Atkaklumą treniruoja ir ilgi galvosūkiai: <a href="index.html#sokobanas">Sokoban</a>, <a href="index.html#hanojus">Hanojaus bokštai</a>.</p>',
     methods: [
@@ -264,7 +264,7 @@
         what: '<p>WOOP – keturi žingsniai: noras (Wish), geriausias rezultatas (Outcome), vidinė kliūtis (Obstacle) ir planas (Plan). Moksliškai tai vadinama mintiniu kontrastavimu su įgyvendinimo ketinimais.</p><p>Vien svajoti apie sėkmę neužtenka: svarbu greta pamatyti, kas <b>tavyje</b> stabdys, ir nuspręsti, ką tada darysi.</p>',
         steps: ['Rink tikslą, kuris priklauso nuo tavęs.', 'Įsivaizduok geriausią rezultatą.', 'Sąžiningai įvardyk svarbiausią vidinę kliūtį.', 'Įsivaizduok ją.', 'Suformuluok „Jei [kliūtis], tai [veiksmas]“.', 'Kartok trumpai kasdien tam pačiam tikslui.'],
         plan: ['1 lygis: dienos noras.', 'Įvertink, ar planas suveikė.', '2 lygis: savaitės noras.', 'Pakartok su tuo pačiu tikslu.', '3 lygis: vidinė kliūtis.', 'Pastebėk kliūtį realiu metu.', '4 lygis: tikslus „jei–tai“.', 'Pataisyk planą.', '5 lygis: vaizduotė.', 'Trumpas WOOP be ekrano.', '5 lygis.', '6 lygis: dvi kliūtys.', 'WOOP kitam gyvenimo tikslui.', 'Peržiūrėk, kas pasikeitė per 14 dienų.'],
-        measure: '<p>Ar suveikė praėjęs planas (pratimas paklausia) ir kiek suplanuotų veiksmų atlikai per savaitę.</p>',
+        measure: '<p>Ar suveikė ankstesnis planas (pratimas paklausia) ir kiek suplanuotų veiksmų atlikai per savaitę.</p>',
         mistakes: ['Kliūtimi įvardiji kitus žmones ar orą.', 'Noras nerealus ar ne tavo.', 'Praleidi vaizduotės žingsnį ir tik užpildai laukus.'],
         limits: '<p>Netinka tikslams, kurių beveik neįmanoma pasiekti: tada geriau tikslą keisti.</p>',
         sources: [
@@ -296,7 +296,7 @@
         games: [['hanojus', 'Hanojaus bokštai'], ['sokobanas', 'Sokoban']],
         plan: ['1 lygis.', '2 lygis.', '6 lygis: įrašyk savo tikslą.', 'Atlik 1 žingsnį.', '3 lygis.', 'Atlik 2 žingsnį.', 'Parodyk savo pažangą žmogui.', '4 lygis.', 'Atlik 3 žingsnį.', 'Pakoreguok likusius žingsnius.', '5 lygis.', 'Atlik 4 žingsnį.', 'Naujas tikslas su 4 žingsniais.', 'Peržiūrėk, kas padėjo nesustoti.'],
         measure: '<p>Padarytų žingsnių dalis ir dienos, kai pažymėjai pažangą.</p>',
-        mistakes: ['Žingsniai per dideli.', 'Planavimas vietoj darymo.', 'Nutrūkus vienai dienai – visko metimas.'],
+        mistakes: ['Žingsniai per dideli.', 'Planavimas vietoj darymo.', 'Praleidus vieną dieną – visko metimas.'],
         limits: '<p>Kai tikslas neaiškus ar kūrybinis, griežtas skaidymas gali trukdyti – tada kelk mokymosi tikslą („išbandyti 3 būdus“).</p>',
         sources: [
           { ref: 'Locke, Latham (2002), American Psychologist', url: PM(12237980), title: 'Building a practically useful theory of goal setting and task motivation: A 35-year odyssey', says: '35 metų tikslų kėlimo tyrimų apibendrinimas: pagrindiniai dėsningumai, mechanizmai, sąlygos ir teorijos ribos.' },
@@ -308,14 +308,14 @@
         id: 'bandymai', title: 'Pirma pabandyk, paskui mokykis', sub: 'Nesėkmingi bandymai paruošia suprasti sprendimą.', evidence: 'v',
         evidenceWhy: 'Kontroliuoti mokymosi tyrimai (daugiausia matematikos) rodo geresnį supratimą ir perkėlimą; tai ne atkaklumo testas.',
         what: '<p>„Produktyvi nesėkmė“: pirma pats bandai išspręsti uždavinį, kurio metodo dar nežinai, ir tik tada gauni paaiškinimą. Bandydamas pamatai, kas uždavinyje svarbu.</p><p>Svarbu, kad po bandymų <b>būtų</b> paaiškinimas ir naujas uždavinys – vien strigti nenaudinga.</p>',
-        steps: ['Perskaityk sąlygą ir spėk, ką žinai.', 'Išbandyk bent 2 skirtingus būdus (piešinys, mažesnis atvejis).', 'Užrašyk, kur strigai.', 'Tada skaityk metodą ir palygink su savo bandymu.', 'Iškart pritaikyk naujam uždaviniui.', 'Po kelių dienų pakartok.'],
+        steps: ['Perskaityk sąlygą ir pagalvok, ką žinai.', 'Išbandyk bent 2 skirtingus būdus (piešinys, mažesnis atvejis).', 'Užrašyk, kur strigai.', 'Tada skaityk metodą ir palygink su savo bandymu.', 'Iškart pritaikyk naujam uždaviniui.', 'Po kelių dienų pakartok.'],
         games: [['kodas', 'Slaptas kodas'], ['magiskas', 'Magiškas kvadratas'], ['d24', '24']],
         plan: ['1 lygis.', '2 lygis.', 'Poilsis; papasakok kam nors 1 lygio metodą.', '3 lygis.', '4 lygis.', 'Darbe ar moksle: 10 min. bandyk prieš klausdamas.', 'Pakartok 1–2 lygio naujus uždavinius.', '5 lygis.', 'Sugalvok savo panašų uždavinį.', '6 lygis.', 'Žaidimas „24“: 10 min.', 'Grįžk prie anksčiau neišspręsto galvosūkio.', 'Pakartok 3 lygį iš atminties.', 'Užrašyk, kurios strategijos padėjo.'],
         measure: '<p>Kiek skirtingų būdų išbandei ir ar išsprendei naują uždavinį po paaiškinimo.</p>',
         mistakes: ['Iškart spaudi „Rodyti metodą“.', 'Strigęs kartoji tą patį būdą.', 'Praleidi palyginimą su savo bandymu.'],
         limits: '<p>Netinka pavojingoms veikloms (elektra, chemija, technika) – ten pirmiausia instrukcija.</p>',
         sources: [
-          { ref: 'Kapur (2014), Cognitive Science', url: PM(24628487), title: 'Productive failure in learning math', says: 'Du atsitiktinių imčių tyrimai: pirma sprendę, o paskui mokęsi mokiniai geriau suprato sąvokas ir perkėlė į naujus uždavinius; procedūrines žinias abi grupės įgijo panašiai.' },
+          { ref: 'Kapur (2014), Cognitive Science', url: PM(24628487), title: 'Productive failure in learning math', says: 'Du atsitiktinių imčių tyrimai: pirma sprendę, o paskui mokęsi mokiniai geriau suprato sąvokas ir perkėlė žinias į naujus uždavinius; procedūrines žinias abi grupės įgijo panašiai.' },
           { ref: 'Kapur (2023), npj Science of Learning', url: PM(37188689), title: 'Prior math achievement and inventive production predict learning from productive failure', says: 'Du kvazieksperimentiniai tyrimai Singapūro mokyklose: su išmokimu stipriau siejosi tai, kiek įvairių sprendimų mokinys sugalvojo, nei ankstesni matematikos pasiekimai.' }
         ],
         ex: { goal: 'Uždavinys → tavo bandymai → metodas → naujas uždavinys.', levels: ['rankos paspaudimai.', 'raketė ir kamuoliukas.', 'vandens lelijos.', 'sraigė šulinyje.', 'tvoros stulpai.', 'kvadratai lentoje.'], run: runTryFirst }
@@ -323,7 +323,7 @@
       {
         id: 'itampa', title: 'Įtampos perkainojimas', sub: 'Sujaudinimą laikyti pasiruošimu, ne priešu.', evidence: 'v',
         evidenceWhy: 'Metaanalizė rodo nedidelį, bet reikšmingą užduočių atlikimo pagerėjimą.',
-        what: '<p>Prieš egzaminą ar pasirodymą širdis plaka greičiau. Užuot liepus sau „nurimk“, galima tai įvardyti kaip energiją: „aš susijaudinęs ir pasiruošęs“.</p><p>Pratime skaičiuoji laikui po tokios frazės ir stebi, kaip keičiasi įtampa. Lyginant su įprasta savijauta, tai tik tavo paties stebėjimas, ne eksperimentas.</p>',
+        what: '<p>Prieš egzaminą ar pasirodymą širdis plaka greičiau. Užuot liepus sau „nurimk“, galima tai įvardyti kaip energiją: „aš susijaudinęs ir pasiruošęs“.</p><p>Pratime skaičiuoji su laiko riba po tokios frazės ir stebi, kaip keičiasi įtampa. Palyginimas su įprasta savijauta – tik tavo paties stebėjimas, ne eksperimentas.</p>',
         steps: ['Pastebėk kūno ženklus.', 'Įvardyk juos neutraliai: „širdis greita, delnai drėgni“.', 'Pasakyk perkainojančią frazę garsiai.', 'Nukreipk dėmesį į pirmą užduoties žingsnį.', 'Po užduoties užrašyk, kaip sekėsi.'],
         plan: ['1 lygis.', 'Prieš mažą iššūkį pasakyk frazę.', '2 lygis.', 'Užrašyk kūno ženklus prieš pokalbį.', '3 lygis.', 'Frazė prieš susirinkimą.', 'Poilsis.', '4 lygis.', 'Trumpas viešas pasisakymas draugams.', '4 lygis.', '5 lygis.', 'Palygink dieną su fraze ir be.', '6 lygis.', 'Apžvelk: kurie žodžiai tau tinka?'],
         measure: '<p>Teisingų atsakymų skaičius ir įtampa prieš/po. Gyvenime – kaip sekėsi atlikti užduotį, ne kaip stipriai jaudinaisi.</p>',
@@ -334,7 +334,7 @@
           { ref: 'Brooks (2014), Journal of Experimental Psychology: General', url: PM(24364682), title: 'Get excited: reappraising pre-performance anxiety as excitement', says: 'Keli tyrimai (dainavimas, viešas kalbėjimas, matematika): sau sakę „aš susijaudinęs“ pasirodė geriau nei mėginę nurimti.' },
           S.joyce
         ],
-        ex: { goal: 'Pasirink frazę ir skaičiuok laikui.', levels: ['6 sudėtys, 15 s.', '8 sudėtys, 12 s.', '10 veiksmų, 10 s.', '10 veiksmų, 8 s.', '12 sunkesnių, 7 s.', '12 sunkesnių, 6 s.'], run: runPressure }
+        ex: { goal: 'Pasirink frazę ir skaičiuok su laiko riba.', levels: ['6 sudėties veiksmai, 15 s.', '8 sudėties veiksmai, 12 s.', '10 veiksmų, 10 s.', '10 veiksmų, 8 s.', '12 sunkesnių, 7 s.', '12 sunkesnių, 6 s.'], run: runPressure }
       }
     ]
   });

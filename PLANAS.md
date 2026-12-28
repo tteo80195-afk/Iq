@@ -213,3 +213,17 @@ Niekur nežadama, kad svetainė pakels IQ ar EQ arba gydys. SQ, AQ, CQ, PQ, MQ n
 - 08:21 UTC – CQ puslapis paruoštas; testas praėjo (6×6). Kai kurie CQ šaltiniai yra iš ERIC (skaitytos santraukos), ne iš PubMed; ten, kur įrodymai silpni ar prieštaringi, taip ir parašyta (pvz., SCAMPER tyrimas su gabiais mokiniais poveikio nerado).
 - 08:38 UTC – PQ puslapis paruoštas; testas praėjo (6×6). Turinio testas rado begalinį ciklą „Sėdėjimo pertraukų“ susitikimų parinkime – pataisyta prieš įkeliant. Miego valandų skaičius cituojamas tik iš NHLBI puslapio (konsensuso santraukoje jo nėra). Jokių dietų, kalorijų, svorio tikslų.
 - 08:42 UTC – MQ puslapis paruoštas; testas praėjo (6×6). Dilemos be teisingo atsakymo ir be politikos; prie „stebėtojo“ būdo pridėti pagalbos numeriai; penkių žingsnių modelio pirminis šaltinis pažymėtas „nepatikrinta“. Kelių iš atminties spėtų PubMed numerių patikra parodė, kad jie veda į kitus straipsnius – į puslapį pateko tik atsiversti.
+- 08:45 UTC – nepriklausoma faktų patikra (95 šaltinių įrašai pagal santraukas): pataisyti 22 teiginiai, trys įrodymų įverčiai sumažinti.
+- 09:00 UTC – nepriklausoma lietuvių kalbos peržiūra: pritaikyta 148 pataisų.
+
+## Užduotis Nr. 1 (09:00 UTC): gilinimas
+
+Kiekvienam iš 42 būdų ~1500 žodžių (7 suskleidžiami skyriai, pratimas viršuje), atviri pilni tekstai, pratimų bankai ≥ 3× ir be pasikartojimų per 10 kartų (tikrina testas), nauji teiginiai – atskiram tikrintojui. Po vieną puslapį.
+
+- [ ] Gilinimas: IQ
+- [ ] Gilinimas: EQ
+- [ ] Gilinimas: SQ
+- [ ] Gilinimas: AQ
+- [ ] Gilinimas: CQ
+- [ ] Gilinimas: PQ
+- [ ] Gilinimas: MQ

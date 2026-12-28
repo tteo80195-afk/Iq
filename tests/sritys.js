@@ -64,6 +64,7 @@ const audit = () => {
   for (const id of ids) {
     for (const pg of [p, dark]) { await pg.goto(url(id + '.html')); await pg.waitForTimeout(150); await check(pg, id + ' apžvalga ' + (pg === p ? '360' : '390 tamsi')); }
     await collect(p);
+    const deepOn = await p.evaluate(() => Object.keys(window.SR_DEEP || {}).some(k => k.startsWith(SR.config.id + '.')));
     const list = await p.evaluate(() => SR.config.methods.map(m => m.id)); methods[id] = list;
     if (list.length !== 6 || await p.locator('.sr-card').count() !== 6) bad(id + ': turi būti 6 būdai');
     for (const m of list) {
@@ -73,6 +74,17 @@ const audit = () => {
         await check(pg, `${id}#${m} ${pg === p ? '360' : '390 tamsi'}`);
       }
       await collect(p);
+      if (deepOn) {
+        // suskleidžiami skyriai: visi 7, apie 1500 žodžių puslapyje; atidaryti irgi telpa
+        const d = await p.evaluate(() => { const all = [...document.querySelectorAll('.sr-more')]; const words = document.querySelector('.sr-main').textContent.split(/\s+/).filter(w => /\p{L}/u.test(w)).length;
+          const top = document.querySelector('.sr-sec').id; return { n: all.length, words, top }; });
+        if (d.n !== 7) bad(`${id}#${m} suskleidžiamų skyrių ${d.n}, turi būti 7`);
+        if (d.words < 1500) bad(`${id}#${m} tik ${d.words} žodžių`);
+        if (d.top !== 's-pratimas') bad(`${id}#${m} pratimas ne viršuje`);
+        for (const pg of [p, dark]) { await pg.$$eval('.sr-more', a => a.forEach(x => x.open = true)); await check(pg, `${id}#${m} išskleista ${pg === p ? '360' : '390 tamsi'}`); await pg.$$eval('.sr-more', a => a.forEach(x => x.open = false)); }
+        await collect(p);
+        console.log(`    ${m}: ${d.words} žodžių`);
+      }
       const info = await p.evaluate(() => { const c = SR.config.methods.find(x => x.id === decodeURIComponent(location.hash.slice(1)));
         return { secs: document.querySelectorAll('.sr-sec').length, plan: c.plan.length, src: c.sources.filter(s => /^https:\/\//.test(s.url) && s.says && s.title).length, lv: c.ex.levels.length, steps: c.steps.length, mist: c.mistakes.length, ev: ['s', 'v', 'l'].includes(c.evidence), text: document.querySelector('#sr').textContent.length }; });
       if (info.secs < 8 || info.plan !== 14 || info.src < 2 || info.lv !== 6 || info.steps < 4 || info.mist < 3 || !info.ev) bad(`${id}#${m} trūksta turinio ${JSON.stringify(info)}`);
@@ -93,6 +105,11 @@ const audit = () => {
             else await t.click({ timeout: 2000 });
             clicks++;
           } catch (e) { if (!/detached|not attached|not stable|disabled/.test(String(e))) { bad(`${id}#${m} ${lv} lygis: ${String(e).split('\n')[0]}`); break; } }
+        }
+        // užduočių bankai: per 10 kartų iš eilės nė viena neturi pasikartoti
+        for (const d of await pg.evaluate(() => (window.SR_DRAWN || []).splice(0))) {
+          if (d.size < 10 * d.n) bad(`${id}#${m} ${lv} lygis: bankas „${d.name}“ per mažas – ${d.size}, o per kartą imama ${d.n}`);
+          if (d.unique !== d.size) bad(`${id}#${m} ${lv} lygis: banke „${d.name}“ yra dublikatų (${d.size - d.unique})`);
         }
         if (!done) bad(`${id}#${m} ${lv} lygis: pratimas nebaigtas`); else await check(pg, `${id}#${m} ${lv} lygio rezultatas`);
         if (errs.length) { bad(`${id}#${m} ${lv} lygis: ${errs.splice(0).slice(0, 3).join(' | ')}`); }

@@ -42,4 +42,18 @@ for (let lv = 0; lv < 6; lv++) for (let k = 0; k < 2000; k++) {
 eval(block(src('pq.js'), 'const min = ', 'function form'));
 ok(diff('23:00', '07:00') === 480 && diff('01:00', '08:30') === 450 && clock(min('07:00') - 470) === '23:10' && hm(450) === '7 val. 30 min.', 'PQ laiko skaičiavimai');
 
+// kaladė: 10 kartų iš eilės be pasikartojimų, kai bankas ≥ 10 × per kartą imamų
+eval(block(src('karkasas.js'), '  // used – jau išdalytų', '  function makeCtx'));
+const mix = a => a.slice().sort(() => Math.random() - .5);
+for (let n = 1; n <= 10; n++) for (const size of [10 * n, 10 * n + 3, 13 * n]) for (let k = 0; k < 50; k++) {
+  let used = []; const got = [];
+  for (let run = 0; run < 25; run++) { const r = deal(used, size, n, mix); used = r.used; got.push(r.pick); }
+  for (let from = 0; from + 10 <= got.length; from++) {
+    const inRun = got.slice(from, from + 10);
+    if (inRun.some(p => new Set(p).size !== n)) { ok(false, 'kaladė: dublikatas viename kartojime'); from = 99; }
+    // garantija galioja kaladės rate: pirmi 10 kartų nuo pradžios
+    if (from === 0 && new Set(inRun.flat()).size !== 10 * n) { ok(false, `kaladė: pasikartojimas per 10 kartų (n=${n}, bankas ${size})`); from = 99; }
+  }
+}
+
 console.log(fails ? 'NEPAVYKO: ' + fails : 'TURINIO PATIKROS PRAĖJO'); process.exit(fails ? 1 : 0);

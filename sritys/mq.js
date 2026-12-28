@@ -22,12 +22,12 @@
   const DIL = [
     { t: 'Draugas prašo parašyti, kad vakar buvote kartu, nors nebuvote. Jis sako, kad tiesa labai įskaudintų jo mamą.', o: ['Padėti draugui', 'Atsisakyti meluoti'], c: [[0, 'Draugystė ir ištikimybė'], [1, 'Sąžiningumas'], [0, 'Mamos ramybė'], [1, 'Mama turi teisę žinoti'], [1, 'Pasitikėjimas manimi, jei melas išaiškės'], [0, 'Draugo teisė pačiam spręsti, ką pasakoti']], tw: 'Sužinai, kad draugas vakar buvo ten, kur jam gali grėsti pavojus.' },
     { t: 'Parduotuvėje kasininkė per klaidą grąžino 20 € per daug. Pastebėjai tai jau namie, o parduotuvė toli.', o: ['Grąžinti', 'Pasilikti'], c: [[0, 'Tai ne mano pinigai'], [0, 'Kasininkei gali tekti padengti trūkumą'], [1, 'Kelionė kainuoja laiko ir pinigų'], [1, 'Klaidą padarė ne aš'], [0, 'Koks žmogus noriu būti'], [1, 'Didelei įmonei suma nedidelė']], tw: 'Tai maža šeimos krautuvėlė, kur pardavėja yra ir savininkė.' },
-    { t: 'Komandos narys tris savaites neatlieka savo dalies, bet prašo nesakyti vadovui: namie sunki padėtis.', o: ['Kol kas dengti', 'Pasakyti vadovui'], c: [[0, 'Užuojauta kolegai'], [1, 'Kitiems tenka didesnis krūvis'], [0, 'Pažadas neišduoti'], [1, 'Vadovas galėtų padėti ar perskirstyti darbą'], [1, 'Sąžiningumas klientui, kuris laukia'], [0, 'Kolegos privatumas']], tw: 'Kolega pats pripažįsta, kad dar mėnesį nieko nespės.' },
+    { t: 'Komandos narys tris savaites neatlieka savo dalies, bet prašo nesakyti vadovui: namie sunki padėtis.', o: ['Kol kas pridengti', 'Pasakyti vadovui'], c: [[0, 'Užuojauta kolegai'], [1, 'Kitiems tenka didesnis krūvis'], [0, 'Pažadas neišduoti'], [1, 'Vadovas galėtų padėti ar perskirstyti darbą'], [1, 'Sąžiningumas klientui, kuris laukia'], [0, 'Kolegos privatumas']], tw: 'Kolega pats pripažįsta, kad dar mėnesį nieko nespės.' },
     { t: 'Senelė nori toliau viena gyventi trečiame aukšte be lifto. Vaikai mano, kad tai pavojinga.', o: ['Gerbti jos norą', 'Įkalbinėti persikelti'], c: [[0, 'Jos teisė spręsti apie savo gyvenimą'], [1, 'Saugumas'], [0, 'Namai ir kaimynai jai svarbūs'], [1, 'Artimųjų nerimas ir galimybės padėti'], [1, 'Kritimo pasekmės gali būti sunkios'], [0, 'Priverstinis kraustymas skaudina']], tw: 'Senelė per pusmetį du kartus krito laiptinėje.' },
-    { t: 'Pažadėjai padėti kaimynui persikraustyti, bet tą pačią dieną gavai bilietą į seniai lauktą koncertą.', o: ['Laikytis pažado', 'Eiti į koncertą'], c: [[0, 'Pažadas'], [0, 'Kaimynas suplanavo pagal mane'], [1, 'Tokia proga gali nepasikartoti'], [1, 'Galiu surasti pakaitalą'], [0, 'Ateityje ir man gali prireikti pagalbos'], [1, 'Rūpintis savimi irgi svarbu']], tw: 'Kaimynas sako, kad pakaitalas jam tiktų, bet balse girdi nusivylimą.' },
+    { t: 'Pažadėjai padėti kaimynui persikraustyti, bet tą pačią dieną gavai bilietą į seniai lauktą koncertą.', o: ['Laikytis pažado', 'Eiti į koncertą'], c: [[0, 'Pažadas'], [0, 'Kaimynas suplanavo pagal mane'], [1, 'Tokia proga gali nepasikartoti'], [1, 'Galiu surasti, kas mane pakeistų'], [0, 'Ateityje ir man gali prireikti pagalbos'], [1, 'Rūpintis savimi irgi svarbu']], tw: 'Kaimynas sako, kad kitas pagalbininkas jam tiktų, bet balse girdi nusivylimą.' },
     { t: 'Matai, kad draugės nuotrauka, kurią ji laiko gražiausia, iš tikrųjų jai netinka, o ji nori ją įkelti į darbo profilį.', o: ['Pasakyti tiesiai', 'Pagirti'], c: [[0, 'Sąžininga nuomonė gali padėti darbe'], [1, 'Jos pasitikėjimas savimi'], [0, 'Draugai pasako tai, ko kiti nepasakys'], [1, 'Skonis – subjektyvus'], [1, 'Ji nuomonės neprašė'], [0, 'Vėliau ji gali gailėtis']], tw: 'Ji paklausia: „Tik atvirai, ar gera?“' },
     { t: 'Mokytojas pastebi, kad stropi mokinė per kontrolinį nusirašė. Dėl pažymio ji gali netekti stipendijos.', o: ['Taikyti taisyklę', 'Duoti antrą progą'], c: [[0, 'Vienodos taisyklės visiems'], [1, 'Pirmas kartas'], [0, 'Kiti mokėsi sąžiningai'], [1, 'Stipendija jai labai reikalinga'], [1, 'Pokalbis gali pamokyti labiau nei bausmė'], [0, 'Nuolaida gali paskatinti kartoti']], tw: 'Paaiškėja, kad nakčia ji prižiūrėjo sergantį brolį ir nespėjo pasiruošti.' },
-    { t: 'Radai, kad bendrame šeimos planšete paauglys sūnus ar dukra paliko atidarytą susirašinėjimą.', o: ['Neskaityti', 'Perskaityti'], c: [[0, 'Privatumas'], [1, 'Tėvų atsakomybė už saugumą'], [0, 'Pasitikėjimas'], [1, 'Jei yra pavojus, sužinosiu laiku'], [0, 'Verčiau paklausti tiesiai'], [1, 'Vaikas dar nepilnametis']], tw: 'Ekrane matai žinutę su akivaizdžiu nepažįstamo suaugusiojo kvietimu susitikti.' }
+    { t: 'Radai, kad bendroje šeimos planšetėje paauglys sūnus ar dukra paliko atidarytą susirašinėjimą.', o: ['Neskaityti', 'Perskaityti'], c: [[0, 'Privatumas'], [1, 'Tėvų atsakomybė už saugumą'], [0, 'Pasitikėjimas'], [1, 'Jei yra pavojus, sužinosiu laiku'], [0, 'Verčiau paklausti tiesiai'], [1, 'Vaikas dar nepilnametis']], tw: 'Ekrane matai žinutę su akivaizdžiu nepažįstamo suaugusiojo kvietimu susitikti.' }
   ];
   async function runDilemma(x) {
     const L = x.level, count = L >= 5 ? 2 : 1, set = x.sample(DIL, count), notes = [];
@@ -38,7 +38,7 @@
       cons = x.shuffle(cons.concat(x.sample(d.c.filter(c => !cons.includes(c)), k - 2)));
       if (L === 6) { const own = await write(x, 'Tavo svarstymas', `${x.esc(d.t)}<br><br>Kas čia dar svarbu, ko gali nebūti sąraše?`, { min: 3 }); const side = await x.ask('Už kurį sprendimą kalba tavo svarstymas?', d.o, { grid: true }); cons.push([side, x.esc(own)]); }
       const w = await new Promise(res => {
-        x.clear(); x.p(x.esc(d.t), 'sr-q'); x.p('Kiek svarbus kiekvienas svarstymas? 0 – visai, 3 – labai.', 'note');
+        x.clear(); x.p(x.esc(d.t), 'sr-q'); x.p('Kiek svarbus kiekvienas svarstymas? 0 – visai nesvarbus, 3 – labai svarbus.', 'note');
         const vals = cons.map(() => null); const msg = x.el('p', { class: 'note', role: 'status' });
         const btns = cons.map((c, i) => {
           const bs = [0, 1, 2, 3].map(v => { const b = x.el('button', { type: 'button', class: 'mq-w', 'aria-pressed': 'false', 'aria-label': `${c[1]}: ${v}` }, String(v)); b.onclick = () => { vals[i] = v; bs.forEach(z => z.setAttribute('aria-pressed', String(z === b))); }; return b; });
@@ -71,7 +71,7 @@
   const CL = [
     ['Draugui visada reikia sakyti visą tiesą.', 'Kai tiesa nieko nebegali pakeisti, ji gali tik įskaudinti, o rūpestis irgi yra draugystės dalis.', 'Kas taip sako, tiesiog mėgsta žeisti žmones.', 'Draugai dažnai susitinka savaitgaliais.'],
     ['Duotą pažadą reikia tęsėti, kad ir kas nutiktų.', 'Pažadas duotas tam tikromis aplinkybėmis; joms iš esmės pasikeitus, aklas laikymasis gali pakenkti tam, kam žadėta.', 'Vadinasi, galima meluoti kada tik nori.', 'Pažadus žmonės duoda nuo senų laikų.'],
-    ['Rastą piniginę su pinigais reikia atiduoti, net jei niekas nesužinotų.', 'Jei savininko rasti neįmanoma, o radusiam labai trūksta maistui, klausimas, kam pinigai labiau tarnautų, nėra akivaizdus.', 'Taip sako tik tie, kurie nieko neuždirba.', 'Piniginės dažniausiai būna odinės.'],
+    ['Rastą piniginę su pinigais reikia atiduoti, net jei niekas nesužinotų.', 'Jei savininko rasti neįmanoma, o radusiam labai trūksta pinigų maistui, atsakymas į klausimą, kam pinigai labiau praverstų, nėra akivaizdus.', 'Taip sako tik tie, kurie nieko neuždirba.', 'Piniginės dažniausiai būna odinės.'],
     ['Už tą patį nusižengimą visi turi gauti vienodą bausmę.', 'Aplinkybės ir ketinimai skiriasi, todėl vienoda bausmė gali būti neproporcinga.', 'Tai reiškia, kad norite nubausti tik nemėgstamus.', 'Bausmės kartais skiriamos raštu.'],
     ['Padėti reikia pirmiausia saviems, tik paskui svetimiems.', 'Svetimojo poreikis gali būti daug didesnis, o mano pagalba jam – daug svarbesnė.', 'Jums visai nerūpi jūsų šeima.', 'Giminės kartais gyvena toli.'],
     ['Geriau nepranešti apie smulkų kolegos pažeidimą.', 'Smulkūs pažeidimai kaupiasi, ir tylėjimas gali pakenkti žmonėms, kurie apie tai nežino.', 'Kas praneša, tas tiesiog išdavikas, ir viskas.', 'Kolegos dirba tame pačiame pastate.'],
@@ -87,8 +87,8 @@
         const p = await x.ask(`<b>${claim}</b><br>Kuris atsakymas yra stipriausias rimtas prieštaravimas?`, o, { correct: o.indexOf(strong), head, why: 'Stiprus prieštaravimas atsako į patį teiginį ir nepuola žmogaus. Tai nereiškia, kad teiginys klaidingas.' });
         if (p === o.indexOf(strong)) score++; continue;
       }
-      const side = await x.ask(`<b>${claim}</b><br>Kur esi dabar?`, ['Sutinku', 'Nesutinku', 'Nežinau'], { grid: true, head });
-      const before = L >= 6 ? await x.ask('Kiek esi tikras (-a)?', ['Visai ne', 'Iš dalies', 'Labai'], { grid: true }) : null;
+      const side = await x.ask(`<b>${claim}</b><br>Kokia dabar tavo pozicija?`, ['Sutinku', 'Nesutinku', 'Nežinau'], { grid: true, head });
+      const before = L >= 6 ? await x.ask('Kiek esi tikras?', ['Visai ne', 'Iš dalies', 'Labai'], { grid: true }) : null;
       const opposite = side === 1 ? 'už šį teiginį' : 'prieš šį teiginį';
       if (L >= 6) out.push('Kitos pusės požiūris: ' + x.esc(await write(x, head, `<b>${claim}</b><br>Aprašyk kitaip manantį žmogų taip, kad jis pasakytų: „taip, būtent“.`, { min: 6 })));
       const arg = await write(x, head, `<b>${claim}</b><br>Parašyk stipriausią argumentą <b>${opposite}</b>.`, { min: 6 });
@@ -101,7 +101,7 @@
         const boxes = checks.map(c => { const b = x.el('input', { type: 'checkbox' }); x.add(x.el('label', { class: 'mq-check' }, b, x.el('span', null, c))); return b; });
         const ok = x.btn('Toliau', () => { score += boxes.filter(b => b.checked).length; res(); }); x.row(ok); x.auto(() => boxes.find(b => !b.checked) || ok);
       });
-      if (before != null) { const after = await x.ask('Kiek tikras (-a) dabar?', ['Visai ne', 'Iš dalies', 'Labai'], { grid: true }); out.push(after === before ? 'Tikrumas nepasikeitė.' : after < before ? 'Tikrumas sumažėjo.' : 'Tikrumas padidėjo.'); }
+      if (before != null) { const after = await x.ask('Kiek tikras dabar?', ['Visai ne', 'Iš dalies', 'Labai'], { grid: true }); out.push(after === before ? 'Tikrumas nepasikeitė.' : after < before ? 'Tikrumas sumažėjo.' : 'Tikrumas padidėjo.'); }
     }
     const total = L === 1 ? set.length : set.length * 3;
     x.done({ score, total, label: L === 1 ? `Atpažinta: ${score} iš ${total}` : `Patikros punktų: ${score} iš ${total}`, note: out.join('<br>') });
@@ -109,8 +109,8 @@
 
   /* ---------- 3. Nežinojimo šydas: paskirstyk, nežinodamas vaidmens ---------- */
   const VEIL = [
-    { t: 'Trijų kambarių butas, nuoma 600 €. Paskirstyk, kiek mokės kiekvienas.', unit: '€', total: 600, step: 10, good: 'mažiau', roles: [['Didelis kambarys su balkonu', 'uždirba daugiausia'], ['Vidutinis kambarys', 'dirba puse etato'], ['Mažas kambarys be lango', 'studentas'], ['Svetainės kampas', 'laikinai be darbo']] },
-    { t: 'Savaitės namų ruoša – 20 valandų. Kiek teks kiekvienam?', unit: 'val.', total: 20, step: 1, good: 'mažiau', roles: [['Suaugęs, dirbantis pilnu etatu', 'grįžta vėlai'], ['Suaugęs, dirbantis namie', 'lankstus laikas'], ['Paauglys', 'mokosi'], ['Senelis', 'silpnesnė sveikata']] },
+    { t: 'Bendrai nuomojamas butas, nuoma 600 €. Paskirstyk, kiek mokės kiekvienas.', unit: '€', total: 600, step: 10, good: 'mažiau', roles: [['Didelis kambarys su balkonu', 'uždirba daugiausia'], ['Vidutinis kambarys', 'dirba puse etato'], ['Mažas kambarys be lango', 'studentas'], ['Svetainės kampas', 'laikinai be darbo']] },
+    { t: 'Savaitės namų ruoša – 20 valandų. Kiek teks kiekvienam?', unit: 'val.', total: 20, step: 1, good: 'mažiau', roles: [['Suaugęs, dirbantis visu etatu', 'grįžta vėlai'], ['Suaugęs, dirbantis namie', 'lankstus laikas'], ['Paauglys', 'mokosi'], ['Senelis', 'silpnesnė sveikata']] },
     { t: 'Būrelio biudžetas – 1000 €. Kiek skirti kiekvienai reikmei?', unit: '€', total: 1000, step: 50, good: 'daugiau', roles: [['Pradedantieji', 'jų daugiausia'], ['Pažengusieji', 'atstovauja varžybose'], ['Narys su judėjimo negalia', 'reikia pritaikytos įrangos'], ['Treneris savanoris', 'kelionės išlaidos']] },
     { t: 'Šventinės savaitės budėjimai – 12 pamainų. Kiek teks kiekvienam?', unit: 'pam.', total: 12, step: 1, good: 'mažiau', roles: [['Turi mažų vaikų', 'šventės šeimai'], ['Gyvena vienas', 'sako, kad jam vis tiek'], ['Naujokas', 'nedrįsta prieštarauti'], ['Ilgametis darbuotojas', 'budėjo praėjusiais metais']] }
   ];
@@ -125,12 +125,12 @@
         const ins = roles.map(r => { const i = x.el('input', { type: 'number', min: '0', max: String(total), step: String(v.step), inputmode: 'numeric', 'aria-label': r[0] }); x.add(x.el('label', { class: 'f' }, r[0] + (L >= 4 ? ' – ' + r[1] : ''), i)); return i; });
         const draw = () => { const s = ins.reduce((a, i) => a + (+i.value || 0), 0); sum.textContent = `Paskirstyta ${s} iš ${total} ${v.unit}`; return s; };
         ins.forEach(i => i.oninput = draw); draw(); x.add(sum);
-        const ok = x.btn('Patvirtinti', () => { if (ins.some(i => i.value === '' || +i.value < 0) || draw() !== total) { sum.textContent += ' – suma turi būti lygi.'; return; } res(ins.map(i => +i.value)); }); x.row(ok);
+        const ok = x.btn('Patvirtinti', () => { if (ins.some(i => i.value === '' || +i.value < 0) || draw() !== total) { sum.textContent += ' – suma turi būti lygiai ' + total + '.'; return; } res(ins.map(i => +i.value)); }); x.row(ok);
         x.auto(() => { const j = ins.findIndex(i => i.value === ''); if (j < 0) return ok; const base = Math.floor(total / n); return { fill: ins[j], value: String(j === n - 1 ? total - base * (n - 1) : base) }; });
       });
       let parts = await share();
       const me = x.rnd(n);
-      const again = await x.ask(`Burtai: tu – <b>${roles[me][0]}</b> (${roles[me][1]}).<br>Tau tenka ${parts[me]} ${v.unit} Ar dalybos vis dar atrodo teisingos?`, ['Taip, palikčiau', 'Ne, keisčiau'], { grid: true, head: 'Šydas nukrenta' });
+      const again = await x.ask(`Burtai: tau teko – <b>${roles[me][0]}</b> (${roles[me][1]}).<br>Tau tenka ${parts[me]} ${v.unit}${v.unit === '€' ? '.' : ''} Ar dalybos vis dar atrodo teisingos?`, ['Taip, palikčiau', 'Ne, keisčiau'], { grid: true, head: 'Šydas nukrenta' });
       if (again === 1) { x.clear(); x.p('Perskirstyk taip, kad sutiktum būti <b>bet kuriuo</b> iš jų.', 'sr-q'); await next(x); parts = await share(); }
       const worst = v.good === 'mažiau' ? parts.indexOf(Math.max(...parts)) : parts.indexOf(Math.min(...parts));
       notes.push(`Daugiausia sunkumų tenka: ${roles[worst][0]} (${parts[worst]} ${v.unit}). ${again === 1 ? 'Sužinojęs vaidmenį keitei.' : 'Sužinojęs vaidmenį nekeitei.'}`);
@@ -142,11 +142,11 @@
   /* ---------- 4. Nuoseklumas: tas pats poelgis, kiti veikėjai ---------- */
   const SW = [
     ['pavėlavo pusvalandį ir nepranešė', 'Tavo geriausias draugas', 'Mažai pažįstamas kolega'],
-    ['pasiėmė iš darbo rašiklių namams', 'Tu', 'Tavo vadovas'],
+    ['pasiėmė iš darbo rašiklių namams', 'Tu', 'Tavo vadovas', 'pasiėmei iš darbo rašiklių namams'],
     ['nutylėjo klaidą, kurią pats ištaisė', 'Naujas darbuotojas', 'Patyręs specialistas'],
     ['per šeimos vakarienę naršė telefone', 'Paauglys', 'Tėvas'],
-    ['pažadėjo paskambinti ir pamiršo', 'Tu', 'Tavo draugė'],
-    ['nukirto eilę, nes labai skubėjo', 'Senyvas žmogus', 'Jaunas sportiškas vyras'],
+    ['pažadėjo paskambinti ir pamiršo', 'Tu', 'Tavo draugė', 'pažadėjai paskambinti ir pamiršai'],
+    ['įlindo be eilės, nes labai skubėjo', 'Senyvas žmogus', 'Jaunas sportiškas vyras'],
     ['perpasakojo paslaptį, nes nerimavo', 'Tavo sesuo', 'Kaimynė'],
     ['pasakė netiesą, kad nenuliūdintų', 'Gydytojo pacientas', 'Tavo partneris']
   ];
@@ -158,7 +158,7 @@
     const r = set.map(() => []);
     for (let k = 0; k < items.length; k++) {
       const [i, who] = items[k];
-      const v = await x.ask(`<b>${set[i][who]}</b> ${set[i][0]}.<br>Kiek tai priimtina?`, SCALE, { head: `${k + 1} iš ${items.length}`, auto: who });
+      const v = await x.ask(`<b>${set[i][who]}</b> ${set[i][who] === 'Tu' ? set[i][3] : set[i][0]}.<br>Kiek tai priimtina?`, SCALE, { head: `${k + 1} iš ${items.length}`, auto: who });
       r[i][who] = v + 1;
     }
     const diffs = set.map((s, i) => ({ s, a: r[i][1], b: r[i][2] })).filter(d => d.a !== d.b);
@@ -178,7 +178,7 @@
     { t: 'Stotelėje senyvas žmogus staiga susmunka ant žemės. Aplink stovi keli žmonės ir žiūri.', clue: 'Žmogus guli ir nereaguoja', wait: 'Gal tiesiog ilsisi', help: 'Skambinti 112 ir garsiai paprašyti konkretaus žmogaus padėti', risky: 'Kelti ir vesti jį namo' },
     { t: 'Kieme girdi, kaip mažas vaikas verkia ir šaukia „mama“. Suaugusiųjų šalia nematyti.', clue: 'Vaikas vienas ir sutrikęs', wait: 'Vaikai dažnai verkia', help: 'Ramiai prieiti matomoje vietoje, paklausti, kas nutiko, ir, jei tėvų nėra, skambinti 112', risky: 'Pasiimti vaiką pas save namo' },
     { t: 'Klasės ar darbo grupės pokalbyje keli žmonės ima tyčiotis iš vieno nario nuotraukos.', clue: 'Vienas žmogus pašiepiamas, o jis tyli', wait: 'Tai tik juokeliai, ne mano reikalas', help: 'Parašyti jam palaikymo žinutę, nepritarti ir pranešti atsakingam žmogui', risky: 'Atsakyti įžeidimais tyčiotojams' },
-    { t: 'Autobuse nepažįstamasis atkakliai kalbina keleivę, o ji sukasi į langą ir traukiasi.', clue: 'Ji akivaizdžiai nenori bendrauti', wait: 'Gal jie pažįstami', help: 'Prieiti prie jos, paklausti, ar viskas gerai, ar atsisėsti šalia; pavojui kilus – vairuotojas ir 112', risky: 'Pastumti tą vyrą' },
+    { t: 'Autobuse nepažįstamasis atkakliai kalbina keleivę, o ji sukasi į langą ir traukiasi.', clue: 'Ji akivaizdžiai nenori bendrauti', wait: 'Gal jie pažįstami', help: 'Prieiti prie jos, paklausti, ar viskas gerai, arba atsisėsti šalia; pavojui kilus – vairuotojas ir 112', risky: 'Pastumti tą vyrą' },
     { t: 'Kolega pastaruoju metu atsiriboja, o šiandien pasakė: „Nebematau prasmės.“', clue: 'Žodžiai apie beprasmybę ir pasikeitęs elgesys', wait: 'Kiekvienas kartais taip pasako', help: 'Pasikalbėti vienu du, tiesiai paklausti, ar jis galvoja apie savęs žalojimą, ir padėti rasti pagalbą (112, emocinės paramos linijos)', risky: 'Pažadėti niekam nesakyti, kad ir kas būtų' },
     { t: 'Kaimynų bute vėl garsus riksmas, dūžiai ir vaiko verksmas. Kiti kaimynai sako: „Jiems taip visada.“', clue: 'Dūžiai ir vaiko verksmas kartojasi', wait: 'Šeimos reikalai – jų reikalai', help: 'Skambinti 112 ir pasakyti, ką girdi', risky: 'Vienam eiti daužyti durų ir aiškintis' }
   ];
@@ -190,8 +190,8 @@
       const p = await x.ask(`<span class="note">${s.t}</span><br><b>${text}</b>`, o, { correct: o.indexOf(good), head: STEPS[i], why });
       if (p === o.indexOf(good)) score++;
     };
-    await q(0, 'Kas čia atkreiptina?', [s.clue, 'Koks šiandien oras', 'Kiek dabar valandų'], s.clue, 'Pirmas žingsnis – nepraeiti pro šalį nepastebėjus.');
-    await q(1, 'Kaip tai aiškinsi?', ['Gali būti, kad reikia pagalbos – pasitikrinsiu', s.wait], 'Gali būti, kad reikia pagalbos – pasitikrinsiu', 'Kai neaišku, pigiau paklausti nei praleisti bėdą.');
+    await q(0, 'Į ką čia verta atkreipti dėmesį?', [s.clue, 'Koks šiandien oras', 'Kiek dabar valandų'], s.clue, 'Pirmas žingsnis – nepraeiti pro šalį nepastebėjus.');
+    await q(1, 'Kaip tai aiškinsi?', ['Gali būti, kad reikia pagalbos – pasitikrinsiu', s.wait], 'Gali būti, kad reikia pagalbos – pasitikrinsiu', 'Kai neaišku, geriau paklausti nei praleisti bėdą.');
     await q(2, 'Kieno tai reikalas?', who, who[1], 'Kai stebėtojų daug, kiekvienas linkęs laukti kito.');
     await q(3, 'Koks saugus veiksmas?', [s.help, s.risky, 'Nufilmuoti ir įkelti į internetą'], s.help, 'Pirmiausia – savo ir kitų saugumas. Pagalba gali būti ir netiesioginė.');
     const mine = await write(x, STEPS[4], 'Kokius tikslius žodžius pasakytum pirmiausia?', { min: 3 });
@@ -215,7 +215,7 @@
     const L = x.level; let sit = x.sample(SIT, 1)[0];
     if (L >= 3) sit = await write(x, 'Tavo situacija', 'Aprašyk nedidelį savo nesutarimą (be vardų, jei nenori).', { min: 4, help: 'Tekstas niekur nesiunčiamas ir neišsaugomas.' });
     const head = 'Situacija: ' + x.esc(sit);
-    const first = await write(x, '1 žingsnis: iš savęs', `${head}<br>Ką apie tai galvoji ir ką darysi? Rašyk „aš…“.`, { min: 8 });
+    const first = await write(x, '1 žingsnis: savo akimis', `${head}<br>Ką apie tai galvoji ir ką darysi? Rašyk „aš…“.`, { min: 8 });
     const a = await tick(x, 'Įvertink 1 tekstą', first);
     const frame = L <= 2 ? 'Įsivaizduok, kad taip nutiko tavo draugui. Ką jam patartum? Rašyk „tu…“.' : L <= 4 ? 'Aprašyk save trečiuoju asmeniu (savo vardu): „Rasa jaučia…, Rasai vertėtų…“' : L === 5 ? 'Kaip šį nesutarimą apibūdintų antroji pusė? Rašyk jos vardu.' : 'Žiūrėk po metų, trečiuoju asmeniu: kas tada atrodys svarbu?';
     const second = await write(x, '2 žingsnis: iš toliau', `${head}<br>${frame}`, { min: 8 });
@@ -267,13 +267,13 @@
         evidenceWhy: 'Eksperimentai rodo, kad toks mąstymas keičia sprendimus; ar tai „geriau“, priklauso nuo vertybių.',
         what: '<p>Filosofas Johnas Rawlsas siūlė rinktis taisykles „už nežinojimo šydo“ – nežinant savo padėties. Pratime paskirstai išteklius, o tada burtai parodo, kas esi.</p>',
         steps: ['Išvardyk visus, kuriuos sprendimas palies.', 'Įsivaizduok, kad gali atsidurti bet kurio vietoje.', 'Paskirstyk.', 'Patikrink blogiausią padėtį.', 'Sužinojęs savo vietą, sąžiningai pastebėk, ar norisi keisti.'],
-        plan: ['1 lygis.', '2 lygis.', '3 lygis.', 'Pritaikyk namų darbų dalyboms.', '3 lygis.', '4 lygis.', 'Poilsis.', '4 lygis.', 'Pasiūlyk šydo taisyklę šeimai ar komandai.', '5 lygis.', '5 lygis.', '6 lygis.', 'Išklausyk tą, kam teko sunkiausia dalis.', 'Peržiūrėk savo principą.'],
+        plan: ['1 lygis.', '2 lygis.', '3 lygis.', 'Pritaikyk namų ruošos dalyboms.', '3 lygis.', '4 lygis.', 'Poilsis.', '4 lygis.', 'Pasiūlyk šydo taisyklę šeimai ar komandai.', '5 lygis.', '5 lygis.', '6 lygis.', 'Išklausyk tą, kam teko sunkiausia dalis.', 'Peržiūrėk savo principą.'],
         measure: '<p>Ar po burtų dalybų nebenorėjai keisti ir ar gali pagrįsti blogiausią padėtį.</p>',
         mistakes: ['Tyliai manai, kad būsi patogiausioje vietoje.', 'Dalini po lygiai, nors poreikiai skiriasi.', 'Neklausi pačių žmonių.'],
         limits: '<p>Šydas – minties įrankis, ne derybų pakaitalas. Huang ir kt. rado, kad jis kreipia į „didesnio bendro gėrio“ sprendimus – su tuo galima ir nesutikti.</p>',
         sources: [
           { ref: 'Stanford Encyclopedia of Philosophy', url: SEP('original-position'), title: 'Original Position', says: 'Rawlso „pradinės padėties“ aprašymas: šalys nežino savo asmeninių savybių ir socialinių aplinkybių, kad sprendimas būtų nešališkas.', read: 'straipsnio įžanga' },
-          { ref: 'Huang, Greene, Bazerman (2019), PNAS', url: PM(31719198), title: 'Veil-of-ignorance reasoning favors the greater good', says: '7 eksperimentai (6261 dalyvis): pirma pamąstę „už šydo“ žmonės dažniau rinkdavosi sprendimus, naudingus didesniam skaičiui.' }
+          { ref: 'Huang, Greene, Bazerman (2019), PNAS', url: PM(31719198), title: 'Veil-of-ignorance reasoning favors the greater good', says: '7 eksperimentai (6261 dalyvis): pirma pamąstę „už šydo“ žmonės dažniau rinkdavosi sprendimus, naudingus didesniam žmonių skaičiui.' }
         ],
         ex: { goal: 'Paskirstyk, sužinok, kas esi, ir nuspręsk, ar keisti.', levels: ['2 dalyviai.', '3 dalyviai.', '4 dalyviai.', '4 su jų aplinkybėmis.', '2 situacijos.', '+ suformuluok principą.'], run: runVeil }
       },
@@ -296,7 +296,7 @@
         id: 'stebetojas', title: 'Stebėtojo laiptai', sub: 'Nuo „pamačiau“ iki saugaus veiksmo.', evidence: 'v',
         evidenceWhy: 'Stebėtojo efektas gerai ištirtas; universitetų programos, mokančios įsikišti seksualinio smurto atvejais, didino tokį elgesį.',
         what: '<p>Kai aplinkui daug žmonių, kiekvienas gali manyti, kad padės kitas. Pratime žingsnis po žingsnio pereini penkis sprendimus. Penkių žingsnių modelio pirminio šaltinio netikrinau („nepatikrinta“).</p>',
-        steps: ['Pastebėk.', 'Įvertink, ar gali reikėti pagalbos.', 'Nuspręsk, kad veiksmas – ir tavo reikalas.', 'Parink saugų būdą: tiesiogiai, pasitelkti kitus, nukreipti dėmesį, skambinti 112.', 'Veik ir vėliau pasiteirauk.'],
+        steps: ['Pastebėk.', 'Įvertink, ar gali reikėti pagalbos.', 'Nuspręsk, kad veiksmas – ir tavo reikalas.', 'Parink saugų būdą: veikti tiesiogiai, pasitelkti kitus, nukreipti dėmesį, skambinti 112.', 'Veik ir vėliau pasiteirauk.'],
         plan: ['1 lygis.', '2 lygis.', 'Įsirašyk ir įsimink: 112.', '3 lygis.', '4 lygis.', 'Pastebėk vieną progą padėti smulkmenoje.', 'Poilsis.', '5 lygis.', 'Paklausk kolegos „kaip laikaisi?“ ir išklausyk.', '6 lygis.', 'Išmok pirmosios pagalbos pagrindus kursuose.', 'Pakartok 1–3 lygius.', 'Aptark su šeima, ką darytumėte.', 'Užrašyk savo pirmus žodžius trims situacijoms.'],
         measure: '<p>Teisingi žingsniai pratime ir – svarbiau – ar gyvenime paklausei, kai suabejojai.</p>',
         mistakes: ['Lauki, kol kas nors kitas.', 'Puoli vienas į pavojų.', 'Filmuoji vietoj pagalbos.'],

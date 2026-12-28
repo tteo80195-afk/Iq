@@ -37,11 +37,33 @@
   let run = null;
   function stopRun() { if (!run) return; run.dead = true; run.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); run.cleanup.forEach(f => f()); run = null; }
 
+  // used – jau išdalytų numerių sąrašas; grąžina naują pasirinkimą ir sąrašą
+  function deal(used, size, n, mix) {
+    const all = Array.from({ length: size }, (_, i) => i);
+    let gone = used.filter(i => i < size), pick = mix(all.filter(i => !gone.includes(i))).slice(0, n);
+    if (pick.length < n) { pick = pick.concat(mix(all.filter(i => !pick.includes(i))).slice(0, n - pick.length)); gone = []; }
+    return { pick, used: gone.concat(pick) };
+  }
+
   function makeCtx(page, m, level, box) {
     const me = { dead: false, timers: [], cleanup: [] };
     run = me;
     const x = {
       level, box, el, esc, rnd, shuffle, sample, form, speed: SPEED,
+      // traukia n užduočių kaip iš kaladės: nesikartoja, kol neišdalytas visas bankas
+      draw(name, arr, n) {
+        const k = page.id + '.' + m.id + '.deck.' + name, data = (store.data = store.data || {});
+        const r = deal(data[k] || [], arr.length, n, shuffle); data[k] = r.used; save();
+        (window.SR_DRAWN = window.SR_DRAWN || []).push({ id: page.id + '.' + m.id, name, n, size: arr.length, unique: new Set(arr.map(v => JSON.stringify(v))).size });
+        return r.pick.map(i => arr[i]);
+      },
+      // sugeneruota užduotis, kurios nebuvo tarp paskutinių 30
+      fresh(name, make, key) {
+        const k = page.id + '.' + m.id + '.seen.' + name, data = (store.data = store.data || {});
+        const seen = data[k] || []; let v, t = 0;
+        do v = make(); while (seen.includes(String(key(v))) && ++t < 300);
+        data[k] = seen.concat(String(key(v))).slice(-30); save(); return v;
+      },
       get dead() { return me.dead; },
       clear() { box.textContent = ''; return box; },
       add(...n) { box.append(...n.flat().filter(Boolean)); return n[0]; },
@@ -175,9 +197,11 @@
     const secs = [];
     const sec = (id, title, ...kids) => { const s = el('section', { class: 'sr-sec', id: 's-' + id }, el('h2', { tabindex: '-1' }, title), ...kids); secs.push([id, title, s]); return s; };
     const jump = el('div', { class: 'sr-jump' }); w.append(jump);
-    w.append(sec('kas', 'Kas tai ir kodėl', el('div', { html: m.what })));
     exBox = el('div', { class: 'sr-ex' });
     w.append(sec('pratimas', 'Pratimas', exBox));
+    w.append(sec('kas', 'Kas tai ir kodėl', el('div', { html: m.what })));
+    const deep = (window.SR_DEEP || {})[key] || {};
+    const opened = u => (deep.atversta || {})[u];
     w.append(sec('kaip', 'Kaip daryti: žingsnis po žingsnio', el('ol', { class: 'sr-steps' }, m.steps.map(s => el('li', { html: s }))),
       (m.games || []).length ? el('p', null, 'Papildomai padės šios svetainės žaidimai: ', m.games.map((g, k) => [k ? ', ' : '', el('a', { class: 'sr-link', href: 'index.html#' + g[0] }, g[1])]), '.') : null));
     const done = ((store.plan = store.plan || {})[key] = store.plan[key] || {});
@@ -195,9 +219,27 @@
     w.append(sec('ribos', 'Ko šis būdas nedaro', el('div', { html: m.limits })));
     w.append(sec('saltiniai', 'Įrodymai ir šaltiniai', el('ul', { class: 'sr-src' }, m.sources.map(s => el('li', null,
       el('a', { class: 'sr-link', href: s.url, target: '_blank', rel: 'noopener' }, s.ref), el('div', null, el('i', null, s.title)), el('div', { html: s.says }),
-      el('div', { class: 'note' }, 'Atverta ir patikrinta ' + (s.date || '2026-12-28') + ' · skaityta: ' + (s.read || 'santrauka (PubMed)'))))),
+      el('div', { class: 'note' }, 'Atverta ir patikrinta ' + (s.date || '2026-12-28') + ' · skaityta: ' + (opened(s.url) || s.read || 'santrauka (PubMed)'))))),
       el('p', { class: 'note' }, 'Šaltiniai anglų kalba. Jei skaityta tik santrauka, viso straipsnio turinys nepatikrintas.')));
-    secs.forEach(([id, title]) => jump.append(el('button', { type: 'button', class: 'sr-j', onclick: () => { const s = document.getElementById('s-' + id); s.scrollIntoView(); s.querySelector('h2').focus({ preventScroll: true }); } }, id === 'kas' ? 'Kas tai' : id === 'kaip' ? 'Žingsniai' : id === 'planas' ? '14 dienų' : id === 'pazanga' ? 'Pažanga' : id === 'klaidos' ? 'Klaidos' : id === 'ribos' ? 'Ribos' : id === 'saltiniai' ? 'Šaltiniai' : title)));
+    // ilgi suskleidžiami skyriai
+    const more = (id, title, ...kids) => {
+      const d = el('details', { class: 'sr-sec sr-more', id: 's-' + id }, el('summary', null, el('h2', { tabindex: '-1' }, title)), ...kids);
+      secs.push([id, title, d]); w.insertBefore(d, before); return d;
+    };
+    const before = document.getElementById('s-planas');
+    const list = a => el('ul', null, a.map(t => el('li', { html: t })));
+    const tip = () => el('p', { class: 'sr-tip' }, 'Praktiniai patarimai, ne tyrimų išvados (atskiro šaltinio nėra, jei nenurodyta).');
+    if (deep.veikimas) more('veikimas', 'Kaip tai veikia', el('div', { html: deep.veikimas }));
+    if (deep.tyrimai) more('tyrimai', 'Ką iš tikrųjų rado tyrimai', el('div', { html: deep.tyrimai }));
+    if (deep.pavyzdys) more('pavyzdys', 'Išspręstas pavyzdys', el('div', { html: deep.pavyzdys }));
+    if (deep.amziai) more('amziai', 'Vaikui, suaugusiajam, senjorui', tip(), ['Vaikui', 'Suaugusiajam', 'Senjorui'].map((t, k) => [el('h3', null, t), el('div', { html: deep.amziai[k] })]));
+    if (deep.uzduotys) more('uzduotys', 'Kasdienės užduotys', tip(), list(deep.uzduotys));
+    if (deep.netinka) more('netinka', 'Kada netinka', list(deep.netinka));
+    if (deep.duk) more('duk', 'Dažni klausimai', deep.duk.map(q => [el('h3', null, q[0]), el('div', { html: q[1] })]));
+    const SHORT = { kas: 'Kas tai', kaip: 'Žingsniai', planas: '14 dienų', pazanga: 'Pažanga', klaidos: 'Klaidos', ribos: 'Ribos', saltiniai: 'Šaltiniai', veikimas: 'Kaip veikia', tyrimai: 'Tyrimai', pavyzdys: 'Pavyzdys', amziai: 'Pagal amžių', uzduotys: 'Kasdien', netinka: 'Netinka', duk: 'Klausimai' };
+    const order = [...w.children].filter(c => c.classList.contains('sr-sec'));
+    secs.sort((a, b) => order.indexOf(a[2]) - order.indexOf(b[2]));
+    secs.forEach(([id, title]) => jump.append(el('button', { type: 'button', class: 'sr-j', onclick: () => { const s = document.getElementById('s-' + id); if (s.tagName === 'DETAILS') s.open = true; s.scrollIntoView(); s.querySelector('h2').focus({ preventScroll: true }); } }, SHORT[id] || title)));
     const prev = page.methods[i - 1], next = page.methods[i + 1];
     w.append(el('div', { class: 'sr-pn' },
       prev ? el('a', { class: 'sr-link', href: '#' + prev.id }, '← ' + prev.title) : el('span'),
@@ -216,7 +258,7 @@
   }
 
   window.SR = {
-    el, esc, rnd, shuffle, sample, form,
+    el, esc, rnd, shuffle, sample, form, deal,
     page(cfg) {
       PAGE = cfg;
       const start = () => {

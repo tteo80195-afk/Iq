@@ -13,7 +13,7 @@
     const phases = WALK[x.level - 1]; let ac = null, sound = false;
     await new Promise(res => {
       x.clear(); x.p('Žingsniuok į taktą: vienas mirktelėjimas – vienas žingsnis. Galima ir vietoje.', 'sr-q');
-      x.add(x.el('ul', null, phases.map(p => x.el('li', null, `${p[0]} min. po ${p[1]} žingsnių per minutę`))));
+      x.add(x.el('ul', null, phases.map(p => x.el('li', null, `${p[0]} min. po ${x.form(p[1], 'žingsnį', 'žingsnius', 'žingsnių')} per minutę`))));
       const chk = x.el('input', { type: 'checkbox' }); x.add(x.el('label', { class: 'pq-check' }, chk, x.el('span', null, 'Su garsu')));
       const go = x.btn('Eiti', () => { sound = chk.checked; if (sound) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); x.onStop(() => ac.close()); } catch (e) { ac = null; } } res(); }); x.row(go); x.auto(() => go);
     });
@@ -21,7 +21,7 @@
     for (let i = 0; i < phases.length && !stopped; i++) {
       const [min, bpm] = phases[i];
       await new Promise(res => {
-        x.clear(); x.p(`Atkarpa ${i + 1} iš ${phases.length}: ${bpm} žingsnių per minutę`, 'sr-head');
+        x.clear(); x.p(`Atkarpa ${i + 1} iš ${phases.length}: ${x.form(bpm, 'žingsnis', 'žingsniai', 'žingsnių')} per minutę`, 'sr-head');
         const dot = x.el('div', { class: 'pq-beat', 'aria-hidden': 'true' }); x.add(dot);
         let left = false, over = false;
         const beat = x.every(60000 / bpm, () => { left = !left; dot.textContent = left ? 'K' : 'D'; dot.classList.toggle('on', left); if (ac) click(ac); });
@@ -37,7 +37,7 @@
 
   /* ---------- 2. Jėgos pratimai: serijos ir poilsis ---------- */
   const MOVES = [
-    ['Stotis nuo kėdės', 'Sėdėk ant tvirtos, neslystančios kėdės. Atsistok ir lėtai atsisėsk. Jei reikia, padėk rankomis.'],
+    ['Stojimasis nuo kėdės', 'Sėdėk ant tvirtos, neslystančios kėdės. Atsistok ir lėtai atsisėsk. Jei reikia, padėk sau rankomis.'],
     ['Atsispaudimai nuo sienos', 'Delnai ant sienos pečių aukštyje, kūnas tiesus. Lenk alkūnes artėdamas prie sienos ir atsistumk.'],
     ['Pasistiebimai', 'Laikydamasis atramos pakilk ant pirštų galų ir lėtai nusileisk.'],
     ['Tiltelis gulint', 'Gulėk ant nugaros sulenkęs kelius. Kelk dubenį, palaikyk sekundę ir nuleisk.']
@@ -105,7 +105,7 @@
     });
   }
   const show = (x, html) => new Promise(res => { x.clear(); x.p(html, 'sr-fb'); const nx = x.btn('Toliau', res); x.row(nx); x.auto(() => nx); });
-  const NIGHT = [{ type: 'time', label: 'Atsiguliau', sample: '23:00' }, { type: 'time', label: 'Atsikėliau', sample: '07:00' }, { type: 'number', label: 'Kiek minučių užmigau', sample: '20' }, { type: 'number', label: 'Kiek minučių pabudęs naktį', sample: '10' }];
+  const NIGHT = [{ type: 'time', label: 'Atsiguliau', sample: '23:00' }, { type: 'time', label: 'Atsikėliau', sample: '07:00' }, { type: 'number', label: 'Per kiek minučių užmigau', sample: '20' }, { type: 'number', label: 'Kiek minučių pabudęs naktį', sample: '10' }];
   const night = v => { const bed = diff(v[0], v[1]), sleep = Math.max(0, bed - (+v[2]) - (+v[3])); return { bed, sleep, eff: bed ? Math.round(100 * sleep / bed) : 0, wake: v[1] }; };
   async function runSleep(x) {
     const L = x.level;
@@ -121,9 +121,9 @@
       const spread = Math.max(...wakes) - Math.min(...wakes);
       label = 'Atsikėlimo laikų skirtumas: ' + hm(spread); note = spread > 60 ? 'Daugiau nei valandos skirtumas. Pabandyk savaitę keltis panašiu metu, taip pat ir savaitgalį.' : 'Keliesi gana pastoviai – tai padeda išlaikyti reguliarų ritmą.';
     } else if (L === 5) {
-      const v = await form(x, 'Suplanuok vakarą', [{ type: 'time', label: 'Kada reikia keltis', sample: '07:00' }, { type: 'number', label: 'Kiek minučių paprastai užmiegi', sample: '20' }]);
+      const v = await form(x, 'Suplanuok vakarą', [{ type: 'time', label: 'Kada reikia keltis', sample: '07:00' }, { type: 'number', label: 'Per kiek minučių paprastai užmiegi', sample: '20' }]);
       const bed = min(v[0]) - 7.5 * 60 - (+v[1]);
-      await show(x, `Kad miegotum apie 7,5 val.:<br><b>${clock(bed - 60)}</b> – pritemdyk šviesą, padėk darbus;<br><b>${clock(bed)}</b> – į lovą;<br><b>${v[0]}</b> – kelkis.`);
+      await show(x, `Kad miegotum apie 7,5 val.:<br><b>${clock(bed - 60)}</b> – pritemdyk šviesą, baik darbus;<br><b>${clock(bed)}</b> – į lovą;<br><b>${v[0]}</b> – kelkis.`);
       label = 'Planas: į lovą ' + clock(bed) + ', keltis ' + v[0];
     } else {
       const list = x.get('diary') || [];
@@ -133,11 +133,11 @@
       label = `Naktų: ${list.length}; vidutiniškai miego ${hm(avg)}`;
       note = `Vidutinė miego dalis lovoje: ${Math.round(sum(list.map(z => z.eff)) / list.length)} %. Atsikėlimo skirtumas: ${hm(Math.max(...wakes) - Math.min(...wakes))}. Pildyk bent 7 naktis. ` + note;
     }
-    x.done({ label, note: note + ' Jei savaitėmis sunku užmigti, knarki su kvėpavimo pauzėmis ar dieną nenugalimai snaudi – kreipkis į gydytoją.' });
+    x.done({ label, note: note + ' Jei savaitėmis sunku užmigti, knarki su kvėpavimo pauzėmis ar dieną nenugalimai traukia į miegą – kreipkis į gydytoją.' });
   }
 
   /* ---------- 5. Raumenų įtempimas ir atleidimas ---------- */
-  const PARTS = [['Plaštakos', 'Sugniaužk kumščius.', 'hands'], ['Rankos', 'Sulenk alkūnes, įtempk žastus.', 'arms'], ['Pečiai', 'Pakelk pečius link ausų.', 'shoulders'], ['Veidas', 'Švelniai suraukk veidą.', 'face'], ['Pilvas', 'Įtempk pilvą.', 'belly'], ['Šlaunys', 'Spausk kelius vieną prie kito.', 'thighs'], ['Blauzdos', 'Patrauk pėdų pirštus į save.', 'calves'], ['Pėdos', 'Švelniai suriesk kojų pirštus.', 'feet']];
+  const PARTS = [['Plaštakos', 'Sugniaužk kumščius.', 'hands'], ['Rankos', 'Sulenk alkūnes, įtempk žastus.', 'arms'], ['Pečiai', 'Pakelk pečius link ausų.', 'shoulders'], ['Veidas', 'Švelniai surauk veidą.', 'face'], ['Pilvas', 'Įtempk pilvą.', 'belly'], ['Šlaunys', 'Spausk kelius vieną prie kito.', 'thighs'], ['Blauzdos', 'Patrauk pėdų pirštus į save.', 'calves'], ['Pėdos', 'Švelniai suriesk kojų pirštus.', 'feet']];
   const SHAPES = { face: ['<circle cx="60" cy="24" r="17"/>'], shoulders: ['<rect x="32" y="44" width="56" height="16" rx="8"/>'], belly: ['<rect x="42" y="63" width="36" height="52" rx="10"/>'], arms: ['<rect x="18" y="52" width="12" height="56" rx="6"/>', '<rect x="90" y="52" width="12" height="56" rx="6"/>'], hands: ['<circle cx="24" cy="120" r="9"/>', '<circle cx="96" cy="120" r="9"/>'], thighs: ['<rect x="42" y="119" width="15" height="54" rx="7"/>', '<rect x="63" y="119" width="15" height="54" rx="7"/>'], calves: ['<rect x="43" y="177" width="13" height="48" rx="6"/>', '<rect x="64" y="177" width="13" height="48" rx="6"/>'], feet: ['<rect x="34" y="228" width="22" height="11" rx="5"/>', '<rect x="64" y="228" width="22" height="11" rx="5"/>'] };
   function body(x, part) {
     const s = Object.keys(SHAPES).map(k => SHAPES[k].map(sh => sh.replace('/>', ` class="${k === part ? 'on' : ''}"/>`)).join('')).join('');
@@ -154,7 +154,7 @@
   }
   async function runRelax(x) {
     const L = x.level, idx = [[0, 2], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 5, 6, 7], [0, 1, 2, 3, 4, 5, 6, 7]][L - 1];
-    const before = await scale(x, 'Kiek įsitempęs jauties dabar? (0–10)');
+    const before = await scale(x, 'Kiek įsitempęs jautiesi dabar? (0–10)');
     for (const i of idx) {
       const [name, how, key] = PARTS[i];
       if (L < 6) await phase(x, name + ': įtempk', how + ' Vidutiniškai, ne iš visų jėgų. Jei skauda ar yra trauma – praleisk.', key, 5);
@@ -188,7 +188,7 @@
       x.auto(() => { const i = [...sol].find(j => !mine.has(j)); return i == null ? ok : cells[i]; });
     });
     await phase(x, 'Pertrauka dabar', 'Atsistok, paeik po kambarį, pasirąžyk. Jei gali – palipk laiptais keletą pakopų.', 'thighs', 120);
-    x.done({ score: tries === 1 ? 1 : 0, total: 1, label: `Dienotvarkė: pertrauka bent kas ${lim * 30} min.; bandymų ${tries}`, note: 'Susidėk priminimą telefone tiems laikams, kuriuos pasirinkai.' });
+    x.done({ score: tries === 1 ? 1 : 0, total: 1, label: `Dienotvarkė: pertrauka bent kas ${lim * 30} min.; bandymų ${tries}`, note: 'Nusistatyk priminimą telefone tiems laikams, kuriuos pasirinkai.' });
   }
 
   const S = {
@@ -218,7 +218,7 @@
       {
         id: 'jega', title: 'Jėgos pratimai namuose', sub: 'Keturi paprasti judesiai be įrankių.', evidence: 's',
         evidenceWhy: 'PSO rekomenduoja raumenų stiprinimą; stebėjimo tyrimai sieja jį su mažesne ligų ir mirties rizika (priežastingumas neįrodytas).',
-        what: '<p>Raumenų stiprinimas padeda kasdienai: atsistoti, panešti, lipti. Čia – stojimasis nuo kėdės, atsispaudimai nuo sienos, pasistiebimai ir tiltelis.</p>',
+        what: '<p>Raumenų stiprinimas padeda kasdienybėje: atsistoti, panešti, lipti. Čia – stojimasis nuo kėdės, atsispaudimai nuo sienos, pasistiebimai ir tiltelis.</p>',
         steps: ['Lengvai apšilk: paeik, pasuk pečius.', 'Judėk lėtai ir kontroliuojamai.', 'Iškvėpk įtempimo metu.', 'Tarp serijų pailsėk.', 'Didink krūvį tik kai dabartinis lengvas.'],
         plan: ['1 lygis.', 'Poilsis.', '1 lygis.', 'Poilsis.', '2 lygis.', 'Ėjimas.', 'Poilsis.', '2 lygis.', 'Poilsis.', '3 lygis.', 'Poilsis.', '3 ar 4 lygis pagal savijautą.', 'Poilsis.', 'Pakartok 1 dienos lygį ir palygink, kaip jautiesi.'],
         measure: '<p>Atliktų serijų dalis ir savijauta (lengva / vidutiniškai / sunku). Galima skaičiuoti, kiek kartų atsistoji nuo kėdės be rankų.</p>',
@@ -233,13 +233,13 @@
         what: '<p>Pusiausvyra lavinama stovint vis siauresne atrama. Matuok, kiek sekundžių išlaikai, abiem pusėms.</p><p><b>Visada šalia turėk tvirtą atramą.</b> Jei esi vyresnis ar jau griuvai, pradėk su specialistu.</p>',
         steps: ['Atsistok prie stalviršio ar sienos.', 'Žiūrėk į nejudantį tašką.', 'Kvėpuok ramiai.', 'Įsikibk vos pajutęs, kad griūni.', 'Daryk abiem pusėms.'],
         games: [['reakcija', 'Reakcijos treniruotė']],
-        plan: ['1 lygis.', '2 lygis.', '2 lygis.', '3 lygis.', '3 lygis.', 'Poilsis.', 'Palygink su 2 diena.', '4 lygis.', '4 lygis; valantis dantis pastovėk ant vienos kojos prie kriauklės.', '5 lygis.', '5 lygis.', 'Poilsis.', '6 lygis, tik jei 3 lygis lengvas.', 'Pakartok 3 lygį ir palygink.'],
+        plan: ['1 lygis.', '2 lygis.', '2 lygis.', '3 lygis.', '3 lygis.', 'Poilsis.', 'Palygink su 2 diena.', '4 lygis.', '4 lygis; valydamasis dantis pastovėk ant vienos kojos prie kriauklės.', '5 lygis.', '5 lygis.', 'Poilsis.', '6 lygis, tik jei 3 lygis lengvas.', 'Pakartok 3 lygį ir palygink.'],
         measure: '<p>Išlaikytos sekundės tame pačiame lygyje – kairei ir dešinei.</p>',
         mistakes: ['Nėra atramos šalia.', 'Treniruojiesi ant kilimėlio, kuris slysta.', 'Iškart užsimerki.'],
         limits: '<p>Laikant telefoną ir spaudžiant mygtuką matavimas apytikslis. Galvos svaigimą ar staigiai suprastėjusią pusiausvyrą turi įvertinti gydytojas.</p>',
         sources: [
           { ref: 'Sherrington ir kt. (2019), Cochrane Database of Systematic Reviews', url: PM(30703272), title: 'Exercise for preventing falls in older people living in the community', says: 'Cochrane apžvalga (iš viso 108 tyrimai, 60+ m.): 59 tyrimų (12 981 dalyvio) duomenimis, pratimai sumažino griuvimų dažnį 23 % (didelio patikimumo įrodymai).' },
-          { ref: 'Lesinski ir kt. (2015), Sports Medicine', url: PM(25430598), title: 'Dose-response relationships of balance training in healthy young adults', says: '25 tyrimų metaanalizė: pusiausvyros treniruotė veiksmingai gerino jaunų sveikų suaugusiųjų statinę ir aktyvią pusiausvyrą.' }
+          { ref: 'Lesinski ir kt. (2015), Sports Medicine', url: PM(25430598), title: 'Dose-response relationships of balance training in healthy young adults', says: '25 tyrimų metaanalizė: pusiausvyros treniruotė veiksmingai gerino jaunų sveikų suaugusiųjų statinę ir dinaminę pusiausvyrą.' }
         ],
         ex: { goal: 'Laikyk mygtuką tol, kol išlaikai pozą.', levels: ['pėdos kartu, 10 s.', 'pusiau viena prieš kitą, 15 s.', 'viena prieš kitą, 20 s.', 'ant vienos kojos, 20 s.', 'ant vienos kojos, 30 s.', 'viena prieš kitą užsimerkus, 20 s.'], run: runBalance }
       },
@@ -247,13 +247,13 @@
         id: 'miegas', title: 'Miego įpročiai', sub: 'Suskaičiuoti, pastebėti ir suplanuoti miegą.', evidence: 'v',
         evidenceWhy: 'Miego trukmės svarba gerai pagrįsta; atskirų „miego higienos“ patarimų poveikis bendrai populiacijai mažai ištirtas.',
         what: '<p>Šis pratimas padeda pamatyti tikrus skaičius: kiek laiko praleidi lovoje, kiek miegi ir ar keliesi panašiu metu.</p><p>Tai <b>ne nemigos gydymas</b>.</p>',
-        steps: ['Ryte įrašyk apytikslius laikus (nežiūrėk į laikrodį naktį).', 'Pildyk bent savaitę.', 'Pasirink pastovų kėlimosi laiką.', 'Vakare pritemdyk šviesą ir atidėk ekranus.', 'Kofeiną gerk anksčiau dienoje.', 'Jei problema tęsiasi – gydytojas.'],
+        steps: ['Ryte įrašyk apytikslius laikus (nežiūrėk į laikrodį naktį).', 'Pildyk bent savaitę.', 'Pasirink pastovų kėlimosi laiką.', 'Vakare pritemdyk šviesą ir atidėk ekranus.', 'Kofeino turinčius gėrimus gerk pirmoje dienos pusėje.', 'Jei problema tęsiasi – gydytojas.'],
         plan: ['1 lygis.', '2 lygis.', '3 lygis.', '6 lygis: pradėk dienoraštį.', '6 lygis (dienoraštis).', '4 lygis.', '6 lygis.', '5 lygis: vakaro planas.', '6 lygis; laikykis plano.', '6 lygis.', 'Be ekrano 30 min. prieš miegą; 6 lygis.', '6 lygis.', '4 lygis: palygink su 6 diena.', '6 lygis: peržiūrėk vidurkius.'],
         measure: '<p>Vidutinė miego trukmė, kėlimosi laikų skirtumas ir savijauta ryte.</p>',
-        mistakes: ['Vejiesi tikslius skaičius ir dėl to nerimauji.', 'Savaitgalį keliesi keliomis valandomis vėliau.', 'Lovoje sprendi darbus.'],
+        mistakes: ['Vejiesi tikslius skaičius ir dėl to nerimauji.', 'Savaitgalį keliesi keliomis valandomis vėliau.', 'Lovoje sprendi darbo reikalus.'],
         limits: '<p>Skaičiai – tavo apytikslis vertinimas, ne matavimas. Dirbant pamainomis ar auginant kūdikį reikia kitokio plano.</p>',
         sources: [
-          { ref: 'NHLBI (JAV nacionaliniai sveikatos institutai)', url: 'https://www.nhlbi.nih.gov/health/sleep/how-much-sleep', title: 'How Much Sleep Is Enough?', says: 'Suaugusieji, miegantys mažiau nei 7 val., gali turėti daugiau sveikatos sutrikimų nei miegantys 7 val. ar daugiau.', read: 'puslapis' },
+          { ref: 'NHLBI (JAV nacionalinis širdies, plaučių ir kraujo institutas)', url: 'https://www.nhlbi.nih.gov/health/sleep/how-much-sleep', title: 'How Much Sleep Is Enough?', says: 'Suaugusieji, miegantys mažiau nei 7 val., gali turėti daugiau sveikatos sutrikimų nei miegantys 7 val. ar daugiau.', read: 'puslapis' },
           { ref: 'Irish ir kt. (2015), Sleep Medicine Reviews', url: PM(25454674), title: 'The role of sleep hygiene in promoting public health: A review of empirical evidence', says: 'Apžvalga: atskiri patarimai siejasi su miegu, bet tiesioginis jų poveikis bendrai populiacijai dar menkai patikrintas.' }
         ],
         ex: { goal: 'Įrašyk laikus ir pamatyk skaičius.', levels: ['laikas lovoje.', 'miego trukmė.', 'miego dalis lovoje.', '3 rytų pastovumas.', 'vakaro planas.', 'miego dienoraštis.'], run: runSleep }
@@ -261,11 +261,11 @@
       {
         id: 'atpalaidavimas', title: 'Raumenų atpalaidavimas', sub: 'Įtempti, paleisti ir pajusti skirtumą.', evidence: 'v',
         evidenceWhy: 'Atsitiktinių imčių tyrimų (daugiausia su pacientais) metaanalizės rodo geresnį subjektyvų miegą ir mažesnį nerimą, tačiau tyrimai labai nevienodi.',
-        what: '<p>Progresuojanti raumenų relaksacija: iš eilės lengvai įtempi raumenų grupę, paskui atleidi. Taip išmoksti pastebėti įtampą ir ją paleisti.</p>',
+        what: '<p>Progresinė raumenų relaksacija: iš eilės lengvai įtempi raumenų grupę, paskui atleidi. Taip išmoksti pastebėti įtampą ir ją paleisti.</p>',
         steps: ['Atsisėsk ar atsigulk patogiai.', 'Įtempk vidutiniškai apie 5 sekundes.', 'Atleisk ir 10–15 sekundžių stebėk pojūtį.', 'Kvėpuok ramiai, nesulaikyk kvapo.', 'Traumuotas vietas praleisk.'],
         plan: ['1 lygis.', '1 lygis.', '2 lygis.', '2 lygis prieš miegą.', '3 lygis.', '3 lygis.', 'Darbe – tik pečiai ir plaštakos.', '4 lygis.', '4 lygis.', '5 lygis.', '5 lygis.', '6 lygis.', '6 lygis prieš miegą.', 'Palygink įtampos įverčius.'],
         measure: '<p>Įtampa prieš ir po (0–10) ir ar lengviau pastebi įtampą dieną.</p>',
-        mistakes: ['Įtempi iš visų jėgų.', 'Skubi per atleidimo fazę.', 'Daryti vairuojant – negalima.'],
+        mistakes: ['Įtempi iš visų jėgų.', 'Skubi per atleidimo fazę.', 'Darai tai vairuodamas.'],
         limits: '<p>Nepakeičia nerimo ar nemigos gydymo.</p>',
         sources: [
           { ref: 'Li ir kt. (2026), Frontiers in Public Health', url: PM(42625730), title: 'The effects of progressive muscle relaxation on sleep quality in adults', says: '14 tyrimų (957 dalyviai): pagerėjo subjektyvi miego kokybė; tyrimų rezultatai labai nevienodi, o 55 m. ir vyresniems reikšmingo poveikio nerasta.' },
@@ -277,8 +277,8 @@
         id: 'pertraukos', title: 'Sėdėjimo pertraukos', sub: 'Suplanuoti, kada atsistosi.', evidence: 'v',
         evidenceWhy: 'Trumpalaikiai eksperimentai rodo geresnius po valgio gliukozės rodiklius, o mikropertraukos – mažesnį nuovargį; ilgalaikis poveikis mažiau aiškus.',
         what: '<p>Ilgą sėdėjimą verta pertraukti: trumpuose bandymuose ėjimo pertraukos pagerino gliukozės rodiklius po valgio (dalyviai daugiausia turėjo antsvorio). Pratime sudėlioji pertraukas darbo dienoje, įvertinęs susitikimus, ir iškart vieną padarai.</p>',
-        steps: ['Pastebėk ilgiausius sėdėjimo ruožus.', 'Prikabink pertrauką prie įpročio (skambutis, vanduo).', 'Atsistok 2–5 minutėms ir paeik.', 'Susidėk priminimą.', 'Po savaitės pažiūrėk, kurios pertraukos prigijo.'],
-        plan: ['1 lygis.', 'Laikykis to plano darbe.', '2 lygis.', 'Skambučius priimk stovėdamas.', '3 lygis.', '3 lygis ir laikykis.', 'Aktyvi laisva diena.', '4 lygis.', 'Po pietų – trumpas ėjimas.', '4 lygis.', '5 lygis.', '5 lygis ir laikykis.', '6 lygis.', 'Pasirink ritmą, kurį gali išlaikyti.'],
+        steps: ['Pastebėk ilgiausius sėdėjimo ruožus.', 'Prikabink pertrauką prie įpročio (skambutis, vanduo).', 'Atsistok 2–5 minutėms ir paeik.', 'Nusistatyk priminimą.', 'Po savaitės pažiūrėk, kurios pertraukos prigijo.'],
+        plan: ['1 lygis.', 'Laikykis to plano darbe.', '2 lygis.', 'Į skambučius atsiliepk stovėdamas.', '3 lygis.', '3 lygis ir laikykis.', 'Aktyvi laisva diena.', '4 lygis.', 'Po pietų – trumpas ėjimas.', '4 lygis.', '5 lygis.', '5 lygis ir laikykis.', '6 lygis.', 'Pasirink ritmą, kurį gali išlaikyti.'],
         measure: '<p>Kiek suplanuotų pertraukų per dieną iš tikrųjų padarei.</p>',
         mistakes: ['Planuoji per tankiai ir viską meti.', 'Pertrauką praleidi prie telefono sėdėdamas.', 'Manai, kad pertraukos atstoja visą judėjimą.'],
         limits: '<p>Jei stovėti ar vaikščioti sunku, judink rankas, pėdas ir pečius sėdėdamas; pasitark su specialistu.</p>',

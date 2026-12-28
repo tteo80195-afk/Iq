@@ -39,7 +39,7 @@
     const L = x.level, sec = [60, 90, 90, 90, 120, 120][L - 1];
     const things = x.sample(THINGS, L === 6 ? 2 : 1), thing = things.join(' ir ');
     const ban = L >= 5 ? ' <b>Draudžiama:</b> įprastas daikto naudojimas ir „tiesiog išmesti“.' : '';
-    const list = await ideas(x, { sec, q: L === 6 ? `Ką galima padaryti, turint kartu: <b>${x.esc(thing)}</b>?` : `Kaip kitaip galima panaudoti daiktą: <b>${x.esc(thing)}</b>?`, help: (L >= 3 ? 'Stenkis sugalvoti ir neįprastų, bet įmanomų dalykų.' : 'Rašyk viską, kas šauna į galvą – dabar nevertink.') + ban });
+    const list = await ideas(x, { sec, q: L === 6 ? `Ką galima padaryti, kai po ranka yra: <b>${x.esc(thing)}</b>?` : `Kaip kitaip galima panaudoti daiktą: <b>${x.esc(thing)}</b>?`, help: (L >= 3 ? 'Stenkis sugalvoti ir neįprastų, bet įmanomų dalykų.' : 'Rašyk viską, kas šauna į galvą – dabar nevertink.') + ban });
     let note = 'Daugiau idėjų – ne visada geresnių. Kitą kartą pamėgink pakeisti daikto dydį, medžiagą ar vietą.';
     let extra = '';
     if (L >= 4 && list.length) {
@@ -111,7 +111,7 @@
     () => ({ q: 'Sakinys (bent 4 žodžiai), kurio visi žodžiai prasideda ta pačia raide.', rules: [['bent 4 žodžiai', s => toks(s).length >= 4], ['visi ta pačia raide', s => { const t = toks(s); return t.length > 0 && t.every(w => w[0].toLowerCase() === t[0][0].toLowerCase()); }]], sample: 'Senas sodininkas sodina saldžias slyvas' }),
     x => { const g = x.sample(GIVE, 3); return { q: `Trumpa istorija, kurioje yra žodžiai: <b>${g.join(', ')}</b> (būtent tokios formos).`, rules: g.map(w => ['yra „' + w + '“', s => has(s, w)]).concat([['bent 8 žodžiai', s => toks(s).length >= 8]]), sample: 'Ten buvo ' + g.join(' ir ') + ' bei dar kažkas' }; },
     () => ({ q: 'Sakinys, kuriame kiekvienas žodis ilgesnis už ankstesnį (bent 5 žodžiai).', rules: [['bent 5 žodžiai', s => toks(s).length >= 5], ['kiekvienas ilgesnis', s => toks(s).every((w, i, a) => !i || w.length > a[i - 1].length)]], sample: 'O aš vis gerai dainuoju' }),
-    x => { const g = x.sample(GIVE, 2); return { q: `Lygiai 8 žodžiai, su <b>${g.join('</b> ir <b>')}</b>, be raidės „r“.`, rules: [['lygiai 8 žodžiai', s => toks(s).length === 8], ...g.map(w => ['yra „' + w + '“', s => has(s, w)]), ['nėra raidės „r“', s => !/r/i.test(s)]], sample: g.join(' ') + ' ten buvo ilgai visai vienas naktį' }; }
+    x => { const g = x.sample(GIVE, 2); return { q: `Lygiai 8 žodžiai, tarp jų – <b>${g.join('</b> ir <b>')}</b>, be raidės „r“.`, rules: [['lygiai 8 žodžiai', s => toks(s).length === 8], ...g.map(w => ['yra „' + w + '“', s => has(s, w)]), ['nėra raidės „r“', s => !/r/i.test(s)]], sample: g.join(' ') + ' ten buvo ilgai visai vienas naktį' }; }
   ];
   async function runConstraint(x) {
     const L = x.level, out = [];
@@ -163,9 +163,9 @@
     ['C', 'Sujunk (Combine)', 'Su kuo jį sujungti, kad darytų du dalykus?'],
     ['A', 'Pritaikyk (Adapt)', 'Ką panašaus iš kitos srities galima perimti?'],
     ['M', 'Padidink ar sumažink (Modify)', 'Kas būtų, jei dydį, formą ar greitį pakeistum dešimt kartų?'],
-    ['P', 'Panaudok kitaip (Put to another use)', 'Kam dar jis galėtų tikti ir kam?'],
+    ['P', 'Panaudok kitaip (Put to another use)', 'Kam dar jis galėtų tikti ir kas juo naudotųsi?'],
     ['E', 'Pašalink (Eliminate)', 'Be kurios dalies jis vis dar veiktų?'],
-    ['R', 'Apversk (Reverse)', 'Kas, jei eiliškumą ar kryptį apsuktum?']
+    ['R', 'Apversk (Reverse)', 'O jeigu eiliškumą ar kryptį apsuktum?']
   ];
   const OBJ = ['kuprinė', 'žadintuvas', 'parko suoliukas', 'pirkinių vežimėlis', 'pieštukinė', 'pietų dėžutė', 'autobusų stotelė', 'kambarinis vazonas'];
   async function runScamper(x) {
@@ -189,14 +189,14 @@
 
   /* ---------- 6. Analogijos: ta pati sandara, kitas paviršius ---------- */
   const AN = [
-    { p: 'Daug silpnų srautų iš skirtingų pusių vietoj vieno stipraus', base: 'Kariuomenės vadas padalija dalinius ir puola tvirtovę keliais siaurais keliais, nes vienu keliu visi netilptų.', deep: 'Gydytoja nukreipia kelis silpnus spindulius iš skirtingų kampų, kad stiprūs jie būtų tik ten, kur susikerta.', surf: 'Vadas įsako kareiviams sutvirtinti savo tvirtovės vartus.', other: 'Virėjas pagardina sriubą druska pabaigoje.' },
-    { p: 'Lėčiausia grandis riboja visą sistemą', base: 'Greitkelyje viena juosta uždaryta, ir visa kolona juda tokiu greičiu, kiek praleidžia siauroji vieta.', deep: 'Virtuvėje yra viena orkaitė: kiek virėjų bepridėtum, pyragų iškepa tiek, kiek ji telpa.', surf: 'Vairuotojas greitkelyje sustoja užsipilti degalų.', other: 'Sodininkas pavasarį pasėja morkas.' },
+    { p: 'Daug silpnų srautų iš skirtingų pusių vietoj vieno stipraus', base: 'Kariuomenės vadas padalija kariuomenę į dalinius ir puola tvirtovę keliais siaurais keliais, nes vienu keliu visi netilptų.', deep: 'Gydytoja nukreipia kelis silpnus spindulius iš skirtingų kampų, kad stiprūs jie būtų tik ten, kur susikerta.', surf: 'Vadas įsako kareiviams sutvirtinti savo tvirtovės vartus.', other: 'Virėjas pagardina sriubą druska pabaigoje.' },
+    { p: 'Lėčiausia grandis riboja visą sistemą', base: 'Greitkelyje viena juosta uždaryta, ir visa kolona juda tokiu greičiu, kokį leidžia siauroji vieta.', deep: 'Virtuvėje yra viena orkaitė: kiek virėjų bepridėtum, pyragų iškepa tiek, kiek į ją telpa.', surf: 'Vairuotojas greitkelyje sustoja užsipilti degalų.', other: 'Sodininkas pavasarį pasėja morkas.' },
     { p: 'Grįžtamasis ryšys palaiko pusiausvyrą', base: 'Termostatas įjungia šildymą, kai per šalta, ir išjungia, kai pakankamai šilta.', deep: 'Parduotuvė užsako daugiau duonos, kai jos lieka mažai, ir mažiau, kai lieka nupirktos.', surf: 'Žmogus žiemą įsigyja naują šildytuvą.', other: 'Mokinys nusipiešia žemėlapį.' },
     { p: 'Atsarga sušvelnina svyravimus', base: 'Vandens bokštas prisipildo naktį, o rytą, kai visi prausiasi, atiduoda sukauptą vandenį.', deep: 'Šeima kas mėnesį atideda pinigų, kad netikėtas remontas nesugriautų biudžeto.', surf: 'Santechnikas pakeičia varvantį čiaupą.', other: 'Choras repetuoja antradieniais.' },
     { p: 'Bendras išteklius išsenka, kai kiekvienas ima daugiau sau', base: 'Kiekvienas kaimo ūkininkas į bendrą ganyklą išleidžia dar vieną karvę, ir žolės nebelieka niekam.', deep: 'Biuro virtuvėje kiekvienas paima „tik truputį“ bendros kavos, o niekas nenuperka – kavos nebėra.', surf: 'Ūkininkas parduoda karvę turguje.', other: 'Muzikantas suderina smuiką.' },
     { p: 'Išskaidyta rizika', base: 'Prekeivis siunčia prekes keliais laivais: nuskendus vienam, lieka kiti.', deep: 'Nuotraukos laikomos telefone, kompiuteryje ir atskirame diske.', surf: 'Prekeivis nudažo savo laivą.', other: 'Bėgikas nusiperka naujus batelius.' },
-    { p: 'Daug bandymų ir atranka', base: 'Gamtoje atsiranda daug įvairių palikuonių, o geriau prisitaikę palieka daugiau savo.', deep: 'Kepėja iškepa dešimt mažų bandelių pagal skirtingus receptus ir toliau kepa tuos, kurie pasisekė.', surf: 'Biologas nufotografuoja drugelį.', other: 'Keleivis nusiperka bilietą.' },
-    { p: 'Pašalinti kliūtį, o ne stumti stipriau', base: 'Upė teka silpnai ne dėl vandens trūkumo: ištraukus nuvirtusį medį, srovė atsigauna.', deep: 'Mokinys pradeda mokytis daugiau ne po raginimų, o kai telefonas iškeliauja į kitą kambarį.', surf: 'Žvejys upėje užmeta didesnį tinklą.', other: 'Siuvėjas pasimatuoja audinį.' }
+    { p: 'Daug bandymų ir atranka', base: 'Gamtoje atsiranda daug įvairių palikuonių, o geriau prisitaikę palieka daugiau savo.', deep: 'Kepėja iškepa dešimt mažų bandelių pagal skirtingus receptus ir toliau kepa tas, kurios pasisekė.', surf: 'Biologas nufotografuoja drugelį.', other: 'Keleivis nusiperka bilietą.' },
+    { p: 'Pašalinti kliūtį, o ne stumti stipriau', base: 'Upė teka silpnai ne dėl vandens trūkumo: ištraukus nuvirtusį medį, srovė atsigauna.', deep: 'Mokinys pradeda mokytis daugiau ne po raginimų, o kai telefonas iškeliauja į kitą kambarį.', surf: 'Žvejys upėje užmeta didesnį tinklą.', other: 'Siuvėjas atsimatuoja audinį.' }
   ];
   async function runAnalogy(x) {
     const L = x.level, n = [3, 3, 4, 4, 5, 4][L - 1], set = x.sample(AN, n); let score = 0, total = 0;
@@ -226,7 +226,7 @@
   }
 
   const S = {
-    stevenson: { ref: 'Stevenson ir kt. (2014), Frontiers in Human Neuroscience', url: PM(25400565), title: 'Training creative cognition: adolescence as a flexible period for improving creativity', says: '132 paaugliai ir suaugusieji, 8 trumpos treniruotės per 2 savaites: idėjų sklandumas ir originalumas pagerėjo, bet visose trijose grupėse – ir tose, kurios treniravosi kitokias užduotis.' },
+    stevenson: { ref: 'Stevenson ir kt. (2014), Frontiers in Human Neuroscience', url: PM(25400565), title: 'Training creative cognition: adolescence as a flexible period for improving creativity', says: '132 paaugliai ir suaugusieji, 8 trumpos treniruotės per 2 savaites: idėjų sklandumas ir originalumas pagerėjo, bet visose trijose grupėse – ir tose, kurios treniravosi kitokiomis užduotimis.' },
     sio: { ref: 'Sio, Ormerod (2009), Psychological Bulletin', url: PM(19210055), title: 'Does incubation enhance problem solving? A meta-analytic review', says: 'Metaanalizė: pertrauka padeda, labiausiai idėjų kūrimo užduotyse; nauda didesnė po ilgesnio pasiruošimo ir mažesnė, kai pertrauką užpildo sunki užduotis.' },
     opp: { ref: 'Oppezzo, Schwartz (2014), Journal of Experimental Psychology: LMC', url: PM(24749966), title: 'Give your ideas some legs: the positive effect of walking on creative thinking', says: 'Keturi eksperimentai: einant sugalvota daugiau kūrybiškų panaudojimų nei sėdint; vieno teisingo atsakymo užduotyse tokios naudos daugumai nebuvo.' }
   };
@@ -239,14 +239,14 @@
     methods: [
       {
         id: 'panaudojimai', title: 'Daug panaudojimų', sub: 'Kiek skirtingų paskirčių turi paprastas daiktas?', evidence: 'l',
-        evidenceWhy: 'Viename tyrime šios užduoties rezultatai pagerėjo ir tiems, kurie treniravo kitas užduotis, tad neaišku, ar padeda būtent ši treniruotė ir ar tai persikelia į tikrą kūrybą.',
-        what: '<p>Klasikinė skirtingo (divergentinio) mąstymo užduotis: per ribotą laiką sugalvoti kuo daugiau daikto panaudojimų. Vertinama ne tik kiekis, bet ir <b>rūšių įvairovė</b> bei originalumas.</p>',
-        steps: ['Pirmą minutę rašyk viską, nevertink.', 'Kai sustingsti, keisk savybę: dydį, medžiagą, vietą, naudotoją.', 'Galvok apie kitas žmonių grupes: vaikus, sodininkus, menininkus.', 'Tik pabaigoje atsirink geriausias.', 'Vieną išbandyk ar nupiešk.'],
+        evidenceWhy: 'Viename tyrime šios užduoties rezultatai pagerėjo ir tiems, kurie treniravosi atlikdami kitas užduotis, tad neaišku, ar padeda būtent ši treniruotė ir ar tai persikelia į tikrą kūrybą.',
+        what: '<p>Klasikinė divergentinio (įvairiakrypčio) mąstymo užduotis: per ribotą laiką sugalvoti kuo daugiau daikto panaudojimų. Vertinamas ne tik kiekis, bet ir <b>rūšių įvairovė</b> bei originalumas.</p>',
+        steps: ['Pirmą minutę rašyk viską, nevertink.', 'Kai užstringi, keisk savybę: dydį, medžiagą, vietą, naudotoją.', 'Galvok apie kitas žmonių grupes: vaikus, sodininkus, menininkus.', 'Tik pabaigoje atsirink geriausias.', 'Vieną išbandyk ar nupiešk.'],
         plan: ['1 lygis.', '1 lygis su nauju daiktu.', '2 lygis.', '2 lygis; pabandyk keisti daikto dydį.', '3 lygis.', 'Rask 5 panaudojimus daiktui virtuvėje.', 'Poilsis.', '4 lygis.', '4 lygis; siek naujų rūšių.', '5 lygis.', '5 lygis.', '6 lygis.', 'Išbandyk vieną idėją tikrovėje.', '1 lygis: palygink su 1 diena.'],
         measure: '<p>Idėjų skaičius per tą patį laiką, skirtingų rūšių skaičius ir kiek idėjų pats laikai originaliomis.</p>',
         mistakes: ['Cenzūruoji idėją, dar jos neužrašęs.', 'Rašai to paties panaudojimo variantus.', 'Džiaugiesi vien skaičiumi ir nė vienos neišbandai.'],
         limits: '<p>Užduotis matuoja tik vieną kūrybos dalį. Gerai atlikti ją – dar ne sukurti vertingą dalyką.</p>',
-        sources: [S.stevenson, { ref: 'Harrington (1975), Journal of Personality', url: PM(1185489), title: 'Effects of explicit instructions to "be creative" on the psychological meaning of divergent thinking test scores', says: 'Aiškiai paprašius kurti <i>kūrybiškas</i> paskirtis (ne vien daug), kūrybiškų atsakymų skaičius stipriau siejosi su savo kūrybiškumo vertinimu.' }],
+        sources: [S.stevenson, { ref: 'Harrington (1975), Journal of Personality', url: PM(1185489), title: 'Effects of explicit instructions to "be creative" on the psychological meaning of divergent thinking test scores', says: 'Aiškiai paprašius sugalvoti <i>kūrybiškas</i> paskirtis (ne vien daug), kūrybiškų atsakymų skaičius stipriau siejosi su savo kūrybiškumo vertinimu.' }],
         ex: { goal: 'Sugalvok kuo daugiau panaudojimų, paskui atsirink.', levels: ['60 s, vienas daiktas.', '90 s.', '90 s ir geriausių atranka.', '+ rūšių skaičiavimas.', '120 s, įprasta paskirtis draudžiama.', '120 s, du daiktai kartu.'], run: runUses }
       },
       {
@@ -255,7 +255,7 @@
         what: '<p>Kūrybingos idėjos dažnai gimsta sujungus tai, kas atrodo nesusiję. Pirmuose lygiuose ieškai vieno žodžio, siejančio tris; vėliau pats tiesi tiltą tarp dviejų tolimų žodžių.</p>',
         steps: ['Kiekvienam žodžiui mintyse surask po kelias reikšmes.', 'Ieškok ne tik „kas tai“, bet ir „kur būna“, „iš ko“, „ką daro“.', 'Tiesdamas tiltą venk pirmos pasitaikiusios asociacijos.', 'Perskaityk grandinę: ar kiekvienas žingsnis pagrįstas?', 'Pabandyk antrą, visai kitą kelią.'],
         plan: ['1 lygis.', '1 lygis.', '2 lygis.', '2 lygis; atsakymą pagrįsk garsiai.', '3 lygis.', 'Pasivaikščiodamas sujunk du matytus daiktus.', 'Poilsis.', '4 lygis.', '4 lygis, du skirtingi keliai.', '5 lygis.', '5 lygis.', '6 lygis.', 'Žaisk tiltus su draugu.', 'Sugalvok savo trejetą draugui.'],
-        measure: '<p>Rastų žodžių dalis (1–3 lygiai); tiltuose – ar žingsniai supranta kitas žmogus ir kiek skirtingų kelių randi.</p>',
+        measure: '<p>Rastų žodžių dalis (1–3 lygiai); tiltuose – ar žingsnius supranta kitas žmogus ir kiek skirtingų kelių randi.</p>',
         mistakes: ['Užstringi ties viena pirmojo žodžio reikšme.', 'Tiltas peršoka per daug ir ryšys nesuprantamas.', 'Trejetų atsakymą laikai vieninteliu galimu.'],
         limits: '<p>Trejetai turi sumanytą atsakymą, todėl tai labiau sutelktas nei laisvas mąstymas. Kompiuteris tiltų kokybės nevertina.</p>',
         sources: [
@@ -283,7 +283,7 @@
       {
         id: 'inkubacija', title: 'Inkubacijos pertrauka', sub: 'Padirbėti, atsitraukti, grįžti.', evidence: 'v',
         evidenceWhy: 'Metaanalizė rodo teigiamą pertraukos poveikį, tačiau jis priklauso nuo užduoties ir pertraukos turinio.',
-        what: '<p>Inkubacija – atsitraukimas nuo neišspręsto klausimo. Pratime pirma kuri idėjas, paskui darai lengvą veiklą (bakstini taškus) ir grįžti.</p><p>Gyvenime tam tinka pasivaikščiojimas, indų plovimas ar miegas – su sąlyga, kad prieš tai tikrai padirbėjai.</p>',
+        what: '<p>Inkubacija – atsitraukimas nuo neišspręsto klausimo. Pratime pirma kuri idėjas, paskui užsiimi lengva veikla (bakstini taškus) ir grįžti.</p><p>Gyvenime tam tinka pasivaikščiojimas, indų plovimas ar miegas – su sąlyga, kad prieš tai tikrai padirbėjai.</p>',
         steps: ['Aiškiai suformuluok klausimą.', 'Intensyviai dirbk bent kelias minutes.', 'Pereik prie lengvos, kitokios veiklos.', 'Turėk kur užsirašyti netikėtą mintį.', 'Grįžk ir pratęsk.'],
         plan: ['1 lygis.', '2 lygis.', 'Tikras klausimas: 10 min. darbo, 10 min. pasivaikščiojimo.', '3 lygis.', 'Vakare apgalvok klausimą, ryte užrašyk mintis.', '4 lygis.', 'Poilsis.', '4 lygis.', '5 lygis.', 'Ilgesnis pasivaikščiojimas su klausimu kišenėje.', '5 lygis.', '6 lygis.', 'Palygink: ta pati užduotis be pertraukos.', 'Susidaryk savo „įstrigau“ taisyklę.'],
         measure: '<p>Idėjų skaičius iki pertraukos ir po jos – per kelis bandymus. Sąžiningam palyginimui kartais daryk be pertraukos.</p>',
@@ -298,7 +298,7 @@
         id: 'scamper', title: 'SCAMPER kortelės', sub: 'Septyni klausimai seną daiktą paversti nauju.', evidence: 'l',
         evidenceWhy: 'Populiarus metodas, bet cituojamas kontroliuotas tyrimas poveikio nerado, o teigiami duomenys – tik dėstytojo stebėjimas.',
         what: '<p>SCAMPER – septynių veiksmų akronimas: pakeisti, sujungti, pritaikyti, modifikuoti, panaudoti kitaip, pašalinti, apversti. Kortelė po kortelės klausimai neleidžia sustoti ties pirma mintimi.</p>',
-        steps: ['Aprašyk daiktą ar procesą, kurį tobulini.', 'Eik per korteles iš eilės.', 'Kiekvienai parašyk bent vieną idėją, net keistą.', 'Atrink vieną vertą išbandyti.', 'Pasitikrink: ar ji sprendžia tikrą žmogaus poreikį?'],
+        steps: ['Aprašyk daiktą ar procesą, kurį tobulini.', 'Peržiūrėk korteles iš eilės.', 'Kiekvienai parašyk bent vieną idėją, net keistą.', 'Atrink vieną vertą išbandyti.', 'Pasitikrink: ar ji tenkina tikrą žmogaus poreikį?'],
         plan: ['1 lygis.', '2 lygis.', '3 lygis.', 'SCAMPER savo rytiniam ritualui.', '4 lygis.', 'Parodyk idėją žmogui ir išklausyk.', 'Poilsis.', '4 lygis.', '5 lygis.', 'Pritaikyk kortelę darbo užduočiai.', '5 lygis.', '6 lygis.', 'Pasidaryk maketą iš popieriaus.', 'Peržiūrėk, kurios kortelės tau duoda daugiausia.'],
         measure: '<p>Užpildytų kortelių dalis ir kiek idėjų išbandei.</p>',
         mistakes: ['Praleidi nepatogias korteles (dažnai „Pašalink“).', 'Vertini idėją vos užrašęs.', 'Tobulini daiktą, nors niekam to nereikia.'],
@@ -314,13 +314,13 @@
         evidenceWhy: 'Atvejų lyginimas gerina mokymąsi (metaanalizė); poveikio kūrybai cituojami šaltiniai netyrė.',
         what: '<p>Daug sprendimų perkeliama iš kitų sričių. Sunkumas tas, kad akį patraukia <b>paviršius</b> (tie patys žodžiai), o ne <b>ryšiai</b> tarp dalių. Pratime ieškai situacijos su ta pačia sandara.</p>',
         steps: ['Savo problemą aprašyk be srities žodžių: kas ką riboja, kas nuo ko priklauso.', 'Paklausk: kur dar taip būna?', 'Palygink du pavyzdžius ir užrašyk, kas bendra.', 'Perkelk sprendimą ir patikrink, kuo situacijos skiriasi.', 'Išbandyk mažu mastu.'],
-        plan: ['1 lygis.', '2 lygis.', '3 lygis.', 'Rask analogiją savo darbo kliūčiai.', '3 lygis.', '4 lygis.', 'Poilsis.', '4 lygis.', 'Paaiškink principą vaikui per pavyzdį.', '5 lygis.', '5 lygis.', '6 lygis.', 'Sugalvok 2 pavyzdžius vienam principui.', 'Peržiūrėk, kurį principą jau pritaikei.'],
+        plan: ['1 lygis.', '2 lygis.', '3 lygis.', 'Rask analogiją savo darbo kliūčiai.', '3 lygis.', '4 lygis.', 'Poilsis.', '4 lygis.', 'Paaiškink principą vaikui pavyzdžiu.', '5 lygis.', '5 lygis.', '6 lygis.', 'Sugalvok 2 pavyzdžius vienam principui.', 'Peržiūrėk, kurį principą jau pritaikei.'],
         measure: '<p>Teisingai atpažintų porų dalis ir kiek kartų gyvenime pats radai tinkamą analogiją.</p>',
         mistakes: ['Renkiesi pagal tuos pačius žodžius.', 'Nepatikrini, kuo situacijos skiriasi.', 'Vieną mėgstamą analogiją taikai viskam.'],
         limits: '<p>Analogija – idėjų šaltinis, ne įrodymas, kad sprendimas veiks.</p>',
         sources: [
           { ref: 'Alfieri ir kt. (2013), ERIC EJ1000186', url: ER('EJ1000186'), title: 'Learning through Case Comparisons: A Meta-Analytic Review', says: '57 eksperimentų metaanalizė: atvejų lyginimas davė geresnių mokymosi rezultatų nei kiti būdai (d = 0,50).', read: 'santrauka (ERIC)' },
-          { ref: 'Hoyos ir kt. (2020), Cognitive Science', url: PM(32918371), title: 'Analogical Comparison Promotes Theory-of-Mind Development', says: 'Su vaikais: parama lyginant panašios sandaros situacijas pagerino jų supratimą, ką kitas žmogus mano.' }
+          { ref: 'Hoyos ir kt. (2020), Cognitive Science', url: PM(32918371), title: 'Analogical Comparison Promotes Theory-of-Mind Development', says: 'Su vaikais: pagalba lyginant panašios sandaros situacijas pagerino jų supratimą, ką kitas žmogus mano.' }
         ],
         ex: { goal: 'Rask situaciją, veikiančią tuo pačiu principu.', levels: ['2 variantai, lengva.', '2 variantai su paviršiaus spąstais.', '3 variantai.', '+ įvardyk principą.', '5 situacijos su principais.', '+ tavo pavyzdys.'], run: runAnalogy }
       }

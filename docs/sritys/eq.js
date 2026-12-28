@@ -46,12 +46,12 @@
   const WORDS = {
     'Džiaugsmas': ['palengvėjimas', 'pasididžiavimas', 'dėkingumas', 'susijaudinimas', 'pasitenkinimas', 'viltis'],
     'Liūdesys': ['nusivylimas', 'vienišumas', 'ilgesys', 'bejėgiškumas', 'gailestis', 'nuovargis nuo visko'],
-    'Pyktis': ['susierzinimas', 'įžeidimas', 'neteisybės jausmas', 'pavydas', 'nekantrumas', 'įniršis'],
+    'Pyktis': ['susierzinimas', 'nuoskauda', 'neteisybės jausmas', 'pavydas', 'nekantrumas', 'įniršis'],
     'Baimė': ['nerimas', 'įtampa', 'nesaugumas', 'sumišimas', 'išgąstis', 'abejonė'],
-    'Gėda': ['nepatogumas', 'kaltė', 'drovumas', 'sumenkinimo jausmas', 'apgailestavimas', 'gėdingumas dėl klaidos'],
+    'Gėda': ['nepatogumas', 'kaltė', 'drovumas', 'sumenkinimo jausmas', 'apgailestavimas', 'susigėdimas dėl klaidos'],
     'Ramybė': ['atsipalaidavimas', 'saugumas', 'susikaupimas', 'sutikimas su padėtimi', 'švelnumas', 'smalsumas']
   };
-  const BODY = ['spaudžia krūtinę', 'gumulas gerklėje', 'sunkumas pilve', 'įtempti pečiai', 'sukąsti dantys', 'greita širdis', 'šilta krūtinė', 'lengvumas', 'nieko ypatingo'];
+  const BODY = ['spaudžia krūtinę', 'gumulas gerklėje', 'sunkumas pilve', 'įtempti pečiai', 'sukąsti dantys', 'greitai plaka širdis', 'šilta krūtinė', 'lengvumas', 'nieko ypatingo'];
   const NEED = ['pagarba', 'poilsis', 'saugumas', 'artumas', 'aiškumas', 'laisvė rinktis', 'pripažinimas', 'teisingumas'];
   async function runLabel(x) {
     const L = x.level;
@@ -59,7 +59,7 @@
     let trigger = '', body = '', need = '', power = 0, action = '';
     for (let r = 0; r < rounds; r++) {
       const groups = Object.keys(WORDS);
-      const g = groups[await x.ask(r ? 'Ar yra dar vienas, <b>kitas</b> jausmas tuo pat metu? Rink jo šeimą.' : 'Pagalvok, kaip jautiesi dabar (arba šiandien sunkesnę akimirką). Kuri šeima arčiausiai?', groups, { grid: true, head: '1 žingsnis: šeima' })];
+      const g = groups[await x.ask(r ? 'Ar yra dar vienas, <b>kitas</b> jausmas tuo pat metu? Rink jo šeimą.' : 'Pagalvok, kaip jautiesi dabar (arba kaip jauteisi sunkesnę šios dienos akimirką). Kuri šeima arčiausiai?', groups, { grid: true, head: '1 žingsnis: šeima' })];
       const words = WORDS[g];
       const w = words[await x.ask(`${g}: koks žodis tiksliausias?`, words, { grid: true, head: '2 žingsnis: tikslesnis žodis' })];
       named.push(w);
@@ -77,7 +77,7 @@
       x.row(ok);
       x.auto(() => { const empty = fields.find(f => f.type === 'text' && !f.value); return empty ? { fill: empty, value: 'bandymas' } : ok; });
     });
-    const s = 'Jaučiu ' + named.map(w => '„' + w + '“').join(' ir ') + (power ? `, stiprumas ${power} iš 10` : '') + (body ? `; kūne – ${body}` : '') + (trigger ? `; atsirado, kai ${trigger}` : '') + (need ? `; man svarbu: ${need}` : '') + (action ? `; kitas žingsnis: ${action}` : '') + '.';
+    const s = 'Jaučiu: ' + named.map(w => '„' + w + '“').join(' ir ') + (power ? `, stiprumas ${power} iš 10` : '') + (body ? `; kūne – ${body}` : '') + (trigger ? `; atsirado, kai ${trigger}` : '') + (need ? `; man svarbu: ${need}` : '') + (action ? `; kitas žingsnis: ${action}` : '') + '.';
     x.done({ label: 'Įvardyta: ' + named.join(' + '), note: '<span>' + x.esc(s) + '</span><br>Čia nėra teisingo atsakymo – svarbu tikslumas tau pačiam.' });
   }
 
@@ -86,10 +86,10 @@
   const SETS = [
     { cats: [F, A], items: [['Draugas neatsakė į žinutę nuo ryto.', F], ['Jam manęs nebereikia.', A], ['Vadovas perkėlė susitikimą į rytoj.', F], ['Mano darbu nepatenkinti.', A], ['Kaimynas praėjo nepasisveikinęs.', F], ['Jis ant manęs pyksta.', A], ['Už testą gavau 6 iš 10.', F], ['Esu negabus.', A]] },
     { cats: [F, A, R], items: [['Autobusas vėluoja 12 minučių.', F], ['Visa diena sugadinta.', A], ['Turiu 12 minučių – paskambinsiu mamai.', R], ['Kolegė pataisė mano skaičiavimą.', F], ['Ji nori parodyti, kad aš nieko neišmanau.', A], ['Gerai, kad klaida rasta dabar, o ne vėliau.', R], ['Pakvietimo į gimtadienį negavau.', F], ['Gal šventė tik šeimai; galiu pasveikinti atskirai.', R]] },
-    { cats: [PK, SU, RU], items: [['„Gal ji buvo pavargusi ir tonas nesusijęs su manimi.“', PK], ['„Nieko nejaučiu, nieko nejaučiu“ – ir šypsausi suspaudęs dantis.', SU], ['Trečią valandą kartoju galvoje: „Kodėl aš taip pasakiau?“', RU], ['„Ši klaida parodo, ko man reikia pasimokyti.“', PK], ['Priverčiu save apie tai negalvoti, bet mintis grįžta.', SU], ['Vėl ir vėl perkraunu ginčą ir sugalvoju naujus atsakymus, bet nieko nedarau.', RU], ['„Kaip į tai žiūrėčiau po metų?“', PK], ['Nuryju ašaras ir apsimetu, kad viskas puiku.', SU]] },
-    { cats: [TN, MS, KT], items: [['„Jei ne dešimtukas, vadinasi, visiškai nepavyko.“', TN], ['„Ji tikrai galvoja, kad esu nuobodus.“', MS], ['„Suklydau ataskaitoje – dabar mane atleis ir neturėsiu už ką gyventi.“', KT], ['„Arba sportuoju kasdien, arba iš viso neverta.“', TN], ['„Jis nusišypsojo – juokiasi iš mano drabužių.“', MS], ['„Jei susijaudinsiu per pristatymą, karjera baigta.“', KT], ['„Vieną kartą pavėlavau – esu visiškai nepatikimas.“', TN], ['„Jie visi mato, kaip man nesmagu.“', MS]] },
+    { cats: [PK, SU, RU], items: [['„Gal ji buvo pavargusi ir tonas nesusijęs su manimi.“', PK], ['„Nieko nejaučiu, nieko nejaučiu“ – ir šypsausi sukandęs dantis.', SU], ['Trečią valandą kartoju galvoje: „Kodėl aš taip pasakiau?“', RU], ['„Ši klaida parodo, ko man reikia pasimokyti.“', PK], ['Priverčiu save apie tai negalvoti, bet mintis grįžta.', SU], ['Vėl ir vėl persuku mintyse ginčą ir sugalvoju naujus atsakymus, bet nieko nedarau.', RU], ['„Kaip į tai žiūrėčiau po metų?“', PK], ['Nuryju ašaras ir apsimetu, kad viskas puiku.', SU]] },
+    { cats: [TN, MS, KT], items: [['„Jei ne dešimtukas, vadinasi, visiškai nepavyko.“', TN], ['„Ji tikrai galvoja, kad esu nuobodus.“', MS], ['„Suklydau ataskaitoje – dabar mane atleis ir neturėsiu iš ko gyventi.“', KT], ['„Arba sportuoju kasdien, arba iš viso neverta.“', TN], ['„Jis nusišypsojo – juokiasi iš mano drabužių.“', MS], ['„Jei susijaudinsiu per pristatymą, karjera baigta.“', KT], ['„Vieną kartą pavėlavau – esu visiškai nepatikimas.“', TN], ['„Jie visi mato, kaip man nesmagu.“', MS]] },
     { cats: [TN, MS, KT, AS], items: [['„Komanda pralaimėjo tik dėl manęs.“', AS], ['„Vaikas gavo pastabą – esu blogas tėvas.“', AS], ['„Skauda galvą – tikriausiai kažkas labai rimto, viskas baigta.“', KT], ['„Ji trumpai atsakė, nes mano, kad trukdau.“', MS], ['„Šventė nebuvo tobula, vadinasi, buvo nesėkmė.“', TN], ['„Draugas liūdnas – turbūt aš kažką padariau.“', AS], ['„Jei nepavyks interviu, niekada nerasiu darbo.“', KT], ['„Vadovas nežiūrėjo į mane – nusprendė, kad netinku.“', MS]] },
-    { cats: [F, A, R], write: true, items: [['Mano pasiūlymą susirinkime nutraukė kitas žmogus.', F], ['Čia niekam neįdomu, ką sakau.', A], ['Galiu po susitikimo išsiųsti mintį raštu.', R], ['Sąskaitoje liko mažiau, nei tikėjausi.', F], ['Niekada nesusitvarkysiu su pinigais.', A], ['Šį mėnesį užsirašysiu išlaidas ir pamatysiu, kur nuteka.', R], ['Paauglys užtrenkė duris.', F], ['Jis manęs negerbia.', A], ['Jam dabar sunku; pakalbėsiu, kai nurims.', R]] }
+    { cats: [F, A, R], write: true, items: [['Susirinkime, kai dėsčiau pasiūlymą, mane nutraukė kitas žmogus.', F], ['Čia niekam neįdomu, ką sakau.', A], ['Galiu po susitikimo išsiųsti mintį raštu.', R], ['Sąskaitoje liko mažiau, nei tikėjausi.', F], ['Niekada nesusitvarkysiu su pinigais.', A], ['Šį mėnesį užsirašysiu išlaidas ir pamatysiu, kur nuteka.', R], ['Paauglys užtrenkė duris.', F], ['Jis manęs negerbia.', A], ['Jam dabar sunku; pakalbėsiu, kai nurims.', R]] }
   ];
   async function runReappraise(x) {
     const s = SETS[x.level - 1], items = x.shuffle(s.items).slice(0, 8); let score = 0;
@@ -154,7 +154,7 @@
     'Parašyk apie situaciją, po kurios liko nepasakytų žodžių.',
     'Grįžk prie vieno rūpesčio: kas jame tau svarbiausia ir kodėl?',
     'Aprašyk sunkų įvykį, apie kurį jauti, kad jau gali rašyti: kas pasikeitė po jo?',
-    'Parašyk tą pačią istoriją dviem žvilgsniais: kaip ją patyrei ir kaip ją matytų geranoriškas stebėtojas.'
+    'Parašyk tą pačią istoriją iš dviejų požiūrio taškų: kaip ją patyrei ir kaip ją matytų geranoriškas stebėtojas.'
   ];
   async function runWriting(x) {
     const L = x.level, mins = [3, 5, 8, 10, 15, 20][L - 1];
@@ -179,7 +179,7 @@
   /* ---------- 6. Atjauta sau ---------- */
   const SITS = [
     ['Pavėlavai į svarbų susitikimą.', ['Man dabar gėda ir apmaudu.', 'Aš visada viską sugadinu.', 'Nieko tokio, nė kiek nerūpi.'], ['Pavėluoti pasitaiko kiekvienam.', 'Tik man taip nutinka.', 'Kiti dar blogesni už mane.'], ['Atsiprašysiu ir kitą kartą išeisiu anksčiau.', 'Taip man ir reikia.', 'Daugiau į susitikimus neisiu.']],
-    ['Vakarienė svečiams nepavyko.', ['Jaučiu nusivylimą – labai stengiausi.', 'Esu visiškas nevykėlis virtuvėje.', 'Viskas puiku, nėra ko kalbėti.'], ['Ne kiekvienas naujas patiekalas pavyksta, niekam.', 'Normalūs žmonės tokių klaidų nedaro.', 'Svečiai patys išrankūs.'], ['Pasijuoksiu, užsakysime picą, o receptą išbandysiu dar kartą.', 'Niekada daugiau nieko nekviesiu.', 'Visą vakarą savęs negailėsiu.']],
+    ['Vakarienė svečiams nepavyko.', ['Jaučiu nusivylimą – labai stengiausi.', 'Esu visiškas nevykėlis virtuvėje.', 'Viskas puiku, nėra ko kalbėti.'], ['Naujas patiekalas ne visada pavyksta – taip būna visiems.', 'Normalūs žmonės tokių klaidų nedaro.', 'Svečiai patys išrankūs.'], ['Pasijuoksiu, užsakysime picą, o receptą išbandysiu dar kartą.', 'Niekada daugiau nieko nekviesiu.', 'Visą vakarą save graušiu.']],
     ['Per pristatymą užmiršai, ką norėjai pasakyti.', ['Širdis daužosi, man nepatogu.', 'Visi dabar žino, kad esu niekam tikęs.', 'Apsimesiu, kad nieko nejaučiu.'], ['Daug kalbėtojų kartais pameta mintį.', 'Tik silpni žmonės jaudinasi.', 'Auditorija kalta, nes spoksojo.'], ['Kitą kartą pasidėsiu trumpą planą ant lapo.', 'Daugiau niekada nekalbėsiu viešai.', 'Nubausiu save – šį savaitgalį jokio poilsio.']],
     ['Sukėlei konfliktą su artimu žmogumi.', ['Man skaudu ir jaučiu kaltę.', 'Esu blogas žmogus, taškas.', 'Man visai nerūpi, tegul.'], ['Artimi žmonės kartais susipyksta – tai žmogiška.', 'Normaliose šeimose niekas nesipyksta.', 'Visi žmonės tik ir laukia progos įžeisti.'], ['Nurimsiu, atsiprašysiu už savo dalį ir išklausysiu.', 'Kaltinsiu save tol, kol jis pastebės.', 'Lauksiu, kol jis pirmas atsiprašys, kad ir metus.']],
     ['Nepavyko egzaminas, kuriam ilgai ruošeisi.', ['Jaučiu nusivylimą ir nuovargį.', 'Tiek darbo veltui, aš kvailas.', 'Man šis egzaminas niekada ir nerūpėjo.'], ['Daug žmonių išlaiko ne iš pirmo karto.', 'Visi kiti išlaikė lengvai, tik aš ne.', 'Egzaminai – nesąmonė, sistema kalta.'], ['Pailsėsiu, tada peržiūrėsiu, kur pritrūko, ir bandysiu vėl.', 'Mokysiuosi naktimis be poilsio, kol užsitarnausiu teisę ilsėtis.', 'Mesiu viską.']],
@@ -231,16 +231,16 @@
     id: 'eq',
     warnings: [window.SR_HELP],
     intro: 'Šeši būdai mokytis pastebėti, įvardyti ir valdyti emocijas: nuo veido išraiškų iki švelnesnio kalbėjimo su savimi.',
-    honest: '<b>Sąžiningai.</b> „Emocinis intelektas“ matuojamas įvairiais ir tarpusavyje nesutariančiais būdais. Čia <b>nėra testo ir nebus jokio „tavo EQ“ skaičiaus</b>, ir puslapis nežada jo pakelti. Lavini konkrečius įgūdžius; rezultatai rodo tik tai, kaip sekėsi pratimas.',
+    honest: '<b>Sąžiningai.</b> „Emocinis intelektas“ matuojamas įvairiais ir tarpusavyje nesutampančiais būdais. Čia <b>nėra testo ir nebus jokio „tavo EQ“ skaičiaus</b>, ir puslapis nežada jo pakelti. Lavini konkrečius įgūdžius; rezultatai rodo tik tai, kaip sekėsi pratimas.',
     howto: '<h2>Kaip naudotis</h2><ol><li>Pradėk nuo to, ko dabar reikia: įtampai – kvėpavimas, savikritikai – atjauta sau, painiavai – įvardijimas.</li><li>Po pratimo pastebėk, kaip jautiesi. Jei kuris nors būdas blogina savijautą – jo nenaudok.</li><li>Žymėk 14 dienų planą.</li></ol><p>Susiję žaidimai: <a href="index.html#emocijos">emocijų atpažinimas</a>, <a href="index.html#situacijos">situacijos</a>.</p>',
     methods: [
       {
         id: 'veidai', title: 'Emocijų atpažinimas iš veido', sub: 'Pastebėti antakius, akis, burną – ir prisiminti, kad tai tik užuomina.', evidence: 'l',
         evidenceWhy: 'Nedideli tyrimai rodo, kad kompiuterinės užduotys pagerina išraiškų atpažinimą testuose. Ar tai pagerina bendravimą – neaišku, o pats ryšys tarp veido ir emocijos nėra vienareikšmis.',
-        what: '<p>Veido išraiška – vienas iš signalų, ką žmogus gali jausti. Šiame pratime mokaisi atkreipti dėmesį į tris sritis: <b>antakius, akis ir burną</b>.</p><p>Svarbu: mokslininkų apžvalga rodo, kad <b>iš veido vien emocijos patikimai nustatyti negalima</b>. Žmonės šypsosi ne tik iš džiaugsmo, raukiasi ne tik iš pykčio, o raiška skiriasi tarp kultūrų ir situacijų. Todėl gerai atpažinta išraiška – spėjimas, kurį verta patikrinti klausimu.</p>',
+        what: '<p>Veido išraiška – vienas iš signalų, ką žmogus gali jausti. Šiame pratime mokaisi atkreipti dėmesį į tris sritis: <b>antakius, akis ir burną</b>.</p><p>Svarbu: mokslininkų apžvalga rodo, kad <b>vien iš veido emocijos patikimai nustatyti negalima</b>. Žmonės šypsosi ne tik iš džiaugsmo, raukiasi ne tik iš pykčio, o raiška skiriasi tarp kultūrų ir situacijų. Todėl gerai atpažinta išraiška – spėjimas, kurį verta patikrinti klausimu.</p>',
         steps: ['Pirmiausia pažiūrėk į antakius: pakelti, suraukti ar įprasti?', 'Tada akys: plačios, primerktos?', 'Burna: kampučiai aukštyn ar žemyn, atverta ar įtempta?', 'Įvardyk spėjimą ir tai, kas jį paneigtų.', 'Gyvenime pridėk kontekstą: kas ką tik nutiko, koks balsas, poza.', 'Paklausk: „Atrodai susirūpinęs – ar aš teisingai matau?“'],
         games: [['emocijos', 'Emocijos'], ['zvilgsnis', 'Žvilgsnis'], ['veidai', 'Veidai ir vardai']],
-        plan: ['1 lygis. Įvardyk požymį, pagal kurį sprendei.', '2 lygis.', 'Stebėk filmą be garso 5 min. ir spėk jausmus, paskui įjunk garsą.', '3 lygis.', 'Trims žmonėms šiandien paklausk „kaip jautiesi?“ prieš spėdamas.', '3 lygis antrą kartą.', 'Poilsis arba žaidimas „Žvilgsnis“.', '4 lygis: silpnesnės išraiškos.', 'Žaidimas „Emocijos“.', '5 lygis.', 'Pastebėk vieną atvejį, kai tavo spėjimas apie žmogaus jausmą buvo klaidingas.', '5 lygis antrą kartą.', '6 lygis.', 'Pakartok 3 lygį ir palygink su 4 diena.'],
+        plan: ['1 lygis. Įvardyk požymį, pagal kurį sprendei.', '2 lygis.', 'Stebėk filmą be garso 5 min. ir spėk jausmus, paskui įjunk garsą.', '3 lygis.', 'Trijų žmonių šiandien paklausk „kaip jautiesi?“ prieš spėdamas.', '3 lygis antrą kartą.', 'Poilsis arba žaidimas „Žvilgsnis“.', '4 lygis: silpnesnės išraiškos.', 'Žaidimas „Emocijos“.', '5 lygis.', 'Pastebėk vieną atvejį, kai tavo spėjimas apie žmogaus jausmą buvo klaidingas.', '5 lygis antrą kartą.', '6 lygis.', 'Pakartok 3 lygį ir palygink su 4 diena.'],
         measure: '<p>Teisingų atsakymų skaičius iš 8 tame pačiame lygyje. Gyvenime naudingesnis matas: kiek kartų paklausei ir kiek kartų tavo spėjimas sutapo su atsakymu.</p>',
         mistakes: ['Manai, kad iš veido „matai tiesą“ (pvz., melą). Taip nėra.', 'Ignoruoji situaciją ir balsą.', 'Priskiri žmogui emociją ir nebeklausai, ką jis pats sako.'],
         limits: '<p>Nupiešti veidai yra perdėtai aiškūs. Tai netinka autizmo ar kitoms diagnozėms vertinti ir nėra gydymas.</p>',
@@ -264,7 +264,7 @@
           { ref: 'Lieberman ir kt. (2007), Psychological Science', url: PM(17576282), title: 'Putting feelings into words: affect labeling disrupts amygdala activity in response to affective stimuli', says: 'fMRT tyrimas: jausmo įvardijimas, lyginant su kitu vaizdo apdorojimu, mažino migdolinio kūno atsaką į neigiamus vaizdus.' },
           { ref: 'Kircanski, Lieberman, Craske (2012), Psychological Science', url: PM(22902568), title: 'Feelings into words: contributions of language to exposure therapy', says: 'Vorų bijantys žmonės, kurie per ekspoziciją įvardijo jausmus, po savaitės turėjo silpnesnį odos laidumo atsaką, bet savo baimę vertino panašiai kaip kitos grupės.' }
         ],
-        ex: { goal: 'Susiaurink nuo jausmų šeimos iki tikslaus žodžio.', levels: ['šeima ir žodis.', '+ stiprumas.', '+ kūno signalas.', '+ priežastis ir poreikis.', 'du jausmai tuo pat metu.', 'du jausmai ir mažas žingsnis.'], run: runLabel }
+        ex: { goal: 'Eik nuo jausmų šeimos iki tikslaus žodžio.', levels: ['šeima ir žodis.', '+ stiprumas.', '+ kūno signalas.', '+ priežastis ir poreikis.', 'du jausmai tuo pat metu.', 'du jausmai ir mažas žingsnis.'], run: runLabel }
       },
       {
         id: 'perkainojimas', title: 'Situacijos perkainojimas', sub: 'Atskirti faktą nuo aiškinimo ir rasti kitą tikėtiną paaiškinimą.', evidence: 'v',
@@ -274,19 +274,19 @@
         games: [['situacijos', 'Situacijos'], ['kitoks', 'Kuris kitoks']],
         plan: ['1 lygis: faktas ar aiškinimas.', '2 lygis.', 'Vakare vienai dienos situacijai atskirk faktą nuo aiškinimo.', '3 lygis: perkainojimas, slopinimas, malimas ratu.', 'Pastebėk savo „malimą ratu“ ir nutrauk veiksmu (pasivaikščiok).', '4 lygis: mąstymo spąstai.', 'Vienai minčiai sugalvok 3 paaiškinimus.', '4 lygis.', '5 lygis.', 'Po nemalonaus laiško palauk 10 min. ir perskaityk dar kartą.', '5 lygis.', '6 lygis su savo pavyzdžiu.', 'Peržiūrėk užrašus: kurie spąstai dažniausi?', 'Pakartok 4 lygį ir palygink.'],
         measure: '<p>Prieš ir po perkainojimo įvertink jausmo stiprumą (0–10). Stebėk per 2 savaites, ar lengviau rasti antrą paaiškinimą.</p>',
-        mistakes: ['Perkainojimą painioji su „tiesiog galvok teigiamai“.', 'Bandai, kai emocija ant ribos – pirma nurimk.', 'Perkaltini save už kito žmogaus elgesį.'],
+        mistakes: ['Perkainojimą painioji su „tiesiog galvok teigiamai“.', 'Bandai, kai emocijos liejasi per kraštus – pirma nurimk.', 'Per daug kaltini save dėl kito žmogaus elgesį.'],
         limits: '<p>Netinka pateisinti smurtą ar žalą. Kai padėtis pavojinga, reikia ne kitaip galvoti, o saugotis ir ieškoti pagalbos.</p>',
         sources: [
           S.webb,
           { ref: 'Gross, John (2003), Journal of Personality and Social Psychology', url: PM(12916575), title: 'Individual differences in two emotion regulation processes: implications for affect, relationships, and well-being', says: 'Penki tyrimai: žmonės, linkę perkainoti, patiria daugiau teigiamų ir mažiau neigiamų emocijų, o linkę slopinti – priešingai. Tai ryšiai, ne priežasties įrodymas.' }
         ],
-        ex: { goal: 'Aštuonios kortelės: priskirk kiekvieną mintį tinkamai grupei.', levels: ['faktas ar aiškinimas.', 'faktas, aiškinimas, naudingesnis požiūris.', 'perkainojimas, slopinimas ar malimas ratu.', 'trys mąstymo spąstai.', 'keturi mąstymo spąstai.', 'sunkesni atvejai ir savo pavyzdys.'], run: runReappraise }
+        ex: { goal: 'Aštuonios kortelės: priskirk kiekvieną mintį tinkamai grupei.', levels: ['faktas ar aiškinimas.', 'faktas, aiškinimas, naudingesnis požiūris.', 'perkainojimas, slopinimas ar malimas ratu.', 'treji mąstymo spąstai.', 'ketveri mąstymo spąstai.', 'sunkesni atvejai ir savo pavyzdys.'], run: runReappraise }
       },
       {
         id: 'kvepavimas', title: 'Dėmesingas lėtas kvėpavimas', sub: 'Sekti ritmą ir grįžti, kai mintys nuklysta.', evidence: 'v',
         evidenceWhy: 'Metaanalizės rodo mažą–vidutinį streso ir nerimo sumažėjimą; tyrimų kokybė nevienoda, o sąmoningumo meditacija nebuvo pranašesnė už kitus aktyvius gydymo būdus.',
         what: '<p>Kelias minutes kvėpuoji lėčiau, ilgesniu iškvėpimu, ir sekdamas pažymi kiekvieną iškvėpimą. Kai mintys nuklysta – tai normalu; pastebėjai ir grįžai, tai ir yra pratimas.</p><p>Gali išbandyti prieš sunkų pokalbį ar egzaminą; ar toks trumpas pratimas tada padeda, cituojami tyrimai netikrino.</p><p><b>Saugumas:</b> kvėpuok be pastangų, sėdėdamas. Nedaryk vairuodamas ar vandenyje. Jei svaigsta galva, dilgčioja ar kyla panika – sustok. Turint kvėpavimo ar širdies ligų, pasitark su gydytoju.</p>',
-        steps: ['Atsisėsk patogiai, pečius nuleisk.', 'Įkvėpk pro nosį ramiai, ne iki galo pilnai.', 'Iškvėpk ilgiau, nei įkvėpei.', 'Iškvėpdamas pažymėk mygtuku arba skaičiuok.', 'Nuklydus mintims – be priekaištų grįžk.', 'Baigęs minutę pabūk ir pastebėk kūną.'],
+        steps: ['Atsisėsk patogiai, pečius nuleisk.', 'Įkvėpk pro nosį ramiai, ne iki galo.', 'Iškvėpk ilgiau, nei įkvėpei.', 'Iškvėpdamas pažymėk mygtuku arba skaičiuok.', 'Nuklydus mintims – be priekaištų grįžk.', 'Baigęs pabūk minutę ir pastebėk kūną.'],
         plan: ['1 lygis (1 min.).', '1 lygis du kartus.', '2 lygis.', '2 lygis prieš miegą.', '3 lygis (2 min.).', '3 lygis.', '3 iškvėpimai prieš atsakant į erzinančią žinutę.', '4 lygis (3 min.).', '4 lygis.', '5 lygis (4 min.).', 'Pasivaikščiok ir 2 min. kvėpuok ritmu be ekrano.', '5 lygis.', '6 lygis (5 min.) be apskritimo.', 'Palygink įtampos skaičius nuo 1 dienos.'],
         measure: '<p>Įtampa 0–10 prieš ir po. Žymėk ir tai, ar pats prisiminei panaudoti kvėpavimą įtemptu metu.</p>',
         mistakes: ['Per giliai ir per greitai kvėpuoji – svaigsta galva.', 'Sieki „ištuštinti galvą“ ir pyksti ant savęs.', 'Naudoji tik tada, kai jau labai blogai, nepasitreniravęs ramiu metu.'],
@@ -310,7 +310,7 @@
           S.frat,
           { ref: 'Pennebaker (2018), Perspectives on Psychological Science', url: PM(28992443), title: 'Expressive Writing in Psychological Science', says: 'Metodo autorius trumpai apžvelgia, kaip nuo 1986 m. plėtojosi išraiškingo rašymo tyrimai (tai autoriaus atsiminimas, ne naujas įrodymas).' }
         ],
-        ex: { goal: 'Rašyk su laikmačiu; prieš ir po įvertinsi įtampą. Tekstas neišsaugomas.', levels: ['3 min.: dienos įvykis.', '5 min.: rūpestis.', '8 min.: nepasakyti žodžiai.', '10 min.: kas svarbiausia.', '15 min.: kas pasikeitė.', '20 min.: du žvilgsniai.'], run: runWriting }
+        ex: { goal: 'Rašyk su laikmačiu; prieš ir po įvertinsi įtampą. Tekstas neišsaugomas.', levels: ['3 min.: dienos įvykis.', '5 min.: rūpestis.', '8 min.: nepasakyti žodžiai.', '10 min.: kas svarbiausia.', '15 min.: kas pasikeitė.', '20 min.: du požiūriai.'], run: runWriting }
       },
       {
         id: 'atjauta', title: 'Atjauta sau', sub: 'Kalbėti su savimi taip, kaip su draugu.', evidence: 'l',
