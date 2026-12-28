@@ -36,6 +36,8 @@ Testai: naujas `tests/aiski.js` (įtrauktas į `tests/visi.sh`). Esamas testas p
 
 - 15:44 UTC: savininko patikra – `tests/lygiai.js` nepraėjo, nes perdarant pradinį dingo vidutinio sunkumo lygio eilutė (naujoje šakoje šio testo nebuvau paleidęs). Eilutė grąžinta prie patirties ir serijos, testas nekeistas. `tests/aiski.js` dabar per 366 dienas tikrina, kad dienos pasiūlyme nebūtų kortų žaidimo (pirmame šakos įraše jis galėjo pasitaikyti; nuo antro įrašo parenkama tik iš 8 trumpų).
 
+- 16:35 UTC: pilnas `sh tests/visi.sh` šioje šakoje (kodas adb7caa) – VISI BLOKAI PRAĖJO.
+
 Sprendimai (savininkas gali pakeisti):
 - „Žaisti“ skiltyje palikti senieji zonų blokai; todėl pradinis yra 3,2, o ne 2 ekranų.
 - Šiandienos žaidimas parenkamas tik iš 8 trumpų (`schulte`, `stroop`, `seka`, `kitoks`, `sekos`, `flanker`, `taskeliai`, `matrica`).
