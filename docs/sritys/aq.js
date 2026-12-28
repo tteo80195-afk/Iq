@@ -527,7 +527,7 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
         limits: '<p>Netinka pavojingoms veikloms (elektra, chemija, technika) – ten pirmiausia instrukcija.</p>',
         sources: [
           { ref: 'Kapur (2014), Cognitive Science', url: PM(24628487), title: 'Productive failure in learning math', says: 'Du atsitiktinių imčių tyrimai: pirma sprendę, o paskui mokęsi mokiniai geriau suprato sąvokas ir perkėlė žinias į naujus uždavinius; procedūrines žinias abi grupės įgijo panašiai.' },
-          { ref: 'Kapur (2023), npj Science of Learning', url: PM(37188689), title: 'Prior math achievement and inventive production predict learning from productive failure', says: 'Du kvazieksperimentiniai tyrimai Singapūro mokyklose: su išmokimu stipriau siejosi tai, kiek įvairių sprendimų mokinys sugalvojo, nei ankstesni matematikos pasiekimai.' }
+          { ref: 'Kapur (2023), npj Science of Learning', url: PM(37188689), title: 'Prior math achievement and inventive production predict learning from productive failure', says: 'Du kvazieksperimentiniai tyrimai Singapūro mokyklose: su išmokimu stipriau siejosi tai, kiek įvairių sprendimų sugalvojo mokinių grupė (po tris mokinius), nei ankstesni matematikos pasiekimai.' }
         ],
         ex: { goal: 'Uždavinys → tavo bandymai → metodas → naujas uždavinys.', levels: ['poros (paspaudimai).', 'dviejų daiktų kaina.', 'dvigubėjimas.', 'sraigė šulinyje.', 'stulpai ir tarpai.', 'kvadratai lentoje.'], run: runTryFirst }
       },
