@@ -7,13 +7,15 @@ SRC="$(cd "$(dirname "$0")" && pwd)"
 OUT="${1:-$SRC/dist}"
 case "$OUT" in /*) ;; *) OUT="$(pwd)/$OUT" ;; esac
 [ "$OUT" = "$SRC" ] && { echo "Išvesties katalogas negali būti šaltinio katalogas" >&2; exit 1; }
-rm -rf "$OUT"; mkdir -p "$OUT/games" "$OUT/fonts"
+rm -rf "$OUT"; mkdir -p "$OUT/games" "$OUT/fonts" "$OUT/sritys"
 cd "$SRC"
 for f in *.js; do
   case "$f" in test.js|test-compat.js|zurnalas.js) ;; *) cp "$f" "$OUT/" ;; esac
 done
 cp style.css "$OUT/"
 cp games/*.js "$OUT/games/"
+cp sritys/*.js sritys/*.css "$OUT/sritys/"
+for f in iq eq sq aq cq pq mq; do [ -f "$f.html" ] && cp "$f.html" "$OUT/"; done
 cp fonts/*.woff2 fonts/rubik.css fonts/OFL.txt "$OUT/fonts/"
 cp dist-README.md "$OUT/README.md"
 # index.html: be zurnalas.js, be Google Fonts; + IQ_STANDALONE, qr.js, p2p.js

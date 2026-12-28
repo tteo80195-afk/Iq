@@ -170,7 +170,7 @@ footer.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut
 .zonetop{padding-top:18px;padding-bottom:22px}
 .zonetop .zones{margin-top:10px}
 .zt{font-size:clamp(24px,4vw,32px)}
-@media(max-width:600px){header.top .nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}header.top .nav a{flex:none}}
+@media(max-width:600px){header.top .nav{width:100%;margin-left:0;flex-wrap:wrap;gap:2px;padding-bottom:6px}header.top .nav a{flex:none}}
 /* žaidimo juosta: kompiuteryje viskas vienoje-dviejose eilutėse; telefone – viena eilutė + lapas iš apačios */
 .gbar .gmenu,.gctl .gsh,.gshade{display:none}
 .gctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:8px}
@@ -212,3 +212,10 @@ footer.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut
   .gbar .st:empty{display:none}
   .ghint{position:absolute;left:58px;right:58px;top:4px;bottom:4px;display:grid;place-items:center;text-align:center;padding:0 8px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;line-height:1.25;z-index:6;pointer-events:none}
 }
+
+/* 7 lavinimo sritys pradžios puslapyje */
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 22px}
+.area{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--zc);border-radius:var(--r);padding:12px;text-decoration:none}
+.area i{font-style:normal;font-weight:800;font-size:15px;color:#fff;background:var(--zc);border-radius:8px;padding:2px 9px;align-self:flex-start}
+.area b{font-size:16px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}
+.area span{font-size:14px;color:var(--muted);line-height:1.35}

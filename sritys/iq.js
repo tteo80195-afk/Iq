@@ -1,0 +1,403 @@
+// IQ puslapis: loginis mąstymas. Šeši skirtingos mechanikos pratimai.
+(function () {
+  'use strict';
+  const PM = id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/';
+  const SRC = {
+    ritchie: { ref: 'Ritchie, Tucker-Drob (2018), Psychological Science', url: PM(29911926), title: 'How Much Does Education Improve Intelligence? A Meta-Analysis', says: 'Metaanalizė (per 600 000 dalyvių): papildomi mokslo metai siejami su maždaug 1–5 IQ balų didesniais rezultatais. Tai apie tikrą mokymąsi mokykloje ar universitete, ne apie žaidimus.' },
+    dunlosky: { ref: 'Dunlosky ir kt. (2013), Psychological Science in the Public Interest', url: PM(26173288), title: 'Improving Students’ Learning With Effective Learning Techniques', says: 'Apžvelgta 10 mokymosi būdų. Savęs tikrinimas ir paskirstytas mokymasis įvertinti kaip labai naudingi.' },
+    nisbett: { ref: 'Nisbett ir kt. (1987), Science', url: PM(3672116), title: 'Teaching reasoning', says: 'Apžvalga: net trumpas formalus samprotavimo taisyklių mokymas gali padėti jas dažniau taikyti kasdieniams įvykiams vertinti.' }
+  };
+
+  /* ---------- 1. Induktyvus samprotavimas: matricos ---------- */
+  const SHAPES = ['circle', 'square', 'triangle', 'diamond', 'hexagon', 'star'];
+  const SNAME = { circle: 'apskritimas', square: 'kvadratas', triangle: 'trikampis', diamond: 'rombas', hexagon: 'šešiakampis', star: 'žvaigždė' };
+  const FNAME = ['tuščias', 'pusiau nuspalvintas', 'pilnas'];
+  function path(s, cx, cy, r) {
+    const P = (n, off, rr) => Array.from({ length: n }, (_, i) => { const a = off + i * 2 * Math.PI / n, q = rr ? (i % 2 ? r * .48 : r * 1.12) : r; return (cx + q * Math.cos(a)).toFixed(1) + ' ' + (cy + q * Math.sin(a)).toFixed(1); }).join('L');
+    if (s === 'circle') return `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+    if (s === 'square') return `M${cx - r * .85} ${cy - r * .85}h${r * 1.7}v${r * 1.7}h${-r * 1.7}z`;
+    if (s === 'triangle') return 'M' + P(3, -Math.PI / 2) + 'z';
+    if (s === 'diamond') return 'M' + P(4, -Math.PI / 2) + 'z';
+    if (s === 'hexagon') return 'M' + P(6, 0) + 'z';
+    return 'M' + P(10, -Math.PI / 2, true) + 'z';
+  }
+  const POS = [[], [[40, 40]], [[24, 40], [56, 40]], [[40, 22], [22, 57], [58, 57]], [[23, 23], [57, 23], [23, 57], [57, 57]], [[21, 21], [59, 21], [40, 40], [21, 59], [59, 59]]];
+  function cellSvg(c) {
+    const r = c.n === 1 ? 24 : c.n === 2 ? 14 : c.n < 5 ? 13 : 11;
+    const fill = c.f === 2 ? 'currentColor' : c.f === 1 ? 'url(#hatch)' : 'none';
+    return `<svg viewBox="0 0 80 80" role="img" aria-label="${c.n} × ${SNAME[c.s]}, ${FNAME[c.f]}">` + POS[c.n].map(p => `<path d="${path(c.s, p[0], p[1], r)}" fill="${fill}" stroke="currentColor" stroke-width="3"/>`).join('') + '</svg>';
+  }
+  const HATCH = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="currentColor"/></pattern></defs></svg>';
+  const ckey = c => c.s + c.n + c.f;
+  function matrix(level, x) {
+    const sh = x.shuffle(SHAPES).slice(0, 3), ns = x.shuffle([1, 2, 3]), fs = x.shuffle([0, 1, 2]);
+    const triples = x.sample([[1, 1], [1, 2], [2, 1], [2, 2], [1, 3], [3, 1], [2, 3], [3, 2]], 3);
+    const off = x.rnd(3), f0 = x.rnd(3);
+    const at = (r, c) => {
+      const cell = { s: sh[0], n: 1, f: f0 };
+      if (level === 1) cell.s = sh[r];
+      if (level === 2) { cell.s = sh[r]; cell.n = ns[c]; }
+      if (level === 3) { cell.s = sh[(r + c + off) % 3]; cell.n = ns[c]; }
+      if (level === 4) { cell.s = sh[(r + c + off) % 3]; cell.n = ns[(2 * r + c) % 3]; }
+      if (level === 5) { cell.s = sh[(r + c + off) % 3]; cell.n = ns[(2 * r + c) % 3]; cell.f = fs[c]; }
+      if (level === 6) { cell.s = sh[(r + 2 * c + off) % 3]; cell.f = fs[(r + c) % 3]; cell.n = c < 2 ? triples[r][c] : triples[r][0] + triples[r][1]; }
+      return cell;
+    };
+    const rules = [
+      'kiekvienoje eilutėje – vis ta pati figūra.',
+      'eilutėje figūra ta pati, o stulpelyje – tas pats figūrų skaičius.',
+      'kiekvienoje eilutėje ir stulpelyje figūros nesikartoja, o skaičius priklauso nuo stulpelio.',
+      'ir figūros, ir jų skaičius eilutėje bei stulpelyje nesikartoja.',
+      'figūros ir skaičius nesikartoja, o užpildymas priklauso nuo stulpelio.',
+      'trečio stulpelio figūrų skaičius – pirmųjų dviejų suma; figūros ir užpildymas eilutėje nesikartoja.'
+    ];
+    const ans = at(2, 2);
+    const opts = [ans], seen = new Set([ckey(ans)]);
+    const vary = () => { const c = Object.assign({}, ans); const k = x.rnd(level >= 5 ? 3 : 2); if (k === 0) c.s = x.shuffle(SHAPES)[0]; else if (k === 1) c.n = 1 + x.rnd(level === 6 ? 5 : 3); else c.f = x.rnd(3); return c; };
+    while (opts.length < 6) { const c = vary(); if (!seen.has(ckey(c))) { seen.add(ckey(c)); opts.push(c); } }
+    const order = x.shuffle(opts);
+    const grid = x.el('div', { class: 'iq-matrix' });
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) grid.append(x.el('div', { html: r === 2 && c === 2 ? '<b aria-label="trūkstamas langelis">?</b>' : cellSvg(at(r, c)) }));
+    return { grid, options: order.map(cellSvg), correct: order.indexOf(ans), why: 'Taisyklė: ' + rules[level - 1] };
+  }
+  async function runMatrix(x) {
+    let score = 0; const total = 5;
+    for (let i = 0; i < total; i++) {
+      const m = matrix(x.level, x);
+      const q = x.el('div', null, x.el('div', { html: HATCH }), m.grid, x.el('p', { class: 'sr-q' }, 'Kuris paveikslėlis tinka vietoj klaustuko?'));
+      const pick = await x.ask(q, m.options, { correct: m.correct, why: m.why, head: `Užduotis ${i + 1} iš ${total}`, grid: true });
+      if (pick === m.correct) score++;
+    }
+    x.done({ score, total, label: `Teisingai ${score} iš ${total}` });
+  }
+
+  /* ---------- 2. Mintinis sukimas ---------- */
+  const rot90 = cells => norm(cells.map(([a, b]) => [-b, a]));
+  const mirror = cells => norm(cells.map(([a, b]) => [-a, b]));
+  function norm(c) { const mx = Math.min(...c.map(p => p[0])), my = Math.min(...c.map(p => p[1])); return c.map(([a, b]) => [a - mx, b - my]).sort((p, q) => p[0] - q[0] || p[1] - q[1]); }
+  const sig = c => c.map(p => p.join(',')).join(';');
+  function chiralShape(n, x) {
+    for (;;) {
+      const cells = [[0, 0]];
+      while (cells.length < n) {
+        const [a, b] = cells[x.rnd(cells.length)], [dx, dy] = [[1, 0], [-1, 0], [0, 1], [0, -1]][x.rnd(4)];
+        if (!cells.some(p => p[0] === a + dx && p[1] === b + dy)) cells.push([a + dx, b + dy]);
+      }
+      const base = norm(cells); let r = base, m = mirror(base), chiral = true;
+      const rots = new Set(); for (let i = 0; i < 4; i++) { rots.add(sig(r)); r = rot90(r); }
+      if (rots.has(sig(m))) chiral = false;
+      if (chiral) return base;
+    }
+  }
+  function shapeSvg(cells, angle, label) {
+    const cx = cells.reduce((s, p) => s + p[0] + .5, 0) / cells.length, cy = cells.reduce((s, p) => s + p[1] + .5, 0) / cells.length;
+    const R = Math.max(...cells.map(([a, b]) => Math.hypot(a + .5 - cx, b + .5 - cy))) + .8;
+    return `<svg viewBox="${cx - R} ${cy - R} ${2 * R} ${2 * R}" role="img" aria-label="${label}"><g transform="rotate(${angle} ${cx} ${cy})">` + cells.map(([a, b]) => `<rect x="${a}" y="${b}" width="1.02" height="1.02" fill="currentColor"/>`).join('') + '</g></svg>';
+  }
+  async function runRotation(x) {
+    const L = x.level, n = [4, 5, 6, 7, 7, 8][L - 1], total = 8; let score = 0;
+    const mirrored = x.shuffle([1, 1, 1, 1, 0, 0, 0, 0]);
+    const angle = () => L === 1 ? (x.rnd(2) ? 90 : 270) : L <= 3 ? [90, 180, 270][x.rnd(3)] : L === 4 ? 45 * (1 + x.rnd(7)) : L === 5 ? 30 * (1 + x.rnd(11)) : 20 + x.rnd(320);
+    const times = [];
+    for (let i = 0; i < total; i++) {
+      const s = chiralShape(n, x), flip = !!mirrored[i], correct = flip ? 1 : 0;
+      const q = x.el('div', { class: 'iq-rot' },
+        x.el('figure', { html: shapeSvg(s, 0, 'pradinė figūra') + '<figcaption>Pavyzdys</figcaption>' }),
+        x.el('figure', { html: shapeSvg(flip ? mirror(s) : s, angle(), 'lyginama figūra') + '<figcaption>Ar tai ji?</figcaption>' }));
+      let timer = null, late = false; const t0 = Date.now();
+      const p = x.ask(q, ['Ta pati, tik pasukta', 'Veidrodinė'], { correct, head: `Figūra ${i + 1} iš ${total}` + (L === 6 ? ' · 8 s vienai' : ''), why: flip ? 'Tai veidrodinis atvaizdas – jokiu pasukimu jo nesutapdinsi.' : 'Tai ta pati figūra, tik pasukta.' });
+      if (L === 6) timer = x.after(8000 * x.speed, () => { late = true; x.p('<b>Laikas baigėsi</b> – šis atsakymas neįskaitomas.', 'note'); });
+      const pick = await p; if (timer) x.cancel(timer);
+      times.push((Date.now() - t0) / 1000);
+      if (pick === correct && !late) score++;
+    }
+    x.done({ score, total, label: `Teisingai ${score} iš ${total}`, note: `Vidutinis laikas vienai figūrai (su paaiškinimu): ${(times.reduce((a, b) => a + b, 0) / total).toFixed(1).replace('.', ',')} s.` });
+  }
+
+  /* ---------- 3. Sąlyginė logika ---------- */
+  const T = (rule, cards, need, why) => ({ rule, cards, need, why });
+  const RULES = [
+    [
+      T('Jei siunta pažymėta „Trapu“, ji turi būti dėžėje su pamušalu.', ['Pažymėta „Trapu“', 'Nepažymėta', 'Dėžė su pamušalu', 'Dėžė be pamušalo'], [0, 3], 'Trapi siunta turi turėti pamušalą, o dėžėje be pamušalo negali būti trapios siuntos.'),
+      T('Jei dviratininkas važiuoja tamsoje, jis turi būti įsijungęs žibintą.', ['Važiuoja tamsoje', 'Važiuoja dieną', 'Žibintas įjungtas', 'Žibintas išjungtas'], [0, 3], 'Taisyklę pažeidžia tik važiavimas tamsoje be šviesos.'),
+      T('Jei bandelėje yra riešutų, prie jos turi būti geltona etiketė.', ['Su riešutais', 'Be riešutų', 'Geltona etiketė', 'Balta etiketė'], [0, 3], 'Pavojinga tik riešutinė bandelė be geltonos etiketės.'),
+      T('Jei žmogus maudosi baseine, jis turi dėvėti kepuraitę.', ['Maudosi baseine', 'Sėdi tribūnoje', 'Dėvi kepuraitę', 'Be kepuraitės'], [0, 3], 'Tikrinami tik besimaudantys ir žmonės be kepuraitės.'),
+      T('Jei automobilis stovi prie mokyklos vartų, jo variklis turi būti išjungtas.', ['Stovi prie vartų', 'Stovi aikštelėje', 'Variklis išjungtas', 'Variklis veikia'], [0, 3], 'Pažeidimas – veikiantis variklis prie vartų.'),
+      T('Jei lankytojas įeina į laboratoriją, jis turi užsidėti akinius.', ['Įeina į laboratoriją', 'Lieka koridoriuje', 'Su akiniais', 'Be akinių'], [0, 3], 'Tikrinami įeinantys ir tie, kurie be akinių.')
+    ],
+    [
+      T('Jei ant dėžutės nupiešta žvaigždė, joje yra raktas.', ['Žvaigždė', 'Mėnulis', 'Raktas', 'Saga'], [0, 3], 'Jei ten, kur saga (ne raktas), būtų žvaigždė – taisyklė sulaužyta. Po mėnuliu gali būti bet kas.'),
+      T('Jei bilietas mėlynas, vieta yra balkone.', ['Mėlynas bilietas', 'Raudonas bilietas', 'Vieta balkone', 'Vieta parteryje'], [0, 3], 'Raudonų bilietų taisyklė neliečia, todėl balkono vieta nieko neįrodo.'),
+      T('Jei vazonas pažymėtas raudona juostele, augalas šiandien laistytas.', ['Raudona juostelė', 'Žalia juostelė', 'Laistytas šiandien', 'Nelaistytas šiandien'], [0, 3], 'Laistytas augalas gali turėti bet kokią juostelę.'),
+      T('Jei voke yra čekis, ant voko yra antspaudas.', ['Voke čekis', 'Voke laiškas', 'Su antspaudu', 'Be antspaudo'], [0, 3], 'Voke be antspaudo negali būti čekio.'),
+      T('Jei lentyna pažymėta raide A, joje sudėtos tik enciklopedijos.', ['Lentyna A', 'Lentyna B', 'Enciklopedijos', 'Romanai'], [0, 3], 'Enciklopedijos gali stovėti ir kitur; svarbu, kad romanai nebūtų lentynoje A.')
+    ],
+    [
+      T('Jei vienoje kortelės pusėje balsė, kitoje – lyginis skaičius.', ['A', 'K', '4', '7'], [0, 3], 'Kita „4“ pusė gali būti bet kokia – taisyklė nieko nesako apie priebalses. O už „7“ negali slėptis balsė.'),
+      T('Jei vienoje pusėje apskritimas, kitoje – raudona spalva.', ['Apskritimas', 'Kvadratas', 'Raudona', 'Mėlyna'], [0, 3], 'Tikrinama priežastis (apskritimas) ir ne tas rezultatas (mėlyna).'),
+      T('Jei skaičius didesnis už 5, kitoje pusėje – raidė B.', ['9', '2', 'B', 'D'], [0, 3], 'Už „B“ gali būti bet koks skaičius.'),
+      T('Jei vienoje pusėje raidė M, kitoje – trikampis.', ['M', 'T', 'Trikampis', 'Skritulys'], [0, 3], 'Trikampis gali būti ir prie kitų raidžių.'),
+      T('Jei skaičius lyginis, kitoje pusėje – balta spalva.', ['8', '3', 'Balta', 'Juoda'], [0, 3], 'Tikrinami lyginis skaičius ir juoda pusė.')
+    ],
+    [
+      T('Jei vienoje pusėje balsė, kitoje NĖRA lyginio skaičiaus.', ['E', 'R', '4', '7'], [0, 2], 'Dabar pažeidimas – balsė kartu su lyginiu skaičiumi.'),
+      T('Jei kortelė žalia, kitoje jos pusėje NĖRA trikampio.', ['Žalia', 'Geltona', 'Trikampis', 'Kvadratas'], [0, 2], 'Draudžiama pora: žalia ir trikampis.'),
+      T('Jei vienoje pusėje raidė, kuri NĖRA S, kitoje – skaičius 3.', ['S', 'T', '3', '5'], [1, 3], 'Sąlyga tenkinama, kai raidė ne S, todėl tikrinami „T“ ir „5“.'),
+      T('Kiekvienoje kortelėje vienoje pusėje figūra, kitoje – ženklas. Jei figūra NĖRA žvaigždė, ženklas yra pliusas.', ['Žvaigždė', 'Skritulys', 'Pliusas', 'Minusas'], [1, 3], 'Tikrinami ne žvaigždė (skritulys) ir ne pliusas (minusas).'),
+      T('Jei vienoje pusėje skaičius 1, kitoje NĖRA raidės X.', ['1', '2', 'X', 'Y'], [0, 2], 'Draudžiama pora: 1 ir X.')
+    ],
+    [
+      T('Darbuotojas gali įeiti į sandėlį tik jei turi leidimą.', ['Įėjo į sandėlį', 'Neįėjo', 'Turi leidimą', 'Neturi leidimo'], [0, 3], '„Tik jei“ reiškia: jei įėjo, tai turi leidimą. Turėti leidimą ir neįeiti galima.'),
+      T('Raidė R gali būti tik toje kortelėje, kurios kitoje pusėje skaičius 2.', ['R', 'P', '2', '9'], [0, 3], 'Jei R, tai 2. Skaičius 2 gali būti ir prie kitų raidžių.'),
+      T('Lemputė dega tik tada, kai jungiklis įjungtas. (Kiekviena kortelė – vienas kambarys.)', ['Lemputė dega', 'Lemputė nedega', 'Jungiklis įjungtas', 'Jungiklis išjungtas'], [0, 3], 'Įjungtas jungiklis dar negarantuoja šviesos (gal perdegusi lemputė).'),
+      T('Nuolaida taikoma tik nariams.', ['Nuolaida pritaikyta', 'Nuolaida nepritaikyta', 'Narys', 'Ne narys'], [0, 3], 'Jei nuolaida, tai narys. Narys gali ir negauti nuolaidos.'),
+      T('Seifas atsidaro tik įvedus teisingą kodą. (Kiekviena kortelė – vienas bandymas.)', ['Seifas atsidarė', 'Seifas neatsidarė', 'Kodas teisingas', 'Kodas neteisingas'], [0, 3], 'Jei atsidarė, kodas turėjo būti teisingas.')
+    ],
+    [
+      T('Niekas neišeina anksčiau, nebent turi raštelį.', ['Išėjo anksčiau', 'Liko iki galo', 'Turi raštelį', 'Neturi raštelio'], [0, 3], '„Nebent turi raštelį“: jei išėjo anksčiau, tai turi raštelį.'),
+      T('Visi, kurie gavo raktą, pasirašė žurnale.', ['Gavo raktą', 'Negavo rakto', 'Pasirašė', 'Nepasirašė'], [0, 3], 'Pasirašyti galėjo ir be rakto.'),
+      T('Pakanka turėti pakvietimą, kad būtum įleistas.', ['Turi pakvietimą', 'Neturi pakvietimo', 'Įleistas', 'Neįleistas'], [0, 3], '„Pakanka“: jei turi pakvietimą, tai įleidžiamas. Įleisti gali ir be jo.'),
+      T('Kad būtum įleistas, būtina turėti pakvietimą.', ['Turi pakvietimą', 'Neturi pakvietimo', 'Įleistas', 'Neįleistas'], [1, 2], '„Būtina“: jei įleistas, tai turi pakvietimą. Tikrinami įleistas ir neturintis pakvietimo.'),
+      T('Kortelėje balsė tada ir tik tada, kai kitoje pusėje lyginis skaičius.', ['A', 'K', '4', '7'], [0, 1, 2, 3], '„Tada ir tik tada“ veikia į abi puses, todėl kiekviena kortelė gali pažeisti taisyklę.'),
+      T('Automobilis stovi nemokamai tik tada, kai jis elektrinis.', ['Stovi nemokamai', 'Sumokėjo', 'Elektrinis', 'Benzininis'], [0, 3], 'Jei nemokamai, tai elektrinis. Elektrinio savininkas gali ir sumokėti.')
+    ]
+  ];
+  async function runCards(x) {
+    const set = x.sample(RULES[x.level - 1], 4); let score = 0;
+    for (let i = 0; i < set.length; i++) {
+      const t = set[i]; const order = x.shuffle([0, 1, 2, 3]); const sel = new Set();
+      await new Promise(res => {
+        x.clear();
+        x.p(`Taisyklė ${i + 1} iš ${set.length}`, 'sr-head');
+        x.p(x.esc(t.rule), 'sr-q');
+        x.p('Kiekviena kortelė turi dvi puses, matai tik vieną. Pažymėk <b>visas ir tik tas</b> korteles, kurias būtina apversti, kad patikrintum, ar taisyklė nepažeista.', 'note');
+        const btns = order.map(k => { const b = x.el('button', { type: 'button', class: 'sr-opt iq-card', 'aria-pressed': 'false' }, t.cards[k]); b.onclick = () => { sel.has(k) ? sel.delete(k) : sel.add(k); b.classList.toggle('sel', sel.has(k)); b.setAttribute('aria-pressed', String(sel.has(k))); }; return b; });
+        x.add(x.el('div', { class: 'sr-opts grid' }, btns));
+        const check = x.btn('Tikrinti', () => {
+          const ok = sel.size === t.need.length && t.need.every(k => sel.has(k)); if (ok) score++;
+          btns.forEach((b, j) => { b.disabled = true; b.classList.remove('sel'); const k = order[j]; if (t.need.includes(k)) b.classList.add('ok'); else if (sel.has(k)) b.classList.add('no'); });
+          check.remove();
+          x.p((ok ? '<b>Teisingai.</b> ' : '<b>Ne visai.</b> ') + 'Apversti reikia: ' + t.need.map(k => '„' + x.esc(t.cards[k]) + '“').join(', ') + '. ' + x.esc(t.why), 'sr-fb');
+          const nx = x.btn('Toliau', res); x.row(nx); x.auto(() => nx);
+        });
+        x.row(check);
+        x.auto(() => { const k = t.need.find(n => !sel.has(n)); return k != null ? btns[order.indexOf(k)] : check; });
+      });
+    }
+    x.done({ score, total: set.length, label: `Visiškai teisingai ${score} iš ${set.length}` });
+  }
+
+  /* ---------- 4. n-atgal ---------- */
+  async function runNback(x) {
+    const [n, ms] = [[1, 3000], [1, 2500], [2, 3000], [2, 2500], [3, 3000], [3, 2200]][x.level - 1];
+    const len = 20 + n, targets = new Set(x.sample(Array.from({ length: len - n }, (_, i) => i + n), 6));
+    const seq = []; for (let i = 0; i < len; i++) { if (targets.has(i)) seq.push(seq[i - n]); else { let v; do v = x.rnd(9); while (i >= n && v === seq[i - n]); seq.push(v); } }
+    x.clear();
+    x.p(`Spausk <b>„Sutampa“</b>, kai langelis užsidega ten pat, kur degė prieš <b>${n}</b> ${n === 1 ? 'žingsnį' : 'žingsnius'}. Jei nesutampa – nespausk nieko.`);
+    const cells = Array.from({ length: 9 }, () => x.el('i'));
+    const grid = x.add(x.el('div', { class: 'iq-nb', 'aria-hidden': 'true' }, cells));
+    const info = x.p('Pasiruošk…', 'sr-head'); const sr = x.add(x.el('p', { class: 'note', 'aria-live': 'off' }, ''));
+    let i = -1, pressed = false, hits = 0, fa = 0;
+    const match = x.btn('Sutampa', () => { if (i < n || pressed) return; pressed = true; const ok = targets.has(i); ok ? hits++ : fa++; sr.textContent = ok ? 'Pataikyta' : 'Klaidingas paspaudimas'; }, 'iq-match');
+    x.row(match);
+    x.auto(() => i >= n && targets.has(i) && !pressed ? match : null);
+    await x.wait(1200);
+    for (i = 0; i < len; i++) {
+      pressed = false; sr.textContent = ''; info.textContent = `${i + 1} iš ${len}`;
+      cells[seq[i]].className = 'on'; x.after(ms * .6, () => cells.forEach(c => c.className = ''));
+      await x.wait(ms);
+    }
+    const scor = len - n, correct = hits + (scor - targets.size - fa);
+    x.done({ score: correct, total: scor, label: `Pataikyta ${hits} iš ${targets.size}, klaidingų paspaudimų: ${fa}`, note: `Iš viso teisingų sprendimų: ${correct} iš ${scor} (${n}-atgal). Jei beveik viską pataikai ir klaidų nedaug – bandyk aukštesnį lygį.` });
+  }
+
+  /* ---------- 5. Prisiminimo praktika ---------- */
+  const CONCRETE = 'obuolys tiltas knyga upė žvakė kėdė debesis raktas arklys langas duona akmuo skėtis laivas medus varpas kopėčios sniegas pirštinė veidrodis bitė kalnas šaukštas laikrodis plunksna būgnas ežys virvė lempa grybas vilkas dviratis'.split(' ');
+  const ABSTRACT = 'laisvė viltis tvarka drąsa kantrybė atmintis teisybė ramybė pažanga įprotis smalsumas pagarba atsakomybė sėkmė abejonė tikslas patirtis pasitikėjimas džiaugsmas išmintis'.split(' ');
+  const plain = s => s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  async function runRecall(x) {
+    const L = x.level, count = [6, 9, 12, 12, 15, 18][L - 1], secs = [30, 35, 45, 45, 50, 60][L - 1];
+    const words = x.sample(L === 4 ? ABSTRACT : L === 6 ? CONCRETE.concat(ABSTRACT) : CONCRETE, count);
+    x.clear(); x.p(`Įsimink ${x.form(count, 'žodį', 'žodžius', 'žodžių')}. Turi ${secs} s. Nerašyk – tik skaityk ir mėgink susieti.`);
+    x.add(x.el('div', { class: 'sr-tags iq-words' }, words.map(w => x.el('span', { class: 'sr-tag' }, w))));
+    await new Promise(res => {
+      const t = x.countdown(secs, res, 'Liko');
+      const skip = x.btn('Jau įsiminiau', () => { t.stop(); res(); }); x.row(skip); x.auto(() => skip);
+    });
+    if (L >= 5) {
+      for (let k = 0; k < 3; k++) {
+        const a = 12 + x.rnd(30), b = 3 + x.rnd(15), r = a + b;
+        const opts = x.shuffle([r, r + 1 + x.rnd(3), r - 1 - x.rnd(3)]);
+        await x.ask(`Trumpas trukdis: <b>${a} + ${b} = ?</b>`, opts.map(String), { auto: opts.indexOf(r), head: `Trukdis ${k + 1} iš 3` });
+      }
+    }
+    const recall = (round) => new Promise(res => {
+      const got = [];
+      x.clear(); x.p(`<b>${round} atgaminimas.</b> Surašyk po vieną visus žodžius, kuriuos prisimeni. Tvarka nesvarbi, galima rašyti ir be lietuviškų ženklų (pvz., „upe“).`);
+      const input = x.el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Prisimintas žodis' });
+      const list = x.el('div', { class: 'sr-tags' });
+      const addWord = () => { const v = input.value.trim(); if (!v) return; if (!got.some(g => plain(g) === plain(v))) { got.push(v); list.append(x.el('span', { class: 'sr-tag' }, v)); } input.value = ''; input.focus(); };
+      const add = x.el('button', { type: 'submit', class: 'btn alt' }, 'Pridėti');
+      x.add(x.el('form', { onsubmit: e => { e.preventDefault(); addWord(); } }, input, x.el('div', { class: 'sr-row' }, add)), list);
+      const fin = x.btn('Baigiau', () => { addWord(); res(words.filter(w => got.some(g => plain(g) === plain(w)))); }); x.row(fin);
+      x.auto(() => input.value ? add : got.length < 2 ? { fill: input, value: words[got.length] } : fin);
+    });
+    const first = await recall('Pirmas');
+    await new Promise(res => {
+      x.clear(); x.p(`Prisiminei <b>${first.length} iš ${count}</b>.`);
+      const missed = words.filter(w => !first.includes(w));
+      if (missed.length) { x.p('Šių dar trūko – paskaityk juos kartą ir bandysime atgaminti visą sąrašą dar kartą:'); x.add(x.el('div', { class: 'sr-tags' }, missed.map(w => x.el('span', { class: 'sr-tag' }, w)))); }
+      const nx = x.btn('Atgaminti dar kartą', res); x.row(nx); x.auto(() => nx);
+    });
+    const second = await recall('Antras');
+    x.done({ score: second.length, total: count, label: `Pirmu bandymu ${first.length}, antru ${second.length} iš ${count}`, note: 'Tikrasis išbandymas – po kelių valandų ar rytoj: ant popieriaus surašyk, ką dar prisimeni.' });
+  }
+
+  /* ---------- 6. Paskirstytas kartojimas (Leitnerio dėžutės) ---------- */
+  const DECKS = [
+    { n: 'Europos sostinės', c: [['Latvija', 'Ryga'], ['Estija', 'Talinas'], ['Lenkija', 'Varšuva'], ['Prancūzija', 'Paryžius'], ['Italija', 'Roma'], ['Ispanija', 'Madridas']] },
+    { n: 'Rečiau prisimenamos sostinės', c: [['Slovėnija', 'Liubliana'], ['Slovakija', 'Bratislava'], ['Šiaurės Makedonija', 'Skopjė'], ['Albanija', 'Tirana'], ['Moldova', 'Kišiniovas'], ['Islandija', 'Reikjavikas'], ['Juodkalnija', 'Podgorica'], ['Malta', 'Valeta']] },
+    { n: 'Cheminių elementų simboliai', c: [['Geležis', 'Fe'], ['Auksas', 'Au'], ['Sidabras', 'Ag'], ['Švinas', 'Pb'], ['Natris', 'Na'], ['Kalis', 'K'], ['Alavas', 'Sn'], ['Gyvsidabris', 'Hg']] },
+    { n: 'Lotyniški posakiai', c: [['carpe diem', 'naudokis diena'], ['per aspera ad astra', 'per kančias į žvaigždes'], ['errare humanum est', 'klysti žmogiška'], ['festina lente', 'skubėk lėtai'], ['tabula rasa', 'švari lenta'], ['status quo', 'esama padėtis'], ['ad hoc', 'šiam konkrečiam atvejui'], ['sine qua non', 'būtina sąlyga'], ['bona fide', 'sąžiningai, gera valia'], ['a priori', 'iš anksto, be patyrimo']] },
+    { n: 'Mąstymo spąstai', c: [['Patvirtinimo šališkumas', 'ieškome to, kas patvirtina jau turimą nuomonę'], ['Inkaro efektas', 'pirmas išgirstas skaičius traukia vertinimą į save'], ['Prieinamumo euristika', 'kas lengvai prisimenama, atrodo dažniau pasitaikantis'], ['Išgyvenusiųjų klaida', 'žiūrime tik į tuos, kurie „išliko“'], ['Nugrimzdusios sąnaudos', 'tęsiame, nes jau daug įdėjome'], ['Halo efektas', 'viena gera savybė nuteikia palankiai visoms'], ['Žvelgimas atgal', 'įvykus atrodo, kad „taip ir žinojau“'], ['Lošėjo klaida', 'atrodo, kad po daugybės „herbų“ turi iškristi „skaičius“']] },
+    { n: 'Atvirkštinė kryptis: iš atsakymo į klausimą', c: [['Fe', 'Geležis'], ['Ag', 'Sidabras'], ['Sn', 'Alavas'], ['Pb', 'Švinas'], ['Skopjė', 'Šiaurės Makedonija'], ['Tirana', 'Albanija'], ['Podgorica', 'Juodkalnija'], ['skubėk lėtai', 'festina lente'], ['švari lenta', 'tabula rasa'], ['būtina sąlyga', 'sine qua non'], ['pirmas išgirstas skaičius traukia vertinimą į save', 'inkaro efektas'], ['tęsiame, nes jau daug įdėjome', 'nugrimzdusių sąnaudų klaida']] }
+  ];
+  async function runLeitner(x) {
+    const d = DECKS[x.level - 1];
+    const q = x.shuffle(d.c).map(c => ({ f: c[0], b: c[1], box: 1, tries: 0, firstOk: false }));
+    const total = q.length; const all = q.slice(); let tries = 0;
+    while (q.length) {
+      const card = q.shift();
+      await new Promise(res => {
+        x.clear();
+        const cnt = [1, 2, 3].map(b => all.filter(c => c.box === b).length);
+        x.p(`${x.esc(d.n)} · dėžutės: I – ${cnt[0]}, II – ${cnt[1]}, išmokta – ${cnt[2]}`, 'sr-head');
+        x.add(x.el('div', { class: 'sr-stage iq-flash' }, card.f));
+        x.p('Pasakyk atsakymą mintyse (ar garsiai) ir tik tada atversk.', 'note');
+        const show = x.btn('Rodyti atsakymą', () => {
+          show.remove();
+          x.add(x.el('p', { class: 'sr-fb sr-q' }, card.b));
+          const answer = ok => {
+            tries++; if (!card.tries && ok) card.firstOk = true; card.tries++;
+            card.box = ok ? card.box + 1 : 1;
+            if (card.box < 3) q.splice(Math.min(q.length, ok ? 5 : 2), 0, card);
+            res();
+          };
+          const yes = x.btn('Žinojau', () => answer(true)), no = x.btn('Nežinojau', () => answer(false), 'alt');
+          x.row(no, yes); x.auto(() => yes);
+        });
+        x.row(show); x.auto(() => show);
+      });
+    }
+    const first = all.filter(c => c.firstOk).length;
+    x.done({ score: first, total, label: `Iš pirmo karto žinojai ${first} iš ${total}; iš viso bandymų: ${tries}`, note: 'Grįžk prie tos pačios kaladės rytoj ir po kelių dienų – būtent tarpai duoda naudą.' });
+  }
+
+  window.SR.page({
+    id: 'iq',
+    intro: 'Šeši būdai lavinti konkrečius mąstymo įgūdžius: rasti dėsnį, pasukti figūrą mintyse, tikrinti taisykles, laikyti informaciją galvoje ir mokytis taip, kad išliktų.',
+    honest: '<b>Sąžiningai.</b> IQ yra pripažintas, standartizuotais testais matuojamas rodiklis, bet <b>šis puslapis jo nematuoja ir nežada jo padidinti</b>. Čia lavini konkrečias užduotis; pratimų rezultatas parodo tik tai, kaip sekėsi šias užduotis. Labiausiai tyrimais pagrįstas kelias – ilgalaikis tikras mokymasis.',
+    howto: '<h2>Kaip naudotis šiuo puslapiu</h2><ol><li>Pasirink vieną ar du būdus, ne visus šešis iš karto.</li><li>Skaityk „Kas tai“ ir „Žingsnius“, tada atlik pratimą nuo 1 lygio.</li><li>Kai du kartus iš eilės pavyksta beveik be klaidų, kelk lygį.</li><li>Žymėk 14 dienų planą ir po dviejų savaičių palygink, kaip sekasi ta pati užduotis.</li></ol><p>Daugiau užduočių rasi <a href="index.html#galvosukiai">galvosūkių zonoje</a> ir <a href="index.html#treniruote">smegenų treniruotėje</a>.</p>',
+    methods: [
+      {
+        id: 'desningumai', title: 'Induktyvus samprotavimas', sub: 'Iš pavyzdžių atrasti taisyklę ir ją pritaikyti.', evidence: 'v',
+        evidenceWhy: 'Mokymo tyrimai rodo pagerėjimą panašiose užduotyse (daugiausia su vaikais). Dalis balų augimo testuose atsiranda vien dėl praktikos su tokio tipo užduotimis.',
+        what: '<p>Induktyvus samprotavimas – kai iš kelių atvejų spėji bendrą taisyklę: kas kartojasi, kas keičiasi, pagal kokį dėsnį. Matricų užduotys (3×3 lentelė su trūkstamu langeliu) yra klasikinis tokio mąstymo pavyzdys.</p><p>Kasdien tai praverčia ieškant gedimo priežasties, mokantis naujos programos ar pastebint, kada kartojasi ta pati klaida.</p><p>Svarbiausias įgūdis – ne „pajusti“ atsakymą, o <b>patikrinti po vieną požymį</b>: figūrą, skaičių, užpildymą, padėtį.</p>',
+        steps: ['Prieš žiūrėdamas į atsakymų variantus, pasakyk sau, kas kinta pirmoje eilutėje.', 'Patikrink tą patį antroje eilutėje: ar taisyklė ta pati?', 'Tada tikrink stulpelius.', 'Nagrinėk po vieną požymį (forma → kiekis → užpildymas).', 'Susikurk trūkstamo langelio aprašą žodžiais, tada ieškok jo tarp variantų.', 'Suklydęs perskaityk paaiškinimą ir rask, kurio požymio nepastebėjai.'],
+        games: [['matrica', 'Matricos'], ['sekos', 'Skaičių sekos'], ['kitoks', 'Kuris kitoks']],
+        plan: ['1 lygis, du kartus. Garsiai įvardyk taisyklę.', '2 lygis: atskirai tikrink figūrą ir skaičių.', '2–3 lygis. Užsirašyk, kur dažniausiai klysti.', 'Poilsis arba žaidimas „Skaičių sekos“.', '3 lygis du kartus.', 'Sugalvok savo 3×3 matricą ir duok ją išspręsti kitam.', 'Pakartok 1 savaitės sunkiausią lygį.', '4 lygis: du kintantys požymiai.', '4 lygis be spėjimo – tik kai gali paaiškinti.', 'Daiktų rūšiavimas namie: rask dvi skirtingas rūšiavimo taisykles.', '5 lygis: trys požymiai.', '5 lygis antrą kartą.', '6 lygis: skaičių sudėtis.', 'Pakartok 3 lygį ir palygink su 3 diena: laikas, klaidos.'],
+        measure: '<p>Žymėk, kiek iš 5 užduočių išsprendi ir kuriame lygyje. Sąžiningesnis matas – <b>nauja</b> panaši užduotis (pvz., žaidimas „Matricos“), o ne tas pats lygis, prie kurio pripratai.</p>',
+        mistakes: ['Renkiesi variantą, kuris „atrodo panašus“ į kaimyną, nepatikrinęs taisyklės.', 'Tikrini tik eilutes ir praleidi stulpelius.', 'Žiūri į visus požymius iš karto ir pasimeti.', 'Iš pagerėjusio rezultato sprendi, kad „pakilo IQ“ – dažnai tai tik įprotis prie užduoties tipo.'],
+        limits: '<p>Nėra įrodyta, kad matricų treniravimas padaro žmogų protingesnį apskritai. Jis išmoko šio tipo užduočių strategijas.</p>',
+        sources: [
+          SRC.nisbett,
+          { ref: 'Pásztor ir kt. (2022), Journal of Intelligence', url: PM(35997415), title: 'Online Assessment and Game-Based Development of Inductive Reasoning', says: 'Penktokų (intervencijos dalyje N = 122) internetinis induktyvaus samprotavimo žaidimas buvo apskritai veiksmingas (efekto dydis 0,38). Vienas iš šešių procesų reikšmingai nepagerėjo.' },
+          { ref: 'Hausknecht ir kt. (2007), Journal of Applied Psychology', url: PM(17371085), title: 'Retesting in selection: a meta-analysis of coaching and practice effects for tests of cognitive ability', says: 'Kartojant kognityvinių gebėjimų testus rezultatai vidutiniškai pagerėja (efektas 0,26), labiau – su instruktavimu ir identiškomis formomis. Todėl aukštesnis balas po pratybų dar nereiškia didesnio gebėjimo.' }
+        ],
+        ex: { goal: 'Penkios 3×3 matricos. Rask, kas tinka vietoj klaustuko.', levels: ['vienas požymis (figūra).', 'du požymiai: figūra pagal eilutę, skaičius pagal stulpelį.', 'figūros išdėstytos be pasikartojimų.', 'figūros ir skaičius – be pasikartojimų.', 'trys požymiai, pridėtas užpildymas.', 'skaičių sudėtis ir dar du požymiai.'], run: runMatrix }
+      },
+      {
+        id: 'sukimas', title: 'Mintinis sukimas', sub: 'Figūrą pasukti galvoje ir atskirti nuo veidrodinės.', evidence: 's',
+        evidenceWhy: 'Didelė metaanalizė rodo, kad erdviniai įgūdžiai treniruojami, poveikis išlieka ir persikelia į kitas erdvines užduotis. Tai nereiškia poveikio visam IQ.',
+        what: '<p>Erdvinis mąstymas – gebėjimas įsivaizduoti, kaip daiktas atrodys pasuktas, apverstas ar perpjautas. Jo reikia skaitant brėžinį, surenkant baldus, orientuojantis žemėlapyje, inžinerijoje ir chirurgijoje.</p><p>Šiame pratime matai figūrą iš kvadratėlių ir jos kopiją: kartais tik pasuktą, kartais veidrodinę. Veidrodinės jokiu pasukimu plokštumoje nesutapdinsi su pavyzdžiu.</p>',
+        steps: ['Rask figūroje „žymę“: ilgą kotą, kampą, išsikišimą.', 'Įsimink, į kurią pusę nuo koto žiūri išsikišimas (kairėn ar dešinėn).', 'Mintyse suk visą figūrą, kol kotas atsidurs kaip pavyzdyje.', 'Patikrink išsikišimo pusę.', 'Jei nesiseka, pirma patyrinėk su popierine iškarpa: pasuk tikrą daiktą, paskui bandyk mintyse.', 'Pirma siek tikslumo, greitį didink tik vėliau.'],
+        games: [['rotacija', 'Pasukimai'], ['isklotine', 'Kubo išklotinė'], ['kitapuse', 'Vaizdas iš kitos pusės'], ['tangramas', 'Tangramas']],
+        plan: ['1 lygis. Po kiekvienos klaidos išsikirpk figūrą iš popieriaus.', '2 lygis.', 'Tangramas: viena figūra.', '2–3 lygis.', '3 lygis du kartus.', 'Nupiešk kambario planą iš atminties, paskui – tarsi įėjęs pro kitas duris.', 'Poilsis arba „Kubo išklotinė“.', '4 lygis: pasukimai po 45°.', '4 lygis antrą kartą.', 'Vaizdas iš kitos pusės: 3 užduotys.', '5 lygis.', '5 lygis: stenkis kiekvieną išspręsti vienu mintiniu pasukimu.', '6 lygis su laiko riba.', 'Pakartok 2 lygį ir palygink laiką bei tikslumą su 2 diena.'],
+        measure: '<p>Fiksuok teisingus atsakymus iš 8 ir vidutinį laiką (rodomas po pratimo). Pažanga – tas pats tikslumas per trumpesnį laiką arba didesnis tikslumas aukštesniame lygyje.</p>',
+        mistakes: ['Sprendi iš bendro įspūdžio, netikrindamas vienos konkrečios detalės.', 'Suki galvą ar telefoną vietoj figūros mintyse (pradžioje galima, bet vėliau atprask).', 'Skubi ir spėlioji – dviejų variantų atveju spėjimas duoda apie pusę teisingų, tad 4 iš 8 nieko nerodo.'],
+        limits: '<p>Geresnis figūrų sukimas nereiškia geresnio skaitymo ar atminties. Tai viena gebėjimų sritis.</p>',
+        sources: [
+          { ref: 'Uttal ir kt. (2013), Psychological Bulletin', url: PM(22663761), title: 'The malleability of spatial skills: a meta-analysis of training studies', says: '217 tyrimų metaanalizė: treniruotės, lyginant su kontrole, davė vidutiniškai 0,47 efektą; poveikis buvo stabilus ir persikėlė į netreniruotas erdvines užduotis.' },
+          { ref: 'Wright ir kt. (2008), Psychonomic Bulletin & Review', url: PM(18792502), title: 'Training generalized spatial skills', says: '31 dalyvis 21 dieną treniravosi mintinio sukimo ar popieriaus lankstymo užduotimis; pagerėjimas persikėlė į naujas figūras ir į kitą erdvinę užduotį.' }
+        ],
+        ex: { goal: 'Aštuonios figūros: ar ta pati (pasukta), ar veidrodinė?', levels: ['4 kvadratėliai, pasukimas 90°.', '5 kvadratėliai, iki 180°.', '6 kvadratėliai.', '7 kvadratėliai, pasukimai po 45°.', '7 kvadratėliai, pasukimai po 30°.', '8 kvadratėliai, bet koks kampas, 8 s limitas.'], run: runRotation }
+      },
+      {
+        id: 'salygos', title: 'Sąlyginė logika', sub: '„Jei…, tai…“: ką iš tikrųjų reikia patikrinti?', evidence: 'l',
+        evidenceWhy: 'Nedideli laboratoriniai tyrimai rodo, kad paaiškinimai ir reikšminis mokymas padeda panašiose užduotyse. Poveikis kasdieniam mąstymui mažai tirtas.',
+        what: '<p>Daug klaidų kyla painiojant „jei A, tai B“ su „jei B, tai A“. Taisyklė „jei lyja, gatvė šlapia“ nereiškia, kad šlapia gatvė įrodo lietų.</p><p>Klasikinė Wasono kortelių užduotis parodo spąstus: dažnas verčia korteles, kurios taisyklę <b>patvirtintų</b>, o reikia tų, kurios galėtų ją <b>paneigti</b>.</p><p>Praverčia skaitant sutartis, instrukcijas, reklamą („Laimėjai, jei…“) ir tikrinant savo spėjimus.</p>',
+        steps: ['Perrašyk taisyklę forma „Jei P, tai Q“. „Tik jei Q“ ir „nebent Q“ taip pat reiškia: jei P, tai Q.', 'Įvardyk vienintelį pažeidimą: P yra, o Q nėra.', 'Apie kiekvieną kortelę paklausk: ar už jos gali slėptis toks pažeidimas?', 'Versk kortelę P ir kortelę „ne Q“.', 'Nepainiok: kortelė Q ir kortelė „ne P“ taisyklės pažeisti negali (išskyrus „tada ir tik tada“).', 'Išmėgink tą patį su tikru teiginiu iš naujienų: kas jį paneigtų?'],
+        games: [['kodas', 'Slaptas kodas'], ['minos', 'Minų laukas'], ['kenken', 'KenKen']],
+        plan: ['1 lygis. Kiekvienai taisyklei įvardyk pažeidimą garsiai.', '2 lygis.', 'Rask namie 3 „jei…, tai…“ taisykles ir užrašyk, kas jas pažeistų.', '3 lygis: abstrakčios kortelės.', '3 lygis antrą kartą.', '4 lygis: neiginiai.', 'Poilsis arba „Minų laukas“.', '4 lygis antrą kartą.', '5 lygis: „tik jei“.', 'Perskaityk vieną reklamos sąlygą ir nustatyk kryptį: kas iš ko išplaukia?', '5 lygis antrą kartą.', '6 lygis.', 'Sugalvok po pavyzdį „būtina“ ir „pakanka“.', '3 lygis dar kartą ir palygink su 4 diena.'],
+        measure: '<p>Skaičiuojamos tik visiškai teisingos taisyklės (iš 4). Geras ženklas – teisingai sprendi <b>abstrakčius</b> variantus, ne tik kasdienius.</p>',
+        mistakes: ['Verti kortelę, kuri patvirtina taisyklę, o ne galinčią ją paneigti.', '„Tik jei“ skaitai kaip paprastą „jei“.', 'Kasdienės patirties spėjimą įdedi vietoj to, kas parašyta taisyklėje.'],
+        limits: '<p>Tai nėra visa logika ir ne bendro proto matas. Mechaniškai įsimintas atsakymas „pirma ir paskutinė“ neveikia su neiginiais – reikia suprasti.</p>',
+        sources: [
+          { ref: 'Klauer, Meiser, Naumer (2000), Quarterly Journal of Experimental Psychology', url: PM(10994233), title: 'Training propositional reasoning', says: 'Du eksperimentai: reikšmės aiškinimu (teisingumo lentelėmis ar konkrečiais kontekstais) paremtas mokymas buvo veiksmingesnis už formalių išvedimų mokymą ir už kontrolinį.' },
+          { ref: 'Klaczynski, Gelfand, Reese (1989), Memory & Cognition', url: PM(2927318), title: 'Transfer of conditional reasoning: effects of explanations and initial problem types', says: 'Sprendimų paaiškinimai padėjo perkelti įgūdį į kitas Wasono užduotis, ypač to paties tipo.' },
+          SRC.nisbett
+        ],
+        ex: { goal: 'Keturios taisyklės. Pažymėk korteles, kurias būtina apversti.', levels: ['kasdienės taisyklės.', 'rečiau pasitaikančios sąlygos.', 'abstrakčios raidės ir skaičiai.', 'taisyklės su neiginiais.', '„tik jei“ ir „gali būti tik“.', '„nebent“, „būtina“, „pakanka“, „tada ir tik tada“.'], run: runCards }
+      },
+      {
+        id: 'natgal', title: 'Darbinė atmintis: n-atgal', sub: 'Atnaujinti, ką laikai galvoje, kai viskas keičiasi.', evidence: 'l',
+        evidenceWhy: 'Pačią n-atgal užduotį išmokstama gerai, bet perkėlimas į samprotavimą ar intelektą, naujausių apžvalgų duomenimis, labai mažas arba jo nėra. Metaanalizės tarpusavyje ginčijasi.',
+        what: '<p>Darbinė atmintis – tai „darbo stalas“, kuriame laikai ir keiti informaciją: skaičiuodamas mintinai, sekdamas instrukciją, skaitydamas ilgą sakinį.</p><p>n-atgal pratime matai vis kitą langelį ir turi pasakyti, ar jis toks pat kaip buvęs prieš <i>n</i> žingsnių. Todėl reikia nuolat atnaujinti, ką laikai galvoje.</p><p>Šį pratimą verta rinktis, jei <b>patinka pats iššūkis</b> ar nori pasitreniruoti susikaupti, o ne tikintis aukštesnio IQ.</p>',
+        steps: ['Pradėk nuo 1-atgal: lygink su ką tik matytu.', '2-atgal: tyliai kartok dviejų paskutinių vietų porą ir „stumk“ ją pirmyn.', 'Spausk tik tvirtai įsitikinęs – klaidingi paspaudimai irgi skaičiuojami.', 'Pametęs giją nesivyk: praleisk kelis žingsnius ir pradėk porą iš naujo.', 'Treniruokis 5–10 min., ne ilgiau, kol dėmesys šviežias.'],
+        games: [['nback', 'N-atgal (ilgesnė versija)'], ['seka', 'Seka'], ['skaitmenys', 'Skaitmenys']],
+        plan: ['1 lygis du kartus.', '2 lygis.', '3 lygis (2-atgal). Normalu, kad sunku.', 'Poilsis.', '3 lygis du kartus.', '3 lygis: stenkis mažinti klaidingus paspaudimus.', '4 lygis.', 'Poilsis arba žaidimas „Seka“.', '4 lygis du kartus.', '5 lygis (3-atgal).', '5 lygis.', 'Kasdienis bandymas: įsimink 4 pirkinius ir juos perrikiuok mintyse.', '5–6 lygis.', '3 lygis dar kartą ir palygink su 3 diena.'],
+        measure: '<p>Stebėk dvi reikšmes: <b>pataikymus</b> ir <b>klaidingus paspaudimus</b>. Vien daug pataikymų nieko nereiškia, jei spaudi beveik visada.</p>',
+        mistakes: ['Spaudi „dėl visa ko“.', 'Treniruojiesi ilgai pavargęs ir manai, kad blogėji.', 'Tikiesi, kad geresnis n-atgal reiškia aukštesnį IQ.'],
+        limits: '<p>Negydo dėmesio sutrikimų ir nepakeičia specialisto. Bendro „smegenų pagerėjimo“ tikėtis neverta.</p>',
+        sources: [
+          { ref: 'Au ir kt. (2015), Psychonomic Bulletin & Review', url: PM(25102926), title: 'Improving fluid intelligence with training on working memory: a meta-analysis', says: '20 n-atgal tyrimų metaanalizė rado mažą, bet reikšmingą teigiamą poveikį takiajam intelektui.' },
+          { ref: 'Melby-Lervåg, Redick, Hulme (2016), Perspectives on Psychological Science', url: PM(27474138), title: 'Working Memory Training Does Not Improve Performance on Measures of Intelligence or Other Measures of “Far Transfer”', says: '87 publikacijų metaanalizė: pagerėja darbinės atminties užduotys, bet įtikinamo poveikio intelektui, skaitymui ar aritmetikai, lyginant su aktyvia kontrole, nerasta.' },
+          { ref: 'Soveri ir kt. (2017), Psychonomic Bulletin & Review', url: PM(28116702), title: 'Working memory training revisited: A multi-level meta-analysis of n-back training studies', says: '33 kontroliuoti tyrimai: kitose n-atgal užduotyse poveikis vidutinis, o takiajam intelektui ir kitiems gebėjimams – labai mažas.' }
+        ],
+        ex: { goal: 'Seka 3×3 lentelėje. Spausk „Sutampa“, kai vieta kartojasi po n žingsnių (apie 1 min.).', levels: ['1-atgal, lėtai.', '1-atgal, greičiau.', '2-atgal, lėtai.', '2-atgal, greičiau.', '3-atgal, lėtai.', '3-atgal, greitai.'], run: runNback }
+      },
+      {
+        id: 'prisiminimas', title: 'Prisiminimo praktika', sub: 'Mokytis tikrinant save, o ne skaitant dar kartą.', evidence: 's',
+        evidenceWhy: 'Daug eksperimentų ir apžvalgų: savęs tikrinimas pagerina ilgalaikį įsiminimą labiau nei pakartotinis skaitymas.',
+        what: '<p>Kai pats ištrauki informaciją iš atminties (užsimerkęs, užversta knyga), ji išlieka geriau, nei perskaičius dar kartą. Tai vadinama <b>testavimo efektu</b>.</p><p>Spąstai: pakartotinis skaitymas <i>jaučiasi</i> veiksmingesnis, nes tekstas atrodo pažįstamas. Po kelių dienų paaiškėja priešingai.</p><p>Tinka egzaminams, kalboms, vardams, darbo procedūroms.</p>',
+        steps: ['Perskaityk trumpą dalį (puslapį, sąrašą).', 'Užversk ir surašyk arba garsiai pasakyk viską, ką prisimeni.', 'Atsiversk ir pažymėk, ko trūko ar kas klaidinga.', 'Perskaityk tik tai, ko trūko.', 'Vėl atgamink viską nuo pradžios.', 'Grįžk po dienos ir po savaitės.', 'Vietoj pabraukimų rašyk sau klausimus paraštėje.'],
+        games: [['istorija', 'Istorijos detalės'], ['pirkiniai', 'Pirkinių sąrašas'], ['veidai', 'Veidai ir vardai']],
+        plan: ['1 lygis. Po valandos surašyk, ką prisimeni.', '2 lygis. Pasirink tikrą temą mokytis (straipsnį, kalbos žodžius).', 'Savo temą: skaityk 10 min., atgamink 5 min.', 'Atgamink 3 dienos medžiagą be peržiūros.', '3 lygis, susiek žodžius į istoriją.', 'Sukurk 10 klausimų apie savo temą.', 'Atsakyk į juos neatsivertęs.', '4 lygis: abstraktūs žodžiai.', 'Paaiškink temą kitam žmogui iš atminties.', 'Patikrink spragas ir pataisyk užrašus.', '5 lygis su trukdžiu.', 'Visos temos atgaminimas ant tuščio lapo.', '6 lygis.', 'Palygink: ką prisimeni iš 2 dienos? Surašyk be peržiūros.'],
+        measure: '<p>Skaičiuok, kiek atgamini <b>po pertraukos</b> (ne iškart). Vienodas testas po 1 ir 7 dienų parodo, ar išlieka.</p>',
+        mistakes: ['Pasitikrini per anksti, kai viskas dar „ant liežuvio“.', 'Nepatikrini klaidų – tada gali įtvirtinti neteisingą atsakymą.', 'Mokaisi tik tai, kas jau sekasi.'],
+        limits: '<p>Gerina išmoktos medžiagos prisiminimą, o ne „atmintį apskritai“ ar IQ.</p>',
+        sources: [
+          { ref: 'Roediger, Karpicke (2006), Psychological Science', url: PM(16507066), title: 'Test-enhanced learning: taking memory tests improves long-term retention', says: 'Po 5 min. daugiau prisiminė tie, kurie tekstą skaitė pakartotinai, o po 2 dienų ir savaitės – daug daugiau tie, kurie save tikrino.' },
+          SRC.dunlosky
+        ],
+        ex: { goal: 'Įsimink žodžius, atgamink, peržiūrėk praleistus ir atgamink dar kartą.', levels: ['6 žodžiai.', '9 žodžiai.', '12 žodžių.', '12 abstrakčių žodžių.', '15 žodžių ir trukdis prieš atgaminimą.', '18 mišrių žodžių ir trukdis.'], run: runRecall }
+      },
+      {
+        id: 'kartojimas', title: 'Paskirstytas kartojimas', sub: 'Kartoti su tarpais: dažniau tai, kas nesiseka.', evidence: 's',
+        evidenceWhy: 'Mokymosi išskaidymas laike – vienas geriausiai ištirtų reiškinių (šimtai eksperimentų). Tai apie įsiminimą, ne apie IQ.',
+        what: '<p>Ta pati valanda mokymosi, padalyta į kelias dienas, paprastai duoda daugiau nei viena ilga sėdynė. Kuo ilgiau reikia prisiminti, tuo ilgesni gali būti tarpai.</p><p><b>Leitnerio dėžutės</b> – paprasta sistema: žinomą kortelę perkeli į tolimesnę dėžutę (kartosi rečiau), nežinomą grąžini į pirmą.</p><p>Ilgalaikis, nuoseklus mokymasis yra ir vienintelis čia minimas dalykas, kurį didelė metaanalizė sieja su aukštesniais intelekto testų rezultatais – tik kalbama apie metus formalaus mokslo.</p>',
+        steps: ['Pasidaryk korteles: viename šone klausimas, kitame – trumpas atsakymas.', 'Pirmiausia atsakyk pats, tik tada atversk.', 'Vertink sąžiningai: „beveik“ = nežinojau.', 'I dėžutę kartok kasdien, II – kas 2–3 dienas, III – kartą per savaitę.', 'Kasdien pridėk nedaug naujų kortelių (pvz., 5–10).', 'Ilgas korteles skaidyk į kelias trumpas.'],
+        games: [['trukdziai', 'Poros su trukdžiais'], ['vietos', 'Kur kas buvo?'], ['zodle', 'Žodlė']],
+        plan: ['1 kaladė (sostinės).', '2 kaladė. Pakartok 1.', 'Sukurk 10 savo kortelių (tikra tema).', '3 kaladė. Savo kortelės.', 'Pakartok 2. Savo kortelės, tik I dėžutė.', '4 kaladė.', 'Pakartok 1 ir 3 be pasiruošimo.', '5 kaladė. +5 naujos savo kortelės.', 'Savo kortelės (I ir II dėžutės).', 'Pakartok 4.', '6 kaladė: atvirkštinė kryptis.', 'Savo kortelės, visos dėžutės.', 'Pakartok 5.', 'Galutinis testas: visos kaladės iš eilės, palygink su pirmu kartu.'],
+        measure: '<p>Svarbiausias skaičius – kiek kortelių <b>žinojai iš pirmo karto</b> grįžęs po kelių dienų.</p>',
+        mistakes: ['Viską iškali vieną vakarą.', 'Atverti kortelę nepamėginęs prisiminti.', 'Per daug naujų kortelių – krūva auga ir meti.'],
+        limits: '<p>Kortelės tinka faktams; supratimui reikia dar ir aiškinti, spręsti uždavinius, taikyti.</p>',
+        sources: [
+          { ref: 'Cepeda ir kt. (2006), Psychological Bulletin', url: PM(16719566), title: 'Distributed practice in verbal recall tasks: A review and quantitative synthesis', says: '317 eksperimentų sintezė: tinkamiausias tarpas tarp kartojimų priklauso nuo to, po kiek laiko reikės prisiminti – kuo ilgiau, tuo ilgesnis tarpas.' },
+          SRC.dunlosky, SRC.ritchie
+        ],
+        ex: { goal: 'Kortelės su trimis dėžutėmis: kartoji, kol visos „išmoktos“.', levels: ['6 sostinės.', '8 sunkesnės sostinės.', '8 elementų simboliai.', '10 lotyniškų posakių.', '8 mąstymo spąstai.', '12 kortelių atvirkštine kryptimi.'], run: runLeitner }
+      }
+    ]
+  });
+})();

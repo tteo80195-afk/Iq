@@ -179,6 +179,11 @@ function zoneTiles(){
   return `<section class="zones" aria-label="Zonos">${Object.entries(ZONES).map(([k,z])=>`<a class="zone" href="#${k}" style="--zc:${z.c}"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${z.ic}</svg><b>${z.n}</b><span>${z.d}</span><em>${zaid(games.filter(z.f).length)} →</em></a>`).join('')}</section>
    ${extra.length?`<section class="zones2">${extra.map(([k,n,d,c])=>`<a class="zone2" href="#${k}" style="--zc:${c}"><b>${n}</b><span>${d}</span></a>`).join('')}</section>`:''}`;
 }
+function areaTiles(){
+  const A = window.IQ_SRITYS||[]; if(!A.length) return '';
+  return `<h2 class="zt">Ką nori lavinti?</h2><p class="note">7 sritys, kiekvienoje po 6 skirtingus būdus su pratimais, 14 dienų planais ir šaltiniais. SQ, AQ, CQ, PQ ir MQ nėra tokie pripažinti matai kaip IQ – čia tai tik sričių pavadinimai.</p>
+   <section class="areas" aria-label="Lavinimo sritys">${A.map(a=>`<a class="area" href="${a.id}.html" style="--zc:${a.c}"><i>${a.k}</i><b>${a.n}</b><span>${a.d}</span></a>`).join('')}</section>`;
+}
 function zonePage(k){
   const z = ZONES[k]; document.title = z.n+' · Proto treniruoklis';
   const gs = games.filter(z.f);
@@ -206,7 +211,7 @@ function home(){
   const totalWins = Object.values(S.wins).reduce((a,b)=>a+b,0);
   const A = adult(); const kidsN = games.length - A.length;
   app.innerHTML = `
-  <div class="wrap zonetop"><h2 class="zt">Kur nori žaisti?</h2>${zoneTiles()}</div>
+  <div class="wrap zonetop">${areaTiles()}<h2 class="zt">Kur nori žaisti?</h2>${zoneTiles()}</div>
   <section class="hero"><svg class="heroart" viewBox="0 0 8 8" aria-hidden="true">${Array.from({length:64},(_, i)=>(i%8+(i>>3))%2?`<rect x="${i%8}" y="${i>>3}" width="1" height="1" fill="#fff"/>`:'').join('')}</svg>
    <div class="wrap">
     <div>

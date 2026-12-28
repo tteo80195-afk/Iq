@@ -192,8 +192,8 @@ Niekur nežadama, kad svetainė pakels IQ ar EQ arba gydys. SQ, AQ, CQ, PQ, MQ n
 | | 6 | Žvilgsnis iš šalies (`atstumas`) | „aš“ ir „draugas“ palyginimas |
 
 ## Etapai
-- [ ] Karkasas (`sritys/`), 7 kortelės pradžios puslapyje, `build-dist.sh`, testas `tests/sritys.js`
-- [ ] IQ puslapis (6/6)
+- [x] Karkasas (`sritys/`), 7 kortelės pradžios puslapyje, `build-dist.sh`, testas `tests/sritys.js`
+- [x] IQ puslapis (6/6) – visi 6 lygiai pereinami teste
 - [ ] EQ puslapis (6/6), pagalbos numeriai patikrinti oficialiuose puslapiuose
 - [ ] SQ puslapis (6/6)
 - [ ] AQ puslapis (6/6)
@@ -206,3 +206,4 @@ Niekur nežadama, kad svetainė pakels IQ ar EQ arba gydys. SQ, AQ, CQ, PQ, MQ n
 - 07:48 UTC – darbas perimtas. Šaka `claude/7-puslapiai` nuo `main` (3a61d63).
 - 07:55 UTC – sprendimas: puslapiai `iq.html` … `mq.html` šaknyje, bendri failai `sritys/`; nauja pažanga saugoma atskirai (`iq-sritys-v1`), `iq-v1` neliečiamas.
 - 07:55 UTC – sprendimas: šaltiniai tikrinami per PubMed santraukas (ir oficialius puslapius); puslapyje nurodoma, kas buvo atverta (santrauka ar puslapis), ne visas straipsnis.
+- 08:00 UTC – karkasas ir IQ puslapis paruošti; `node tests/sritys.js iq` praėjo (6 būdai × 6 lygiai). Rasta sena klaida: telefone meniu nuoroda „Apžvalga“ buvo už ekrano – meniu dabar lūžta į dvi eilutes.

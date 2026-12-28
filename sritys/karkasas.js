@@ -1,0 +1,239 @@
+// Sričių puslapių karkasas: apžvalga, būdo puslapis, pratimų variklis ir pažanga (localStorage „iq-sritys-v1“).
+// Senų žaidimų rekordai (raktas „iq-v1“) čia neskaitomi ir nekeičiami.
+(function () {
+  'use strict';
+  const KEY = 'iq-sritys-v1';
+  const SPEED = Number(window.SR_SPEED) || 1;           // testai pagreitina laikmačius
+  const EV = {
+    s: ['stiprūs', 'Kelios metaanalizės ar didelės apžvalgos nuosekliai rodo poveikį tam, ką šis būdas treniruoja.'],
+    v: ['vidutiniai', 'Yra kontroliuotų tyrimų ar metaanalizių, bet poveikis nedidelis, nevienodas arba tirtas siauriau.'],
+    l: ['silpni', 'Tyrimų mažai, jie netiesioginiai arba prieštaringi. Išbandyk, bet daug nesitikėk.']
+  };
+  let store = load();
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { } }
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
+  function el(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) {
+      const v = attrs[k]; if (v == null || v === false) continue;
+      if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (k === 'class') e.className = v;
+      else e.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+    return e;
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rnd = n => Math.floor(Math.random() * n);
+  const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = rnd(i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const sample = (a, n) => shuffle(a).slice(0, n);
+  // lietuviškas daiktavardžio derinimas su skaičiumi: form(n, 'idėja', 'idėjos', 'idėjų')
+  const form = (n, one, few, many) => { const a = Math.abs(n) % 10, b = Math.abs(n) % 100; return n + ' ' + (a === 1 && b !== 11 ? one : (a >= 2 && (b < 11 || b > 19)) ? few : many); };
+
+  /* ---------- pratimo vykdymas ---------- */
+  let run = null;
+  function stopRun() { if (!run) return; run.dead = true; run.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); run.cleanup.forEach(f => f()); run = null; }
+
+  function makeCtx(page, m, level, box) {
+    const me = { dead: false, timers: [], cleanup: [] };
+    run = me;
+    const x = {
+      level, box, el, esc, rnd, shuffle, sample, form, speed: SPEED,
+      get dead() { return me.dead; },
+      clear() { box.textContent = ''; return box; },
+      add(...n) { box.append(...n.flat().filter(Boolean)); return n[0]; },
+      p(html, cls) { return x.add(el('p', { class: cls, html })); },
+      btn(label, fn, cls) { return el('button', { type: 'button', class: 'btn ' + (cls || ''), onclick: fn }, label); },
+      row(...b) { return x.add(el('div', { class: 'sr-row' }, ...b)); },
+      after(ms, fn) { const t = setTimeout(() => { if (!me.dead) fn(); }, ms / SPEED); me.timers.push(t); return t; },
+      every(ms, fn) { const t = setInterval(() => { if (!me.dead) fn(); else clearInterval(t); }, ms / SPEED); me.timers.push(t); return t; },
+      cancel(t) { clearTimeout(t); clearInterval(t); },
+      wait(ms) { return new Promise(res => x.after(ms, res)); },
+      onStop(fn) { me.cleanup.push(fn); },
+      // atgalinis laikmatis (sekundėmis); grąžina {stop()}
+      countdown(sec, onEnd, label) {
+        let left = sec; const out = el('div', { class: 'sr-clock', role: 'timer' });
+        const draw = () => { out.textContent = (label ? label + ' ' : '') + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); };
+        draw(); x.add(out);
+        const t = x.every(1000, () => { left--; draw(); if (left <= 0) { x.cancel(t); onEnd(); } });
+        return { el: out, stop() { x.cancel(t); }, get left() { return left; } };
+      },
+      // klausimas su variantais; grąžina Promise su pasirinkto varianto numeriu
+      ask(q, options, opt) {
+        opt = opt || {};
+        return new Promise(res => {
+          x.clear(); if (opt.head) x.p(opt.head, 'sr-head');
+          x.add(typeof q === 'string' ? el('p', { class: 'sr-q', html: q }) : q);
+          const list = el('div', { class: 'sr-opts' + (opt.grid ? ' grid' : '') });
+          const btns = options.map((o, i) => {
+            const b = el('button', { type: 'button', class: 'sr-opt' });
+            if (typeof o === 'string') b.innerHTML = o; else b.append(o);
+            b.onclick = () => {
+              btns.forEach(z => z.disabled = true);
+              if (opt.correct == null) return res(i);
+              b.classList.add(i === opt.correct ? 'ok' : 'no'); btns[opt.correct].classList.add('ok');
+              const why = typeof opt.why === 'function' ? opt.why(i) : opt.why;
+              if (why) x.p((i === opt.correct ? '<b>Taip.</b> ' : '<b>Ne.</b> ') + why, 'sr-fb');
+              const next = x.btn('Toliau', () => res(i), 'sr-next'); x.row(next); x.auto(() => next);
+            };
+            list.append(b); return b;
+          });
+          x.add(list);
+          x.auto(() => btns[opt.correct != null ? opt.correct : (opt.auto || 0)]);
+        });
+      },
+      note(html) { return x.p(html, 'note'); },
+      // testų pagalbininkas: fn grąžina elementą, kurį spausti, {fill:el, value}, {hold:el, ms} arba null (laukti)
+      auto(fn) { me.auto = fn; },
+      done(r) {
+        const pct = r.total ? Math.round(100 * r.score / r.total) : null;
+        const key = page.id + '.' + m.id;
+        const h = (store.hist = store.hist || {}); (h[key] = h[key] || []).push({ d: today(), l: level, p: pct, t: r.label || '' });
+        h[key] = h[key].slice(-60); save();
+        x.clear(); me.auto = null;
+        const res = el('div', { class: 'sr-result', role: 'status' },
+          el('h3', null, 'Atlikta · ' + level + ' lygis'),
+          r.label ? el('p', { class: 'sr-big' }, r.label) : null,
+          r.note ? el('p', { html: r.note }) : null);
+        x.add(res);
+        x.row(x.btn('Dar kartą', () => start(level), 'alt'), level < 6 ? x.btn('Kitas lygis →', () => start(level + 1)) : null);
+        const hist = document.querySelector('#sr-hist'); if (hist) drawHist(hist, key);
+      }
+    };
+    function start(l) { openExercise(page, m, l, true); }
+    return { x, me };
+  }
+
+  let exBox = null;
+  function openExercise(page, m, level, autostart) {
+    stopRun();
+    store.lvl = store.lvl || {}; store.lvl[page.id + '.' + m.id] = level; save();
+    const host = exBox; host.textContent = '';
+    const chips = el('div', { class: 'sr-levels', role: 'group', 'aria-label': 'Lygis' },
+      [1, 2, 3, 4, 5, 6].map(n => el('button', { type: 'button', class: 'sr-lv' + (n === level ? ' on' : ''), 'aria-pressed': String(n === level), 'aria-label': n + ' lygis', onclick: () => openExercise(page, m, n) }, String(n))));
+    const box = el('div', { class: 'sr-box' });
+    host.append(el('p', { class: 'note' }, 'Pasirink lygį (1 – lengviausias):'), chips, el('p', { class: 'sr-lvd' }, el('b', null, level + ' lygis: '), m.ex.levels[level - 1]), box);
+    const go = el('button', { type: 'button', class: 'btn sr-start' }, 'Pradėti');
+    const begin = () => { const { x } = makeCtx(page, m, level, box); box.textContent = ''; m.ex.run(x); if (!box.contains(document.activeElement)) box.scrollIntoView({ block: 'nearest' }); };
+    go.onclick = begin;
+    box.append(el('p', null, m.ex.goal), el('div', { class: 'sr-row' }, go));
+    if (autostart) begin();
+  }
+
+  /* ---------- atvaizdavimas ---------- */
+  function badge(e) { return el('span', { class: 'sr-ev ' + e }, 'Įrodymai: ' + EV[e][0]); }
+  function drawHist(box, key) {
+    const h = ((store.hist || {})[key] || []).slice(-8).reverse();
+    box.textContent = '';
+    if (!h.length) { box.append(el('p', { class: 'note' }, 'Dar nėra įrašų. Atlikus pratimą, čia atsiras paskutiniai rezultatai.')); return; }
+    box.append(el('p', null, el('b', null, 'Tavo paskutiniai rezultatai'), ' (saugomi tik šioje naršyklėje):'),
+      el('ul', { class: 'sr-hist' }, h.map(r => el('li', null, r.d + ' · ' + r.l + ' lygis' + (r.t ? ' · ' + r.t : '')))));
+  }
+
+  function areaNav(page) {
+    return el('nav', { class: 'sr-nav wrap', 'aria-label': 'Sritys' },
+      window.IQ_SRITYS.map(a => el('a', { href: a.id + '.html', class: a.id === page.id ? 'on' : '', 'aria-current': a.id === page.id ? 'page' : null }, a.k)));
+  }
+
+  function overview(page, root) {
+    const a = window.IQ_SRITYS.find(s => s.id === page.id);
+    document.title = a.k + ' · ' + a.n + ' · Proto treniruoklis';
+    root.append(el('section', { class: 'sr-hero', style: 'background:' + a.c }, el('div', { class: 'wrap' },
+      el('h1', null, a.k + ' · ' + a.n), el('p', { html: page.intro }))));
+    const w = el('div', { class: 'wrap sr-main' }); root.append(w);
+    (page.warnings || []).forEach(n => w.append(el('aside', { class: 'sr-warn', html: n })));
+    w.append(el('aside', { class: 'sr-honest', html: page.honest }));
+    w.append(el('h2', null, '6 treniravimo būdai'));
+    w.append(el('div', { class: 'sr-cards' }, page.methods.map((m, i) => {
+      const n = ((store.hist || {})[page.id + '.' + m.id] || []).length;
+      return el('a', { class: 'sr-card', href: '#' + m.id, style: '--zc:' + a.c },
+        el('span', { class: 'sr-num' }, String(i + 1)), el('b', null, m.title), el('span', null, m.sub), badge(m.evidence),
+        el('em', null, n ? 'Atlikta: ' + form(n, 'kartas', 'kartai', 'kartų') : 'Dar nebandyta'));
+    })));
+    if (page.howto) w.append(el('section', { class: 'sr-sec', html: page.howto }));
+    w.append(el('section', { class: 'sr-sec' }, el('h2', null, 'Ką reiškia įrodymų stiprumas'),
+      el('ul', null, Object.values(EV).map(v => el('li', null, el('b', null, v[0] + ' – '), v[1]))),
+      el('p', { class: 'note' }, 'Įvertinimą priskyrė šios svetainės kūrėjai, perskaitę nurodytus šaltinius (dažniausiai – tik santraukas). Tai nėra oficiali klasifikacija.')));
+    w.append(el('p', null, el('a', { class: 'sr-link', href: 'index.html' }, '← Į pradžią: visos sritys ir žaidimai')));
+  }
+
+  function methodView(page, m, i, root) {
+    const a = window.IQ_SRITYS.find(s => s.id === page.id);
+    document.title = m.title + ' · ' + a.k + ' · Proto treniruoklis';
+    const key = page.id + '.' + m.id;
+    root.append(el('section', { class: 'sr-hero small', style: 'background:' + a.c }, el('div', { class: 'wrap' },
+      el('a', { class: 'sr-back', href: a.id + '.html#' }, '← ' + a.k + ': visi 6 būdai'), el('h1', null, m.title), el('p', null, m.sub))));
+    const w = el('div', { class: 'wrap sr-main' }); root.append(w);
+    (page.warnings || []).forEach(n => w.append(el('aside', { class: 'sr-warn', html: n })));
+    w.append(el('p', null, badge(m.evidence), ' ', m.evidenceWhy));
+    const secs = [];
+    const sec = (id, title, ...kids) => { const s = el('section', { class: 'sr-sec', id: 's-' + id }, el('h2', { tabindex: '-1' }, title), ...kids); secs.push([id, title, s]); return s; };
+    const jump = el('div', { class: 'sr-jump' }); w.append(jump);
+    w.append(sec('kas', 'Kas tai ir kodėl', el('div', { html: m.what })));
+    exBox = el('div', { class: 'sr-ex' });
+    w.append(sec('pratimas', 'Pratimas', exBox));
+    w.append(sec('kaip', 'Kaip daryti: žingsnis po žingsnio', el('ol', { class: 'sr-steps' }, m.steps.map(s => el('li', { html: s }))),
+      (m.games || []).length ? el('p', null, 'Papildomai padės šios svetainės žaidimai: ', m.games.map((g, k) => [k ? ', ' : '', el('a', { class: 'sr-link', href: 'index.html#' + g[0] }, g[1])]), '.') : null));
+    const done = ((store.plan = store.plan || {})[key] = store.plan[key] || {});
+    const counter = el('p', { class: 'note' });
+    const count = () => { counter.textContent = 'Pažymėta dienų: ' + Object.values(done).filter(Boolean).length + ' iš 14.'; };
+    count();
+    w.append(sec('planas', '14 dienų planas', el('ul', { class: 'sr-plan' }, m.plan.map((t, d) => {
+      const c = el('input', { type: 'checkbox' }); c.checked = !!done[d];
+      c.onchange = () => { done[d] = c.checked; save(); count(); };
+      return el('li', null, el('label', null, c, el('span', { html: '<b>' + (d + 1) + ' diena.</b> ' + t })));
+    })), counter));
+    const hist = el('div', { id: 'sr-hist' }); drawHist(hist, key);
+    w.append(sec('pazanga', 'Kaip matuoti pažangą', el('div', { html: m.measure }), hist));
+    w.append(sec('klaidos', 'Dažnos klaidos', el('ul', null, m.mistakes.map(s => el('li', { html: s })))));
+    w.append(sec('ribos', 'Ko šis būdas nedaro', el('div', { html: m.limits })));
+    w.append(sec('saltiniai', 'Įrodymai ir šaltiniai', el('ul', { class: 'sr-src' }, m.sources.map(s => el('li', null,
+      el('a', { class: 'sr-link', href: s.url, target: '_blank', rel: 'noopener' }, s.ref), el('div', null, el('i', null, s.title)), el('div', { html: s.says }),
+      el('div', { class: 'note' }, 'Atverta ir patikrinta ' + (s.date || '2026-12-28') + ' · skaityta: ' + (s.read || 'santrauka (PubMed)'))))),
+      el('p', { class: 'note' }, 'Šaltiniai anglų kalba. Jei skaityta tik santrauka, viso straipsnio turinys nepatikrintas.')));
+    secs.forEach(([id, title]) => jump.append(el('button', { type: 'button', class: 'sr-j', onclick: () => { const s = document.getElementById('s-' + id); s.scrollIntoView(); s.querySelector('h2').focus({ preventScroll: true }); } }, id === 'kas' ? 'Kas tai' : id === 'kaip' ? 'Žingsniai' : id === 'planas' ? '14 dienų' : id === 'pazanga' ? 'Pažanga' : id === 'klaidos' ? 'Klaidos' : id === 'ribos' ? 'Ribos' : id === 'saltiniai' ? 'Šaltiniai' : title)));
+    const prev = page.methods[i - 1], next = page.methods[i + 1];
+    w.append(el('div', { class: 'sr-pn' },
+      prev ? el('a', { class: 'sr-link', href: '#' + prev.id }, '← ' + prev.title) : el('span'),
+      next ? el('a', { class: 'sr-link', href: '#' + next.id }, next.title + ' →') : el('a', { class: 'sr-link', href: a.id + '.html#' }, 'Visi 6 būdai →')));
+    openExercise(page, m, (store.lvl || {})[key] || 1);
+  }
+
+  let PAGE = null;
+  function route() {
+    stopRun();
+    const root = document.getElementById('sr'); root.textContent = '';
+    const id = decodeURIComponent(location.hash.slice(1));
+    const i = PAGE.methods.findIndex(m => m.id === id);
+    if (i >= 0) methodView(PAGE, PAGE.methods[i], i, root); else overview(PAGE, root);
+    window.scrollTo(0, 0);
+  }
+
+  window.SR = {
+    el, esc, rnd, shuffle, sample, form,
+    page(cfg) {
+      PAGE = cfg;
+      const start = () => {
+        const main = document.getElementById('sr');
+        main.before(areaNav(cfg));
+        window.addEventListener('hashchange', route); route();
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+    },
+    get config() { return PAGE; },
+    // testams: kitas veiksmas vykdomame pratime
+    step() {
+      if (document.querySelector('.sr-result')) return { done: true };
+      const a = run && run.auto && run.auto();
+      if (!a) return { wait: true };
+      document.querySelectorAll('[data-auto]').forEach(e => e.removeAttribute('data-auto'));
+      const node = a.fill || a.hold || a;
+      if (node.disabled || !node.isConnected) return { wait: true };
+      node.setAttribute('data-auto', '1');
+      return a.fill ? { fill: a.value } : a.hold ? { hold: a.ms } : { click: true };
+    }
+  };
+})();
