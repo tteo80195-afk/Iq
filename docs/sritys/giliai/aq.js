@@ -369,7 +369,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Antras pavyzdys: sraigė</h3>
 <p>Šulinys 9 m, dieną +3 m, naktį −1 m. Skubus atsakymas: 9 : 2 = 4,5, taigi 5 dienos. Patikrinu po vieną: 1-ą dieną pasiekia 3, naktį lieka 2; 2-ą – 5, lieka 4; 3-ią – 7, lieka 6; 4-ą – pakyla iki 9 ir išlipa. Teisingai 4 dienos: paskutinę dieną nuslydimo nebėra. Metodas, kurį verta įsiminti, – „atskirai patikrink paskutinį žingsnį“. Jis tinka ir ten, kur sraigių nėra.</p>
 <h3>Kaip atrodo bandymų lapas</h3>
-<p>„1) 8 × 8 – per daug, įskaičiavau susidaužimą su savimi. 2) 8 × 7 – patikrinau su dviem žmonėmis, gavau dvigubai. 3) Sumavau po vieną – 28, veikia, bet su šimtu žmonių užtruktų.“ Perskaičius metodą matyti, kad antras ir trečias bandymai kartu jau beveik jį sudarė: trūko tik padalyti pusiau. Būtent tokį ryšį verta pastebėti ir pasakyti sau balsu, nes jis padeda metodą prisiminti vėliau.</p>`,
+<p>„1) 8 × 8 – per daug, įskaičiavau susidaužimą su savimi. 2) 8 × 7 – patikrinau su dviem žmonėmis, gavau dvigubai. 3) Sumavau po vieną – 28, veikia, bet su šimtu žmonių užtruktų.“ Perskaičius metodą matyti, kad antras ir trečias bandymai kartu jau beveik jį sudarė: trūko tik padalyti pusiau. Būtent tokį ryšį verta pastebėti ir pasakyti sau balsu, nes jis padeda metodą prisiminti vėliau. Lapą gali pasilikti ir po savaitės peržiūrėti prieš naują uždavinį.</p>`,
     amziai: [
       `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikui leisk paspėlioti ir išbandyti, bet neilgai: kelios minutės, tada padėk. Klausk „kaip galvojai?“ – ir klaidingas sprendimas turi ką nors gero.</p>
 <p>Gerai tinka loginiai žaidimai, kuriuose galima atšaukti ėjimą.</p>`,
