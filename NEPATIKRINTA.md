@@ -8,17 +8,20 @@ Sudaryta 2026-12-28. Šis sąrašas galioja šakai `claude/7-puslapiai`.
 - Nė vienas psichologas, gydytojas, kineziterapeutas, pedagogas ar etikos specialistas turinio neperžiūrėjo.
 - Lietuvių kalbos neredagavo gimtakalbis redaktorius. Visus 7 puslapius perskaitė dirbtinio intelekto korektoriai.
 - Faktus su šaltiniais antrą kartą sutikrino dirbtinio intelekto tikrintojai (rastos klaidos pataisytos). Tai ne specialisto recenzija.
-- Piešti veidai, emocijų atsakymai, dilemos, „teisingi“ socialinių situacijų atsakymai nėra patikrinti su žmonėmis.
+- Piešti veidai, emocijų atsakymai, dilemos, „teisingi“ socialinių situacijų atsakymai nėra patikrinti su žmonėmis. Atsakymų raktus „aklai“ (nematydami rakto) sutikrino dirbtinio intelekto sprendėjai ir rastos dviprasmės pataisytos; „tiltų“ tarp žodžių užduotys vieno teisingo atsakymo neturi.
 - Nė vienas šios svetainės pratimas netirtas: nežinoma, ar jis ką nors pakeičia. Įrodymų žyma sako apie metodą, ne apie šią svetainę.
 
 ## 2. Netikrinta tikrame įrenginyje
 
-- Testuota tik su Chromium, imituojančiu 360×640 ir 390×800 ekraną bei klaviatūrą.
-- Netikrinta: tikras telefonas, iPhone (Safari), Android (Chrome), Firefox, ekrane iškylanti klaviatūra, garsas telefone, ekrano skaitytuvai (VoiceOver, TalkBack).
+- Automatiniai testai – su Chromium, imituojančiu 360×640 ir 390×800 ekraną bei klaviatūrą. Papildomai 2026-12-28 vieną kartą peržiūrėta su WebKitGTK 2.52 (tas pats WebKit branduolys kaip iPhone, bet ne iOS Safari) ir stalinio Firefox 162: visi 42 pratimai (1 ir 6 lygiai) ir visų 110 žaidimų atidarymas be JS klaidų.
+- Netikrinta: tikras telefonas, iPhone Safari (juostos, ekrane iškylanti klaviatūra, datos ir laiko ratukai, gestai), Android Chrome, lietimas WebKit variklyje.
+- Garsas: nei viename įrenginyje neklausytas. iPhone tyliuoju režimu garso žaidimai gali negroti, o perjungus programą garsas gali negrįžti, kol žaidimas nepaleidžiamas iš naujo (spėjama iš kodo, neatkartota).
+- Ekrano skaitytuvai (VoiceOver, TalkBack, NVDA) netikrinti: pavadinimai ir pranešimai tikrinti tik Chromium prieinamumo medyje.
+- Trijų pratimų (emocijos iš veido, mintinis sukimas, n-atgal) ekrano skaitytuvu atlikti negalima: jiems reikia matyti piešinį.
 - Niekas, nepažįstantis svetainės, jos realiai neišbandė: „naujoko perėjimą“ atliko dirbtinio intelekto tikrintojas.
 - Automatiniai testai laikmačius paspartina 25 kartus: tikra pratimų trukmė (kelių minučių laikmačiai, ekrano užmigimas, perjungta programėlė) ranka neišbandyta.
 - Pratimų vidinių ekranų išvaizda (šriftas, kontrastas, mygtukų dydis, šoninis slinkimas) tikrinta 1 ir 6 lygiuose; 2–5 lygiuose tikrinta tik, ar pratimas pereinamas iki galo.
-- Klaviatūra tikrinta automatiškai 1 ir 6 lygiuose, be ekrano skaitytuvo.
+- Klaviatūra tikrinta automatiškai 1 ir 6 lygiuose.
 - Teksto ir skaičių įvesties patikra yra paprastos taisyklės: ji gali praleisti beprasmį tekstą arba be reikalo perklausti.
 
 ## 3. Saugumas ir pagalbos numeriai

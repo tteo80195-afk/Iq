@@ -197,3 +197,4 @@ html{overflow-anchor:none}
 .sr-more td,.sr-more th{overflow-wrap:anywhere}
 .iq-match{min-width:min(220px,100%)!important}
 .pq-hold{max-width:100%}
+@media(max-width:400px){.sr-opts.grid .sr-opt.iq-card{font-size:.875rem}}
