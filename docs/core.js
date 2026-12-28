@@ -32,11 +32,15 @@ const KEY = 'iq-v1';
 let S;
 function load(){
   try{ S = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ S = {}; }
+  if(typeof S!=='object' || Array.isArray(S)) S = {};
   S.best = S.best||{}; S.plays = S.plays||{}; S.wins = S.wins||{}; S.days = S.days||{}; S.xp = S.xp||0; S.lvl = S.lvl||{}; S.mask = S.mask||{}; S.bl = S.bl||{};
   S.log = Array.isArray(S.log) ? S.log : []; S.mode = S.mode||{};
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 load();
+// kitas skirtukas išsaugojo rezultatą – perskaitome, kad jo neperrašytume sena kopija
+addEventListener('storage', e=>{ if(e.key===KEY || e.key===null) load(); });
+addEventListener('pageshow', e=>{ if(e.persisted) load(); });
 function today(d){ d = d||new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function streak(){
   let n=0; const d=new Date();

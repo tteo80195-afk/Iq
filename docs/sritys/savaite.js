@@ -4,7 +4,7 @@
   'use strict';
   const KEY = 'iq-savaite-v1';
   const DAYS = ['Sekmadienis', 'Pirmadienis', 'Antradienis', 'Trečiadienis', 'Ketvirtadienis', 'Penktadienis', 'Šeštadienis'];
-  const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+  const read = k => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const date = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
@@ -13,7 +13,8 @@
   const area = id => (window.IQ_SRITYS || []).find(a => a.id === id);
   const find = key => (window.IQ_BUDAI || []).find(m => m[0] + '.' + m[1] === key);
   const link = m => `${m[0]}.html#${m[1]}`;
-  const history = () => read('iq-sritys-v1').hist || {};
+  // tik tvarkingi įrašai: sugadinta saugykla neturi sulaužyti pradžios puslapio
+  const history = () => Object.fromEntries(Object.entries(read('iq-sritys-v1').hist || {}).map(([k, v]) => [k, Array.isArray(v) ? v.filter(r => r && typeof r.d === 'string') : []]));
 
   // kiekvienai sričiai – seniausiai (arba dar niekada) bandytas būdas; lygiųjų atveju – atsitiktinis
   function makePlan(hist, today, avoid) {
@@ -30,7 +31,8 @@
   function plan(fresh) {
     const today = iso(new Date());
     let p = read(KEY);
-    const ok = p.items && p.items.length === 7 && p.items.every(find) && daysBetween(p.start, today) >= 0 && daysBetween(p.start, today) < 7;
+    if (p.items && !Array.isArray(p.items)) p.items = null;
+    const ok = p.items && typeof p.start === 'string' && p.items.length === 7 && p.items.every(find) && daysBetween(p.start, today) >= 0 && daysBetween(p.start, today) < 7;
     if (!ok || fresh) {
       p = makePlan(history(), today, fresh ? (p.items || []) : []);
       try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { }
