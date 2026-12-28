@@ -354,3 +354,5 @@ Pilno tests/visi.sh (kopija 12:57 UTC, kodas prieš veidų pataisymą ir lygių 
 - [x] Prieinamumas: įvertinimas, klausimas ir laikmačio pabaiga pranešami ekrano skaitytuvui; skaitmenų lentų ir kortų langeliai turi vardus; CSS šrifto dydžiai rem (veikia naršyklės nustatymas); fokuso rėmelio ir laukų kontrastas; ✓/✗ šalia spalvos; siauras ekranas ir didelis tekstas. Su tikru ekrano skaitytuvu netikrinta
 - [x] WebKit (WebKitGTK, ne tikras iPhone) ir Firefox: 42 pratimai ir 110 žaidimų be JS klaidų ir šoninio slinkimo; pataisyta: 16 px įvesties laukai (kad iPhone nepriartintų), kortelės žodis siaurame ekrane. Playwright WebKit/Firefox nediegta (naudotos sistemos naršyklės). Tikras iPhone, lietimas ir garsas – netikrinta (NEPATIKRINTA.md)
 - [x] 320 px plotis ir naršyklės šriftas 24/32 px (7 sričių puslapiai, visi būdai): 0 išlindimų, 0 JS klaidų
+
+- 15:49 UTC: pilnas `sh tests/visi.sh` po visų šios dienos patikrų (kodas 3f36c42) – VISI BLOKAI PRAĖJO.
