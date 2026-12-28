@@ -103,6 +103,24 @@ let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m); };
     }
     await c.close();
   }
+  // „Pradėk šiandien“ niekada nesiūlo kortų žaidimo (tikrinami visi metai, keičiant naršyklės datą)
+  {
+    const c = await b.newContext({ viewport: { width: 390, height: 800 } }); const p = await c.newPage(); p.on('pageerror', e => errs.push(String(e)));
+    const seen = new Map();
+    for (let d = 0; d < 366; d++) {
+      await c.clock.setFixedTime(new Date(2027, 0, 1 + d, 12));
+      if (d === 0) await p.goto(url('index.html')); else await p.reload();
+      const g = await p.evaluate(() => { const a = document.querySelector('.today-game'); const g = a && IQ.games.find(x => x.id === a.getAttribute('href').slice(1)); return g ? [g.id, g.cat] : null; });
+      if (!g) { bad('diena ' + d + ': nėra šiandienos žaidimo'); break; }
+      seen.set(g[0], g[1]);
+    }
+    const cards = [...seen].filter(([, cat]) => cat === 'kortu').map(x => x[0]);
+    if (cards.length) bad('dienos pasiūlyme kortų žaidimai: ' + cards.join(' '));
+    if (seen.size < 2) bad('šiandienos žaidimas nesikeičia: ' + [...seen.keys()].join(' '));
+    console.log('šiandienos žaidimai per 366 dienas: ' + [...seen.keys()].join(' '));
+    await c.close();
+  }
+
   if (errs.length) bad('JS klaidos: ' + errs.slice(0, 5).join(' | '));
   await b.close();
   console.log(fails ? `AIŠKIOS PRADŽIOS TESTAI NEPRAĖJO (${fails})` : 'AIŠKIOS PRADŽIOS TESTAI PRAĖJO');

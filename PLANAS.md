@@ -34,6 +34,8 @@ Būdo puslapis su pagalbos bloku:
 
 Testai: naujas `tests/aiski.js` (įtrauktas į `tests/visi.sh`). Esamas testas pakeistas vienoje vietoje: `tests/sritys-pradzia.js` tikrino, kad šiandienos būdas rodomas atskira savaitės eilute, o dabar jis yra „Pradėk šiandien“ kortelėje; testas tikrina, kad ji viena ir joje vienas būdas. Daugiau testų nekeista.
 
+- 15:44 UTC: savininko patikra – `tests/lygiai.js` nepraėjo, nes perdarant pradinį dingo vidutinio sunkumo lygio eilutė (naujoje šakoje šio testo nebuvau paleidęs). Eilutė grąžinta prie patirties ir serijos, testas nekeistas. `tests/aiski.js` dabar per 366 dienas tikrina, kad dienos pasiūlyme nebūtų kortų žaidimo (pirmame šakos įraše jis galėjo pasitaikyti; nuo antro įrašo parenkama tik iš 8 trumpų).
+
 Sprendimai (savininkas gali pakeisti):
 - „Žaisti“ skiltyje palikti senieji zonų blokai; todėl pradinis yra 3,2, o ne 2 ekranų.
 - Šiandienos žaidimas parenkamas tik iš 8 trumpų (`schulte`, `stroop`, `seka`, `kitoks`, `sekos`, `flanker`, `taskeliai`, `matrica`).
