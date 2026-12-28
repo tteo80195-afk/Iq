@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const PM = id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/';
-  const SAFETY = '<b>Saugumas.</b> Jei sergi širdies ar kraujagyslių liga, turi aukštą kraujospūdį, traumą, laukiesi, neseniai operuotas ar ilgai nejudėjai – prieš pradėdamas pasitark su gydytoju. <b>Sustok</b>, jei skauda, spaudžia krūtinę, svaigsta galva ar labai trūksta oro; ištikus stipriems simptomams – <a class="sr-link" href="tel:112">skambink 112</a>. Nesimankštink vairuodamas ar eidamas per gatvę žiūrėdamas į ekraną.';
+  const SAFETY = '<b>Saugumas.</b> Jei sergi širdies ar kraujagyslių liga, turi aukštą kraujospūdį, traumą, laukiesi, neseniai buvai operuotas ar ilgai nejudėjai – prieš pradėdamas pasitark su gydytoju. <b>Sustok</b>, jei skauda, spaudžia krūtinę, svaigsta galva ar labai trūksta oro; ištikus stipriems simptomams – <a class="sr-link" href="tel:112">skambink 112</a>. Nesimankštink vairuodamas ar eidamas per gatvę žiūrėdamas į ekraną.';
   const sum = a => a.reduce((s, v) => s + v, 0);
   const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 
@@ -47,7 +47,7 @@ Pėdą jausk trimis taškais: kulnu ir dviem pagalvėlėmis.
 Pečius leisk žemyn.
 Jei svyri, pirma pasinaudok pirštais ir tik paskui visa ranka.
 Smakras lygiagretus grindims.
-Nusiauk, jei kojinės slysta, o grindys saugios.
+Jei kojinės slysta, o grindys saugios, stovėk basas.
 Prieš keldamas koją perkelk svorį ant kitos.
 Ranką laikyk prie pat atramos, kad nereikėtų siekti.
 Skaičiuok iškvėpimus, ne sekundes.
@@ -98,7 +98,7 @@ Neramias mintis užrašyk ant lapelio ir palik kitame kambaryje.
 Pasitikrink, ar pagalvė patogi ir nespaudžia kaklo.
 Šiltas dušas vakare gali būti malonus ritualo pradžios ženklas.
 Alkoholio nelaikyk miego priemone.
-Jei dieną snūsti, snauduli ribok iki trumpo ir ne vėlų vakarą.
+Jei miegi dieną, tegul pogulis būna trumpas ir ne per vėlai popiet.
 Pastebėk, kurį vakarą užmigai lengviausiai ir kas tada buvo kitaip.`.split('\n').filter(Boolean);
   const RELAXTIPS = `
 Šiandien du kartus patikrink, ar pečiai nepakelti link ausų.
@@ -340,7 +340,7 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
       x.clear(); x.p(`Darbo diena 9:00–17:00. Pažymėk pertraukas taip, kad iš eilės nesėdėtum ilgiau nei <b>${lim * 30} min.</b> Daugiausia pertraukų: ${budget}.`, 'sr-q');
       if (busy.size) x.p('Susitikimų metu (pažymėta „užimta“) atsistoti negali.', 'note');
       const mine = new Set(); const msg = x.el('p', { class: 'note', role: 'status' }, 'Pertraukų: 0');
-      const cells = Array.from({ length: DAY }, (_, i) => { const b = x.el('button', { type: 'button', class: 'pq-slot', 'aria-pressed': 'false' }, slot(i), x.el('span', null, busy.has(i) ? 'užimta' : 'sėdžiu')); if (busy.has(i)) b.disabled = true; b.onclick = () => { mine.has(i) ? mine.delete(i) : mine.add(i); b.setAttribute('aria-pressed', String(mine.has(i))); b.lastChild.textContent = mine.has(i) ? 'stoju' : 'sėdžiu'; msg.textContent = 'Pertraukų: ' + mine.size; }; return b; });
+      const cells = Array.from({ length: DAY }, (_, i) => { const b = x.el('button', { type: 'button', class: 'pq-slot', 'aria-pressed': 'false' }, slot(i), x.el('span', null, busy.has(i) ? 'užimta' : 'sėdžiu')); if (busy.has(i)) b.disabled = true; b.onclick = () => { mine.has(i) ? mine.delete(i) : mine.add(i); b.setAttribute('aria-pressed', String(mine.has(i))); b.lastChild.textContent = mine.has(i) ? 'stojuosi' : 'sėdžiu'; msg.textContent = 'Pertraukų: ' + mine.size; }; return b; });
       x.add(x.el('div', { class: 'pq-day' }, cells), msg);
       const ok = x.btn('Tikrinti', () => {
         tries++; const m = longest(mine) * 30;
@@ -373,7 +373,7 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
         steps: ['Apsiauk patogius batus.', 'Kelias minutes eik ramiai.', 'Įjunk ritmą ir derink žingsnį.', 'Rankos laisvai juda, žvilgsnis pirmyn.', 'Pabaigoje sulėtink.'],
         plan: ['1 lygis.', '2 lygis.', '2 lygis.', 'Poilsis ar ramus pasivaikščiojimas.', '3 lygis.', '3 lygis lauke.', 'Ilgesnis neskubus pasivaikščiojimas.', '4 lygis.', '4 lygis.', 'Poilsis.', '5 lygis.', '5 lygis.', '6 lygis (jei jautiesi gerai).', '10 min. žvaliai be ekrano; palygink savijautą.'],
         measure: '<p>Žvalaus ėjimo minutės per savaitę ir ar tas pats tempas jaučiasi lengviau.</p>',
-        mistakes: ['Per greitai nuo pirmos dienos.', 'Žiūri į telefoną eidamas.', 'Praleidus dieną – metimas.'],
+        mistakes: ['Per greitai nuo pirmos dienos.', 'Žiūri į telefoną eidamas.', 'Praleidęs vieną dieną viską meti.'],
         limits: '<p>Vien ėjimas neatstoja jėgos ir pusiausvyros pratimų.</p>',
         sources: [{ ref: 'Tudor-Locke ir kt. (2018), British Journal of Sports Medicine', url: PM(29858465), title: 'How fast is fast enough? Walking cadence (steps/min) as a practical estimate of intensity in adults', says: 'Apžvalga: ≥100 žingsnių per minutę – nuosekliai pasitvirtinantis apytikslis vidutinio intensyvumo slenkstis suaugusiesiems, nors individualūs skirtumai dideli.' }, S.who, S.bull],
         ex: { goal: 'Eik į taktą ir įvertink savijautą.', levels: ['1 min., 90 per min.', '2 min., 100.', '3 min., 100.', '4 min.: 90 → 105 → 90.', '5 min.: 95 → 110 → 95.', '8 min. intervalai 115 ir 90.'], run: runWalk }
@@ -402,7 +402,7 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
         limits: '<p>Laikant telefoną ir spaudžiant mygtuką matavimas apytikslis. Galvos svaigimą ar staigiai suprastėjusią pusiausvyrą turi įvertinti gydytojas.</p>',
         sources: [
           { ref: 'Sherrington ir kt. (2019), Cochrane Database of Systematic Reviews', url: PM(30703272), title: 'Exercise for preventing falls in older people living in the community', says: 'Cochrane apžvalga (iš viso 108 tyrimai, 60+ m.): 59 tyrimų (12 981 dalyvio) duomenimis, pratimai sumažino griuvimų dažnį 23 % (didelio patikimumo įrodymai).' },
-          { ref: 'Lesinski ir kt. (2015), Sports Medicine', url: PM(25430598), title: 'Dose-response relationships of balance training in healthy young adults', says: '25 tyrimų metaanalizė: pusiausvyros treniruotė veiksmingai gerino jaunų sveikų suaugusiųjų statinę ir dinaminę pusiausvyrą.' }
+          { ref: 'Lesinski ir kt. (2015), Sports Medicine', url: PM(25430598), title: 'Dose-response relationships of balance training in healthy young adults', says: '25 tyrimų metaanalizė: pusiausvyros treniruotė veiksmingai gerino jaunų sveikų suaugusiųjų pusiausvyrą stovint ramiai ir atliekant planuotus judesius.' }
         ],
         ex: { goal: 'Laikyk mygtuką tol, kol išlaikai pozą.', levels: ['pėdos kartu, 10 s.', 'pusiau viena prieš kitą, 15 s.', 'viena prieš kitą, 20 s.', 'ant vienos kojos, 20 s.', 'ant vienos kojos, 30 s.', 'viena prieš kitą užsimerkus, 20 s.'], run: runBalance }
       },

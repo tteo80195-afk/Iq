@@ -11,7 +11,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <tr><td>Kalbu, bet nedainuoju</td><td>vidutiniškai</td><td>geras tempas daugumai</td></tr>
 <tr><td>Vos ištariu kelis žodžius</td><td>sunku</td><td>sulėtinti</td></tr></table>
 <h3>Kodėl verta pradėti lėtai</h3>
-<p>Raumenys ir širdis prisitaiko greičiau nei sausgyslės, sąnariai ir pėdos oda. Staiga padidinus krūvį, dažniausiai primena būtent jos: pūslės, blauzdų ar kelių skausmas. Todėl pratimo lygiai auga po truputį: nuo vienos minutės lėtai iki intervalų.</p>
+<p>Raumenys ir širdis prisitaiko greičiau nei sausgyslės, sąnariai ir pėdos oda. Staiga padidinus krūvį, dažniausiai apie save primena būtent jie: pūslės, blauzdų ar kelių skausmas. Todėl pratimo lygiai auga po truputį: nuo vienos minutės lėtai iki intervalų.</p>
 <h3>Intervalai</h3>
 <p>6 lygyje greitesnės atkarpos kaitaliojamos su ramesnėmis. Poilsio atkarpos nėra sugaištas laikas – jos leidžia atgauti kvapą ir išlaikyti tvarkingą žingsnį greitose atkarpose. Jei greita atkarpa verčia trumpinti žingsnį, lenktis ar sulaikyti kvapą, grįžk į žemesnį lygį.</p>
 <h3>Vietoje ar lauke</h3>
@@ -25,10 +25,10 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kaip skaičiuoti be telefono</h3>
 <p>Paprasčiausia – pusę minutės skaičiuoti visus žingsnius (abiejų kojų) ir padauginti iš dviejų. Apie 50 žingsnių per 30 sekundžių atitinka maždaug 100 per minutę. Jei skaičiuoti visus sunku, skaičiuok tik dešinės pėdos žingsnius ir padaugink iš keturių.</p>
 <h3>Laikysena ir rankos</h3>
-<p>Žiūrėk pirmyn, pečius leisk, rankas sulenk tiek, kiek patogu, ir leisk joms judėti priešingai kojoms. Žingsnį verčiau dažnink, o ne ilgink: per platus žingsnis apkrauna kulnus ir kelius.</p>
+<p>Žiūrėk pirmyn, pečius nuleisk, rankas sulenk tiek, kiek patogu, ir leisk joms judėti priešingai kojoms. Žingsnį verčiau dažnink, o ne ilgink: per platus žingsnis apkrauna kulnus ir kelius.</p>
 <h3>Apšilimas ir nurimimas</h3>
-<p>Pirma ir paskutinė minutė eina ramiai. Ypač po ilgo sėdėjimo ar šaltą dieną kūnui reikia įsibėgėti, o sustojus staiga gali apsvaigti galva.</p>
-<h3>Kaip žinoti, kad sekasi</h3><p>Pokytį lengviausia pastebėti palyginus tą patį maršrutą. Kartą per dvi savaites eik tuo pačiu keliu panašiu paros metu ir užsirašyk dvi žinias: kiek minučių užtrukai ir kaip jauteisi (lengva, vidutiniškai, sunku). Jei tą patį atstumą nueini panašiu laiku, bet lengviau, tai jau pokytis, nors skaičius nepasikeitė. Greičio gerinti kaskart nereikia: viena sunkesnė diena po prastos nakties ar peršalimo nieko nereiškia. Antra žinia – savaitės minutės: sudėk visus žvalius pasivaikščiojimus, taip pat ir trumpus. Trečia – ar pats vaikščiojimas tapo savaime suprantamas: ar dar reikia priminimo, ar jau išeini iš įpročio. Jei po mėnesio minučių daugiau nei pradžioje, planas veikia; jei ne, verta ne save bausti, o ieškoti kliūties: per ilgas maršrutas, netinkamas laikas, nepatogi avalynė ar tiesiog nuobodulys.</p>
+<p>Pirmą ir paskutinę minutę eik ramiai. Ypač po ilgo sėdėjimo ar šaltą dieną kūnui reikia įsibėgėti, o sustojus staiga gali apsvaigti galva.</p>
+<h3>Kaip žinoti, kad sekasi</h3><p>Pokytį lengviausia pastebėti palyginus tą patį maršrutą. Kartą per dvi savaites eik tuo pačiu keliu panašiu paros metu ir užsirašyk dvi žinias: kiek minučių užtrukai ir kaip jauteisi (lengva, vidutiniškai, sunku). Jei tą patį atstumą nueini panašiu laiku, bet lengviau, tai jau pokytis, nors skaičius nepasikeitė. Greičio gerinti kaskart nereikia: viena sunkesnė diena po prastos nakties ar peršalimo nieko nereiškia. Antra žinia – savaitės minutės: sudėk visus žvalius pasivaikščiojimus, taip pat ir trumpus. Trečia – ar pats vaikščiojimas tapo savaime suprantamas: ar dar reikia priminimo, ar jau išeini pagal įprotį. Jei po mėnesio minučių daugiau nei pradžioje, planas veikia; jei ne, verta ne save bausti, o ieškoti kliūties: per ilgas maršrutas, netinkamas laikas, nepatogi avalynė ar tiesiog nuobodulys.</p>
 <h3>Saugumas lauke</h3><p>Tamsiu metu nešiok atšvaitą, eik šaligatviu, o kur jo nėra – kairiu kelkraščiu prieš eismą. Per karštį rinkis rytą ar vakarą, gerk vandens, dėvėk galvos apdangalą. Per šaltį apsirenk sluoksniais ir saugokis ledo. Ausines rinkis taip, kad girdėtum eismą. Jei eini vienas į nuošalesnę vietą, pasakyk kam nors, kur ir kiek laiko būsi.</p>`,
     tyrimai: `<h3>100 žingsnių per minutę – iš kur?</h3>
 <p>Tudor-Locke ir kolegos (2018) – atvertas visas tekstas. Apžvalgoje nagrinėti 38 tyrimai: 11 kontroliuotų, 18 stebėjimų laisvame gyvenime ir 9 intervencijų. Ėjimo ritmas stipriai siejosi su išmatuotu intensyvumu. Autoriai daro išvadą, kad <b>≥100 žingsnių per minutę</b> – nuosekliai pasikartojantis apytikslis slenkstis, atitinkantis vidutinį intensyvumą suaugusiesiems.</p>
@@ -43,9 +43,9 @@ window.SR_DEEP = window.SR_DEEP || {};
 <ol><li><b>1 lygis</b>, 1 minutė po 90 žingsnių. Kalbėjimo testas: „galiu dainuoti“.</li>
 <li>Po dviejų dienų <b>2 lygis</b>, 2 minutės po 100. „Galiu kalbėti“.</li>
 <li>Antrą savaitę <b>4 lygis</b>: minutė 90, dvi 105, minutė 90. Viduryje truputį sunkiau, bet sakinį ištaria.</li></ol>
-<p><b>Savaitės suma:</b> penktadienį pridėjo 10 minučių pasivaikščiojimą po pietų. Per savaitę susidarė apie 25 minutes žvalaus ėjimo – dar toli iki gairių, bet daugiau nei nulis. Kitos savaitės planas: du 10 minučių pasivaikščiojimai papildomai.</p>
+<p><b>Savaitės suma:</b> penktadienį pridėjo 10 minučių pasivaikščiojimą po pietų. Kartu su kitų dienų kartojimais per savaitę susidarė apie 25 minutes žvalaus ėjimo – dar toli iki gairių, bet daugiau nei nulis. Kitos savaitės planas: du 10 minučių pasivaikščiojimai papildomai.</p>
 <h3>Antras pavyzdys: kai pasidaro per sunku</h3>
-<p>6 lygio trečioje greitoje atkarpoje atsakoma „vos ištariu žodį“. Spaudžiama „Baigti anksčiau“, rezultatas išsaugomas. Kitą kartą imamas 5 lygis. Tai ne nesėkmė: pratimas skirtas pritaikyti krūvį, o ne jį „atlaikyti“.</p>
+<p>6 lygio trečioje greitoje atkarpoje jau vos pavyksta ištarti žodį. Spaudžiama „Baigti anksčiau“, atsakoma į kalbėjimo testo klausimą ir rezultatas išsaugomas. Kitą kartą imamas 5 lygis. Tai ne nesėkmė: pratimas skirtas pritaikyti krūvį, o ne jį „atlaikyti“.</p>
 <h3>Pabandyk pats</h3>
 <p>Suskaičiuok savo įprastą tempą: eik 30 sekundžių ir skaičiuok žingsnius, padaugink iš dviejų. <i>Pavyzdys:</i> 48 žingsniai – apie 96 per minutę.</p>
 <h3>Viena dešimties minučių treniruotė (praktinis patarimas)</h3>
@@ -79,7 +79,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Ar galima daryti kasdien?', '<p>Ramus ėjimas daugumai tinka kasdien; jei skauda ar esi pavargęs, pailsėk.</p>'],
       ['Sergu širdies liga. Ar galiu?', '<p>Tik pasitaręs su gydytoju – jis pasakys, koks krūvis saugus.</p>'],
       ['Ar lietui lyjant praleisti?', '<p>Galima žingsniuoti namie ar prekybos centro koridoriumi. Ant šlapių lapų ir ledo verčiau neskubėti.</p>'],
-      ['Ar reikia sportinių batų?', '<p>Patogių, neslidžių, gerai prisiglaudžiančių. Nauji batai pirmą kartą – trumpam pasivaikščiojimui.</p>'],
+      ['Ar reikia sportinių batų?', '<p>Patogių, neslidžių, gerai priglundančių. Nauji batai pirmą kartą – trumpam pasivaikščiojimui.</p>'],
       ['Ar gerai eiti iškart po valgio?', '<p>Ramus pasivaikščiojimas daugumai malonus. Žvaliau – kai jautiesi patogiai. Šiame puslapyje mitybos patarimų neteikiame.</p>']
     ],
     atversta: { 'https://pubmed.ncbi.nlm.nih.gov/29858465/': 'visas tekstas (PMC)', 'https://pubmed.ncbi.nlm.nih.gov/33239350/': 'visas tekstas (PMC)' }
@@ -105,7 +105,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <tr><td>Atsispaudžiant skauda riešus</td><td>delnus kelk aukščiau, pirštus truputį į šonus</td></tr>
 <tr><td>Pamirštu daryti</td><td>susiek su įpročiu: po rytinės kavos antradienį ir penktadienį</td></tr></table>
 <h3>Keturiolika judesių trijose grupėse</h3>
-<p><b>Kojoms:</b> stojimasis nuo kėdės, pasistiebimai, kojos kėlimas į šoną ir atgal, mažas pritūpimas, kelio tiesimas sėdint. <b>Rankoms ir nugarai:</b> atsispaudimai nuo sienos, menčių suglaudimas, delnų spaudimas, rankų kėlimas su buteliukais. <b>Liemeniui:</b> tiltelis, žygiavimas sėdint, kelių kėlimas stovint, pilvo įtempimas sėdint. Kiekvieną kartą imama po vieną iš kiekvienos grupės (o 4 lygyje – dar vieną kojoms), todėl po kelių treniruočių išbandai visus.</p>
+<p><b>Kojoms:</b> stojimasis nuo kėdės, pasistiebimai, kojos kėlimas į šoną ir atgal, mažas pritūpimas, kelio tiesimas sėdint. <b>Rankoms ir nugarai:</b> atsispaudimai nuo sienos, menčių suglaudimas, delnų spaudimas, rankų kėlimas su buteliukais. <b>Liemeniui:</b> tiltelis, žygiavimas sėdint, kelių kėlimas stovint, pilvo įtempimas sėdint. Kiekvieną kartą imama po vieną iš kiekvienos grupės (o nuo 4 lygio – dar vieną kojoms), todėl po kelių treniruočių išbandai visus.</p>
 <h3>Kvėpavimas</h3>
 <p>Sulaikytas kvapas su įtampa trumpam smarkiai pakelia kraujospūdį. Iškvėpk darydamas sunkiąją judesio dalį, įkvėpk grįždamas. Jei negali kalbėti darydamas pratimą, jis per sunkus.</p>
 <h3>Apšilimas</h3>
@@ -113,10 +113,10 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kaip žinoti, kad sekasi</h3><p>Jėgos pažanga matoma trimis būdais. Pirma, tas pats lygis jaučiasi lengviau: po serijos dar galėtum padaryti kelis kartojimus. Antra, judesys tvarkingesnis: nesvyruoji, nesulaikai kvapo, keliai nesisuka į vidų. Trečia, kasdienybė palengvėja: lengviau atsikelti iš žemos kėdės, užnešti pirkinius, pakelti vaiką ar lagaminą. Užsirašyk po treniruotės vieną sakinį: kuris lygis, kaip jautiesi, ar kas skaudėjo. Po keturių savaičių perskaityk įrašus iš eilės. Jei lygis nejuda, bet nieko neskauda, tai irgi gerai – palaikyti jėgą yra tikslas, ne tik ją didinti. Jei vis sunkiau, pagalvok apie miegą, ligą ar per tankias treniruotes, o jei silpnumas atsirado be aiškios priežasties, kreipkis į gydytoją.</p>
 <h3>Namų aplinka</h3><p>Kėdė turi būti stabili, be ratukų, geriausia prie sienos. Atsispaudimams siena turi būti lygi, grindys neslidžios, ant kilimėlio nestovėk, jei jis slysta. Aplink turi būti tiek vietos, kad netektų atsitrenkti į stalą. Vandens buteliukai – patogus lengvas pasipriešinimas, bet tik pilnai užsukti.</p>`,
     tyrimai: `<h3>Ryšys su ligomis ir mirtingumu</h3>
-<p>Momma ir kolegos (2022) – atvertas visas tekstas. Metaanalizė apėmė 16 perspektyvinių stebėjimo tyrimų su suaugusiaisiais be sunkių ligų. Raumenų stiprinimas siejosi su 10–17 % mažesne bendro mirtingumo, širdies ir kraujagyslių ligų, vėžio apskritai, diabeto ir plaučių vėžio rizika. Didžiausias ryšys matytas maždaug ties <b>30–60 minučių per savaitę</b>; daugiau – ne būtinai daugiau naudos, o diabeto atveju rizika mažėjo iki 60 minučių. Kai kurių vėžio rūšių (storosios žarnos, inkstų, šlapimo pūslės, kasos) atveju ryšio nerasta.</p>
+<p>Momma ir kolegos (2022) – atvertas visas tekstas. Metaanalizė apėmė 16 perspektyvinių stebėjimo tyrimų su suaugusiaisiais be sunkių ligų. Raumenų stiprinimas siejosi su 10–17 % mažesne bendro mirtingumo, širdies ir kraujagyslių ligų, vėžio apskritai, diabeto ir plaučių vėžio rizika. Didžiausias ryšys matytas maždaug ties <b>30–60 minučių per savaitę</b>; daugiau – nebūtinai daugiau naudos, o diabeto atveju rizika mažėjo iki 60 minučių. Kai kurių vėžio rūšių (storosios žarnos, inkstų, šlapimo pūslės, kasos) atveju ryšio nerasta.</p>
 <p><b>Ribos:</b> tyrimų mažai, dauguma atlikti JAV, tai stebėjimai, ne eksperimentai – jie neįrodo, kad stiprinimas yra priežastis. Žmonės, kurie stiprinasi, gali skirtis ir kitais įpročiais.</p>
 <h3>Rekomendacija</h3>
-<p>PSO gairės – atvertas visas tekstas: suaugusiesiems rekomenduojama stiprinti visas pagrindines raumenų grupes vidutiniu ar didesniu intensyvumu bent 2 dienas per savaitę. Vyresniems – dar ir pusiausvyrą derinanti veikla 3 dienas.</p>
+<p>PSO gairės – atvertas visas tekstas: suaugusiesiems rekomenduojama stiprinti visas pagrindines raumenų grupes vidutiniu ar didesniu intensyvumu bent 2 dienas per savaitę. Vyresniems – dar ir įvairi pusiausvyrą bei jėgą derinanti veikla bent 3 dienas per savaitę.</p>
 <h3>Ką tai reiškia pratimui</h3>
 <p>Šie lengvi judesiai – pradžios lygis. Jie nebūtinai pasiekia „vidutinį intensyvumą“ stipresniam žmogui ir neapima visų raumenų vienodai. Stiprėjant reikės didesnio pasipriešinimo ir, geriausia, specialisto patarimo.</p>
 <h3>Kaip skaityti „10–17 % mažesnę riziką“</h3>
@@ -138,7 +138,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     amziai: [
       `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikams jėga ugdoma per žaidimą: laipiojimą, šuoliukus, „karučio“ ėjimą su suaugusiuoju. PSO gairės vaikams mini raumenis ir kaulus stiprinančią veiklą kelis kartus per savaitę. Sunkių svorių be specialisto nenaudokite.</p>`,
       `<p><i>Praktinis patarimas.</i> Susiek su dienotvarke: serija prieš dušą arba pietų pertraukos metu. Dvi pastovios dienos per savaitę geriau nei „kada spėsiu“.</p>`,
-      `<p><i>Praktinis patarimas.</i> Vyresniam žmogui stojimasis nuo kėdės – vienas naudingiausių judesių kasdienybei. Kėdė prie sienos, neslystanti, be ratukų. Jei griuvai ar svyri, pradėkite su kineziterapeutu ir šalia turėkite pagalbininką.</p>`
+      `<p><i>Praktinis patarimas.</i> Vyresniam žmogui stojimasis nuo kėdės – vienas naudingiausių judesių kasdienybei. Kėdė prie sienos, neslystanti, be ratukų. Jei griuvai ar svyri, pradėk su kineziterapeutu ir šalia turėk pagalbininką.</p>`
     ],
     uzduotys: [
       'Atsistok nuo kėdės be rankų, jei gali, kaskart, kai keliesi nuo stalo',
@@ -163,7 +163,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Ar skauda – vadinasi, veikia?', '<p>Ne. Skausmas nėra tikslas. Lengvas nuovargis normalus, aštrus skausmas – stop.</p>'],
       ['Ar galima kasdien tuos pačius raumenis?', '<p>Geriau palikti poilsio dieną.</p>'],
       ['Ar tai padeda numesti svorio?', '<p>Šis puslapis svorio tikslų nekelia ir apie tai nesprendžia.</p>'],
-      ['Ar galima daryti sėdint kėdėje ratuose?', '<p>Kai kuriuos judesius – taip (menčių suglaudimas, delnų spaudimas, pilvo įtempimas). Pasitark su kineziterapeutu dėl viso plano.</p>'],
+      ['Ar galima daryti sėdint neįgaliojo vežimėlyje?', '<p>Kai kuriuos judesius – taip (menčių suglaudimas, delnų spaudimas, pilvo įtempimas). Pasitark su kineziterapeutu dėl viso plano.</p>'],
       ['Ar reikia sportbačių?', '<p>Svarbu neslysti: geriau neslidžiu padu ar basomis ant švarių grindų nei su kojinėmis.</p>'],
       ['Ar gerai daryti po darbo vakare?', '<p>Kaip patogiau. Intensyvios mankštos prieš pat miegą kai kurie vengia; šie lengvi judesiai daugumai netrukdo.</p>']
     ],
@@ -178,7 +178,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <tr><td>Viena koja</td><td>visas svoris ant vienos pėdos</td></tr>
 <tr><td>Užmerktos akys</td><td>nebėra regėjimo užuominų</td></tr></table>
 <h3>Saugumas pirmiausia</h3>
-<p>Pusiausvyros pratimo tikslas – būti ties savo galimybių riba, o ne už jos. Todėl atrama visada pasiekiama viena ranka: stalviršis, sunki kėdės atlošas, sienos kampas. Grindys neslidžios, be kilimėlių, laidų ir žaislų.</p>
+<p>Pusiausvyros pratimo tikslas – būti ties savo galimybių riba, o ne už jos. Todėl atrama visada pasiekiama viena ranka: stalviršis, sunkios kėdės atlošas, sienos kampas. Grindys neslidžios, be kilimėlių, laidų ir žaislų.</p>
 <h3>Ką matuoja mygtukas</h3>
 <p>Laikai mygtuką tol, kol pozą išlaikai be atramos. Atleidi, kai pasinaudoji ranka ar pajudini pėdą. Matavimas apytikslis: telefonas rankoje keičia pozą, o reakcijos laikas prideda ar atima sekundę. Lyginti verta su savimi, tame pačiame lygyje ir panašiu paros laiku.</p>
 <h3>Kairė ir dešinė</h3>
@@ -234,7 +234,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     ],
     netinka: [
       'Kai svaigsta galva, alpsti ar staiga pablogėjo pusiausvyra – pirma gydytojas; ūmiais atvejais 112',
-      'Be atramos, jei jau esi griuvęs arba bijai griūti',
+      'Jei jau esi griuvęs ar bijai griūti – netreniruokis be atramos ir geriausia be šalia esančio žmogaus nepradėk',
       'Ant slidžių grindų, su kojinėmis, ant minkštų kilimų ar kopėčių',
       'Po kojos ar stuburo traumos be specialisto leidimo'
     ],
@@ -265,12 +265,12 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Dažniausiai siūloma: pastovus kėlimosi laikas, rytinė dienos šviesa, ramus vakaro ritmas, kofeinas pirmoje dienos pusėje, vėsus, tamsus, tylus miegamasis. Tai pagrįsti, bet skirtingo stiprumo patarimai – žr. tyrimų skyrių.</p>
 <h3>Kai stringa: ką daryti</h3>
 <table><tr><th>Kas nutinka</th><th>Ką išbandyti</th></tr>
-<tr><td>Ilgai neužmiegu ir pykstu</td><td>atsikelk, ramiai pabūk prislopintoje šviesoje, grįžk kai apims snaudulys</td></tr>
+<tr><td>Ilgai neužmiegu ir pykstu</td><td>atsikelk, ramiai pabūk prislopintoje šviesoje, grįžk, kai apims snaudulys</td></tr>
 <tr><td>Galvoje sukasi darbai</td><td>vakare užrašyk rytojaus sąrašą</td></tr>
 <tr><td>Savaitgaliais išmuša ritmą</td><td>kelkis ne daugiau kaip valanda vėliau</td></tr>
 <tr><td>Knarkimas, kvėpavimo pauzės, mieguistumas dieną</td><td>gydytojas – tai gali būti miego sutrikimas</td></tr></table>
 <h3>Nemiga</h3>
-<p>Jei sunku užmigti ar išsilaikyti miegant kelis kartus per savaitę ilgiau nei mėnesį ir tai trukdo gyventi, kreipkis į gydytoją. Yra veiksmingas nemedikamentinis gydymas (kognityvinė elgesio terapija nuo nemigos), kurį taiko specialistai; šis puslapis jo neatstoja.</p>
+<p>Jei kelis kartus per savaitę ilgiau nei mėnesį sunku užmigti ar išmiegoti nepabudus ir tai trukdo gyventi, kreipkis į gydytoją. Yra veiksmingas nemedikamentinis gydymas (kognityvinė elgesio terapija nuo nemigos), kurį taiko specialistai; šis puslapis jo neatstoja.</p>
 <h3>Šviesa</h3>
 <p>Ryto dienos šviesa padeda paros laikrodžiui „prisiderinti“, o ryški vakaro šviesa ir ekranai gali jį vėlinti. Todėl paprastas derinys – rytą į šviesą, vakare prislopinti – daugeliui priimtinas pradžios taškas.</p>
 <h3>Lova – miegui</h3>
@@ -280,9 +280,9 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kaip žinoti, kad sekasi</h3><p>Vien ilgesnis miegas nėra vienintelis rodiklis. Stebėk, kaip jautiesi dieną: ar mažiau snūduriuoji po pietų, ar lengviau susikaupti, ar mažiau reikia kavos, kad pradėtum dieną. Savaitės vidurkius lygink tarpusavyje, ne atskiras naktis. Jei miego dalis lovoje auga, o savijauta negerėja, skaičiai nėra tikslas – savijauta svarbiau. Ir atvirkščiai: kartais savijauta pagerėja, nors trukmė beveik nepasikeitė, nes ritmas tapo pastovesnis. Jeigu po mėnesio nuoseklių pakeitimų vis dar sunkiai miegi ir tai trukdo gyventi, nesikaltink – tai metas kreiptis į gydytoją.</p>
 <h3>Miegamasis</h3><p>Dažnas patarimas – tamsu, tylu ir ne per karšta. Tamsinančios užuolaidos ar akių raištis, ausų kištukai, atvėsintas kambarys ir patogi patalynė kainuoja nedaug. Jei triukšmo ar šviesos pašalinti neįmanoma, net maža dalis pagerinimo verta dėmesio. Laikrodį naktį pasuk nuo savęs.</p>`,
     tyrimai: `<h3>Kiek miego reikia</h3>
-<p>NHLBI (JAV nacionalinis širdies, plaučių ir kraujo institutas) – atvertas puslapis. Ekspertai rekomenduoja suaugusiesiems miegoti 7–9 valandas. Miegantys mažiau nei 7 valandas gali turėti daugiau sveikatos sutrikimų nei miegantys 7 ir daugiau. Ilgiau nei 9 valandas miegoti nebūtinai žalinga, ypač jauniems suaugusiesiems, atsigaunantiems po miego stokos ar sergantiems. Vaikams: 1–2 m. – 11–14 val., 3–5 m. – 10–13 val., 6–12 m. – 9–12 val., paaugliams 13–18 m. – 8–10 val. per parą (mažiesiems – su pogulio laiku).</p>
+<p>NHLBI (JAV nacionalinis širdies, plaučių ir kraujo institutas) – atvertas puslapis. Ekspertai rekomenduoja suaugusiesiems miegoti 7–9 valandas. Miegantys mažiau nei 7 valandas gali turėti daugiau sveikatos sutrikimų nei miegantys 7 ir daugiau. Ilgiau nei 9 valandas miegoti nebūtinai žalinga – jauniems suaugusiesiems, taip pat atsigaunantiems po miego stokos ar sergantiems žmonėms tai gali būti net naudinga. Vaikams: 1–2 m. – 11–14 val., 3–5 m. – 10–13 val., 6–12 m. – 9–12 val., paaugliams 13–18 m. – 8–10 val. per parą (mažiesiems – su pogulio laiku).</p>
 <h3>„Miego higiena“</h3>
-<p>Irish ir kolegos (2015) – atvertas visas tekstas. Apžvelgti įprasti patarimai: kofeinas, rūkymas, alkoholis, mankšta, stresas, triukšmas, miego laikas, dienos snaudulys. Apskritai epidemiologiniai ir eksperimentiniai tyrimai palaiko <b>ryšį</b> tarp atskirų rekomendacijų ir miego, tačiau <b>tiesioginis atskirų patarimų poveikis bendrai populiacijai menkai patikrintas</b>. Pavyzdys iš apžvalgos: viename nedideliame tyrime (12 jaunų sveikų suaugusiųjų) didelė kofeino dozė (400 mg), išgerta net 6 valandas prieš miegą, trikdė miegą.</p>
+<p>Irish ir kolegos (2015) – atvertas visas tekstas. Apžvelgti įprasti patarimai: kofeinas, rūkymas, alkoholis, mankšta, stresas, triukšmas, miego laikas, pogulis dieną. Apskritai epidemiologiniai ir eksperimentiniai tyrimai palaiko <b>ryšį</b> tarp atskirų rekomendacijų ir miego, tačiau <b>tiesioginis atskirų patarimų poveikis bendrai populiacijai menkai patikrintas</b>. Pavyzdys iš apžvalgos: viename nedideliame tyrime (12 jaunų sveikų suaugusiųjų) didelė kofeino dozė (400 mg), išgerta net 6 valandas prieš miegą, trikdė miegą.</p>
 <h3>Ką tai reiškia</h3>
 <p>Patarimai pigūs ir saugūs išbandyti, bet nėra garantuoti. Jei po kelių savaičių niekas nesikeičia, ne „per mažai stengiesi“ – gali reikėti specialisto.</p>
 <h3>Ko nežinome apie atskirus patarimus</h3>
@@ -300,7 +300,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kaip atrodo dviejų savaičių palyginimas</h3><p><i>Išgalvotas pavyzdys.</i> „1 savaitė (tik rašiau): vidutiniškai 6 val. 10 min. miego, miego dalis 82 %, savaitgalį kėliausi 10:30. 2 savaitė (keitiau tik kėlimosi laiką savaitgalį – 8:00): 6 val. 35 min., 87 %, pirmadienį užmigau greičiau.“ Tokie skaičiai gali svyruoti ir be jokių pokyčių – dėl darbo, ligos, vaikų. Todėl vienos savaitės skirtumas dar nėra įrodymas. Jei pokytis išlieka tris keturias savaites ir savijauta geresnė, verta jo laikytis.</p>
 <h3>Kaip perskaityti savaitės skaičius</h3><p>Pirmiausia žiūrėk, kiek skiriasi kėlimosi laikas tarp dienų – tai dažnai aiškiausias signalas. Tada miego trukmę: ar ji artima 7–9 valandoms. Galiausiai miego dalį: jei ilgai guli nemiegodamas, gali būti, kad į lovą eini per anksti. Iš šių trijų pasirink tik vieną, kurį keisi kitą savaitę, ir užsirašyk, ko tikiesi. Po savaitės palygink su tuo lūkesčiu.</p>`,
     amziai: [
-      `<p><i>Praktinis patarimas; miego trukmės – pagal NHLBI.</i> Vaikui padeda pastovus ritualas: vonia, pasaka, tas pats laikas. 6–12 m. vaikui rekomenduojama 9–12 val. per parą. Ekranai miegamajame dažnai vėlina miegą. Jei vaikas knarkia ar dieną sunkiai išbūna – pediatras.</p>`,
+      `<p><i>Praktinis patarimas; miego trukmės – pagal NHLBI.</i> Vaikui padeda pastovus ritualas: vonia, pasaka, tas pats laikas. 6–12 m. vaikui rekomenduojama 9–12 val. per parą. Ekranai miegamajame dažnai vėlina miegą. Jei vaikas knarkia ar dieną vos laikosi neužmigęs – pediatras.</p>`,
       `<p><i>Praktinis patarimas.</i> Pamaininį darbą dirbantiems ir kūdikius auginantiems šios skaičiuoklės taisyklės tinka tik iš dalies. Rinkitės, ką realiai galite: tamsų kambarį, ausų kištukus, pagalbą naktimis pasidalijant.</p>`,
       `<p><i>Praktinis patarimas.</i> Vyresniame amžiuje miegas dažnai lengvesnis, o rytas ankstesnis. Jei dėl to nesijaučiate blogai, tai nebūtinai problema. Staigius miego pokyčius, naktinį dusulį ar dažnus pabudimus aptarkite su gydytoju – gali lemti vaistai ar liga.</p>`
     ],
@@ -322,7 +322,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     duk: [
       ['Ar 6 valandos man užtenka?', '<p>Ekspertų rekomendacija suaugusiesiems – 7–9 val. Žmonės skiriasi, bet nuolatinis trumpas miegas vertas dėmesio.</p>'],
       ['Ar galima atsimiegoti savaitgalį?', '<p>Trumpam palengvina, bet keičia ritmą. Stabilumas dažniausiai patogesnis.</p>'],
-      ['Ar dienos snaudulys blogas?', '<p>Trumpas ir ne vėlų vakarą daugeliui netrukdo; jei naktį neužmiegi, išbandyk be jo.</p>'],
+      ['Ar pogulis dieną kenkia?', '<p>Trumpas ir ne per vėlus pogulis daugeliui netrukdo; jei naktį neužmiegi, išbandyk be jo.</p>'],
       ['Ar alkoholis padeda miegoti?', '<p>Miego priemone jo nelaikyk – jis trikdo nakties miegą.</p>'],
       ['Kur saugomi mano laikai?', '<p>Tik šioje naršyklėje, dienoraštyje iki 14 naktų.</p>'],
       ['Ar laikrodis ar apyrankė tiksliau?', '<p>Šiuo puslapiu to netikrinome; savo įrašų pakanka tendencijai pamatyti.</p>'],
@@ -335,12 +335,12 @@ window.SR_DEEP = window.SR_DEEP || {};
   };
 
   D['pq.atpalaidavimas'] = {
-    veikimas: `<p>Įtampos raumenyse dažnai nepastebime, kol ji netampa skausmu: pakelti pečiai, sukąsti dantys, suraukta kakta. Progresinė raumenų relaksacija tai išmoko pastebėti per kontrastą: trumpai įtempi, tada paleidi ir stebi, kaip skiriasi.</p>
+    veikimas: `<p>Įtampos raumenyse dažnai nepastebime, kol ji netampa skausmu: pakelti pečiai, sukąsti dantys, suraukta kakta. Progresinė raumenų relaksacija moko tai pastebėti per kontrastą: trumpai įtempi, tada paleidi ir stebi, kaip skiriasi.</p>
 <table><tr><th>Fazė</th><th>Trukmė pratime</th><th>Ką daryti</th></tr>
 <tr><td>Įtempimas</td><td>apie 5 s</td><td>vidutiniškai, be skausmo, kvėpuojant</td></tr>
 <tr><td>Atleidimas</td><td>10–15 s</td><td>paleisti iškart, stebėti pojūtį</td></tr></table>
 <h3>Eiliškumas</h3>
-<p>Pratimas eina nuo plaštakų per rankas, pečius ir veidą iki pėdų. Kūno schema paryškina sritį, kad nereikėtų skaityti. 6 lygyje įtempimo nebėra: tik dėmesys ir leidimas atsipalaiduoti – tai jau kitas įgūdis, kurį verta mėginti, kai pirmuosius lygius išmanai.</p>
+<p>Pratimas eina nuo plaštakų per rankas, pečius ir veidą iki pėdų. Kūno schema paryškina sritį, kad nereikėtų skaityti. 6 lygyje įtempimo nebėra: tik dėmesys ir leidimas atsipalaiduoti – tai jau kitas įgūdis, kurį verta mėginti, kai pirmieji lygiai jau pažįstami.</p>
 <h3>Pojūčiai</h3>
 <p>Šiluma, sunkumas, dilgčiojimas po atleidimo dažni. Jei kurioje vietoje niekas nesijaučia – irgi normalu. Vietas, kurias skauda ar kurios traumuotos, praleisk; ten niekada netempk per jėgą.</p>
 <h3>Trumpa versija kasdienai</h3>
@@ -360,21 +360,21 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Po pratimo</h3>
 <p>Kelkis neskubėdamas: gulint ramiai, staigiai atsistojus gali apsvaigti galva. Kelis kartus giliau įkvėpk ir pasirąžyk.</p>
 <h3>Kaip žinoti, kad sekasi</h3><p>Pirmas ženklas dažniausiai ne mažesnis įtampos skaičius, o tai, kad įtampą pastebi anksčiau: pagauni save sukandęs dantis dar prieš įsiskaudėjant. Antras – atsileidimas ateina greičiau, gal net be įtempimo. Trečias – atsiranda trumpa versija, kurią panaudoji dieną be priminimo. Užrašuose verta pažymėti ne tik skaičius prieš ir po, bet ir situaciją: kas buvo prieš tai, kuri kūno vieta labiausiai įsitempusi. Po kelių savaičių pamatysi, kada įtampa kyla, ir galbūt galėsi pakeisti pačią situaciją, o ne tik atsipalaiduoti po jos. Jei skaičius niekada nemažėja, technika gali tiesiog netikti – yra kitų būdų, pavyzdžiui, lėtas kvėpavimas (žr. EQ puslapį) ar pasivaikščiojimas.</p>
-<h3>Kaip įtempti neskausmingai</h3><p>Įsivaizduok, kad spaudi kempinę, o ne laužai riešutą: maždaug pusė jėgos pakanka. Kvėpuok visą laiką, nesulaikyk oro. Blauzdas ir pėdas įtempk ypač švelniai, nes jose dažniausiai sutraukia mėšlungis. Kaklui stiprių judesių nedaryk – tik švelniai prispausk pakaušį ar praleisk.</p>`,
+<h3>Kaip įtempti neskausmingai</h3><p>Įsivaizduok, kad spaudi kempinę, o ne laužai riešutą: maždaug pusė jėgos pakanka. Kvėpuok visą laiką, nesulaikyk oro. Blauzdas ir pėdas įtempk ypač švelniai, nes jas dažniausiai sutraukia mėšlungis. Kaklui stiprių judesių nedaryk – tik švelniai prispausk pakaušį ar praleisk.</p>`,
     tyrimai: `<h3>Miego kokybė</h3>
 <p>Li ir kolegos (2026) – atvertas visas tekstas. 14 atsitiktinių imčių tyrimų, 957 dalyviai. Progresinė relaksacija siejosi su geresne <b>subjektyvia</b> miego kokybe (Hedges g ≈ −1,24; neigiamas ženklas – mažiau miego problemų), tačiau tyrimai labai skyrėsi (I² apie 86 %). Jaunesniems nei 55 m. poveikis reikšmingas, 55 m. ir vyresniems – ne. Daugiau seansų nereiškė daugiau naudos.</p>
 <h3>Platesnė analizė</h3>
 <p>Donato ir kolegos (2026) – atversta santrauka. 31 atsitiktinių imčių tyrimas, 2277 <b>pacientai</b>. Pagerėjo miego kokybė ir sumažėjo nerimas, tačiau skirtumai tarp tyrimų labai dideli (I² apie 92 %).</p>
 <h3>Kaip tai vertinti</h3>
-<p>Dideli skaičiai kartu su dideliu nevienodumu reiškia, kad tikrasis poveikis tau gali būti daug mažesnis arba jo gali nebūti. Dalyviai dažnai sergantys, o palyginimo grupės neretai nežino, kad negauna nieko ypatingo, – ir tai neišvengiamai matoma vertinant savijautą. Todėl įrodymai pažymėti vidutiniais, ne stipriais.</p>
+<p>Dideli skaičiai kartu su dideliu nevienodumu reiškia, kad tikrasis poveikis tau gali būti daug mažesnis arba jo gali nebūti. Dalyviai dažnai sergantys, o nuo dalyvių paslėpti, kas daro pratimą, o kas ne, beveik neįmanoma – tai gali paveikti, kaip jie vertina savo savijautą. Todėl įrodymai pažymėti vidutiniais, ne stipriais.</p>
 <h3>Kaip skaityti didelį poveikį</h3>
 <p>Hedges g arti −1 būtų labai didelis skaičius. Kai tokie dideli rezultatai eina kartu su labai dideliu tyrimų nevienodumu ir subjektyviais klausimynais, atsargus skaitytojas laukia, ar juos pakartos dideli, gerai apsaugoti nuo šališkumo tyrimai. Todėl sakome: verta išbandyti, nes saugu ir nieko nekainuoja, bet nežadame, kad miegosi geriau.</p>`,
     pavyzdys: `<p><b>Vakaras, 3 lygis.</b> Įtampa prieš: 6.</p>
-<ol><li>Plaštakos: sugniaužti 5 s, atleisti 10 s – pastebima šiluma.</li>
+<ol><li>Plaštakos: sugniaužti 5 s, atleisti 15 s – pastebima šiluma.</li>
 <li>Rankos: sulenktos alkūnės, atleidus – sunkumas.</li>
 <li>Pečiai: aišku, kad buvo pakelti visą dieną.</li>
 <li>Veidas: atsileidžia kakta.</li>
-<li>Pilvas: sunkiausia neužlaikyti kvapo – primena pratime.</li></ol>
+<li>Pilvas: sunkiausia nesulaikyti kvapo.</li></ol>
 <p>Po: 4. Užrašas: „labiausiai pečiai“. Kitą dieną darbe du kartus patikrinami pečiai ir nuleidžiami.</p>
 <h3>Antras pavyzdys: nepadėjo</h3>
 <p>Po sunkios dienos prieš – 8, po – 8. Tai ne klaida: kartais galvoje per daug. Tada padeda kas kita – pasivaikščiojimas, pokalbis, užrašytas rūpestis. Jei įtampa dažnai didelė ir trukdo miegoti ar dirbti, kalbėk su gydytoju ar psichologu.</p>
@@ -388,7 +388,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     amziai: [
       `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikams – per vaizdus: „išspausk citriną“ (plaštaka), „būk vėžlys“ (pečiai), paskui „tirpstantis ledas“. Trumpai, 2–3 sritys.</p>`,
       `<p><i>Praktinis patarimas.</i> Darbe naudinga trumpa versija kelis kartus per dieną; visą seką – vakare. Vairuojant – tik pastebėti ir švelniai atleisti, neužmerkiant akių.</p>`,
-      `<p><i>Praktinis patarimas; atsargumo dėl amžiaus žr. tyrimus.</i> Apžvalgoje 55 m. ir vyresniems reikšmingo miego pagerėjimo nerasta, tad lūkesčiai turėtų būti kuklūs. Sergant artritu ar po operacijų įtempkite silpnai arba visai be įtempimo (6 lygis).</p>`
+      `<p><i>Praktinis patarimas; apie amžiaus skirtumus žr. tyrimus.</i> Apžvalgoje 55 m. ir vyresniems reikšmingo miego pagerėjimo nerasta, tad lūkesčiai turėtų būti kuklūs. Sergant artritu ar po operacijų įtempkite silpnai arba darykite visai be įtempimo (6 lygis).</p>`
     ],
     uzduotys: [
       'Kaskart sustojęs prie šviesoforo pėsčiomis atleisk pečius',
@@ -408,11 +408,11 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Kai vietoj poilsio tai tampa dar vienu darbu, kurį „privaloma“ atlikti tobulai – tada verčiau tiesiog pagulėk'
     ],
     duk: [
-      ['Ar reikia užsimerkti?', '<p>Ne būtina. Atmerktomis akimis irgi veikia pojūčių stebėjimas.</p>'],
+      ['Ar reikia užsimerkti?', '<p>Nebūtina. Atmerktomis akimis irgi veikia pojūčių stebėjimas.</p>'],
       ['Ar įtempti iš visų jėgų?', '<p>Ne. Vidutiniškai; tikslas – pajusti skirtumą, ne pavargti.</p>'],
-      ['Kiek kartų per savaitę?', '<p>Tyrimuose schemos skyrėsi, o seansų skaičius nauda nesiejosi. Rinkis, kas tau patogu.</p>'],
+      ['Kiek kartų per savaitę?', '<p>Tyrimuose schemos skyrėsi, o seansų skaičius su nauda nesisiejo. Rinkis, kas tau patogu.</p>'],
       ['Ar tai meditacija?', '<p>Ne visai: čia dėmesys kryptingai eina per raumenis. Giminingi įgūdžiai.</p>'],
-      ['Ar padeda nuo galvos skausmo?', '<p>Šio klausimo šaltiniuose, kuriuos atvertėme, netyrėme. Dažną ar stiprų skausmą turi įvertinti gydytojas.</p>'],
+      ['Ar padeda nuo galvos skausmo?', '<p>Atvertuose šaltiniuose šio klausimo netikrinome. Dažną ar stiprų skausmą turi įvertinti gydytojas.</p>'],
       ['Ar galima su vaistais nuo nerimo?', '<p>Pratimas vaistų nekeičia; dėl gydymo klausk gydytojo.</p>'],
       ['Ar galima daryti darbe prie stalo?', '<p>Taip, be akivaizdžių judesių: blauzdos, šlaunys, pečiai, plaštakos.</p>'],
       ['Kiek trunka, kol išmoksiu?', '<p>Kiekvienam skirtingai. Po kelių savaičių dažnai lengviau pastebėti įtampą – tai praktinė patirtis, ne pažadas.</p>'],
@@ -431,7 +431,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <tr><td>tuščias puodelis</td><td>eiti vandens</td></tr>
 <tr><td>laikmatis kas pusvalandį</td><td>atsistoti, pasirąžyti</td></tr>
 <tr><td>baigtas uždavinys</td><td>žvilgsnis pro langą ir keli pasistiebimai</td></tr></table>
-<h3>Planavimas aplink susitikimus</h3>
+<h3>Planavimas pagal susitikimus</h3>
 <p>Pratimo dienoje dalis laiko užimta. Gudrybė ta pati kaip gyvenime: pertrauką padaryk <b>prieš</b> ilgą susitikimą, ne po jo. Tada sėdėjimo ruožas neviršija ribos. Biudžetas riboja pertraukų skaičių, kad planas būtų įgyvendinamas.</p>
 <h3>Kai negali atsistoti</h3>
 <p>Judink pėdas, spaudyk ir atleisk blauzdas, pasukiok pečius, pakelk ir nuleisk kulnus sėdėdamas. Tai ne tas pats kas ėjimas, bet geriau nei visiška ramybė. Jei judėti sunku dėl ligos ar negalios, pritaikyti judesius padės kineziterapeutas.</p>
@@ -455,12 +455,12 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Gairės</h3>
 <p>PSO rekomenduoja sėdėjimą riboti, bet konkretaus „kas kiek minučių“ slenksčio nenustato – įrodymų tam nepakako.</p>
 <h3>Kaip skaityti trumpalaikius eksperimentus</h3>
-<p>Vienos dienos laboratoriniai tyrimai leidžia tiksliai palyginti sąlygas, nes tie patys žmonės išbando kelias iš jų. Tačiau jie neparodo, kas bus po mėnesių: ar žmogus toliau stos, ar pertraukos pakeis ligų riziką. Buffey apžvalgos dalyviai dažniausiai turėjo antsvorio, todėl kitiems žmonėms skaičiai gali skirtis. Šis puslapis svorio nematuoja ir tikslų jam nekelia.</p>`,
+<p>Vienos dienos laboratoriniai tyrimai leidžia tiksliai palyginti sąlygas, nes tie patys žmonės išbando kelias iš jų. Tačiau jie neparodo, kas bus po mėnesių: ar žmogus ir toliau atsistos, ar pertraukos pakeis ligų riziką. Buffey apžvalgos dalyviai dažniausiai turėjo antsvorio, todėl kitiems žmonėms skaičiai gali skirtis. Šis puslapis svorio nematuoja ir tikslų jam nekelia.</p>`,
     pavyzdys: `<p><b>Diena 9:00–17:00, riba – 60 min., susitikimai 11:00 ir 14:00.</b></p>
 <ol><li>Pertrauka 10:00, nes iki susitikimo dar valanda.</li>
 <li>Pertrauka 10:30, prieš susitikimą – kitaip sėdėtum iki 11:30.</li>
 <li>Toliau kas valandą, o prieš 14:00 susitikimą – vėl iš anksto.</li></ol>
-<p><b>Patikra:</b> ilgiausias ruožas 60 min., pertraukų neviršyta. Tikras dalykas: 2 minučių pasivaikščiojimas dabar.</p>
+<p><b>Patikra:</b> ilgiausias ruožas 60 min., pertraukų skaičius neviršytas. O dabar – tikra 2 minučių pasivaikščiojimo pertrauka.</p>
 <h3>Antras pavyzdys: namų diena</h3>
 <p>Mokantis namuose: po kiekvienos 45 minučių dalies – 5 minutės: indai, augalai, pasirąžymas. Telefonas per pertrauką lieka ant stalo, kad ji neišsitęstų.</p>
 <h3>Pabandyk pats</h3>
@@ -472,11 +472,11 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Trečią savaitę žmogus palieka du signalus, kurie pasiteisino – skambučio pabaigą ir tuščią puodelį, – o laikmatį išjungia, nes jis erzino. Pertraukų skaičius beveik nepasikeitė, bet jos nebereikalauja pastangų.</p>`,
     amziai: [
       `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikams per namų darbus – trumpa judrioji pertrauka kas pusvalandį: šokis vienai dainai, pritūpimai su žaidimu. PSO gairės vaikams taip pat siūlo riboti sėdėjimą, ypač prie ekranų.</p>`,
-      `<p><i>Praktinis patarimas.</i> Komandoje siūlykite stovimus trumpus aptarimus ar „pasivaikščiojimo susitikimus“ dviese. Niekas neturėtų būti verčiamas stoti, jei jam tai sunku.</p>`,
+      `<p><i>Praktinis patarimas.</i> Komandoje siūlykite stovimus trumpus aptarimus ar „pasivaikščiojimo susitikimus“ dviese. Niekas neturėtų būti verčiamas stotis, jei jam tai sunku.</p>`,
       `<p><i>Praktinis patarimas.</i> Vyresniam – keltis lėtai, įsikibus, kad nesusvaigtų galva. Televizoriaus reklamos ar laidos pabaiga – geras signalas pasivaikščioti po namus.</p>`
     ],
     uzduotys: [
-      'Kitą telefono skambutį praleisk stovėdamas',
+      'Per kitą telefono skambutį pastovėk',
       'Vandenį laikyk kitame kambaryje',
       'Prieš ilgą susitikimą paeik dvi minutes',
       'Pietų pertrauką bent iš dalies skirk pasivaikščiojimui',

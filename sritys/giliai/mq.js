@@ -43,7 +43,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Parduotuvėje grąžino 20 € per daug. Svoriai aiškiai linksta grąžinti, o kliūtis – tik kelionė. Naudinga paklausti: ar darytum kitaip, jei tai būtų maža šeimos krautuvėlė? Jei taip, ar didelės įmonės darbuotojui tikrai mažiau svarbu, kad kasa sutaptų?</p>
 <h3>Pabandyk pats</h3>
 <p>Prisimink vieną savo praėjusį sprendimą ir užrašyk po du svarstymus kiekvienai pusei. Ar tada matei juos abu?</p>
-<h3>Kai lieka abejonė</h3><p>Net gerai apsvarsčius, sprendimas gali nepalikti ramybės – tai normalu, kai abi pusės svarbios. Užrašyk, ką prarandi pasirinkdamas, ir ką gali padaryti, kad praradimas būtų mažesnis. Pavyzdžiui, pasirinkęs pasakyti vadovui, pats padėk kolegai rasti laikiną pagalbą; pasirinkęs tylėti, sutark konkrečią datą, kada padėtį peržiūrėsite. Taip sprendimas virsta ne vienu šuoliu, o keliais žingsniais, kuriuos galima pataisyti.</p><p>Po kurio laiko grįžk prie užrašo. Ne tam, kad save teistum, o kad pamatytum, kurie tavo spėjimai pasitvirtino. Žmonės dažnai pervertina, kaip blogai baigsis nemalonus pokalbis; savo atveju tai gali patikrinti pats.</p>
+<h3>Kai lieka abejonė</h3><p>Net gerai apsvarsčius, sprendimas gali nepalikti ramybės – tai normalu, kai abi pusės svarbios. Užrašyk, ką prarandi pasirinkdamas, ir ką gali padaryti, kad praradimas būtų mažesnis. Pavyzdžiui, pasirinkęs pasakyti vadovui, pats padėk kolegai rasti laikiną pagalbą; pasirinkęs tylėti, sutark konkrečią datą, kada padėtį peržiūrėsite. Taip sprendimas virsta ne vienu šuoliu, o keliais žingsniais, kuriuos galima pataisyti.</p><p>Po kurio laiko grįžk prie užrašo. Ne tam, kad save teistum, o kad pamatytum, kurie tavo spėjimai pasitvirtino. Kartais nemalonaus pokalbio baigtį įsivaizduojame blogesnę, nei ji iš tikrųjų būna; savo atveju tai gali patikrinti pats.</p>
 <h3>Dilema su vaiku</h3><p><i>Išgalvotas pavyzdys.</i> Vaikas sako: „Draugas paėmė kito žaislą ir prašė nesakyti.“ Vietoj pamokslo klausk: kas dabar liūdnas? Ką pažadėjai? Kaip galima padėti, kad žaislas grįžtų ir draugas neliktų sugėdintas? Vaikas gali sugalvoti trečią kelią – pakviesti draugą grąžinti pačiam.</p>`,
     amziai: [
       `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikui dilemas pateik iš jo gyvenimo: žaislas, eilė, paslaptis. Klausk „kaip jaustųsi kitas?“ ir „kas būtų teisinga visiems?“. Svarbu išklausyti, o ne iš karto pataisyti.</p>`,
@@ -78,7 +78,7 @@ window.SR_DEEP = window.SR_DEEP || {};
   };
 
   D['mq.priesinga'] = {
-    veikimas: `<p>Kai kas nors su mumis nesutinka, lengviausia jo mintį supaprastinti iki karikatūros ir tada ją „nugalėti“. Toks ginčas nieko neišmoko ir dažnai gadina santykius. Priešingas pratimas: sukurti tokį argumentą už kitą pusę, kurį pats kitaip manantis pripažintų savu.</p>
+    veikimas: `<p>Kai kas nors su mumis nesutinka, lengviausia jo mintį supaprastinti iki karikatūros ir tada ją „nugalėti“. Toks ginčas nieko neduoda ir dažnai gadina santykius. Priešingas pratimas: sukurti tokį argumentą už kitą pusę, kurį pats kitaip manantis pripažintų savu.</p>
 <table><tr><th>Silpnas atsakymas</th><th>Stipriausias priešingas argumentas</th></tr>
 <tr><td>„Taip mano tik tie, kas nieko neišmano.“</td><td>„Protingas žmogus gali manyti priešingai, nes jam labiau rūpi…“</td></tr>
 <tr><td>Iškraipytas teiginys, kurį lengva paneigti</td><td>Teiginys, kurį kitaip manantis galėtų pasirašyti</td></tr>
@@ -86,7 +86,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Trys patikros</h3>
 <p>Pratime po kiekvieno argumento sąžiningai pasitikrini: ar kitaip manantis sutiktų, kad čia jo mintis; ar nėra pašaipos; ar atsakai į patį teiginį, o ne į žmogų. Taškai – tavo paties įsivertinimas, niekas kitas teksto nematys ir jis nevertinamas automatiškai.</p>
 <h3>Supratimas nėra sutikimas</h3>
-<p>Gali puikiai suformuluoti priešingą poziciją ir likti prie savo. Skirtumas tas, kad dabar žinai, kodėl ja nesutinki, ir ką reikėtų pamatyti, kad pakeistum nuomonę. 5 lygis prašo tai užrašyti, 6 lygis – dar ir kitaip manantį žmogų aprašyti taip, kad jis pasakytų „taip, būtent“.</p>
+<p>Gali puikiai suformuluoti priešingą poziciją ir likti prie savo. Skirtumas tas, kad dabar žinai, kodėl su ja nesutinki, ir ką reikėtų pamatyti, kad pakeistum nuomonę. 5 lygis prašo tai užrašyti, 6 lygis – dar ir kitaip manantį žmogų aprašyti taip, kad jis pasakytų „taip, būtent“.</p>
 <h3>Kai faktai vienpusiai</h3>
 <p>Ne visi klausimai turi dvi lygiavertes puses. Jei ginčas dėl fakto, pirmiausia patikrink šaltinius; stipriausias argumentas neatstoja duomenų.</p>
 <h3>Kai stringa: ką daryti</h3>
@@ -120,7 +120,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Trys lygiai to paties argumento</h3><p><i>Išgalvotas pavyzdys.</i> Teiginys: „Namų gyvūnams vieta tik kieme.“ 1) Karikatūra: „Jūs nemylite gyvūnų.“ 2) Silpnas: „Kai kam patinka gyvūnai namie.“ 3) Stiprus: „Namie gyvūnas apsaugotas nuo šalčio ir eismo, o vienam gyvenančiam žmogui jis svarbi draugija; rūpestį galima derinti su švara.“ Trečiajam pritartų ir tas, kas laiko gyvūną namie. Ta pati seka tinka bet kuriam teiginiui: pirma pašalink pašaipą, tada pridėk priežastį, galiausiai pripažink, kas kitame požiūryje teisinga.</p>
 <h3>Dviejų savaičių užrašas</h3><p><i>Išgalvotas pavyzdys.</i> Pirmą savaitę lengviausia buvo atpažinti stipriausią atsakymą iš trijų: karikatūra matoma iš karto. Antrą savaitę teko rašyti pačiam, ir pirmi argumentai išeidavo kaip „kai kas mano kitaip“. Padėjo klausimas „ko tas žmogus bijo?“. Dar po kelių dienų pašnekovė virtuvėje pasakė: „Pagaliau mane girdi.“ Teiginys, dėl kurio ginčijosi, liko neišspręstas, bet pokalbis nebesibaigė durų trinktelėjimu. Toks rezultatas irgi vertas pastangų.</p>`,
     amziai: [
-      `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikams tinka žaidimas „dabar tu gink brolio nuomonę“: kas vakarienės – kas norėtų paaiškinti, kodėl kitas nori kitaip. Be laimėtojų.</p>`,
+      `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikams tinka žaidimas „dabar tu gink brolio nuomonę“: per vakarienę – kas norėtų paaiškinti, kodėl kitas nori kitaip? Be laimėtojų.</p>`,
       `<p><i>Praktinis patarimas.</i> Komandoje prieš sprendimą paskirkite žmogų, kuris stipriausiai apgins atmestą variantą, ir pasikeiskite vaidmenimis kitą kartą, kad niekas neliktų „nuolatiniu priešininku“.</p>`,
       `<p><i>Praktinis patarimas.</i> Šeimos ginčuose tarp kartų padeda klausimas „kas tavo jaunystėje buvo kitaip?“ – dažnai už nuomonės yra patirtis, kurią verta išgirsti.</p>`
     ],
@@ -130,7 +130,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Vienai savo nuomonei užrašyk, kas ją pakeistų',
       'Kai kas nors pasako keistą nuomonę, paklausk „kas tau čia svarbiausia?“',
       'Pastebėk, ar ginčuose kalbi apie teiginį, ar apie žmogų',
-      'Paprašyk draugo apginti tavo priešingybę ir tik klausyk',
+      'Paprašyk draugo apginti tau priešingą nuomonę ir tik klausyk',
       'Mėnesio gale palygink: kurioje temoje tapai mažiau tikras'
     ],
     netinka: [
@@ -147,7 +147,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['O jei po pratimo pradėsiu abejoti viskuo?', '<p>Abejonė dėl smulkmenos – normalu. Vertybės, kurios tau brangios, nedingsta nuo vieno argumento.</p>'],
       ['Ar galima daryti su politiniais klausimais?', '<p>Puslapis jų sąmoningai nesiūlo. Savarankiškai – tik ramiai ir su faktų patikra.</p>'],
       ['Ką daryti, jei abu argumentai atrodo stiprūs?', '<p>Tai gali reikšti, kad klausimas iš tikrųjų sunkus. Įvardyk, koks faktas padėtų nuspręsti.</p>'],
-      ['Ar galima pratimą daryti su draugu?', '<p>Taip: tegul kiekvienas ginasi priešingą pusę, o paskui pasako, kur kitas jį suprato teisingai.</p>']
+      ['Ar galima pratimą daryti su draugu?', '<p>Taip: tegul kiekvienas gina priešingą pusę, o paskui pasako, kur kitas jį suprato teisingai.</p>']
     ]
   };
 
@@ -158,7 +158,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <tr><td>Lygiai</td><td>visiems po tiek pat</td><td>nepaiso poreikių ir galimybių</td></tr>
 <tr><td>Pagal poreikį</td><td>kam labiau reikia – daugiau</td><td>sunku išmatuoti poreikį</td></tr>
 <tr><td>Pagal indėlį</td><td>kas daugiau duoda – daugiau gauna</td><td>silpniausi lieka be nieko</td></tr>
-<tr><td>Geriau blogiausiam</td><td>žiūri, kad sunkiausia vieta būtų pakenčiama</td><td>gali sumažinti bendrą naudą</td></tr></table>
+<tr><td>Pirmiausia – blogiausia vieta</td><td>žiūri, kad sunkiausia vieta būtų pakenčiama</td><td>gali sumažinti bendrą naudą</td></tr></table>
 <p>Nė vienas principas nėra „teisingas visada“. Šydas padeda pamatyti, kurį renkiesi, kai nežinai, ar tau tai naudinga.</p>
 <h3>Iš kur idėja</h3>
 <p>Filosofas Johnas Rawlsas knygoje „Teisingumo teorija“ aprašė „pradinę padėtį“: žmonės renkasi visuomenės principus nežinodami savo savybių ir aplinkybių. Šis pratimas – labai supaprastintas buitinis jo atgarsis, o ne Rawlso teorijos taikymas.</p>
@@ -170,8 +170,8 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kuo šydas skiriasi nuo „atsistok į kito vietą“</h3><p>Įsijausdamas į vieną žmogų, galbūt pradėsi palaikyti būtent jį. Šydas klausia kitaip: nežinai, kuriuo būsi, todėl turi apsidrausti nuo blogiausios vietos ir kartu nepamiršti kitų. Todėl geras šydo klausimas nėra „ką norėtų studentas?“, o „su kokia taisykle sutikčiau, jei galėčiau būti bet kuris iš keturių?“.</p>
 <h3>Penki klausimai dalyboms</h3><ol><li>Kas dar paveiktas, nors jo nėra sąraše?</li><li>Ko kiekvienas būtinai negali netekti?</li><li>Kas gali rinktis, o kas ne?</li><li>Kaip jaustųsi žmogus blogiausioje vietoje – ir ar jis galėtų tai pasakyti?</li><li>Kada ir kas taisyklę peržiūrės?</li></ol>
 <h3>Kaip žinoti, kad sekasi</h3><p>Vienas ženklas – po burtų vis rečiau norisi keisti. Kitas – pradedi klausti apie žmogų, kurio pratime nėra: kas sumokės už netikėtumus, kas liks be balso. Trečias – gyvenime prieš dalydamas paklausi žmonių, ko jiems reikia, o ne spėji. Jei po burtų visada keiti, tai nėra blogai: reiškia, kad pirmą kartą skirstai iš savo vietos ir verta iš anksto sustoti.</p>
-<h3>Kai dalyvauja ne tik pinigai</h3><p>Dalijami ne vien eurai ir valandos: dėmesys vaikams, teisė rinktis pirmam, ramybė namuose, nemaloniausi darbai. Šydą galima taikyti ir jiems, tik skaičius pakeičia eiliškumas: pavyzdžiui, kas pirmas renkasi atostogų savaitę šiemet, o kas kitąmet. Kai dalykas nedalomas, sąžininga taisyklė dažnai yra eilė ar burtai, dėl kurių visi sutarė iš anksto.</p>
-<h3>Kas trukdo sąžiningoms dalyboms</h3><p>Dažniausia klaida – prisiminti savo indėlį geriau nei kito. Kita – laikyti savo aplinkybes „ypatingomis“, o kito – „pasiteisinimais“. Trečia – tylusis dalyvis, kuris nesiskundžia ir todėl gauna daugiausia darbo. Prieš dalydamas verta tiesiai paklausti: „Ko tau sunkiausia?“ ir leisti atsakyti, neskubant paneigti.</p>
+<h3>Kai dalijami ne tik pinigai</h3><p>Dalijami ne vien eurai ir valandos: dėmesys vaikams, teisė rinktis pirmam, ramybė namuose, nemaloniausi darbai. Šydą galima taikyti ir jiems, tik vietoj sumų dalijama eilė: pavyzdžiui, kas pirmas renkasi atostogų savaitę šiemet, o kas kitąmet. Kai dalykas nedalomas, sąžininga taisyklė dažnai yra eilė ar burtai, dėl kurių visi sutarė iš anksto.</p>
+<h3>Kas trukdo sąžiningoms dalyboms</h3><p>Dažna klaida – prisiminti savo indėlį geriau nei kito. Kita – laikyti savo aplinkybes „ypatingomis“, o kito – „pasiteisinimais“. Trečia – tylusis dalyvis, kuris nesiskundžia ir todėl gauna daugiausia darbo. Prieš dalydamas verta tiesiai paklausti: „Kas tau sunkiausia?“ ir leisti atsakyti, neskubant paneigti.</p>
 <h3>Po sprendimo</h3><p>Geros dalybos nėra vienkartinės. Sutarkite, kada peržiūrėsite: po mėnesio, po semestro, pasikeitus darbui ar gimus vaikui. Peržiūrėdami klauskite ne „kas kaltas“, o „kur dabar blogiausia vieta ir ką galime pakeisti“. Taip taisyklė lieka gyva, o ne tampa nauju nuoskaudų šaltiniu.</p>
 <h3>Ką daryti su nevienodu balsu</h3><p>Kai kas nors negali dalyvauti (mažas vaikas, sergantis, ne šeimoje gyvenantis), jo vietą verta „pasodinti prie stalo“ sąmoningai: paskirkite žmogų, kuris kalbės už jį, ir vėliau, jei įmanoma, paklauskite paties.</p>
 <h3>Trumpa versija pakeliui</h3><p>Kai nėra laiko skaičiuoti, užtenka vieno klausimo: „Ar sutikčiau su šia taisykle, jei būčiau tas, kuriam ji nepatogiausia?“ Jei atsakymas „ne“, pakeisk vieną dalyką – sumą, eilę ar terminą – ir paklausk dar kartą. Tai netikslus, bet greitas būdas pastebėti, kad sprendimas pritaikytas tik tau. Vėliau, kai bus laiko, perskaičiuok ramiai ir paklausk tų, kuriuos tai liečia, ar tavo spėjimas apie juos teisingas.</p>`,
@@ -179,12 +179,12 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Huang, Greene ir Bazerman (2019) – atvertas visas tekstas. 7 eksperimentai su 6261 dalyviu, keturi iš anksto registruoti. Dalyviai pirma apsvarstydavo, ko norėtų nežinodami, kuriuo iš paveiktų žmonių būtų, o paskui spręsdavo įprastą tos pačios dilemos variantą. Jie dažniau rinkosi sprendimus, naudingus didesniam žmonių skaičiui: pavyzdžiui, klasikinėje tilto dilemoje 38 % (palyginimo grupėje 24 %), o skirdami tikrą 200 dolerių auką, veiksmingesnę labdarą pasirinko 63 % (palyginimo grupėje 54 %).</p>
 <p><b>Ribos, kurias mini patys autoriai:</b> jie nesprendžia, kurią teoriją šydas palaiko (tirtos dilemos jų neatskiria), papildomiems paaiškinimams atmesti daugiausia naudoti du atvejai, ir tyrimai <b>neįrodo, kad tokie sprendimai yra geresni</b>.</p>
 <h3>Filosofinis pagrindas</h3>
-<p>Stanfordo filosofijos enciklopedija (atversta įžanga) aprašo, kad pradinėje padėtyje šalys nežino savo asmeninių savybių, gėrio sampratos ir istorinių aplinkybių, kad sprendimas būtų nešališkas; Rawlsas teigė, kad tada racionalu rinktis du teisingumo principus, iš kurių antrasis leidžia nelygybes tik jei jos labiausiai naudingos prasčiausiai gyvenantiems. Dėl to filosofai tebesiginčija.</p>`,
+<p>Stanfordo filosofijos enciklopedija (atversta įžanga) aprašo, kad pradinėje padėtyje šalys nežino savo asmeninių savybių, gėrio sampratos ir istorinių aplinkybių, kad sprendimas būtų nešališkas; Rawlsas teigė, kad tada racionalu rinktis du teisingumo principus, iš kurių antrasis leidžia ekonomines nelygybes, tik jei jos labiausiai naudingos prasčiausiai gyvenantiems. Dėl to filosofai tebesiginčija.</p>`,
     pavyzdys: `<p><b>Situacija:</b> bendro buto nuoma 600 € keturiems.</p>
 <ol><li><b>Prieš burtus:</b> didelis kambarys 210 €, vidutinis 160 €, mažas be lango 130 €, kampas svetainėje 100 €.</li>
 <li><b>Burtai:</b> tau tenka mažas kambarys be lango, studentas, 130 €.</li>
 <li><b>Klausimas:</b> ar vis dar sutiktum? Studentui 130 € – nemažai; kampas be darbo likusiam – 100 €.</li>
-<li><b>Perskirstymas:</b> 240 / 170 / 110 / 80. Daugiau kambarys su balkonu, mažiau be pajamų.</li></ol>
+<li><b>Perskirstymas:</b> 240 / 170 / 110 / 80. Daugiau moka gyvenantis kambaryje su balkonu, mažiau – likęs be pajamų.</li></ol>
 <p><b>Sunkiausia vieta:</b> žmogus be darbo moka 80 € už kampą be privatumo. Ar tai teisinga, ar verčiau jam kitoks sprendimas – pavyzdžiui, atidėti mokėjimą? Šydas šį klausimą iškelia, bet neatsako.</p>
 <h3>Antras pavyzdys: budėjimai</h3>
 <p>12 šventinių pamainų. Pirma skirstoma po 3. Burtai skiria „naujoką, nedrįstantį prieštarauti“. Keičiama: ilgametis, budėjęs pernai, gauna mažiau, o likusieji pasidalija, ir sutariama, kad naujokas gali rinktis dienas pirmas. Kartais teisingumas – ne tik skaičius, o ir kas pirmas renkasi.</p>
@@ -198,7 +198,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       `<p><i>Praktinis patarimas.</i> Šeimoje slaugos ar paveldėjimo klausimai jautrūs. Susitarimas iš anksto, kai dar neaišku, kam teks daugiau, dažnai lengvesnis nei vėliau. Dėl teisinių dalykų – specialistas.</p>`
     ],
     uzduotys: [
-      'Pasiūlyk vieną taisyklę namuose ar komandoje ir paklausk, ar ji patiktų blogiausioje vietoje',
+      'Pasiūlyk vieną taisyklę namuose ar komandoje ir paklausk, ar ji tiktų tam, kas atsidurtų blogiausioje vietoje',
       'Surask, kas šią savaitę tyliai neša daugiausia',
       'Prieš dalydamas, paklausk kiekvieno, ko jam reikia',
       'Palygink dalybas „lygiai“ ir „pagal poreikį“ tam pačiam klausimui',
@@ -208,7 +208,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     ],
     netinka: [
       'Kai dalyviai gali pasakyti patys – paklausk, o ne įsivaizduok už juos',
-      'Kai dalijama tai, kas priklauso įstatymui ar sutarčiai – šydas jų nepakeičia',
+      'Kai dalybas nustato įstatymas ar sutartis – šydas jų nepakeičia',
       'Kai „sąžiningos dalybos“ naudojamos spausti silpnesnį sutikti',
       'Kai vienam dalyviui skubiai reikia pagalbos – tai ne dalybų klausimas'
     ],
@@ -244,15 +244,15 @@ window.SR_DEEP = window.SR_DEEP || {};
 <tr><td>Atsimenu ankstesnį atsakymą</td><td>atsakinėk greitai ir intuityviai, o svarstyk tik pabaigoje</td></tr>
 <tr><td>Visur sakau „3“</td><td>įsivaizduok konkretų veidą ir pasekmę</td></tr>
 <tr><td>Gėda dėl skirtumų</td><td>jie normalūs; svarbu, kad juos matai</td></tr></table>
-<h3>Keli keitimo būdai</h3><p>Pratime keičiami veikėjai, o gyvenime galima keisti ir kitus dalykus. <b>Kryptis:</b> ar vertinčiau taip pat, jei tai padarytų man, o ne aš? <b>Grupė:</b> ar būtų taip pat, jei žmogus būtų iš kitos aplinkos, kito amžiaus ar kito pomėgio? <b>Laikas:</b> ar taip pat vertinau prieš metus? <b>Mastas:</b> ar principas veiktų, jei panašių atvejų būtų šimtas? Kiekvienas keitimas parodo, kas iš tiesų lemia sprendimą – poelgis ar pašalinės detalės.</p>
+<h3>Keli keitimo būdai</h3><p>Pratime keičiami veikėjai, o gyvenime galima keisti ir kitus dalykus. <b>Kryptis:</b> ar vertinčiau taip pat, jei tai kas nors padarytų man, o ne aš kitam? <b>Grupė:</b> ar būtų taip pat, jei žmogus būtų iš kitos aplinkos, kito amžiaus ar kito pomėgio? <b>Laikas:</b> ar taip pat vertinau prieš metus? <b>Mastas:</b> ar principas veiktų, jei panašių atvejų būtų šimtas? Kiekvienas keitimas parodo, kas iš tiesų lemia sprendimą – poelgis ar pašalinės detalės.</p>
 <h3>Kada skirtumas teisėtas</h3><p>Daug skirtumų yra pagrįsti: gydytojo pareiga saugoti paslaptį skiriasi nuo draugo; vadovo žodis sveria daugiau nei praktikanto; vaikui atleidžiame daugiau, nes jis dar mokosi. Geras skirtumas paprastai turi du požymius: jį galima pasakyti garsiai nesigėdijant ir jis galiotų net tada, kai jis nenaudingas tam, kurį mėgsti. Jeigu skirtumo priežastį sunku pasakyti, verta pagalvoti, ar tai ne tik įprotis ar simpatija.</p>
 <h3>Kaip žinoti, kad sekasi</h3><p>Daugiau vienodai įvertintų porų nėra savaime tikslas – galima sąmoningai suvienodinti atsakymus ir nieko neišmokti. Geresnis ženklas: kai gyvenime pajunti pyktį, pats savaime paklausi „o jei tai būtų mano draugas?“. Kitas ženklas – gali ramiai pasakyti „taip, čia vertinu skirtingai, ir štai kodėl“. Trečias – pastebi, kad kartais esi griežtesnis sau nei kitiems, ir tai irgi verta suvienodinti.</p>
 <h3>Ką daryti su rastu skirtumu</h3><p>Radęs skirtumą, turi tris kelius: pakeisti vertinimą apie vieną pusę, pakeisti vertinimą apie kitą arba pakeisti principą, įtraukiant naują sąlygą. Visi trys teisėti. Blogiausias kelias – sugalvoti pretekstą, kuris galioja tik šį kartą. Kad to išvengtum, savo naują sąlygą pritaikyk dar vienam atvejui, kuriame ji būtų nenaudinga tau pačiam.</p>
-<h3>Saugumas nuo savęs graužimo</h3><p>Radęs, kad kartais sprendi šališkai, nesmerk savęs: taip daro visi, ir pats pastebėjimas jau yra žingsnis. Klausk ne „koks aš blogas“, o „ką kitą kartą patikrinsiu“. Jei pastebi, kad nuolat griežtai teisi save, verta tą patį pratimą pritaikyti ir sau: ar draugui pasakytum tokius pat žodžius?</p>
+<h3>Kaip apsisaugoti nuo savigraužos</h3><p>Radęs, kad kartais sprendi šališkai, nesmerk savęs: taip daro visi, ir pats pastebėjimas jau yra žingsnis. Klausk ne „koks aš blogas“, o „ką kitą kartą patikrinsiu“. Jei pastebi, kad nuolat griežtai teisi save, verta tą patį pratimą pritaikyti ir sau: ar draugui pasakytum tokius pat žodžius?</p>
 <h3>Susiejimas su kitais būdais</h3><p>Nuoseklumo patikra gerai dera su „stipriausiu priešingu argumentu“: radęs skirtumą, suformuluok, kaip kitas žmogus jį pagrįstų, ir patikrink, ar pats su tuo sutiktum. Taip vienas pratimas papildo kitą, o išvados tampa tvirtesnės.</p>
 <h3>Trumpa versija</h3><p>Kai pajunti staigų pasipiktinimą ar staigų atlaidumą, sustok trims sekundėms ir paklausk: „Kas čia pasikeistų, jei veikėjas būtų kitas?“ Šis klausimas neužima laiko, o kartais pakeičia toną pokalbyje. Vėliau gali grįžti ir apsvarstyti ramiau.</p>`,
     tyrimai: `<h3>Kas veikia sprendimus</h3>
-<p>Schwitzgebel ir Cushman (2015) – atversta santrauka. Profesionalūs filosofai, kaip ir kiti akademikai, pasidavė pateikimo formos ir eilės poveikiui vertindami klasikinius atvejus; nei susipažinimas su atvejais, nei nuomonės turėjimas iš anksto, nei ekspertizė poveikio nesumažino. Autoriai tai pateikia būtent apie šiuos scenarijų tipus, ne apie visus sprendimus.</p>
+<p>Schwitzgebel ir Cushman (2015) – atversta santrauka. Profesionalūs filosofai, kaip ir kiti akademikai, pasidavė pateikimo formos ir eilės poveikiui vertindami klasikinius atvejus; nei susipažinimas su atvejais, nei nuomonės turėjimas iš anksto, nei ekspertinės žinios poveikio nesumažino. Autoriai šią išvadą sieja būtent su tokio tipo scenarijais, ne su visais sprendimais.</p>
 <h3>Reflektyvi pusiausvyra</h3>
 <p>Stanfordo filosofijos enciklopedija (atversta įžanga) aprašo Rawlso siūlytą metodą: apsvarstytus sprendimus apie atvejus ir bendrus principus derini tarpusavyje – taisai tai vienus, tai kitus, kol jie dera. Tai vienas dažniausiai naudojamų metodų moralės filosofijoje, nors dėl jo irgi ginčijamasi.</p>
 <h3>Ko netyrėme</h3>
@@ -277,7 +277,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     ],
     uzduotys: [
       'Kai kas nors supykdo, mintyse pakeisk jį artimu žmogumi ir įvertink iš naujo',
-      'Savo klaidą apibūdink taip, kaip apibūdintum svetimos',
+      'Savo klaidą apibūdink taip, kaip apibūdintum svetimą',
       'Pasirink vieną namų taisyklę ir patikrink, ar ji galioja visiems',
       'Naujienoje sukeisk veikėjus ir pastebėk, ar reakcija keičiasi',
       'Užsirašyk vieną principą ir tris atvejus jam patikrinti',
@@ -327,7 +327,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Žodžiai, kuriuos verta mokėti</h3><p>Didelę kliūtį dažnai sudaro tai, kad nežinai, ką pasakyti. Keletas paprastų frazių: „Ar viskas gerai?“, „Ar jums reikia pagalbos?“, „Skambinu 112.“, „Jūs, su raudona kepure, padėkite man.“, „Aš pabūsiu su jumis.“, „Man tai nejuokinga.“, „Nutraukite, prašau.“ Jos trumpos sąmoningai: įtampoje ilgų sakinių neprisimename. Verta jas ištarti balsu namuose – tada lengviau ištarti ir gyvenime.</p>
 <h3>Skambutis 112</h3><p>Skambinant 112 dispečeris klaus, kur esi, kas nutiko ir kokios būklės žmogus. Kalbėk ramiai, atsakyk į klausimus ir nepadėk ragelio, kol nepaprašys. Jei nežinai tikslaus adreso, pasakyk ryškius orientyrus. Jei abejoji, ar tai pakankamai rimta, dispečeris padės nuspręsti – tam jis ir yra. Melagingai kviesti pagalbą negalima, bet paskambinti iš tikro rūpesčio nėra melagingas kvietimas.</p>
 <h3>Kaip žinoti, kad sekasi</h3><p>Pratime – teisingi žingsniai visuose keturiuose klausimuose ir savo žodžiai, kuriuos tikrai galėtum ištarti. Gyvenime – tai, kad pastebi anksčiau, paklausi, kai suabejoji, ir žinai, ką daryti, kai pagalbos reikia skubiai. Niekas neturi virsti didvyriu: mažas veiksmas, pavyzdžiui, palaikymo žinutė, jau yra pagalba.</p>
-<h3>Kai pats bijai</h3><p>Baimė yra natūrali ir ji ne gėda. Ji primena, kad reikia rinktis saugų būdą. Galima padėti iš atstumo: skambinti, pakviesti darbuotoją ar apsaugą, įsiminti aplinkybes ir vėliau papasakoti. Jei po įvykio kankina mintys, kad „turėjau daugiau“, prisimink: įtampoje žmonės mąsto lėčiau, o ramiai ilgai svarstyti gali tik po to. Kitam kartui turėk vieną paprastą planą: apsidairyti, paklausti, paskambinti.</p>
+<h3>Kai pats bijai</h3><p>Baimė yra natūrali ir ji ne gėda. Ji primena, kad reikia rinktis saugų būdą. Galima padėti iš atstumo: skambinti, pakviesti darbuotoją ar apsaugą, įsiminti aplinkybes ir vėliau papasakoti. Jei po įvykio kankina mintys, kad „turėjau daugiau“, prisimink: įtampoje sunku mąstyti ramiai, o ilgai svarstyti gali tik po to. Kitam kartui turėk vieną paprastą planą: apsidairyti, paklausti, paskambinti.</p>
 <h3>Kai nežinai, ar tai tikrai bėda</h3><p>Neaiškūs ženklai (vaikas staiga tylus, kaimynė dažnai su mėlynėmis, kolega kalba apie beprasmybę) sunkiausi, nes nėra vieno momento, kada veikti. Čia padeda mažas, neįpareigojantis žingsnis: pasikalbėti vienu du, pasakyti, ką matei, ir kad esi šalia. Jei žmogus atsisako, lik pasiekiamas ir pasiteirauk vėliau. Jei pavojus artėja ar kalbama apie savęs žalojimą – nelauk, skambink 112.</p>
 <h3>Liudininko vaidmuo</h3><p>Net jei negalėjai sustabdyti, vėliau gali padėti: patvirtinti, ką matei, pabūti šalia, padėti parašyti pranešimą. Nukentėjusiam dažnai svarbu vien tai, kad kažkas pastebėjo ir patikėjo.</p>
 <h3>Dar viena kliūtis – mandagumas</h3><p>Daug žmonių nesikiša, nes bijo įžeisti: „o jei jis tiesiog pavargęs?“, „o jei jie pažįstami?“. Padeda klausimas, kuris nieko nekaltina: „Atsiprašau, ar viskas gerai?“ Jei viskas gerai, žmogus padėkos ar numos ranka – tai nedidelė kaina. Jei ne, būtent tavo klausimas gali būti pirmas, kurį jis išgirdo. Mandagumas neturėtų būti svarbesnis už kito saugumą.</p>
@@ -351,17 +351,17 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Pabandyk pats</h3>
 <p>Pagalvok apie vietą, kurioje būni kasdien: kas ten galėtų nutikti ir ką pasakytum pirmą?</p>
 <h3>Po įvykio</h3><p><i>Išgalvotas pavyzdys.</i> Autobuse moteris paklausė keleivės, ar viskas gerai, ir atsisėdo šalia; vyras pasitraukė. Kitą dieną ji pagalvojo: gal reikėjo pranešti vairuotojui anksčiau. Tai naudingas apmąstymas, ne kaltės priežastis. Po tokio įvykio verta paklausti savęs: kas pavyko, kas stabdė, ką darysiu kitą kartą. Jeigu įvykis sukrėtė ir negali nurimti, pasikalbėk su artimu žmogumi ar specialistu.</p>
-<h3>Planas šeimai</h3><p><i>Praktinis pavyzdys.</i> Ant šaldytuvo – lapelis: „Nelaimė – 112. Vaikams – 116 111. Susitikimo vieta lauke – prie vartų.“ Kartą per kelis mėnesius penkios minutės: kas paskambina, kas pasitinka pagalbą, kas pasirūpina mažiausiu. Paruoštas planas sumažina sustingimą.</p>`,
+<h3>Planas šeimai</h3><p><i>Praktinis pavyzdys.</i> Ant šaldytuvo – lapelis: „Nelaimė – 112. Vaikams – 116 111. Susitikimo vieta lauke – prie vartų.“ Kartą per kelis mėnesius penkios minutės: kas paskambina, kas pasitinka pagalbą, kas pasirūpina mažiausiu. Paruoštas planas gali padėti nesustingti.</p>`,
     amziai: [
       `<p><i>Praktinis patarimas.</i> Vaikui svarbiausios dvi taisyklės: pasakyk suaugusiajam, o pavojuje – 112. Nemokyk vaiko pulti į pavojų. Vaikų linija 116 111 – pagalba vaikams.</p>`,
       `<p><i>Praktinis patarimas.</i> Suaugusiam verta išeiti pirmosios pagalbos kursus: žinant, ką daryti, daug lengviau pradėti. Darbe susitarkite, kas ką daro nelaimės atveju.</p>`,
       `<p><i>Praktinis patarimas.</i> Vyresnis žmogus gali padėti balsu ir telefonu: pakviesti pagalbą, pabūti šalia, būti liudininku. Nesiimk to, kas pavojinga tavo sveikatai.</p>`
     ],
     uzduotys: [
-      'Telefone patikrink, kaip greitai paskambintum 112 iš užrakinto ekrano',
+      'Telefone susirask, kaip iš užrakinto ekrano paskambinti 112 (bandydamas neskambink)',
       'Išmok dvi pirmas frazes ir ištark jas balsu',
       'Vieną kartą šią savaitę paklausk „ar viskas gerai?“',
-      'Užsirašyk kursus, kur mokoma pirmosios pagalbos',
+      'Užsirašyk į kursus, kur mokoma pirmosios pagalbos',
       'Aptark su šeima: ką darytume, jei kaimyno bute kiltų riksmas',
       'Grupės pokalbyje nepalaikyk pašaipos ir parašyk nukentėjusiam',
       'Po įvykio pasiteirauk, kaip žmogus jaučiasi'
@@ -369,7 +369,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     netinka: [
       'Kai veiksmas statytų tave į akivaizdų pavojų – skambink 112 ir lik saugiu atstumu',
       'Kaip pirmosios pagalbos ar savigynos pamoka – tam reikia kursų',
-      'Kai scenarijai primena patirtą smurtą ir kelia stiprų nerimą – sustok ir kreipkis paramos',
+      'Kai scenarijai primena patirtą smurtą ir kelia stiprų nerimą – sustok ir ieškok paramos',
       'Kai nori „pagauti“ kitą už nepadėjimą – pratimas skirtas sau',
       'Kai pats esi labai išsekęs ar apsvaigęs – tada saugiausia pagalba yra paskambinti 112 ir perduoti veiksmus kitiems'
     ],
@@ -382,7 +382,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Kas, jei nepadėjau ir graužiuosi?', '<p>Tai suprantama. Galima pasiteirauti dabar, o kitam kartui turėti planą. Jei kaltė neleidžia gyventi – pasikalbėk su specialistu.</p>'],
       ['Ar turiu padėti visada?', '<p>Niekas negali padėti visur. Svarbiausia – ūmiais atvejais bent paskambinti 112 ir nepraeiti, tarsi nieko nebūtų.</p>'],
       ['Kas, jei žmogus atsisako pagalbos?', '<p>Gerbk, jei pavojaus nėra, ir pasiteirauk vėliau. Jei gyvybei gresia pavojus, vis tiek skambink 112.</p>'],
-      ['Kaip elgtis, kai patyčios vyksta internete?', '<p>Nedalink ir nekomentuok pašaipų, parašyk palaikymo žinutę, išsaugok įrodymus, pranešk platformai ar atsakingam žmogui.</p>']
+      ['Kaip elgtis, kai patyčios vyksta internete?', '<p>Nesidalyk pašaipomis ir jų nekomentuok, parašyk palaikymo žinutę, išsaugok įrodymus, pranešk platformai ar atsakingam žmogui.</p>']
     ]
   };
 
@@ -411,16 +411,16 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kai nesutinka abi pusės</h3><p>Galite pratimą atlikti abu atskirai: kiekvienas aprašo situaciją trečiuoju asmeniu, paskui pasikeičiate tekstais, jei abu sutinka. Susitarkite iš anksto, kad tekstai – ne kaltinimai ir nebus naudojami ginče vėliau. Jei vienas nenori, neversk – pakanka, kad tu pats matai plačiau.</p>
 <h3>Atstumas ir kūnas</h3><p>Kai pyktis stiprus, pirma verta nusiraminti: keli lėti iškvėpimai (žr. EQ puslapį), trumpas pasivaikščiojimas. Įaudrintam atsitraukti sunkiau, todėl geriau šį pratimą daryti po pertraukos, ne ginčo viduryje.</p>
 <h3>Ko nežinome</h3><p>Ar atsitraukimas veikia visiems vienodai, kai situacija labai skaudi ar ilgai trunkanti, šie tyrimai neatsako. Jei mintys apie tą patį sukasi savaitėmis, pratimo nepakaks – verta pasikalbėti su psichologu.</p>
-<h3>Trumpa versija</h3><p>Telefone prieš atsakydamas: „Ką patarčiau draugui, gavusiam tokią žinutę?“ Jei patarimas skiriasi nuo to, ką ketini rašyti, palauk dešimt minučių. Tai netyrinėtas buitinis triukas, bet nieko nekainuoja. Po dešimties minučių dažnai parašomas klausimas vietoj kaltinimo, o pokalbis lieka atviras ir abiem pusėms paprasčiau rasti sprendimą, su kuriuo galima gyventi.</p>`,
+<h3>Trumpa versija</h3><p>Telefone prieš atsakydamas: „Ką patarčiau draugui, gavusiam tokią žinutę?“ Jei patarimas skiriasi nuo to, ką ketini rašyti, palauk dešimt minučių. Tai netyrinėtas buitinis triukas, bet nieko nekainuoja. Po dešimties minučių gali paaiškėti, kad vietoj kaltinimo norisi parašyti klausimą – tada pokalbis lieka atviresnis.</p>`,
     tyrimai: `<h3>Savo ir svetimos bėdos</h3>
 <p>Grossmann ir Kross (2014) – atversta santrauka. Trys eksperimentai, 693 dalyviai. Apie kito žmogaus santykių problemą samprotauta išmintingiau (pripažintos žinių ribos, kompromiso ir pokyčio svarba, kitų požiūriai) nei apie savo. Nurodymas atsitraukti šį skirtumą panaikino; poveikis buvo panašus 20–40 ir 60–80 metų žmonėms.</p>
 <h3>Dienoraštis</h3>
 <p>Grossmann ir kolegos (2021) – atversta santrauka. Du iš anksto registruoti tyrimai, 555 dalyviai. Mėnesį trukusiame tyrime tie, kurie dienos svarbiausią patirtį aprašė trečiuoju asmeniu, vėliau samprotavo išmintingiau apie sunkias tarpasmenines situacijas; savaitės trukmės tyrimas tai pakartojo, palyginęs su pirmuoju asmeniu ir sąlyga be įvardžių.</p>
 <h3>Ribos</h3>
-<p>Tai daugiausia vienos tyrėjų grupės darbai; išmintingas samprotavimas matuotas tekstų vertinimu, o ne tuo, kaip žmonės paskui elgėsi. Trumpa telefono versija nėra tirta.</p>`,
+<p>Tai daugiausia vienos tyrėjų grupės darbai; išmintingas samprotavimas matuotas klausimynais ir tekstų vertinimu, o ne tuo, kaip žmonės paskui elgėsi. Trumpa telefono versija nėra tirta.</p>`,
     pavyzdys: `<p><b>Situacija:</b> draugas trečią kartą atšaukė susitikimą paskutinę minutę.</p>
 <p><b>Iš savęs:</b> „Man nusibodo. Aš jam nerūpiu. Daugiau nebekviesiu.“ Požymių: 0.</p>
-<p><b>Iš atstumo (trečiuoju asmeniu):</b> „Rasa jaučiasi nesvarbi, nes Tomas vėl atšaukė. Ji nežino, kas jam vyksta – gal darbe sunku. Gal verta paklausti tiesiai ir sutarti, kad jei planai nesaugūs, jis pasakys iš anksto. Po mėnesio gali paaiškėti, kad tai buvo sunkus metas.“ Požymių: 4.</p>
+<p><b>Iš atstumo (trečiuoju asmeniu):</b> „Rasa jaučiasi nesvarbi, nes Tomas vėl atšaukė. Ji nežino, kas jam vyksta – gal darbe sunku. Gal verta paklausti tiesiai ir sutarti, kad jei planai netikri, jis pasakys iš anksto. Po mėnesio gali paaiškėti, kad tai buvo sunkus metas.“ Požymių: 4.</p>
 <p><b>Sprendimas:</b> parašyti: „Atrodo, tau dabar nelengva. Man svarbu matytis – kada tau realu?“</p>
 <h3>Antras pavyzdys: antrosios pusės balsu</h3>
 <p>„Aš – Tomas. Jaučiu kaltę, kad atšaukiu, bet po darbo nebeturiu jėgų ir bijau pasakyti, nes atrodys, kad man neįdomu.“ Tai tik spėjimas, ne faktas – tačiau jį galima patikrinti klausimu.</p>
@@ -462,7 +462,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['O jei iš atstumo suprantu, kad kaltas aš?', '<p>Tai naudinga žinia. Atsiprašymas be savęs graužimo – geras žingsnis.</p>'],
       ['Ar tinka darbo konfliktams?', '<p>Taip, tik rimtais atvejais (patyčios, teisių pažeidimas) kreipkis į atsakingus asmenis.</p>'],
       ['Ką daryti, jei atstumas kelia abejingumą?', '<p>Grįžk prie pirmojo teksto ir prisimink, kodėl tai svarbu. Atstumas turi padėti veikti, o ne atbukinti.</p>'],
-      ['Ar verta parodyti tekstą antrajai pusei?', '<p>Ne būtinai. Verčiau pokalbyje pasakyk tai, ką supratai, ir paklausk, ar teisingai.</p>'],
+      ['Ar verta parodyti tekstą antrajai pusei?', '<p>Nebūtinai. Verčiau pokalbyje pasakyk tai, ką supratai, ir paklausk, ar teisingai.</p>'],
       ['Ar tinka kasdien?', '<p>Gali, bet trumpai. Ilgas tų pačių nuoskaudų sukimas naudos neduoda.</p>']
     ]
   };
