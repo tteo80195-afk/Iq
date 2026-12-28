@@ -274,9 +274,9 @@ Sprendimai:
 
 ## Užduotis Nr. 5 (patikra Nr. 3, c6dd3ca): be naujų funkcijų
 
-- [ ] tests/visi.sh kiekvieno bloko rezultatas įrašytas
+- [x] tests/visi.sh blokų rezultatai įrašyti (žr. žemiau; test.js ant senos kopijos dar vyko)
 - [x] eq#veidai: plaukų linijos nebekerta veido kontūro (buvo 2 iš 4 variantų; dabar mažiausias tarpas 4,2 vnt.)
-- [ ] docs/ perrinkta, NEPATIKRINTA.md atnaujintas, commit ir push iki 13:40 UTC
+- [x] docs/ perrinkta, NEPATIKRINTA.md atnaujintas, commit ir push iki 13:40 UTC
 
 - 13:02 UTC – Po veidų pataisymo praėjo sritys.js eq (6 lygiai), ekranai eq (683), klaviatūra eq, sritys-logika.
 
@@ -320,3 +320,19 @@ Pilnas tests/visi.sh (kopija 12:57 UTC, prieš veidų pataisymą), tarpinė būs
 - [x] Sena klaida: apžvalgos rekordų lentelė 360 px slinko visą puslapį į šoną – dabar slenka tik lentelė
 - Paantraštė „Genijus“ 6 lygyje palikta (savininko sprendimui). Kodo komentaruose „IQ 90“ liko – naudotojas jų nemato.
 - [x] Ant pervadinto kodo (9c77b44) praėjo telpa, liecimas, test.js (110 žaidimų), sritys-pradzia – 13:33 UTC
+
+Pilno tests/visi.sh (kopija 12:57 UTC, kodas prieš veidų pataisymą ir lygių pervadinimą) rezultatai 13:38 UTC, tęsinys po demskai2-spr:
+  - demskai2-ui: DEMSKAI2 SĄSAJOS TESTAI PRAĖJO
+  - pvp2-spr: PVP2 TAISYKLIŲ TESTAI PRAĖJO
+  - pvp2-ui: PVP2 SĄSAJOS TESTAI PRAĖJO
+  - 7 sričių puslapiai: TURINIO PATIKROS PRAĖJO
+  - 7 sričių puslapiai: SRIČIŲ TESTAI PRAĖJO (iq, eq, sq, aq, cq, pq, mq; lygiai 123456; 142 vidinių nuorodų)
+  - teksto įvestys: TEKSTO TESTAI PRAĖJO
+  - pradžios puslapis: PRADŽIOS TESTAI PRAĖJO
+  - naujoko kelias: NAUJOKO TESTAI PRAĖJO
+  - ribinės įvestys: RIBŲ TESTAI PRAĖJO
+  - klaviatūra: KLAVIATŪROS TESTAI PRAĖJO (42 pratimų, 1 lygis)
+  - pratimų ekranai: EKRANŲ TESTAI PRAĖJO (3600 ekranų)
+  - telpa: TILPIMO TESTAI PRAĖJO
+  - liecimas: LIETIMO IR KORTŲ TESTAI PRAĖJO
+  - visi žaidimai (test.js): DAR VYKSTA ant šios kopijos; ant naujo kodo (9c77b44) praėjo 13:33 UTC
