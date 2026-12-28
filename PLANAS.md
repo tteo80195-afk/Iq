@@ -279,3 +279,35 @@ Sprendimai:
 - [ ] docs/ perrinkta, NEPATIKRINTA.md atnaujintas, commit ir push iki 13:40 UTC
 
 - 13:02 UTC – Po veidų pataisymo praėjo sritys.js eq (6 lygiai), ekranai eq (683), klaviatūra eq, sritys-logika.
+
+Pilnas tests/visi.sh (kopija 12:57 UTC, prieš veidų pataisymą), tarpinė būsena 13:20 UTC – baigti blokai, nesėkmių nematyti; demskai2-ui ir tolesni dar vyksta:
+  - test-compat: ok     suderinamumas: seni rekordai išlieka ir rodomi
+  - dvikovos2-gen: VISI TESTAI PRAĖJO
+  - dvikovos2-telpa: VISI TESTAI PRAĖJO
+  - pokeris-vertinimas: eval tests: 61 checks, 0 failed; random compared 200000
+  - pokeris-tikimybes: equity tests: 25 checks, 0 failed
+  - durnius-tikimybes: durnius prob tests: 3268 checks, 0 failed; brute-force cases 2561 max err 1.1e-16 no-peek swaps 352
+  - treniruote-gen: VISKAS GERAI: 16 tipai × 5 juostos × 1000 užduočių
+  - treniruote-stair: VISI LAIPTELIŲ TESTAI PRAĖJO
+  - zodziai-dict: Žodynas be klaidų
+  - zodziai-gen: Visi kryžiažodžiai teisingi
+  - zodziai-ws: Visos žodžių paieškos teisingos
+  - dvikovos-gen: VISI TESTAI PRAĖJO
+  - dvikovos-split: VISI TESTAI PRAĖJO
+  - dvikovos-cpu: VISI TESTAI PRAĖJO
+  - dvikovos-nonet: VISI TESTAI PRAĖJO
+  - dvikovos-net: VISI TESTAI PRAĖJO
+  - pvp: VISI PVP TESTAI PRAĖJO
+  - pvp: OK   JS klaidų nėra
+  - pvp: OK   JS klaidų nėra
+  - p2p-qr: VISI TESTAI PRAĖJO
+  - p2p-dist: VISI TESTAI PRAĖJO
+  - p2p-dvikova: VISI TESTAI PRAĖJO
+  - p2p-pvp-zaisti: VISI TESTAI PRAĖJO
+  - atmintis2-spr: ATMINTIS2 GENERATORIŲ TESTAI PRAĖJO
+  - atmintis2-ui: ATMINTIS2 SĄSAJOS TESTAI PRAĖJO
+  - erdve2-spr: ERDVE2 GENERATORIŲ TESTAI PRAĖJO
+  - erdve2-ui: ERDVE2 SĄSAJOS TESTAI PRAĖJO
+  - pojuciai2-spr: POJUCIAI2 GENERATORIŲ TESTAI PRAĖJO
+  - pojuciai2-ui: POJUCIAI2 SĄSAJOS TESTAI PRAĖJO
+  - demskai2-spr: DEMSKAI2 GENERATORIŲ TESTAI PRAĖJO
