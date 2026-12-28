@@ -51,6 +51,8 @@ const audit = () => {
   const links = new Set();
   const collect = async (pg) => (await pg.$$eval('a[href]', a => a.map(x => x.getAttribute('href')))).forEach(h => { if (!/^(https?|tel|mailto):/.test(h)) links.add(pg.url().split('/').pop().split('#')[0] + ' ' + h); });
   const methods = {};
+  await p.goto(url('index.html')); await p.waitForTimeout(400);
+  const gameIds = new Set(await p.evaluate(() => IQ.games.map(g => g.id)));
 
   await p.goto(url('index.html')); await p.waitForTimeout(400);
   const areas = await p.$$eval('a.area', a => a.map(x => x.getAttribute('href')));
@@ -74,6 +76,20 @@ const audit = () => {
         await check(pg, `${id}#${m} ${pg === p ? '360' : '390 tamsi'}`);
       }
       await collect(p);
+      // nuorodos į žaidimus: kiekviena – tikra <a> su tekstu, id egzistuoja, tekste nėra adresų
+      const gm = await p.evaluate(() => { const c = SR.config.methods.find(x => x.id === decodeURIComponent(location.hash.slice(1)));
+        return { want: (c.games || []).map(g => g[0]), got: [...document.querySelectorAll('.sr-main a[href^="index.html#"]')].map(a => [a.getAttribute('href').split('#')[1], a.textContent.trim()]), raw: /index\.html|file:\/\//.test(document.querySelector('#sr').textContent) }; });
+      if (gm.raw) bad(`${id}#${m} puslapio tekste matyti adresas („index.html“ ar „file://“)`);
+      for (const g of gm.want) { if (!gm.got.some(([h, t]) => h === g && t.length > 1)) bad(`${id}#${m} nėra nuorodos į žaidimą „${g}“`); if (!gameIds.has(g)) bad(`${id}#${m} nėra žaidimo „${g}“`); }
+      // telefone 360×640: kelias iki pratimo matomas pirmame ekrane
+      const first = await p.evaluate(() => { scrollTo(0, 0); const vis = e => { const r = e && e.getBoundingClientRect(); return !!r && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; };
+        return { go: vis(document.querySelector('.sr-go')), start: vis(document.querySelector('.sr-start')), warn: !!document.querySelector('.sr-warn'), tel: [...document.querySelectorAll('.sr-warn a[href="tel:112"]')].some(a => a.getBoundingClientRect().height > 0) }; });
+      if (!first.go) bad(`${id}#${m} pirmame ekrane nematyti mygtuko „Į pratimą“`);
+      if (!first.warn && !first.start) bad(`${id}#${m} be įspėjimo, bet „Pradėti“ netelpa pirmame ekrane`);
+      if (['eq', 'aq', 'pq'].includes(id) && !first.tel) bad(`${id}#${m} nematyti 112`);
+      await p.click('.sr-go');
+      if (!await p.evaluate(() => { const r = document.querySelector('.sr-start').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })) bad(`${id}#${m} paspaudus „Į pratimą“ nematyti „Pradėti“`);
+      await p.evaluate(() => scrollTo(0, 0));
       if (deepOn) {
         // suskleidžiami skyriai: visi 7, apie 1500 žodžių būdui; atidaryti irgi telpa
         const d = await p.evaluate(() => { const all = [...document.querySelectorAll('.sr-more')]; const words = document.querySelector('.sr-main').textContent.split(/\s+/).filter(w => /\p{L}/u.test(w)).length;

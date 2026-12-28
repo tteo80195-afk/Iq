@@ -136,7 +136,8 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Kai jausmas toks stiprus, kad negali galvoti – pirma saugumas ir nusiraminimas.',
       'Jei įvardijimas virsta valandų narpliojimu.',
       'Vietoj pagalbos, kai kyla minčių susižaloti – skambink 112 ar emocinės paramos linija.',
-      'Primetant žodį kitam žmogui („tu tiesiog pavydi“).'
+      'Primetant žodį kitam žmogui („tu tiesiog pavydi“).',
+      'Kai žodžio ieškojimas virsta ilgu savęs narstymu ir savijauta nuo to tik blogėja – sustok ir užsiimk kuo nors kitu, o jei tai kartojasi, pasikalbėk su specialistu'
     ],
     duk: [
       ['O jeigu nieko nejaučiu?', '<p>Gali užrašyti „tuštuma“ arba „nežinau“ ir pradėti nuo kūno: ar įtempta, ar sunku, ar šilta? Jei nejautra tęsiasi ilgai, pasitark su specialistu.</p>'],
@@ -212,7 +213,8 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Kai susiduri su smurtu, patyčiomis ar išnaudojimu – reikia saugotis ir ieškoti pagalbos, ne keisti požiūrį.',
       'Netekties ūmiu metu – skausmas nėra mąstymo klaida.',
       'Jei perkainojimas virsta savęs įtikinėjimu, kad nieko nereikia daryti.',
-      'Esant ilgalaikei depresijai ar nerimo sutrikimui vien kortelių nepakanka.'
+      'Esant ilgalaikei depresijai ar nerimo sutrikimui vien kortelių nepakanka.',
+      'Kai situaciją iš tikrųjų reikia keisti, o ne matyti gražiau: smurtas, patyčios ar pavojus reikalauja veiksmų ir pagalbos, ne naujo aiškinimo'
     ],
     duk: [
       ['Ar tai ne saviapgaulė?', '<p>Ne, jei renkiesi tikėtiną paaiškinimą ir pripažįsti, ko nežinai. Saviapgaulė – kai atmeti faktus.</p>'],
@@ -360,7 +362,8 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Gilinantis į sunkią traumą be specialisto.',
       'Jei rašymas virsta kasdieniu tos pačios nuoskaudos kartojimu.',
       'Jei tekstą gali perskaityti žmogus, nuo kurio tau nesaugu.',
-      'Kai esi labai pavargęs ir prieš pat miegą, jei pastebėjai, kad po to neužmiegi'
+      'Kai esi labai pavargęs ir prieš pat miegą, jei pastebėjai, kad po to neužmiegi',
+      'Kai parašyto teksto negali saugiai laikyti ir bijai, kad jį perskaitys kiti, – tada geriau nerašyti to, kas pakenktų, arba lapą iškart sunaikinti'
     ],
     duk: [
       ['Ar svarbi rašyba?', '<p>Ne. Taisymas stabdo mintį.</p>'],
@@ -439,7 +442,8 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Vietoj atsakomybės, kai nuskriaudei kitą – pirmiausia atitaisyk žalą.',
       'Jei švelnumas sau kelia stiprią įtampą ar ašaras, kurių nesuvaldai – geriau su specialistu.',
       'Kaip depresijos ar valgymo sutrikimų gydymas.',
-      'Kai patiri smurtą ar žeminimą – reikia pagalbos, ne geresnio tono sau.'
+      'Kai patiri smurtą ar žeminimą – reikia pagalbos, ne geresnio tono sau.',
+      'Kai atjauta sau painiojama su atsakomybės vengimu: pripažinti, kad sunku, ir vis tiek ištaisyti padarytą žalą – du dalykai, kurie dera vienas su kitu'
     ],
     duk: [
       ['Ar be griežtumo sau nesutingsiu?', '<p>Trečia dalis – konkretus žingsnis – tam ir yra. Atjauta be veiksmo būtų tik pusė pratimo.</p>'],

@@ -63,7 +63,8 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Kai tikslas primestas ir tau visiškai nesvarbus – pirmiausia spręsk, ar jo nori',
       'Kai elgesys susijęs su priklausomybe ar valgymo sutrikimu – reikia specialisto, ne vien plano',
       'Kai aplinkybės nenuspėjamos ir reikia lanksčiai reaguoti, o ne sekti scenarijų',
-      'Kaip vaistų dozavimo ar saugos procedūrų pakaitalas – ten galioja oficialios instrukcijos'
+      'Kaip vaistų dozavimo ar saugos procedūrų pakaitalas – ten galioja oficialios instrukcijos',
+      'Kai dienos ritmas taip pasikeitė, kad signalas nebepasirodo: per atostogas ar ligą planą verta laikinai atidėti, o ne laikyti nesėkme'
     ],
     duk: [
       ['Kuo planas skiriasi nuo priminimo telefone?', '<p>Priminimas pypteli nustatytu laiku, o „jei–tai“ planas susieja situaciją su veiksmu, todėl gali veikti ir be telefono. Juos galima derinti.</p>'],
@@ -310,7 +311,8 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Laisvam kūrybiniam paieškojimui, kur rezultatas dar neaiškus – kelk mokymosi tikslą',
       'Kai planavimas tampa būdu nedaryti: po dešimties minučių pradėk veikti',
       'Poilsiui ir santykiams matuoti kaip projektui, jei tai tik didina įtampą',
-      'Skubioje nelaimėje – veik pagal saugos tvarką ir skambink 112'
+      'Skubioje nelaimėje – veik pagal saugos tvarką ir skambink 112',
+      'Kai žingsnių daug, o laiko ar pagalbos akivaizdžiai nepakanka: tada pirmas žingsnis yra derėtis dėl termino ar apimties'
     ],
     duk: [
       ['Kiek žingsnių turėtų būti?', '<p>Tiek, kad pirmas būtų aiškus ir mažas. Dažnai pakanka penkių šešių artimiausių.</p>'],
@@ -392,7 +394,8 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Kai klaida pavojinga: elektra, dujos, chemikalai, vairavimas, vaistai',
       'Kai visai neturi pradinių žinių ir nė nesupranti klausimo – pirma reikia įvado',
       'Kai nėra, kas po bandymų paaiškins ar patikrins',
-      'Kai žmogus jau nusivylęs ir išsekęs – tada padėk, o ne laukite'
+      'Kai žmogus jau nusivylęs ir išsekęs – tada padėk, o ne laukite',
+      'Kai strigimas vyksta prieš auditoriją ir kelia gėdą: bandymams reikia saugios aplinkos, kurioje klysti galima be pašaipų'
     ],
     duk: [
       ['Kiek laiko strigti?', '<p>Tyrimuose tai buvo suplanuota pamokos dalis. Sau galima susitarti dėl kelių būdų ar dešimties minučių – praktinis patarimas.</p>'],

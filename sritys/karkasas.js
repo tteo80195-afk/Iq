@@ -23,7 +23,7 @@
       else if (k === 'class') e.className = v;
       else e.setAttribute(k, v === true ? '' : v);
     }
-    for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+    for (const c of kids.flat(Infinity)) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
     return e;
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -142,11 +142,11 @@
     const chips = el('div', { class: 'sr-levels', role: 'group', 'aria-label': 'Lygis' },
       [1, 2, 3, 4, 5, 6].map(n => el('button', { type: 'button', class: 'sr-lv' + (n === level ? ' on' : ''), 'aria-pressed': String(n === level), 'aria-label': n + ' lygis', onclick: () => openExercise(page, m, n) }, String(n))));
     const box = el('div', { class: 'sr-box' });
-    host.append(el('p', { class: 'note' }, 'Pasirink lygį (1 – lengviausias):'), chips, el('p', { class: 'sr-lvd' }, el('b', null, level + ' lygis: '), m.ex.levels[level - 1]), box);
+    host.append(el('p', { class: 'note sr-lvn' }, 'Pasirink lygį (1 – lengviausias):'), chips, el('p', { class: 'sr-lvd' }, el('b', null, level + ' lygis: '), m.ex.levels[level - 1]), box);
     const go = el('button', { type: 'button', class: 'btn sr-start' }, 'Pradėti');
     const begin = () => { const { x } = makeCtx(page, m, level, box); box.textContent = ''; m.ex.run(x); if (!box.contains(document.activeElement)) box.scrollIntoView({ block: 'nearest' }); };
     go.onclick = begin;
-    box.append(el('p', null, m.ex.goal), el('div', { class: 'sr-row' }, go));
+    box.append(el('div', { class: 'sr-row' }, go), el('p', null, m.ex.goal));
     if (autostart) begin();
   }
 
@@ -191,16 +191,19 @@
     const a = window.IQ_SRITYS.find(s => s.id === page.id);
     document.title = m.title + ' · ' + a.k + ' · Proto treniruoklis';
     const key = page.id + '.' + m.id;
+    // „Į pratimą“ matomas pirmame telefono ekrane, net kai virš pratimo yra ilgas saugos ar pagalbos įspėjimas
+    const toEx = el('button', { type: 'button', class: 'sr-go', style: 'color:' + a.c, onclick: () => { const s = document.getElementById('s-pratimas'); s.scrollIntoView(); s.querySelector('h2').focus({ preventScroll: true }); } }, 'Į pratimą ↓');
     root.append(el('section', { class: 'sr-hero small', style: 'background:' + a.c }, el('div', { class: 'wrap' },
-      el('a', { class: 'sr-back', href: a.id + '.html#' }, '← ' + a.k + ': visi 6 būdai'), el('h1', null, m.title), el('p', null, m.sub))));
+      el('div', { class: 'sr-top' }, el('a', { class: 'sr-back', href: a.id + '.html#' }, '← ' + a.k + ': visi 6 būdai'), toEx), el('h1', null, m.title), el('p', null, m.sub))));
     const w = el('div', { class: 'wrap sr-main' }); root.append(w);
     (page.warnings || []).forEach(n => w.append(el('aside', { class: 'sr-warn', html: n })));
-    w.append(el('p', null, badge(m.evidence), ' ', m.evidenceWhy));
     const secs = [];
     const sec = (id, title, ...kids) => { const s = el('section', { class: 'sr-sec', id: 's-' + id }, el('h2', { tabindex: '-1' }, title), ...kids); secs.push([id, title, s]); return s; };
-    const jump = el('div', { class: 'sr-jump' }); w.append(jump);
     exBox = el('div', { class: 'sr-ex' });
     w.append(sec('pratimas', 'Pratimas', exBox));
+    w.append(el('p', null, badge(m.evidence), ' ', m.evidenceWhy));
+    const jump = el('div', { class: 'sr-jump' });
+    w.append(el('details', { class: 'sr-toc' }, el('summary', null, 'Turinys: visi šio būdo skyriai'), jump));
     w.append(sec('kas', 'Kas tai ir kodėl', el('div', { html: m.what })));
     const deep = (window.SR_DEEP || {})[key] || {};
     const opened = u => (deep.atversta || {})[u];

@@ -497,7 +497,7 @@ Aktorius pasižiūri į afišą.`.split('\n').filter(Boolean);
         evidenceWhy: 'Tyrimų rezultatai prieštaringi: vieni apribojimai padeda, kiti trukdo.',
         what: '<p>Visiška laisvė dažnai veda prie pirmos įprastos minties. Taisyklė („visi žodžiai ta pačia raide“) priverčia peržiūrėti daugiau variantų.</p><p>Puslapis tikrina tik formalias taisykles – prasmę ir grožį vertini pats.</p>',
         steps: ['Perskaityk visas taisykles.', 'Surašyk tinkamus žodžius į sąrašą.', 'Sudėk juos į prasmingą sakinį.', 'Perrašyk, kad būtų įdomiau.', 'Perskaityk garsiai.'],
-        games: [['zodis', 'Žodžio spėjimas'], ['anag', 'Anagramos']],
+        games: [['zodle', 'Žodlė'], ['anagramos', 'Anagramos']],
         plan: ['1 lygis.', '1 lygis: tris kartus apie tą patį.', '2 lygis.', 'SMS be jungtuko „ir“.', '3 lygis.', '3 lygis su kita raide.', 'Poilsis.', '4 lygis.', 'Trijų sakinių laiškas su viena savo taisykle.', '5 lygis.', '5 lygis.', '6 lygis.', 'Sugalvok taisyklę draugui.', 'Parašyk 50 žodžių istoriją.'],
         measure: '<p>Įvykdytų užduočių skaičius ir ar rezultatas prasmingas; išsisaugok mėgstamiausius.</p>',
         mistakes: ['Laikaisi taisyklės, bet sakinys beprasmis.', 'Taisyklių tiek, kad nebenori nieko daryti.', 'Netaisai pirmo juodraščio.'],
