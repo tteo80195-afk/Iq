@@ -225,7 +225,7 @@ Kiekvienam iš 42 būdų ~1500 žodžių (7 suskleidžiami skyriai, pratimas vir
 - [x] Gilinimas: SQ
 - [x] Gilinimas: AQ
 - [x] Gilinimas: CQ
-- [ ] Gilinimas: PQ
+- [x] Gilinimas: PQ
 - [ ] Gilinimas: MQ
 - 09:09 UTC – 09:09 UTC: IQ gilinimas – 6 būdai po 1615–1887 žodžius (skaičiuota visas būdo puslapis); pilnai skaityti 2 šaltiniai; bankai: sąlygos 5–6 → 49 situacijos ir generatoriai, žodžiai 52 → 354, kortelės 52 → 423 + atvirkštinės; matricos ir figūros 10 kartų iš eilės nesikartoja. Pataisyta: „Pagal amžių“ ir „Klausimai“ buvo rodomi kaip [object…].
 - 09:22 UTC – 09:22 UTC: visas tests/visi.sh praėjo (exit 0, 110 žaidimų). EQ gilinimas – 6 būdai po 1501–1520 žodžių; pilnai skaityti 5 šaltiniai; bankai: veidai generuojami su skirtingais bruožais, perkainojimo kortelės 48 → 431 teiginys, atjautos situacijos 6 → 60, rašymo temos 6 → 72, jausmų žodžiai 36 → 72.
@@ -234,3 +234,4 @@ Kiekvienam iš 42 būdų ~1500 žodžių (7 suskleidžiami skyriai, pratimas vir
 - 09:46 UTC – AQ: „Pirma pabandyk“ tekstas papildytas iki 1500 žodžių ribos (ankstesnis commit išsiųstas su 1498).
 - 09:55 UTC – CQ išplėstas (≥1500 žodžių būdui). Bankai: 91+ daiktas, 79 žodžių trejetai, 40+40 tiltų žodžių, 90+ privalomų žodžių, temos, 60 inkubacijos klausimų, 41 SCAMPER daiktas, 52 analogijos ir 52 pašaliniai variantai. Atversti pilni tekstai: PMID 25400565, 34140408, 24782742; ERIC ir kiti – santraukos.
 - 10:03 UTC – Patikra Nr. 1 ištaisyta: (1) nuorodos į žaidimus 14 būdų puslapių buvo matomos kaip tekstas (el() suplokštindavo tik vieną lygį); CQ rodė į neegzistuojančius zodis ir anag – dabar zodle ir anagramos; (2) telefone „Pradėti“ buvo 1,5–2 ekranai žemiau – dabar „Į pratimą“ pirmame ekrane, skyrių mygtukai suskleistame „Turinyje“, pratimas iškart po įspėjimo, pagalbos blokas sutankintas (112 matomas). Testai papildyti abiem dalykais. 1500 žodžių testas skaičiuoja visą būdo puslapį (su antraštėmis, šaltiniais ir įspėjimais).
+- 10:06 UTC – PQ: ilgas turinys (1501–1581 žodžių būdui), 14 judesių ir užuominų bankai. Judesiai jėgos pratime sąmoningai kartojasi (sukasi eile). Atversti pilni tekstai: 29858465, 33239350, 35228201, 25454674, 42625730, 35147898, 36044424. Atskiro tikrintojo patikra – dar po MQ. Testai: sritys-logika, sritys.js pq praėjo.
