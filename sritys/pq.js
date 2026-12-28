@@ -399,8 +399,8 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
     howto: '<h2>Kaip naudotis</h2><ol><li>Pradėk nuo 1 lygio, net jei atrodo per lengva.</li><li>Rinkis du būdus ir daryk juos dvi savaites.</li><li>Kitus pridėk vėliau – po truputį.</li></ol>',
     methods: [
       {
-        id: 'ejimas', title: 'Ėjimas pagal ritmą', sub: 'Eiti žvaliai: apie 100 žingsnių per minutę.', evidence: 'v',
-        evidenceWhy: 'PSO rekomenduoja vidutinio intensyvumo judėjimą, o 100 žingsnių per minutę – apytikslis jo orientyras suaugusiesiems. Ėjimo poveikio metaanalizių čia necituojame.',
+        id: 'ejimas', title: 'Ėjimas pagal ritmą', sub: 'Eiti žvaliai: apie 100 žingsnių per minutę.', evidence: 'l',
+        evidenceWhy: 'PSO rekomenduoja vidutinio intensyvumo judėjimą, o 100 žingsnių per minutę – apytikslis jo orientyras suaugusiesiems. Ėjimo poveikio metaanalizių čia necituojame, todėl žyma žema.',
         what: '<p>Ėjimas – prieinamiausias aerobinis judėjimas. Tyrimuose apie <b>100 žingsnių per minutę</b> daugumai suaugusiųjų atitinka vidutinį intensyvumą, tačiau žmonės skiriasi, todėl klausyk savijautos (kalbėjimo testas).</p>',
         steps: ['Apsiauk patogius batus.', 'Kelias minutes eik ramiai.', 'Įjunk ritmą ir derink žingsnį.', 'Rankos laisvai juda, žvilgsnis pirmyn.', 'Pabaigoje sulėtink.'],
         plan: ['1 lygis.', '2 lygis.', '2 lygis.', 'Poilsis ar ramus pasivaikščiojimas.', '3 lygis.', '3 lygis lauke.', 'Ilgesnis neskubus pasivaikščiojimas.', '4 lygis.', '4 lygis.', 'Poilsis.', '5 lygis.', '5 lygis.', '6 lygis (jei jautiesi gerai).', '10 min. žvaliai be ekrano; palygink savijautą.'],

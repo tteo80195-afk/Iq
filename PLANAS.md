@@ -347,3 +347,4 @@ Pilno tests/visi.sh (kopija 12:57 UTC, kodas prieš veidų pataisymą ir lygių 
 - Palikta savininko sprendimui: ar apskritai rodyti smegenų žemėlapį ir lygių komentarus (brain.js, brain-games.js), liko žodis „išskirtinis“ 6 lygio komentaruose
 - [x] Kalbos korektūra: visi 7 puslapiai (trys atskiri korektoriai; node --check, sritys-logika ir sritys testai praėjo)
 - [x] mq#sydas „21 nakt..“ (taip pat pq#miegas ir įvesto teksto santraukos mq, cq) – pataisyta; 5491 ekranas be „..“ (tikrinta mq, cq, pq)
+- [x] Faktų patikra AQ, CQ, PQ, MQ (šaltiniai atsiversti iš naujo, PMC – visu tekstu): 1 klaida (Kapur 2023: tirtos mokinių grupės, ne pavieniai mokiniai), pridėtos 4 nutylėtos ribos, 2 žymos nuleistos (pq ėjimas, mq šydas: dabar 0 stiprių, 18 vidutinių, 24 silpnos). Pagalbos numeriai atitinka oficialius puslapius (neskambinta)

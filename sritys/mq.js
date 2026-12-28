@@ -478,8 +478,8 @@
         ex: { goal: 'Rask ar parašyk stipriausią priešingą argumentą.', levels: ['atpažink iš 3.', 'parašyk 2 teiginiams.', 'dar 2 teiginiai.', 'du skirtingi argumentai.', '+ kas pakeistų nuomonę.', '+ kito žmogaus požiūris ir tikrumas.'], run: runCounter }
       },
       {
-        id: 'sydas', title: 'Nežinojimo šydas', sub: 'Dalyti taip, lyg nežinotum, kas būsi.', evidence: 'v',
-        evidenceWhy: 'Eksperimentai rodo, kad toks mąstymas keičia sprendimus; ar tai „geriau“, priklauso nuo vertybių.',
+        id: 'sydas', title: 'Nežinojimo šydas', sub: 'Dalyti taip, lyg nežinotum, kas būsi.', evidence: 'l',
+        evidenceWhy: 'Vienas straipsnis su keliais eksperimentais rodo, kad toks mąstymas keičia sprendimus tam tikrose dilemose; sąžiningos dalybos netirtos, o ar tai „geriau“, priklauso nuo vertybių.',
         what: '<p>Filosofas Johnas Rawlsas siūlė rinktis taisykles „už nežinojimo šydo“ – nežinant savo padėties. Pratime paskirstai išteklius, o tada burtai parodo, kas esi.</p>',
         steps: ['Išvardyk visus, kuriuos sprendimas palies.', 'Įsivaizduok, kad gali atsidurti bet kurio vietoje.', 'Paskirstyk.', 'Patikrink blogiausią padėtį.', 'Sužinojęs savo vietą, sąžiningai pastebėk, ar norisi keisti.'],
         plan: ['1 lygis.', '2 lygis.', '3 lygis.', 'Pritaikyk namų ruošos dalyboms.', '3 lygis.', '4 lygis.', 'Poilsis.', '4 lygis.', 'Pasiūlyk šydo taisyklę šeimai ar komandai.', '5 lygis.', '5 lygis.', '6 lygis.', 'Išklausyk tą, kam teko sunkiausia dalis.', 'Peržiūrėk savo principą.'],

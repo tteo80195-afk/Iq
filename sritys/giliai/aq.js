@@ -21,7 +21,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kaip patikrinti, ar planas geras</h3>
 <p>Įsivaizduok, kad planą perskaito nepažįstamas žmogus. Ar jis suprastų, kurią akimirką ir ką tiksliai turi daryti? Jei jam kiltų klausimų „kada?“ ar „kiek?“, patikslink. Antras klausimas: ar veiksmą galėtum atlikti net blogiausią savaitės dieną? Jei ne, sumažink.</p>`,
     tyrimai: `<h3>Metaanalizė apie psichikos sveikatos sunkumus</h3>
-<p>Toli, Webb ir Hardy (2016) – atversta santrauka. 29 eksperimentiniai tyrimai su žmonėmis, turinčiais diagnozę arba aukštus klinikinių skalių balus. Atmetus vieną labai didelį išsiskiriantį rezultatą, „jei–tai“ planų poveikis tikslų siekimui buvo didelis (d = 0,99; 28 palyginimai, 1636 žmonės). Autoriai rašo, kad reikia daugiau tyrimų su įvairesniais sunkumais.</p>
+<p>Toli, Webb ir Hardy (2016) – atversta santrauka. 29 eksperimentiniai tyrimai su žmonėmis, turinčiais diagnozę arba aukštus klinikinių skalių balus. Atmetus vieną labai didelį išsiskiriantį rezultatą, „jei–tai“ planų poveikis tikslų siekimui buvo didelis (d = 0,99; 28 palyginimai, 1636 žmonės). Tyrimuose su daugiau nei 35 žmonėmis grupėje poveikis buvo daug mažesnis (d = 0,27), nors šis skirtumas statistiškai nereikšmingas. Autoriai rašo, kad reikia daugiau tyrimų su įvairesniais sunkumais.</p>
 <h3>Planai kartu su mintiniu kontrastavimu</h3>
 <p>Wang, Wang ir Gai (2021) – atvertas visas tekstas. 24 imtys iš 21 straipsnio, iš viso 15 907 dalyviai; įtraukti tik lauko (ne laboratoriniai) tyrimai anglų ir kinų kalbomis. Bendras poveikis mažas–vidutinis: g = 0,336 (95 % patikimumo intervalas 0,229–0,443). Piltuvinė diagrama nesimetriška – tikėtina, kad dalis nereikšmingų tyrimų nepaskelbta; pakoregavus įvertis sumažėja iki 0,242.</p>
 <h3>Ko tai nerodo</h3>
