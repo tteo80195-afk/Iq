@@ -218,6 +218,7 @@
           me.forced ? el('p', { class: 'sr-ask' }, 'Dalį atsakymų priėmiau tokius, kokie yra. Jei tai buvo tik bandymas, šis rezultatas nieko nesako – pratimas veikia, kai rašai savais žodžiais.') : null);
         x.add(res); say(res.textContent);
         x.row(x.btn('Dar kartą', () => start(level), 'alt'), level < 6 ? x.btn('Kitas lygis →', () => start(level + 1)) : null);
+        x.add(el('p', null, el('a', { class: 'sr-link', href: 'index.html' }, '← Į pradžią: šiandienos planas')));
         const hist = document.querySelector('#sr-hist'); if (hist) drawHist(hist, key);
       }
     };
@@ -234,11 +235,12 @@
     const chips = el('div', { class: 'sr-levels', role: 'group', 'aria-label': 'Lygis' },
       [1, 2, 3, 4, 5, 6].map(n => el('button', { type: 'button', class: 'sr-lv' + (n === level ? ' on' : ''), 'aria-pressed': String(n === level), 'aria-label': n + ' lygis', onclick: () => openExercise(page, m, n) }, String(n))));
     const box = el('div', { class: 'sr-box', role: 'group', 'aria-label': 'Pratimas' });
-    host.append(el('p', { class: 'note sr-lvn' }, 'Pasirink lygį (1 – lengviausias):'), chips, el('p', { class: 'sr-lvd' }, el('b', null, level + ' lygis: '), m.ex.levels[level - 1]), box);
+    host.append(el('p', { class: 'note sr-lvn' }, 'Pasirink lygį (1 – lengviausias):'), chips, box);
     const go = el('button', { type: 'button', class: 'btn sr-start' }, 'Pradėti');
     const begin = () => { const focused = had || box.contains(document.activeElement); const { x } = makeCtx(page, m, level, box); box.textContent = ''; if (focused) keepFocus(box); m.ex.run(x); if (!box.contains(document.activeElement) || document.activeElement === box) box.scrollIntoView({ block: 'nearest' }); };
     go.onclick = begin;
-    box.append(el('div', { class: 'sr-row' }, go), el('p', null, m.ex.goal));
+    // lygio aprašas po mygtuko, kad „Pradėti“ tilptų pirmame telefono ekrane
+    box.append(el('div', { class: 'sr-row' }, go), el('p', { class: 'sr-lvd' }, el('b', null, level + ' lygis: '), m.ex.levels[level - 1]), el('p', null, m.ex.goal));
     if (autostart) begin();
     else if (had) chips.children[level - 1].focus({ preventScroll: true });
   }

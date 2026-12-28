@@ -46,26 +46,29 @@
     return h.some(r => r.d >= start) ? ['done', '✓ šią savaitę bandyta'] : ['', 'bandyta anksčiau (' + times(h.length) + ')'];
   }
 
-  // trumpa eilutė viršuje, kad šiandienos būdą matytum neslinkdamas
-  function todayHtml() {
-    const p = plan(), m = find(p.items[daysBetween(p.start, iso(new Date()))]);
-    return `<p class="todayline">Mano savaitė, šiandien: <a href="${link(m)}">${area(m[0]).k} · ${esc(m[2])}</a></p>`;
-  }
-
-  function weekHtml(open) {
+  // vienas šiandienos planas: savaitės būdas ir (iš core.js) vienas žaidimas
+  let second = '';
+  function weekHtml(open, extra) {
+    if (extra !== undefined) second = extra;
     const p = plan(), today = iso(new Date()), now = daysBetween(p.start, today);
     const row = (key, i) => {
       const m = find(key), a = area(m[0]), d = date(p.start); d.setDate(d.getDate() + i);
       const [cls, st] = status(key, p.start);
       return `<li class="${cls} ${i === now ? 'today' : ''}"><a href="${link(m)}" style="--zc:${a.c}"><em>${i === now ? 'Šiandien' : DAYS[d.getDay()]}</em><i>${a.k}</i><b>${esc(m[2])}</b><span>${st}</span></a></li>`;
     };
+    const m = find(p.items[now]);
     const hist = history();
+    const done = (hist[p.items[now]] || []).some(r => r.d === today);
     const tried = (window.IQ_BUDAI || []).filter(m => (hist[m[0] + '.' + m[1]] || []).length);
-    return `<section class="week" aria-label="Mano savaitė">
-      <h2 class="zt">Mano savaitė</h2>
-      <p class="note">Po vieną būdą iš kiekvienos srities 7 dienoms. Praleista diena nieko nesugadina.</p>
-      <ol class="weeklist">${row(p.items[now], now)}</ol>
-      <details class="weekall"${open ? ' open' : ''}><summary>Visa savaitė (7 dienos)</summary>
+    return `<section class="week" aria-label="Šiandien">
+      <div class="todaycard">
+        <h2>Pradėk šiandien · apie 10 min.</h2>
+        <p class="todayline"><a class="btn${done ? ' alt' : ''}" href="${link(m)}">${done ? '✓ 1. Atlikta' : '1. Pradėti'}: ${area(m[0]).k} · ${esc(m[2])}</a></p>
+        <p class="note">${done ? 'Pratimas šiandien atliktas. Toliau – 2 žingsnis ↓' : 'Pratimas · ' + status(p.items[now], p.start)[1]}</p>
+        ${second}
+      </div>
+      <details class="weekall"${open ? ' open' : ''}><summary>Mano savaitė: visos 7 dienos</summary>
+        <p class="note">Po vieną būdą iš kiekvienos srities 7 dienoms. Praleista diena nieko nesugadina.</p>
         <ol class="weeklist">${p.items.map(row).join('')}</ol>
         <button type="button" class="btn alt" id="weeknew">Sudaryti kitą savaitę</button>
       </details>
@@ -84,23 +87,37 @@
       return words.every(w => all.includes(w)) ? { m, a, rank: words.every(w => title.includes(w)) ? 0 : 1 } : null;
     }).filter(Boolean).sort((x, y) => x.rank - y.rank);
   }
+  function gameSearch(q) {
+    const words = plain(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(w => w.length >= 6 ? w.slice(0, -2) : w.length === 5 ? w.slice(0, -1) : w);
+    if (!words.length || !window.IQ_SAVAITE.games) return [];
+    return window.IQ_SAVAITE.games().map(g => {
+      const name = plain(g.name), all = plain(g.name + ' ' + g.text);
+      return words.every(w => all.includes(w)) ? { g, rank: words.every(w => name.includes(w)) ? 0 : 1 } : null;
+    }).filter(Boolean).sort((x, y) => x.rank - y.rank).map(x => x.g);
+  }
+  // ieškant pagalbos – pirmiausia numeriai (patikrinti 2026-12-28, žr. pagalba.js)
+  const HELP = /savizud|nusizud|zudy|kriz|pagalb|^ *112|116 ?123|depres|noriu mirt|psicholog|terapij/;
+  const helpHtml = q => HELP.test(plain(q)) ? '<p class="homehelp">Jei pavojus gyvybei – <a href="tel:112">112</a>. Emocinė parama – <a href="tel:116123">116 123</a> (Vilties linija). Daugiau: <a href="https://pagalbasau.lt/" target="_blank" rel="noopener">pagalbasau.lt</a></p>' : '';
   function hitsHtml(q) {
-    const r = search(q);
-    if (!r) return '';
-    if (!r.length) return '<p class="note">Nieko nerasta. Pabandyk kitą žodį, pvz., „miegas“, „stresas“ ar „ginčas“.</p>';
-    return `<p class="note">Rasta: ${r.length}</p><ul class="hits">${r.map(({ m, a }) => `<li><a href="${link(m)}"><b>${esc(m[2])}</b><span>${a.k} · ${esc(m[3])}</span></a></li>`).join('')}</ul>`;
+    const r = search(q), help = helpHtml(q);
+    if (!r) return help;
+    const games = gameSearch(q);
+    if (!r.length && !games.length) return help || '<p class="note">Nieko nerasta. Pabandyk kitą žodį, pvz., „miegas“, „stresas“ ar „ginčas“.</p>';
+    const gameList = games.length ? `<p class="note">Žaidimai: ${games.length}${games.length > 8 ? ' (rodomi 8, visi – <a href="#zaidimai">žaidimų sąraše</a>)' : ''}</p><ul class="hits">${games.slice(0, 8).map(g => `<li><a href="${g.href}"><b>${esc(g.name)}</b><span>${esc(g.sub)}</span></a></li>`).join('')}</ul>` : '';
+    if (!r.length) return help + gameList;
+    return help + `<p class="note">Būdai: ${r.length}</p><ul class="hits">${r.map(({ m, a }) => `<li><a href="${link(m)}"><b>${esc(m[2])}</b><span>${a.k} · ${esc(m[3])}</span></a></li>`).join('')}</ul>` + gameList;
   }
 
   let query = '';
   window.IQ_SAVAITE = {
-    searchHtml: () => `<input class="search areaq" id="budaiq" type="search" placeholder="Ieškoti: miegas, stresas…" aria-label="Ieškoti tarp 42 būdų" value="${esc(query)}"><div id="budaihits" aria-live="polite">${hitsHtml(query)}</div>${todayHtml()}`,
+    searchHtml: () => `<input class="search areaq" id="budaiq" type="search" placeholder="Ieškoti: miegas, sudoku, stresas…" aria-label="Ieškoti tarp 42 būdų ir žaidimų" value="${esc(query)}"><div id="budaihits" aria-live="polite">${hitsHtml(query)}</div>`,
     weekHtml,
     bind(root) {
       const q = root.querySelector('#budaiq'), out = root.querySelector('#budaihits');
       if (q) q.oninput = () => { query = q.value; out.innerHTML = hitsHtml(query); };
       const again = () => {
         const b = root.querySelector('#weeknew');
-        if (b) b.onclick = () => { plan(true); root.querySelector('.week').outerHTML = weekHtml(true); root.querySelector('.todayline').outerHTML = todayHtml(); again(); root.querySelector('#weeknew').focus(); };
+        if (b) b.onclick = () => { plan(true); root.querySelector('.week').outerHTML = weekHtml(true); again(); root.querySelector('#weeknew').focus(); };
       };
       again();
     }

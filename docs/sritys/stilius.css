@@ -198,3 +198,12 @@ html{overflow-anchor:none}
 .iq-match{min-width:min(220px,100%)!important}
 .pq-hold{max-width:100%}
 @media(max-width:400px){.sr-opts.grid .sr-opt.iq-card{font-size:.875rem}}
+
+/* būdo puslapis: pagalbos blokas trumpas, kad „Pradėti“ liktų pirmame telefono ekrane */
+.sr-helpmore>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:600}
+.sr-helpmore>summary::before{content:'▸';margin-right:8px}
+.sr-helpmore[open]>summary::before{content:'▾'}
+#s-pratimas>h2{margin-top:10px}
+.sr-main>.sr-warn{margin:8px 0;padding:8px 12px}
+.sr-warn .sr-help a{min-height:28px}
+@media(max-width:600px) and (max-height:700px){.sr-hero.small p{display:none}.sr-hero.small{padding:6px 0 10px}}

@@ -968,6 +968,7 @@ function leaveDuel(){
   if(S.key){ document.removeEventListener('keydown', S.key); S.key=null; }
   if(S.net){ netClose(S.net); S.net=null; }
   setup();
+  window.scrollTo(0,0);
 }
 function rematch(){
   const S=SES; if(!S || !S.M) return;
