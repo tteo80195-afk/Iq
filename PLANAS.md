@@ -267,3 +267,4 @@ Sprendimai:
 - Nuleista 10 žymų: tikrintojas siūlė 9, o „pusiausvyra“ (paskutinė „stiprūs“, ribinė) nuleista pagal taisyklę „abejojant – žemesnė“. Dabar: 0 stiprių, 20 vidutinių, 22 silpnos. Tikrintojo siūlytų naujų šaltinių, kurie kai kurias žymas grąžintų į „stiprūs“, nepridėjau: patys jų neskaitėme.
 - Pastaba savininkui: senoji dalis vadina lygius „IQ 90–150“ ir rodo „treniruočių IQ lygį“; tai neišmatuota skalė. Nekeičiau.
 - 12:06 UTC – Užduoties Nr. 4 pakeitimai įrašyti; testai paleisti.
+- 12:18 UTC – Ant galutinio kodo (594a87f) praėjo sritys-logika, sritys (7 puslapiai, 6 lygiai, 142 nuorodos), tekstas, pradžia, naujokas, ribos, klaviatūra (42) ir test-compat. Pilnas tests/visi.sh dar vyksta.
