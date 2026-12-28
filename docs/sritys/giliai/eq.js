@@ -53,7 +53,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Vakare prisimink vieną pokalbį: ką matei veide ir ką žmogus pasakė žodžiais?',
       'Paklausk artimojo, kaip atrodo jo veidas, kai jis susikaupęs – ir palygink su savo spėjimais.',
       'Pažiūrėk į savo veidą veidrodyje galvodamas apie smagų ir apie nemalonų dalyką: kas pasikeitė?',
-      'Susitikime prieš darydamas išvadą „jam nepatinka“, paklausk, ar yra abejonių.',
+      'Susitikime, prieš darydamas išvadą „jam nepatinka“, paklausk, ar yra abejonių.',
       'Artimam žmogui pasakyk, kaip nori, kad su tavimi elgtųsi, kai atrodai nusiminęs.'
     ],
     netinka: [
@@ -66,7 +66,7 @@ window.SR_DEEP = window.SR_DEEP || {};
       ['Kodėl gyvenime sunkiau nei pratime?', '<p>Piešiniai perdėti ir tylūs. Gyvi veidai keičiasi greitai, žmonės slepia ar sušvelnina jausmus, o prasmė priklauso nuo situacijos.</p>'],
       ['Ar yra „universalios“ emocijų išraiškos?', '<p>Barrett apžvalgos išvada: tam tikrų dėsningumų yra, bet jie per silpni ir per įvairūs, kad iš vien veido būtų galima patikimai pasakyti, ką žmogus jaučia.</p>'],
       ['Aš vis painioju baimę ir nuostabą.', '<p>Šiuose piešiniuose baimės burna ištempta į šonus, o antakiai suartėję; nuostabos – burna apvali. Gyvenime jas skirti dar sunkiau.</p>'],
-      ['Ar padeda žiūrėti ilgiau?', '<p>Pratime ilgiau žiūrėti galima iki 5 lygio. 6 lygis riboja laiką tik tam, kad išmoktum pirmiausia griebti svarbiausias sritis.</p>'],
+      ['Ar padeda žiūrėti ilgiau?', '<p>Pratime ilgiau žiūrėti galima iki 5 lygio. 6 lygis riboja laiką tik tam, kad išmoktum pirmiausia aprėpti svarbiausias sritis.</p>'],
       ['Ar verta mokytis mikroišraiškų?', '<p>Šio puslapio šaltiniai to netyrė, todėl nieko neteigiame ir tam pratimo neturime.</p>'],
       ['Ką daryti, jei žmogus sako, kad viskas gerai, o atrodo kitaip?', '<p>Pasakyk, ką pastebėjai, be išvados („matau, kad tyli“), pasiūlyk pokalbį vėliau ir gerbk atsisakymą.</p>'],
       ['Ar pratimas tinka mokytis prieš darbą su klientais?', '<p>Kaip apšilimas dėmesiui – taip, bet darbui su žmonėmis daugiau duoda klausymasis, klausimai ir grįžtamasis ryšys iš kolegų. Šio puslapio šaltiniai profesinio poveikio netyrė, todėl jo nežadame.</p>'],
@@ -79,7 +79,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     veikimas: `<p>„Man blogai“ – per platus pavadinimas, kad ką nors su juo padarytum. Kai tą patį pavadini „nusivylęs“ arba „įsitempęs“, atsiranda užuomina, ko reikia: nusivylusiam gali reikėti apgailėti ir perplanuoti, įsitempusiam – poilsio ar aiškumo.</p>
 <p>Pratimas veda laiptais:</p>
 <ol><li><b>Šeima</b> – grubus pasirinkimas, kad būtų nuo ko pradėti.</li>
-<li><b>Tikslus žodis</b> – dvylika variantų šeimoje; jei nė vienas netinka, pagalvok savo.</li>
+<li><b>Tikslus žodis</b> – dvylika variantų šeimoje; jei nė vienas netinka, sugalvok savo.</li>
 <li><b>Stiprumas</b> – padeda atskirti „šiek tiek erzina“ nuo „sunku tverti“.</li>
 <li><b>Kūnas</b> – kur jaučiama; signalas dažnai ateina anksčiau už žodį.</li>
 <li><b>Priežastis ir svarba</b> – kas sukėlė ir kas man čia brangu.</li>
@@ -87,14 +87,14 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Dažna painiava – minties pavadinimas jausmu. „Jaučiu, kad mane ignoruoja“ yra išvada apie kitus; po ja gali slypėti nuoskauda, nerimas ar vienišumas. Patikra paprasta: jei vietoj „jaučiu“ galima įrašyti „manau“, tai mintis.</p>
 <p>Kartais jausmai du iš karto: džiaugiesi draugo sėkme ir kartu pavydi. Tai normalu, ir 5–6 lygiai tam skirti. Įvardyti abu nereiškia rinktis vieną „teisingą“.</p>
 <h3>Kai žodžio nėra</h3>
-<p>Kartais joks sąrašo žodis netinka. Tada padeda trys klausimai. Ar malonu, ar nemalonu? Ar energijos daug, ar mažai? Kas norisi daryti – artintis, trauktis, pulti, sustingti? Iš atsakymų susidėlioja apytikslis aprašas („nemalonu, daug energijos, norisi trauktis“ – panašu į nerimą). Toks aprašas jau naudingas, o žodis dažnai atsiranda vėliau.</p><h3>Stiprumo skalė</h3>
+<p>Kartais joks sąrašo žodis netinka. Tada padeda trys klausimai. Ar malonu, ar nemalonu? Ar energijos daug, ar mažai? Ką norisi daryti – artintis, trauktis, pulti, sustingti? Iš atsakymų susidėlioja apytikslis aprašas („nemalonu, daug energijos, norisi trauktis“ – panašu į nerimą). Toks aprašas jau naudingas, o žodis dažnai atsiranda vėliau.</p><h3>Stiprumo skalė</h3>
 <p>1–3: jausmas pastebimas, bet netrukdo. 4–6: užima dalį dėmesio; verta įvardyti ir nuspręsti, ką daryti. 7–8: sunku galvoti apie ką kita; pirma nusiramink. 9–10: nebesuvaldai ar bijai dėl savo saugumo – ieškok pagalbos iškart. Skalė yra tik tavo orientyras, ne matavimas, ir skirtingų žmonių skaičiai tarpusavyje nelyginami.</p>`,
     tyrimai: `<h3>Smegenų vaizdinimas</h3>
 <p>Liebermano ir kolegų (2007) fMRT tyrime jausmo įvardijimas, lyginant su kitu to paties vaizdo apdorojimu, mažino migdolinio kūno ir kitų limbinės sistemos sričių atsaką į nemalonius vaizdus ir didino aktyvumą dešinėje priekaktinės žievės srityje. Tai laboratorinis matavimas; iš jo negalima pasakyti, kiek lengviau žmogui pasidarė. Skaityta santrauka.</p>
 <h3>Bijantys vorų</h3>
 <p>Kircanski, Lieberman, Craske (2012) – atvertas visas tekstas. <b>Su kuo:</b> 88 žmonės (amžiaus vidurkis 20,5, daugiausia moterys), labai bijantys vorų; keturios grupės: ekspozicija su jausmų įvardijimu, su perkainojimu, su dėmesio nukreipimu arba be nieko. <b>Kas rasta:</b> po savaitės įvardijusiųjų odos laidumo (kūno sujaudinimo) rodiklis sumažėjo labiau nei kitų grupių; artėti prie voro jiems sekėsi šiek tiek geriau tik lyginant su dėmesio nukreipimu ir tik ribiniu reikšmingumu; <b>pačių nurodomos baimės skirtumo nebuvo</b>.</p>
 <p><b>Ribos:</b> specifinė baimė, trumpa dviejų dienų procedūra, įrangą jungę ir elgesį vertinę asmenys žinojo grupę, imtis jauna. Iš to neišplaukia, kad įvardijimas palengvina bet kokį sunkumą.</p>`,
-    pavyzdys: `<p>Situacija: susirinkime tavo pasiūlymą apibendrino kolega, lyg pats būtų ją sugalvojęs.</p>
+    pavyzdys: `<p>Situacija: susirinkime tavo pasiūlymą apibendrino kolega, lyg pats būtų jį sugalvojęs.</p>
 <ol><li><b>Pirma reakcija:</b> „man blogai“.</li>
 <li><b>Šeima:</b> pyktis.</li>
 <li><b>Žodis:</b> neteisybės jausmas (tiksliau nei „įniršis“).</li>
@@ -111,7 +111,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Ką užsirašyti</h3>
 <p>Žodį, stiprumą ir aplinkybę vienoje eilutėje. Po dviejų savaičių pamatysi, ar kartojasi tos pačios situacijos – tai dažnai naudingiau už patį įvardijimą.</p>
 <h3>Kada keisti lygį ar būdą</h3>
-<p>Kelk, kai žodis randamas lengvai. Jei po įvardijimo imi ilgai narplioti ir darosi sunkiau, baik ir užsiimk kuo nors kūniškai: pasivaikščiok, atsigerk.</p>
+<p>Kelk, kai žodis randamas lengvai. Jei po įvardijimo imi ilgai narplioti ir darosi sunkiau, baik ir užsiimk kokia nors fizine veikla: pasivaikščiok, atsigerk.</p>
 <h3>Antras pavyzdys: du jausmai</h3>
 <p>Vaikas išvyksta studijuoti. Pirmas žodis – „liūdna“. 5 lygis prašo dar vieno: pasididžiavimas. Kūne – gumulas gerklėje ir kartu šiluma krūtinėje. Svarbu: artumas. Žingsnis: sutarti, kada skambinsite, ir pasakyti vaikui ne tik „pasiilgsiu“, bet ir „džiaugiuosi už tave“. Jei būtum likęs prie „liūdna“, antros žinutės galėjai ir nepasakyti.</p>
 <h3>Kai stringa</h3>
@@ -135,9 +135,9 @@ window.SR_DEEP = window.SR_DEEP || {};
     netinka: [
       'Kai jausmas toks stiprus, kad negali galvoti – pirma saugumas ir nusiraminimas.',
       'Jei įvardijimas virsta valandų narpliojimu.',
-      'Vietoj pagalbos, kai kyla minčių susižaloti – skambink 112 ar emocinės paramos linija.',
+      'Vietoj pagalbos, kai kyla minčių susižaloti – skambink 112 ar į emocinės paramos liniją.',
       'Primetant žodį kitam žmogui („tu tiesiog pavydi“).',
-      'Kai žodžio ieškojimas virsta ilgu savęs narstymu ir savijauta nuo to tik blogėja – sustok ir užsiimk kuo nors kitu, o jei tai kartojasi, pasikalbėk su specialistu'
+      'Kai žodžio ieškojimas virsta ilgu savęs narstymu ir savijauta nuo to tik blogėja – sustok ir užsiimk kuo nors kitu, o jei tai kartojasi, pasikalbėk su specialistu.'
     ],
     duk: [
       ['O jeigu nieko nejaučiu?', '<p>Gali užrašyti „tuštuma“ arba „nežinau“ ir pradėti nuo kūno: ar įtempta, ar sunku, ar šilta? Jei nejautra tęsiasi ilgai, pasitark su specialistu.</p>'],
@@ -172,7 +172,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Ko tai nereiškia</h3>
 <p>Tyrimuose dažniausiai matuota trumpalaikė reakcija į laboratorinę situaciją. Šio puslapio kortelės moko atpažinti, o ne pačios atlieka perkainojimą už tave.</p>
 <h3>Kaip skaityti šiuos skaičius</h3>
-<p>d = 0,36 reiškia, kad vidutiniškai perkainojant emocijų rodikliai buvo šiek tiek geresni nei kontrolinėmis sąlygomis – mažiau nei puse standartinio nuokrypio. Tai vidurkis per daug skirtingų emocijų ir situacijų. Konkrečią dieną vienam žmogui tas pats būdas gali labai padėti, kitam – visai ne.</p>`,
+<p>d = 0,36 reiškia, kad vidutiniškai perkainojant emocijų rodikliai buvo šiek tiek geresni nei kontrolinėmis sąlygomis – mažiau nei puse standartinio nuokrypio. Tai daugelio skirtingų emocijų ir situacijų vidurkis. Konkrečią dieną vienam žmogui tas pats būdas gali labai padėti, kitam – visai ne.</p>`,
     pavyzdys: `<p>Vakare gavai laišką: „Reikia pasikalbėti apie tavo ataskaitą.“</p>
 <ol><li><b>Faktai:</b> gautas vieno sakinio laiškas; prašoma pokalbio apie ataskaitą.</li>
 <li><b>Ką pridėjau:</b> „ji bloga“, „mane atleis“ (minčių skaitymas ir katastrofizavimas). Jausmas – nerimas 8 iš 10.</li>
@@ -214,11 +214,11 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Netekties ūmiu metu – skausmas nėra mąstymo klaida.',
       'Jei perkainojimas virsta savęs įtikinėjimu, kad nieko nereikia daryti.',
       'Esant ilgalaikei depresijai ar nerimo sutrikimui vien kortelių nepakanka.',
-      'Kai situaciją iš tikrųjų reikia keisti, o ne matyti gražiau: smurtas, patyčios ar pavojus reikalauja veiksmų ir pagalbos, ne naujo aiškinimo'
+      'Kai situaciją iš tikrųjų reikia keisti, o ne matyti gražiau: smurtas, patyčios ar pavojus reikalauja veiksmų ir pagalbos, ne naujo aiškinimo.'
     ],
     duk: [
       ['Ar tai ne saviapgaulė?', '<p>Ne, jei renkiesi tikėtiną paaiškinimą ir pripažįsti, ko nežinai. Saviapgaulė – kai atmeti faktus.</p>'],
-      ['Kodėl man nepavyksta patikėti nauju paaiškinimu?', '<p>Gal jis per gražus. Rink ne geriausią, o bent kiek galimą: „gal ne viskas taip blogai“.</p>'],
+      ['Kodėl man nepavyksta patikėti nauju paaiškinimu?', '<p>Gal jis per gražus. Rinkis ne geriausią, o bent kiek galimą: „gal ne viskas taip blogai“.</p>'],
       ['Ar slopinimas visada blogai?', '<p>Metaanalizėje išraiškos sulaikymas turėjo tam tikrą poveikį, o mėginimas nejausti ar negalvoti – ne. Susivaldyti susirinkime normalu; nuolat drausti sau jausti – kas kita.</p>'],
       ['Kuo skiriasi apmąstymas nuo malimo ratu?', '<p>Apmąstymas atveda prie naujos minties ar veiksmo. Malimas suka tą patį klausimą be atsakymo.</p>'],
       ['Ar atitraukti dėmesį – blogai?', '<p>Trumpam atsitraukti gali padėti (metaanalizėje distrakcija veikė), tik nepalik tikros problemos neišspręstos.</p>'],
@@ -245,7 +245,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <p>Fincham ir kolegos (2023) – atvertas visas tekstas. <b>Kas apžvelgta:</b> atsitiktinių imčių tyrimai, kuriuose kvėpavimo praktika lyginta su kontrole. <b>Stresas:</b> 12 tyrimų, 785 suaugusieji, g = −0,35 (mažas–vidutinis sumažėjimas). <b>Nerimas</b> (20 tyrimų): g = −0,32; <b>depresijos požymiai</b> (18): g = −0,40.</p>
 <p><b>Ribos, kurias nurodo patys autoriai:</b> vidutinė šališkumo rizika, mažai tyrimų pogrupiuose, matuota pačių dalyvių nurodoma būsena, rezultatai tarp tyrimų skyrėsi. Autoriai įspėja, kad susidomėjimas gali lenkti įrodymus, ir ragina atidžiai vertinti, ar tam tikriems žmonėms praktika nepablogina simptomų.</p>
 <h3>Meditacijos programos</h3>
-<p>Goyal ir kolegos (2014) – atvertas tekstas – apžvelgė 47 tyrimus su pacientais. Sąmoningumo meditacijos programos šiek tiek–vidutiniškai mažino nerimą, depresijos požymius ir skausmą; nerasta, kad jos būtų geresnės už kitus aktyvius gydymo būdus (pvz., fizinį krūvį). Svarbu: tai kelių savaičių programos su mokytoju, <b>ne kelių minučių pratimas ekrane</b>.</p>
+<p>Goyal ir kolegos (2014) – atvertas tekstas – apžvelgė 47 tyrimus su pacientais. Sąmoningumo meditacijos programos nedaug arba vidutiniškai mažino nerimą, depresijos požymius ir skausmą; nerasta, kad jos būtų geresnės už kitus aktyvius gydymo būdus (pvz., fizinį krūvį). Svarbu: tai kelių savaičių programos su mokytoju, <b>ne kelių minučių pratimas ekrane</b>.</p>
 <h3>Ko nežinome</h3>
 <p>Ar būtent šio ilgio ir ritmo pratimas padeda prieš egzaminą ar ginčą, cituojami darbai netikrino.</p>
 <h3>Kodėl „aktyvi“ kontrolė svarbi</h3>
@@ -255,7 +255,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <li>Atsisėdu, pečius nuleidžiu, įkvepiu pro nosį iki patogaus lygio.</li>
 <li>Iškvėpdamas lėtai, tarsi pro šiaudelį, spaudžiu „Iškvėpiau“.</li>
 <li>Ties penktu kvėpavimu pagaunu, kad planuoju vakarienę. Nebarsiu savęs – grįžtu prie iškvėpimo.</li>
-<li>Ties devintu pasidaro truputį trūkti oro: kitą įkvėpimą darau įprastą ir tęsiu.</li>
+<li>Ties devintu ima truputį trūkti oro: kitą įkvėpimą darau įprastą ir tęsiu.</li>
 <li>Po – įtampa 4. Pažymėta 11 iškvėpimų iš 12.</li></ol>
 <p>Jei po pratimo įtampa būtų likusi 6 ar pakilusi iki 7 – tai irgi rezultatas: galbūt šiandien geriau tiktų pasivaikščiojimas.</p>
 <h3>Viena dešimties minučių praktika</h3>
@@ -273,7 +273,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     amziai: [
       `<p>Trumpiau ir žaismingiau: pūsti burbulus, „atšaldyti sriubą“, stebėti, kaip ant pilvo kyla žaislas. Minutės pakanka. Nespauskite ir nenaudokite kaip bausmės. Mažiems vaikams ilgi sulaikymai netinka. Praktinis patarimas.</p>`,
       `<p>Susiek su įpročiu: trys lėti iškvėpimai prieš skambutį, atsidarius duris ar prieš atsakant į laišką. Ramiu metu pasitreniravus, įtemptu lengviau prisiminti.</p>`,
-      `<p>Sėdėk su atrama. Sergant plaučių ar širdies ligomis ritmą ir trukmę aptark su gydytoju; dusulys, krūtinės skausmas ar alpimas – ne pratimo, o skubios pagalbos (112) klausimas.</p>`
+      `<p>Sėdėk su atrama. Jei sergi plaučių ar širdies ligomis, ritmą ir trukmę aptark su gydytoju; dusulys, krūtinės skausmas ar alpimas – ne pratimo, o skubios pagalbos (112) klausimas.</p>`
     ],
     uzduotys: [
       'Laukdamas, kol užvirs vanduo, padaryk penkis lėtus iškvėpimus.',
@@ -283,8 +283,8 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Po ginčo pirma nusiramink, tada kalbėk.',
       'Susitikime pastebėk, kada sulaikai kvėpavimą.',
       'Susitark su artimuoju dėl ženklo „padarom pertraukėlę“.',
-      'Laukdamas transporto pastebėk penkis iškvėpimus, nieko nekeisdamas',
-      'Po ilgo sėdėjimo atsistok, pasirąžyk ir tris kartus lėtai iškvėpk'
+      'Laukdamas transporto pastebėk penkis iškvėpimus, nieko nekeisdamas.',
+      'Po ilgo sėdėjimo atsistok, pasirąžyk ir tris kartus lėtai iškvėpk.'
     ],
     netinka: [
       'Vairuojant, vandenyje, lipant į aukštį ar dirbant su įrankiais.',
@@ -342,11 +342,11 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kai stringa</h3>
 <table><tr><th>Kliuvinys</th><th>Ką pabandyti</th></tr><tr><td>Tuščias lapas</td><td>Pradėk „Šiandien galvoje sukasi…“ ir netrink</td></tr><tr><td>Rašai tik faktus</td><td>Po kiekvienos pastraipos pridėk „ir aš jaučiau…“</td></tr><tr><td>Grimzti</td><td>Sustok, įsižemink: penki matomi daiktai, atsistok</td></tr><tr><td>Baisu, kad kas perskaitys</td><td>Rašyk čia (neišsaugoma) arba suplėšyk lapą</td></tr></table>
 <h3>Peržiūra po dviejų savaičių</h3>
-<p>Neskaityk savo tekstų vertindamas stilių – jų čia ir nėra. Paklausk: ar rūpestis, apie kurį rašiau, dabar užima mažiau, tiek pat ar daugiau vietos? Ar ką nors padariau dėl jo? Ar miegu taip pat? Jei daugiau vietos ir blogiau, baik šį būdą ir pasikalbėk su žmogumi; tai ne metodo „nepakankamas stengimasis“.</p>`,
+<p>Neskaityk savo tekstų vertindamas stilių – jų čia ir nėra. Paklausk: ar rūpestis, apie kurį rašiau, dabar užima mažiau, tiek pat ar daugiau vietos? Ar ką nors padariau dėl jo? Ar miegu taip pat? Jei daugiau vietos ir blogiau, baik šį būdą ir pasikalbėk su žmogumi; tai nereiškia, kad per mažai stengeisi.</p>`,
     amziai: [
       `<p>Vaikams vietoj rašymo dažnai tinka piešinys ar „istorija apie žaislą, kuriam taip nutiko“. Neskaitykite be leidimo ir netaisykite klaidų. Jei piešiniuose ar tekstuose matyti smurtas ar mintys apie mirtį, kreipkitės į specialistą. Praktinis patarimas; šio amžiaus tyrimų čia necituojame.</p>`,
       `<p>Skirk laiką, po kurio nereikės iškart būti susikaupusiam. Vakarais rašant apie darbą kai kam sunkiau užmigti – tada rašyk anksčiau.</p>`,
-      `<p>Galima diktuoti telefonui ar rašyti ranka, kiek patogu. Gyvenimo istorijos ir prisiminimai gali būti gera tema; jei nori, dalį vėliau perrašyk anūkams – bet tai jau kitas tekstas, ne išraiškingas rašymas.</p>`
+      `<p>Galima diktuoti telefonui ar rašyti ranka, kaip patogiau. Gyvenimo istorijos ir prisiminimai gali būti gera tema; jei nori, dalį vėliau perrašyk anūkams – bet tai jau kitas tekstas, ne išraiškingas rašymas.</p>`
     ],
     uzduotys: [
       'Prieš sunkų pokalbį penkias minutes parašyk, ko iš tikrųjų nori.',
@@ -362,8 +362,8 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Gilinantis į sunkią traumą be specialisto.',
       'Jei rašymas virsta kasdieniu tos pačios nuoskaudos kartojimu.',
       'Jei tekstą gali perskaityti žmogus, nuo kurio tau nesaugu.',
-      'Kai esi labai pavargęs ir prieš pat miegą, jei pastebėjai, kad po to neužmiegi',
-      'Kai parašyto teksto negali saugiai laikyti ir bijai, kad jį perskaitys kiti, – tada geriau nerašyti to, kas pakenktų, arba lapą iškart sunaikinti'
+      'Kai esi labai pavargęs ir prieš pat miegą, jei pastebėjai, kad po to neužmiegi.',
+      'Kai parašyto teksto negali saugiai laikyti ir bijai, kad jį perskaitys kiti, – tada geriau nerašyti to, kas pakenktų, arba lapą iškart sunaikinti.'
     ],
     duk: [
       ['Ar svarbi rašyba?', '<p>Ne. Taisymas stabdo mintį.</p>'],
@@ -402,7 +402,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kaip skaityti r = 0,47</h3>
 <p>Tai ryšio stiprumas nuo 0 (nėra) iki 1 (visiškas). 0,47 psichologijoje laikoma gana dideliu ryšiu, bet ryšys nepasako, kas ką lemia: gal atjauta gerina savijautą, gal gerai besijaučiantys lengviau sau atleidžia, o gal abu dalykus lemia kažkas trečia.</p>`,
     pavyzdys: `<p>Situacija: pamiršai paimti vaiką iš būrelio laiku.</p>
-<ol><li><b>Kritiko balsas:</b> „Esi siaubinga mama (tėtis). Normalūs žmonės taip nedaro.“</li>
+<ol><li><b>Kritiko balsas:</b> „Esi siaubinga mama (siaubingas tėtis). Normalūs žmonės taip nedaro.“</li>
 <li><b>Ką sakytum draugui:</b> „Tu labai išsigandai. Taip nutiko vieną kartą po sunkios dienos.“</li>
 <li><b>Pastebiu:</b> „Man gėda ir buvo baisu.“</li>
 <li><b>Ne aš vienas:</b> „Daugeliui tėvų yra buvę panašiai.“</li>
@@ -435,15 +435,15 @@ window.SR_DEEP = window.SR_DEEP || {};
       'Vakare įvardyk vieną dalyką, kurį šiandien padarei pakankamai gerai.',
       'Kai kritikas garsus, paklausk: „Ar tai padeda man pasitaisyti?“',
       'Suplanuok mažą poilsį ne kaip atlygį, o kaip priežiūrą.',
-      'Prisimink, kas tave kada nors geranoriškai palaikė, ir pasiskolink jo žodžius',
-      'Po nesėkmės prieš spręsdamas, ką daryti, pavalgyk ir atsigerk – pirma pasirūpink kūnu'
+      'Prisimink, kas tave kada nors geranoriškai palaikė, ir pasiskolink jo žodžius.',
+      'Po nesėkmės prieš spręsdamas, ką daryti, pavalgyk ir atsigerk – pirma pasirūpink kūnu.'
     ],
     netinka: [
       'Vietoj atsakomybės, kai nuskriaudei kitą – pirmiausia atitaisyk žalą.',
       'Jei švelnumas sau kelia stiprią įtampą ar ašaras, kurių nesuvaldai – geriau su specialistu.',
       'Kaip depresijos ar valgymo sutrikimų gydymas.',
       'Kai patiri smurtą ar žeminimą – reikia pagalbos, ne geresnio tono sau.',
-      'Kai atjauta sau painiojama su atsakomybės vengimu: pripažinti, kad sunku, ir vis tiek ištaisyti padarytą žalą – du dalykai, kurie dera vienas su kitu'
+      'Kai atjauta sau painiojama su atsakomybės vengimu: pripažinti, kad sunku, ir vis tiek ištaisyti padarytą žalą – du dalykai, kurie dera vienas su kitu.'
     ],
     duk: [
       ['Ar be griežtumo sau nesutingsiu?', '<p>Trečia dalis – konkretus žingsnis – tam ir yra. Atjauta be veiksmo būtų tik pusė pratimo.</p>'],
