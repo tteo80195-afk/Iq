@@ -524,8 +524,8 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
         ex: { goal: 'Parašyk tęstinį klausimą – patikrinsime jo formą.', levels: ['atviras klausimas.', 'susietas su pasakytu žodžiu.', 'apie pašnekovą, ne apie save.', 'apie jausmą ar prasmę.', '+ be „kodėl“; 4 teiginiai.', 'visos taisyklės, 5 teiginiai.'], run: runQuestions }
       },
       {
-        id: 'paklausk', title: 'Paklausk, o ne spėk', sub: 'Kitą suprasti padeda jo atsakymai, ne spėliojimas.', evidence: 'v',
-        evidenceWhy: 'Serija eksperimentų rodo: vien „įsivaizduok save jo vietoje“ tikslumo nepadidino, o gauti informaciją iš paties žmogaus – padidino.',
+        id: 'paklausk', title: 'Paklausk, o ne spėk', sub: 'Kitą suprasti padeda jo atsakymai, ne spėliojimas.', evidence: 'l',
+        evidenceWhy: 'Tyrimo paskutinis eksperimentas parodė, kad pasikalbėjus su žmogumi jį suprasti sekasi tiksliau. Ankstesni to paties tyrimo eksperimentai rodo tik tai, kad vien įsivaizduoti save jo vietoje nepakanka.',
         what: '<p>Dažnai patariama „pabūti kito kailyje“. Tyrimai rodo, kad tai nebūtinai padeda atspėti, ką žmogus galvoja ar ko nori – spėjame pagal save.</p><p>Patikimiau yra <b>paklausti</b>. Pratime spėji prieš ir po klausimų ir matai, kiek pasikeičia paklaida.</p>',
         steps: ['Užsirašyk, ką manai, kad žmogus nori.', 'Sugalvok klausimus, kurie galėtų tavo spėjimą paneigti.', 'Klausk atvirai ir neįkyriai.', 'Pakartok, ką supratai, ir leisk pataisyti.', 'Elkis pagal atsakymą, ne pagal pirmą spėjimą.'],
         plan: ['1 lygis.', '2 lygis.', 'Prieš darydamas ką nors „dėl kito“, paklausk, ar jis to nori.', '3 lygis.', 'Spėk, ko artimas nori vakarienei, tada paklausk.', '4 lygis.', 'Užsirašyk vieną klaidingą spėjimą apie žmogų.', '5 lygis: tik 2 klausimai.', 'Paklausk kolegos, kaip jam patogiau gauti pastabas.', '5 lygis.', '6 lygis.', 'Paklausk draugo, ko jam reikia, kai sunku.', 'Pakartok 1 lygį.', 'Peržiūrėk: kur dar gyveni pagal neperklaustą spėjimą?'],
@@ -533,7 +533,7 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
         mistakes: ['Klausi klausimų, kurie nieko nesako apie temą.', 'Užduodi klausimą su įdėtu atsakymu („tu juk nori vakarėlio?“).', 'Po atsakymo vis tiek darai savaip.'],
         limits: '<p>Ne visi nori ar geba tiksliai pasakyti; kartais reikia laiko ir pasitikėjimo.</p>',
         sources: [
-          { ref: 'Eyal, Steffel, Epley (2018), Journal of Personality and Social Psychology', url: PM(29620401), title: 'Perspective mistaking: Accurately understanding the mind of another requires getting perspective, not taking perspective', says: '25 eksperimentai: nurodymas įsijausti į kito padėtį nuosekliai nedidino tikslumo; pokalbis, kuriame sužinoma kito nuomonė, – padidino.' },
+          { ref: 'Eyal, Steffel, Epley (2018), Journal of Personality and Social Psychology', url: PM(29620401), title: 'Perspective mistaking: Accurately understanding the mind of another requires getting perspective, not taking perspective', says: '25 eksperimentai: nurodymas įsijausti į kito padėtį nuosekliai nedidino tikslumo; paskutiniame eksperimente pokalbis, kuriame sužinoma kito nuomonė, tikslumą padidino.' },
           { ref: 'Kumar, Epley (2018), Psychological Science', url: PM(29949445), title: 'Undervaluing Gratitude: Expressers Misunderstand the Consequences of Showing Appreciation', says: 'Pavyzdys, kaip klystame spėdami: rašę padėkos laiškus nuvertino, kaip maloniai pasijus gavėjai, ir pervertino jų nejaukumą.' }
         ],
         ex: { goal: 'Spėk, užduok ribotą skaičių klausimų, spėk dar kartą.', levels: ['3 teiginiai, 1 nenaudingas klausimas.', '3 teiginiai, nauja tema.', '3 teiginiai, 2 nenaudingi klausimai.', '4 teiginiai, 2 nenaudingi.', '4 teiginiai, 3 nenaudingi.', '4 teiginiai, tik 2 klausimai.'], run: runAskDontGuess }
@@ -570,8 +570,8 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
         ex: { goal: 'Atpažink, kokio tipo atsakas į naujieną.', levels: ['4 atsakai.', '6 atsakai.', '8 atsakai.', '8 atsakai.', '10, be šypsenos ženklų.', '10 ir savo atsakymas.'], run: runNews }
       },
       {
-        id: 'uzkalbink', title: 'Pirmas žingsnis pokalbyje', sub: 'Spėjimas, repeticija ir tikra maža užduotis.', evidence: 'v',
-        evidenceWhy: 'Lauko ir laboratoriniai tyrimai rodo, kad pokalbiai su nepažįstamaisiais būna malonesni, nei tikimasi. Ar repeticija ekrane sumažina baimę – netikrinta.',
+        id: 'uzkalbink', title: 'Pirmas žingsnis pokalbyje', sub: 'Spėjimas, repeticija ir tikra maža užduotis.', evidence: 'l',
+        evidenceWhy: 'Tyrimai rodo, kad pokalbiai su nepažįstamaisiais būna malonesni, nei tikimasi. Ar šis pratimas padeda drąsiau ar dažniau pradėti pokalbį, cituojami tyrimai netikrino.',
         what: '<p>Daug kas vengia užkalbinti, nes mano, kad kitam bus neįdomu ar nejauku. Tyrimai rodo, kad šios baimės dažnai perdėtos, o po pokalbio kiti mus vertina geriau, nei manome.</p><p>Čia spėji nejaukumą, parepetuoji tris replikas ir gauni mažą užduotį; kitą kartą palygini spėjimą su tikrove.</p>',
         steps: ['Rink saugią, viešą vietą ir žmogų, kuris neatrodo skubantis.', 'Pradėk nuo bendros situacijos.', 'Užduok vieną tęstinį klausimą.', 'Stebėk ženklus: trumpi atsakymai, nusisukimas – laikas baigti.', 'Baik šiltai.', 'Užsirašyk, kaip buvo iš tikrųjų.'],
         plan: ['1 lygis ir pasisveikinimas su kaimynu.', 'Pasisveikink su 3 žmonėmis.', '2 lygis.', 'Klausimas kolegai.', '3 lygis.', 'Prisistatyk vienam žmogui.', '4 lygis.', 'Draugiškas sakinys pardavėjui.', '5 lygis.', 'Pasikalbėk 2 min. su mažai pažįstamu.', '6 lygis.', 'Pakviesk pažįstamą kavos.', 'Parašyk žmogui, su kuriuo seniai nebendravai.', 'Peržiūrėk: kiek kartų buvo lengviau, nei spėjai?'],

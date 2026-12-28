@@ -98,7 +98,7 @@
       if (q) q.oninput = () => { query = q.value; out.innerHTML = hitsHtml(query); };
       const again = () => {
         const b = root.querySelector('#weeknew');
-        if (b) b.onclick = () => { plan(true); root.querySelector('.week').outerHTML = weekHtml(true); root.querySelector('.todayline').outerHTML = todayHtml(); again(); };
+        if (b) b.onclick = () => { plan(true); root.querySelector('.week').outerHTML = weekHtml(true); root.querySelector('.todayline').outerHTML = todayHtml(); again(); root.querySelector('#weeknew').focus(); };
       };
       again();
     }

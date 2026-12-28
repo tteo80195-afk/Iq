@@ -387,7 +387,7 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
     const inp = x.el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'Atsakymas' });
     x.add(x.el('label', { class: 'f' }, 'Tavo atsakymas (skaičius)', inp));
     const warn = x.p('', 'note');
-    const b = x.btn('Bandyti', () => { const v = inp.value.trim().replace(',', '.'); if (v === '' || isNaN(+v)) { warn.textContent = 'Pirma parašyk skaičių.'; return; } warn.textContent = ''; onTry(+v, inp, b); }); x.row(b);
+    const b = x.btn('Bandyti', () => { const v = inp.value.trim(); if (!/^\d{1,9}$/.test(v)) { warn.textContent = v === '' ? 'Pirma parašyk skaičių.' : 'Įrašyk sveikąjį skaičių be ženklų, pvz., 12.'; return; } warn.textContent = ''; onTry(+v, inp, b); }); x.row(b);
     return { inp, b };
   }
   async function runTryFirst(x) {
@@ -428,9 +428,12 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
       const p = x.ask(`<span class="aq-sum">${a} ${sym} ${b} = ?</span>`, opts.map(String), { grid: true, head: `${i + 1} iš ${n} · ${sec} s`, auto: opts.indexOf(res) });
       if (last) x.p(last, 'note');
       const bar = x.el('div', { class: 'aq-bar' }, x.el('i', { style: 'width:100%' })); x.add(bar);
-      const timer = x.after(sec * 1000, () => { late = true; bar.firstChild.style.width = '0'; x.p('Laikas! Pasirink vis tiek ir judėk toliau.', 'note'); });
+      // tas pats laikas ir skaičiumi
+      let rest = sec; const left = x.el('div', { class: 'sr-clock', role: 'timer' }, `Liko ${rest} s`); x.add(left);
+      const tick = x.every(1000, () => { rest = Math.max(0, rest - 1); left.textContent = `Liko ${rest} s`; if (!rest) x.cancel(tick); });
+      const timer = x.after(sec * 1000, () => { late = true; bar.firstChild.style.width = '0'; left.textContent = 'Liko 0 s'; x.p('Laikas! Pasirink vis tiek ir judėk toliau.', 'note'); });
       requestAnimationFrame(() => { bar.firstChild.style.transition = `width ${sec / x.speed}s linear`; bar.firstChild.style.width = '0'; });
-      const pick = await p; x.cancel(timer);
+      const pick = await p; x.cancel(timer); x.cancel(tick);
       const right = opts[pick] === res;
       if (right && !late) score++;
       last = 'Ankstesnis: ' + (right ? (late ? 'teisingai, bet po laiko.' : '✓ teisingai.') : `✗ ne, ${a} ${sym} ${b} = ${res}.`);
@@ -441,7 +444,7 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
 
   const S = {
     harkin: { ref: 'Harkin ir kt. (2016), Psychological Bulletin', url: PM(26479070), title: 'Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence', says: '138 tyrimai (19 951 dalyvis): skatinimas stebėti pažangą didino tikslo pasiekimą (d = 0,40), labiau – kai rezultatai užrašomi ar pasakomi kitiems.' },
-    joyce: { ref: 'Joyce ir kt. (2018), BMJ Open', url: PM(29903782), title: 'Road to resilience: a systematic review and meta-analysis of resilience training programmes and interventions', says: '11 atsitiktinių imčių tyrimų: kognityvine elgesio terapija ir sąmoningumu pagrįstos atsparumo programos vidutiniškai pagerino psichologinio atsparumo rodiklius (0,44). Tai struktūruotos programos, ne trumpi pratimai.' }
+    joyce: { ref: 'Joyce ir kt. (2018), BMJ Open', url: PM(29903782), title: 'Road to resilience: a systematic review and meta-analysis of resilience training programmes and interventions', says: '11 atsitiktinių imčių tyrimų: kognityvine elgesio terapija ir sąmoningumu pagrįstos atsparumo programos vidutiniškai pagerino psichologinio atsparumo rodiklius (0,44). Tai struktūruotos programos, ne trumpi pratimai ir ne įtampos perkainojimas.' }
   };
 
   window.SR.page({

@@ -254,3 +254,16 @@ Naujoko perėjimo radiniai (visi 42 pratimai pereiti iki rezultato):
 - Pataisyta: po „Toliau“ naujas ekranas likdavo virš matomos srities; „Enter“ mesdavo JS klaidą (cq); eq#ivardijimas 1 lygio tuščias žingsnis; po atsakymo paaiškinimas ir „Toliau“ už ekrano; teisingas atsakymas nepasakomas žodžiais; tylūs ar tuštumą už klaidą skaičiuojantys mygtukai; pusiausvyros bakstelėjimas įrašydavo 0 s; neaiškūs rezultatai ir užrašai (K/D, „pašalinis klausimas“ ir kt.).
 - Palikta: sq#uzkalbink kaimynas neatsako tarp replikų (reikėtų naujo turinio); aq#itampa antraštėje nerodomas mažėjantis laikas (rodo juosta); telefono klaviatūra netikrinta tikrame įrenginyje.
 - 11:24 UTC – Užduotis Nr. 3 baigta: sritys.js (7 puslapiai, 6 lygiai), sritys-logika, sritys-tekstas, sritys-pradzia ir sritys-naujokas praėjo; docs/ perrinkta.
+
+## Užduotis Nr. 4 (11:55 UTC): vientisumas
+- [x] Ribinės įvestys: miego laikai ir minutės, dalybos, skaičių laukai (tests/sritys-ribos.js)
+- [x] Įrodymų žymos peržiūrėtos vienodais kriterijais (atskiras tikrintojas); kriterijai parašyti puslapiuose
+- [x] PQ saugos eilutė kiekviename pratime
+- [x] Viskas atliekama klaviatūra, matomas fokusas (tests/sritys-klaviatura.js)
+- [x] aq#itampa laikas ir skaičiumi
+- [x] docs/NEPATIKRINTA.md (šaltinis – NEPATIKRINTA.md šaknyje, kopijuoja build-dist.sh)
+
+Sprendimai:
+- Nuleista 10 žymų: tikrintojas siūlė 9, o „pusiausvyra“ (paskutinė „stiprūs“, ribinė) nuleista pagal taisyklę „abejojant – žemesnė“. Dabar: 0 stiprių, 20 vidutinių, 22 silpnos. Tikrintojo siūlytų naujų šaltinių, kurie kai kurias žymas grąžintų į „stiprūs“, nepridėjau: patys jų neskaitėme.
+- Pastaba savininkui: senoji dalis vadina lygius „IQ 90–150“ ir rodo „treniruočių IQ lygį“; tai neišmatuota skalė. Nekeičiau.
+- 12:06 UTC – Užduoties Nr. 4 pakeitimai įrašyti; testai paleisti.

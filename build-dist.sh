@@ -18,6 +18,7 @@ cp sritys/*.js sritys/*.css "$OUT/sritys/"; cp sritys/giliai/*.js "$OUT/sritys/g
 for f in iq eq sq aq cq pq mq; do [ -f "$f.html" ] && cp "$f.html" "$OUT/"; done
 cp fonts/*.woff2 fonts/rubik.css fonts/OFL.txt "$OUT/fonts/"
 cp dist-README.md "$OUT/README.md"
+cp NEPATIKRINTA.md "$OUT/"
 # index.html: be zurnalas.js, be Google Fonts; + IQ_STANDALONE, qr.js, p2p.js
 awk '
   /fonts\.googleapis\.com|fonts\.gstatic\.com/ { next }

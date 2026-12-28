@@ -35,10 +35,12 @@ let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m); };
       const fb = await p.locator('.sr-box .sr-fb').last().innerText().catch(() => '');
       if (/^Ne\./.test(fb)) { wrongSeen = true; if (!/Teisingas atsakymas/.test(fb)) bad(`${where}: neteisingai atsakius nepasakytas teisingas atsakymas: ${fb.slice(0, 80)}`); }
       else if (!/^Taip\./.test(fb)) bad(`${where}: po atsakymo nėra „Taip.“ ar „Ne.“: ${fb.slice(0, 80)}`);
-      await click('.sr-box .sr-next');
+      // laukiame, kol ekranas pasikeis (apkrautame kompiuteryje fiksuoto laukimo neužtenka)
+      const old = await box(); await click('.sr-box .sr-next');
+      await p.waitForFunction(t => document.querySelector('.sr-box').innerText !== t, old, { timeout: 5000 }).catch(() => bad(where + ': „Toliau“ nepakeitė ekrano'));
       if (!await p.locator('.sr-result').count()) {
         const top = await p.evaluate(() => { const e = document.querySelector('.sr-box').firstElementChild; return e ? Math.round(e.getBoundingClientRect().top) : 9999; });
-        if (top < -1 || top > 600) bad(`${where}: po „Toliau“ naujas ekranas nematomas (viršus ${top})`);
+        if (top < -1 || top > 600) bad(`${where}: po „Toliau“ naujas ekranas nematomas (viršus ${top}, ${q + 1} klausimas): ` + (await box()).slice(0, 70).replace(/\n/g, " ") + " | " + await p.evaluate(() => [scrollY, Math.round(document.querySelector(".sr-box").getBoundingClientRect().top), document.activeElement.tagName + "." + document.activeElement.className].join(" ")));
       }
     }
     if (!wrongSeen) console.log(`pastaba: ${where} – šį kartą neteisingo atsakymo nepasitaikė`);
@@ -87,9 +89,10 @@ let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m); };
   await open('aq', 'jeigu-tai', 1);
   await click('.sr-box .btn:has-text("Pradėti treniruotę")');
   let shown = false;
-  for (let i = 0; i < 12 && !shown && !await p.locator('.sr-result').count(); i++) {
-    const n = await p.locator('.sr-box .sr-opt:not([disabled])').count(); if (!n) break;
-    await p.locator('.sr-box .sr-opt').nth(0).click(); await p.waitForTimeout(100);
+  for (let i = 0; i < 24 && !shown && !await p.locator('.sr-result').count(); i++) {
+    await p.locator('.sr-box .sr-opt:not([disabled])').first().waitFor({ timeout: 5000 }).catch(() => {});
+    const n = await p.locator('.sr-box .sr-opt:not([disabled])').count();
+    if (n) { const old = await box(); await p.locator('.sr-box .sr-opt').nth(i % n).click(); await p.waitForFunction(t => document.querySelector('.sr-box').innerText !== t, old, { timeout: 5000 }).catch(() => {}); }
     shown = /Planas buvo|plano nebuvo/.test(await box());
   }
   if (!shown) bad('aq#jeigu-tai: suklydus neparodomas planas');

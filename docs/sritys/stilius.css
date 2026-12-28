@@ -175,3 +175,8 @@ body.sr header.top .nav{width:auto;margin-left:auto;padding-bottom:0}
 .iq-nbmsg{min-height:1.5em}
 /* žemas telefono ekranas: kad mygtukas tilptų kartu su piešiniu */
 @media(max-height:700px){.eq-breath{height:160px}.eq-circle{width:150px;height:150px}.pq-body svg{height:165px}}
+.sr-box:focus{outline:none}.sr-box:focus-visible{outline:2px dashed var(--accent2,#4a6cf7);outline-offset:2px}
+.sr-evrule summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-size:15px;text-decoration:underline}
+.sr-evrule li{font-size:15px;margin-bottom:4px}
+/* be šito naršyklė, perpiešiant pratimą, pati pastumia puslapį ir naujas klausimas lieka virš ekrano */
+html{overflow-anchor:none}

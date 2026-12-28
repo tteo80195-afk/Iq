@@ -2,7 +2,9 @@
 (function () {
   'use strict';
   const PM = id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/';
-  const SAFETY = '<b>Saugumas.</b> Jei sergi širdies ar kraujagyslių liga, turi aukštą kraujospūdį, traumą, laukiesi, neseniai buvai operuotas ar ilgai nejudėjai – prieš pradėdamas pasitark su gydytoju. <b>Sustok</b>, jei skauda, spaudžia krūtinę, svaigsta galva ar labai trūksta oro; ištikus stipriems simptomams – <a class="sr-link" href="tel:112">skambink 112</a>. Nesimankštink vairuodamas ar eidamas per gatvę žiūrėdamas į ekraną.';
+  const SAFETY = '<b>Saugumas.</b> Jei sergi širdies ar kraujagyslių liga, turi aukštą kraujospūdį, traumą, laukiesi, neseniai buvai operuotas ar ilgai nejudėjai – prieš pradėdamas pasitark su gydytoju. <b>Sustok</b>, jei skauda, spaudžia krūtinę, svaigsta galva ar labai trūksta oro; ištikus stipriems simptomams – <a class="sr-link" href="tel:112">skambink 112</a>. Nesimankštink vairuodamas ar eidamas per gatvę žiūrėdamas į ekraną.<br><b>Vaikams:</b> mankštintis tik prižiūrint suaugusiajam, be svorių ir be varžymosi. <b>Senjorams</b> ir jau griuvusiems: pradėti nuo 1 lygio, laikytis tvirtos atramos, geriausia – kai kas nors yra šalia.';
+  // saugos eilutė pačiame pratime, prieš pirmą judesį
+  const safe = (x, html) => x.p('<b>Saugumas:</b> ' + html, 'sr-fb pq-safe');
   const sum = a => a.reduce((s, v) => s + v, 0);
   const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 
@@ -175,7 +177,7 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
   async function runWalk(x) {
     const phases = WALK[x.level - 1]; let ac = null, sound = false;
     await new Promise(res => {
-      x.clear(); x.p('Žingsniuok į taktą: vienas mirktelėjimas – vienas žingsnis. Galima ir vietoje.', 'sr-q'); x.p('Šio karto užuomina: ' + x.draw('ejimas' + x.level, WALKTIPS, 1)[0], 'note');
+      x.clear(); x.p('Žingsniuok į taktą: vienas mirktelėjimas – vienas žingsnis. Galima ir vietoje.', 'sr-q'); safe(x, 'lygus, apšviestas kelias arba žingsniavimas vietoje. Skauda krūtinę, trūksta oro ar svaigsta galva – sustok. Vaikai – su suaugusiuoju, senjorai – savo tempu, prireikus su atrama.'); x.p('Šio karto užuomina: ' + x.draw('ejimas' + x.level, WALKTIPS, 1)[0], 'note');
       x.add(x.el('ul', null, phases.map(p => x.el('li', null, `${p[0]} min. po ${x.form(p[1], 'žingsnį', 'žingsnius', 'žingsnių')} per minutę`))));
       const chk = x.el('input', { type: 'checkbox' }); x.add(x.el('label', { class: 'pq-check' }, chk, x.el('span', null, 'Su garsu')));
       const go = x.btn('Eiti', () => { sound = chk.checked; if (sound) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); x.onStop(() => ac.close()); } catch (e) { ac = null; } } res(); }); x.row(go); x.auto(() => go);
@@ -208,6 +210,11 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
     const [sets, reps, k] = STR[x.level - 1], rest = 45; let done = 0; const total = sets * k;
     const rot = x.get('rot') || 0; x.set('rot', rot + 1);
     const moves = [LEGS[rot % LEGS.length], ARMS[rot % ARMS.length], TRUNK[rot % TRUNK.length], LEGS[(rot + 3) % LEGS.length]].slice(0, k);
+    await new Promise(res => {
+      x.clear(); x.p('Šiandienos judesiai: ' + moves.map(m => m[0]).join(', ') + '.', 'sr-q');
+      safe(x, 'judesys neturi skaudėti – jei skauda, praleisk jį. Kėdė tvirta, neslystanti, geriausia prie sienos. Vaikai – be svorių ir prižiūrimi, senjorai – su atrama šalia.');
+      const ok = x.btn('Supratau, pradedu', res); x.row(ok); x.auto(() => ok);
+    });
     for (let s = 0; s < sets; s++) for (let i = 0; i < k; i++) {
       await new Promise(res => {
         x.clear(); x.p(`Serija ${s + 1} iš ${sets} · pratimas ${i + 1} iš ${k}`, 'sr-head'); x.p(`<b>${moves[i][0]}</b> × ${reps}`, 'sr-q'); x.p(moves[i][1]); x.p('Kvėpuok, nesulaikyk kvapo. Judėk lėtai.', 'note');
@@ -251,7 +258,7 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
   }
   async function runBalance(x) {
     const [name, how, target] = POSES[x.level - 1];
-    await new Promise(res => { x.clear(); x.p(`<b>${name}.</b> ${how}`, 'sr-q'); x.p('Stovėk prie sienos, stalviršio ar kito tvirto daikto, ant neslidžių grindų, kad bet kada galėtum įsikibti.', 'sr-fb'); x.p('Šio karto užuomina: ' + x.draw('pusiausvyra' + x.level, BALTIPS, 1)[0], 'note'); const ok = x.btn('Atrama šalia', res); x.row(ok); x.auto(() => ok); });
+    await new Promise(res => { x.clear(); x.p(`<b>${name}.</b> ${how}`, 'sr-q'); safe(x, 'stovėk prie sienos, stalviršio ar kito tvirto daikto, ant neslidžių grindų, kad bet kada galėtum įsikibti. Vaikus prižiūri suaugęs. Senjorams ir jau griuvusiems – tik su atrama po ranka, geriausia kai kas nors šalia.' + (x.level === 6 ? ' <b>Užsimerkus nedaryk be šalia stovinčio žmogaus.</b>' : '')); x.p('Šio karto užuomina: ' + x.draw('pusiausvyra' + x.level, BALTIPS, 1)[0], 'note'); const ok = x.btn('Atrama šalia', res); x.row(ok); x.auto(() => ok); });
     const res = [];
     const sides = name === 'Pėdos kartu' ? ['Pirmas bandymas', 'Antras bandymas'] : ['Pirma pusė (kairė koja priekyje ar atraminė)', 'Antra pusė (dešinė)'];
     for (const side of sides) res.push(await hold(x, side, target));
@@ -264,12 +271,28 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
   const diff = (from, to) => (min(to) - min(from) + 1440) % 1440;
   const hm = m => `${Math.floor(m / 60)} val. ${Math.round(m % 60)} min.`;
   const clock = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
-  function form(x, title, fields) {
+  // ribos: minutės – sveiki skaičiai 0–600; neįtikėtiną naktį perklausiame (antrą kartą priimame)
+  function nightIssue(v) {
+    if (v.length < 2) return null;
+    const bed = diff(v[0], v[1]);
+    if (v.length > 2 && +v[2] + +v[3] > bed) return { error: `Užmigimo ir pabudimų minučių suma didesnė už laiką lovoje (${hm(bed)}). Patikrink laikus ir minutes.` };
+    if (bed > 16 * 60 || bed < 2 * 60) return { ask: `Išeina ${hm(bed)} lovoje – neįprasta. Patikrink, ar nesukeisti laikai; jei viskas teisingai, spausk dar kartą.` };
+    return null;
+  }
+  function form(x, title, fields, check) {
     return new Promise(res => {
       x.clear(); x.p(title, 'sr-q');
       const ins = fields.map(f => { const i = x.el('input', { type: f.type, 'aria-label': f.label, min: f.type === 'number' ? '0' : null, max: f.type === 'number' ? '600' : null, inputmode: f.type === 'number' ? 'numeric' : null }); x.add(x.el('label', { class: 'f' }, f.label, i)); return i; });
-      const msg = x.p('', 'note');
-      const ok = x.btn('Skaičiuoti', () => { if (ins.some(i => i.value === '')) { msg.textContent = 'Užpildyk visus laukus.'; return; } res(ins.map(i => i.value)); }); x.row(ok);
+      const msg = x.p('', 'note'); msg.setAttribute('role', 'alert'); let asked = '';
+      const ok = x.btn('Skaičiuoti', () => {
+        const v = ins.map(i => i.value);
+        if (v.some((s, k) => s === '' && fields[k].type === 'time') || v.some((s, k) => s === '' && !ins[k].validity.badInput)) { msg.textContent = 'Užpildyk visus laukus.'; return; }
+        if (v.some((s, k) => fields[k].type === 'number' && !/^\d{1,3}$/.test(s) || fields[k].type === 'number' && +s > 600)) { msg.textContent = 'Minutės turi būti sveikas skaičius nuo 0 iki 600 (ne neigiamas).'; return; }
+        const issue = check && check(v);
+        if (issue && issue.error) { msg.textContent = issue.error; return; }
+        if (issue && issue.ask && asked !== v.join()) { asked = v.join(); msg.textContent = issue.ask; msg.classList.add('sr-ask'); return; }
+        res(v);
+      }); x.row(ok);
       x.auto(() => { const j = ins.findIndex(i => i.value === ''); return j < 0 ? ok : { fill: ins[j], value: fields[j].sample }; });
     });
   }
@@ -280,23 +303,25 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
     const L = x.level;
     let label = '', note = 'NHLBI (JAV) rašo, kad suaugusieji, miegantys mažiau nei 7 val., gali turėti daugiau sveikatos sutrikimų už miegančius bent 7 val.';
     if (L === 1) {
-      const v = await form(x, 'Praėjusi naktis', NIGHT.slice(0, 2)); label = 'Lovoje: ' + hm(diff(v[0], v[1]));
+      const v = await form(x, 'Praėjusi naktis', NIGHT.slice(0, 2), nightIssue); label = 'Lovoje: ' + hm(diff(v[0], v[1]));
     } else if (L <= 3) {
-      const n = night(await form(x, 'Praėjusi naktis (apytiksliai)', NIGHT));
+      const n = night(await form(x, 'Praėjusi naktis (apytiksliai)', NIGHT, nightIssue));
       label = L === 2 ? 'Miego: apie ' + hm(n.sleep) : `Miego apie ${hm(n.sleep)} iš ${hm(n.bed)} lovoje (${n.eff} %)`;
     } else if (L === 4) {
       const wakes = [];
       for (const name of ['Užvakar', 'Vakar', 'Šiandien']) { const v = await form(x, name + ': kada atsikėlei?', [{ type: 'time', label: 'Atsikėlimo laikas', sample: '07:15' }]); wakes.push(min(v[0])); }
-      const spread = Math.max(...wakes) - Math.min(...wakes);
+      // skirtumas skaičiuojamas paros rate: 23:50 ir 00:10 skiriasi 20 min., ne 23 val. 40 min.
+      const sorted = wakes.slice().sort((a, b) => a - b);
+      const spread = 1440 - Math.max(...sorted.map((t, i) => i ? t - sorted[i - 1] : t + 1440 - sorted[sorted.length - 1]));
       label = 'Atsikėlimo laikų skirtumas: ' + hm(spread); note = spread > 60 ? 'Daugiau nei valandos skirtumas. Pabandyk savaitę keltis panašiu metu, taip pat ir savaitgalį.' : 'Keliesi gana pastoviai – tai padeda išlaikyti reguliarų ritmą.';
     } else if (L === 5) {
-      const v = await form(x, 'Suplanuok vakarą', [{ type: 'time', label: 'Kada reikia keltis', sample: '07:00' }, { type: 'number', label: 'Per kiek minučių paprastai užmiegi', sample: '20' }]);
+      const v = await form(x, 'Suplanuok vakarą (skaičiuota suaugusiajam; vaikams ir paaugliams miego reikia daugiau)', [{ type: 'time', label: 'Kada reikia keltis', sample: '07:00' }, { type: 'number', label: 'Per kiek minučių paprastai užmiegi', sample: '20' }]);
       const bed = min(v[0]) - 7.5 * 60 - (+v[1]);
       await show(x, `Kad miegotum apie 7,5 val.:<br><b>${clock(bed - 60)}</b> – pritemdyk šviesą, baik darbus;<br><b>${clock(bed)}</b> – į lovą;<br><b>${v[0]}</b> – kelkis.`);
       label = 'Planas: į lovą ' + clock(bed) + ', keltis ' + v[0];
     } else {
       const list = x.get('diary') || [];
-      const n = night(await form(x, `Dienoraštis: įrašyta naktų ${list.length}. Pridėk praėjusią.`, NIGHT));
+      const n = night(await form(x, `Dienoraštis: įrašyta naktų ${list.length}. Pridėk praėjusią.`, NIGHT, nightIssue));
       list.push(n); while (list.length > 14) list.shift(); x.set('diary', list);
       const avg = sum(list.map(z => z.sleep)) / list.length, wakes = list.map(z => min(z.wake));
       label = `Naktų: ${list.length}; vidutiniškai miego ${hm(avg)}`;
@@ -318,12 +343,12 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
       const t = x.countdown(sec, finish, ''); const skip = x.btn('Toliau', finish, 'alt'); x.row(skip); x.auto(() => skip);
     });
   }
-  function scale(x, q) {
-    return new Promise(res => { x.clear(); x.p(q, 'sr-q'); const out = x.el('div', { class: 'sr-clock' }, '5'); const r = x.el('input', { type: 'range', min: '0', max: '10', value: '5', 'aria-label': q }); r.oninput = () => out.textContent = r.value; x.add(out, r); const ok = x.btn('Toliau', () => res(+r.value)); x.row(ok); x.auto(() => ok); });
+  function scale(x, q, warn) {
+    return new Promise(res => { x.clear(); x.p(q, 'sr-q'); if (warn) safe(x, warn); const out = x.el('div', { class: 'sr-clock' }, '5'); const r = x.el('input', { type: 'range', min: '0', max: '10', value: '5', 'aria-label': q }); r.oninput = () => out.textContent = r.value; x.add(out, r); const ok = x.btn('Toliau', () => res(+r.value)); x.row(ok); x.auto(() => ok); });
   }
   async function runRelax(x) {
     const L = x.level, idx = [[0, 2], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 5, 6, 7], [0, 1, 2, 3, 4, 5, 6, 7]][L - 1];
-    const before = await scale(x, 'Kiek įsitempęs jautiesi dabar? (0–10)');
+    const before = await scale(x, 'Kiek įsitempęs jautiesi dabar? (0–10)', L < 6 ? 'Įtempk švelniai, be skausmo, nesulaikyk kvapo; skaudamą vietą praleisk. Turint aukštą kraujospūdį ar širdies ligą – labai švelniai arba rinkis 6 lygį (be įtempimo). Vaikams – trumpai ir be jėgos.' : 'šiame lygyje nieko įtempti nereikia. Jei svaigsta galva ar darosi neramu – atsimerk ir sustok.');
     for (const i of idx) {
       const [name, how, key] = PARTS[i];
       if (L < 6) await phase(x, name + ': įtempk', how + ' Vidutiniškai, ne iš visų jėgų. Jei skauda ar yra trauma – praleisk.', key, 5);
@@ -343,7 +368,8 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
     let busy = new Set(); while (busy.size < BUSY[L - 1]) { const i = 1 + x.rnd(DAY - 2); if (![i - 1, i, i + 1].some(j => busy.has(j))) busy.add(i); }
     const sol = greedy(busy, lim), budget = sol.size + 2; let tries = 0;
     await new Promise(res => {
-      x.clear(); x.p(`Darbo diena 9:00–17:00. Pažymėk pertraukas taip, kad iš eilės nesėdėtum ilgiau nei <b>${lim * 30} min.</b> Daugiausia pertraukų: ${budget}.`, 'sr-q');
+      x.clear(); safe(x, 'atsistok neskubėdamas; jei svaigsta galva – įsikibk ir palauk. Vaikams ir senjorams pertrauka – lengvas pajudėjimas, ne mankšta iki nuovargio.');
+      x.p(`Darbo diena 9:00–17:00. Pažymėk pertraukas taip, kad iš eilės nesėdėtum ilgiau nei <b>${lim * 30} min.</b> Daugiausia pertraukų: ${budget}.`, 'sr-q');
       if (busy.size) x.p('Susitikimų metu (pažymėta „užimta“) atsistoti negali.', 'note');
       const mine = new Set(); const msg = x.el('p', { class: 'note', role: 'status' }, 'Pertraukų: 0');
       const cells = Array.from({ length: DAY }, (_, i) => { const b = x.el('button', { type: 'button', class: 'pq-slot', 'aria-pressed': 'false' }, slot(i), x.el('span', null, busy.has(i) ? 'užimta' : 'sėdžiu')); if (busy.has(i)) b.disabled = true; b.onclick = () => { mine.has(i) ? mine.delete(i) : mine.add(i); b.setAttribute('aria-pressed', String(mine.has(i))); b.lastChild.textContent = mine.has(i) ? 'stojuosi' : 'sėdžiu'; msg.textContent = 'Pertraukų: ' + mine.size; }; return b; });
@@ -373,8 +399,8 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
     howto: '<h2>Kaip naudotis</h2><ol><li>Pradėk nuo 1 lygio, net jei atrodo per lengva.</li><li>Rinkis du būdus ir daryk juos dvi savaites.</li><li>Kitus pridėk vėliau – po truputį.</li></ol>',
     methods: [
       {
-        id: 'ejimas', title: 'Ėjimas pagal ritmą', sub: 'Eiti žvaliai: apie 100 žingsnių per minutę.', evidence: 's',
-        evidenceWhy: 'Fizinio aktyvumo nauda sveikatai gerai pagrįsta; 100 žingsnių per minutę – apytikslis vidutinio intensyvumo orientyras suaugusiesiems.',
+        id: 'ejimas', title: 'Ėjimas pagal ritmą', sub: 'Eiti žvaliai: apie 100 žingsnių per minutę.', evidence: 'v',
+        evidenceWhy: 'PSO rekomenduoja vidutinio intensyvumo judėjimą, o 100 žingsnių per minutę – apytikslis jo orientyras suaugusiesiems. Ėjimo poveikio metaanalizių čia necituojame.',
         what: '<p>Ėjimas – prieinamiausias aerobinis judėjimas. Tyrimuose apie <b>100 žingsnių per minutę</b> daugumai suaugusiųjų atitinka vidutinį intensyvumą, tačiau žmonės skiriasi, todėl klausyk savijautos (kalbėjimo testas).</p>',
         steps: ['Apsiauk patogius batus.', 'Kelias minutes eik ramiai.', 'Įjunk ritmą ir derink žingsnį.', 'Rankos laisvai juda, žvilgsnis pirmyn.', 'Pabaigoje sulėtink.'],
         plan: ['1 lygis.', '2 lygis.', '2 lygis.', 'Poilsis ar ramus pasivaikščiojimas.', '3 lygis.', '3 lygis lauke.', 'Ilgesnis neskubus pasivaikščiojimas.', '4 lygis.', '4 lygis.', 'Poilsis.', '5 lygis.', '5 lygis.', '6 lygis (jei jautiesi gerai).', '10 min. žvaliai be ekrano; palygink savijautą.'],
@@ -385,8 +411,8 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
         ex: { goal: 'Eik į taktą ir įvertink savijautą.', levels: ['1 min., 90 per min.', '2 min., 100.', '3 min., 100.', '4 min.: 90 → 105 → 90.', '5 min.: 95 → 110 → 95.', '8 min. intervalai 115 ir 90.'], run: runWalk }
       },
       {
-        id: 'jega', title: 'Jėgos pratimai namuose', sub: 'Paprasti judesiai namuose, kaskart kiek kitokie.', evidence: 's',
-        evidenceWhy: 'PSO rekomenduoja raumenų stiprinimą; stebėjimo tyrimai sieja jį su mažesne ligų ir mirties rizika (priežastingumas neįrodytas).',
+        id: 'jega', title: 'Jėgos pratimai namuose', sub: 'Paprasti judesiai namuose, kaskart kiek kitokie.', evidence: 'l',
+        evidenceWhy: 'PSO rekomenduoja raumenų stiprinimą, o stebėjimo tyrimai sieja jį su mažesne ligų ir mirties rizika. Tai ryšys, ne priežasties įrodymas, o tokių lengvų namų pratimų poveikio cituojami šaltiniai netyrė.',
         what: '<p>Raumenų stiprinimas padeda kasdienybėje: atsistoti, panešti, lipti. Čia – 14 paprastų judesių kojoms, rankoms ir liemeniui; kaskart parenkami trys ar keturi, todėl po kelių kartų išbandai visus.</p>',
         steps: ['Lengvai apšilk: paeik, pasuk pečius.', 'Judėk lėtai ir kontroliuojamai.', 'Iškvėpk įtempimo metu.', 'Tarp serijų pailsėk.', 'Didink krūvį tik kai dabartinis lengvas.'],
         plan: ['1 lygis.', 'Poilsis.', '1 lygis.', 'Poilsis.', '2 lygis.', 'Ėjimas.', 'Poilsis.', '2 lygis.', 'Poilsis.', '3 lygis.', 'Poilsis.', '3 ar 4 lygis pagal savijautą.', 'Poilsis.', 'Pakartok 1 dienos lygį ir palygink, kaip jautiesi.'],
@@ -397,8 +423,8 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
         ex: { goal: 'Atlik serijas su poilsio laikmačiu.', levels: ['1 serija, 3 pratimai × 6.', '2 serijos × 6.', '2 serijos × 8.', '2 serijos, 4 pratimai × 10.', '3 serijos × 10.', '3 serijos × 12.'], run: runStrength }
       },
       {
-        id: 'pusiausvyra', title: 'Pusiausvyra', sub: 'Stovėsenos, kurios pamažu sunkėja.', evidence: 's',
-        evidenceWhy: 'Didelė Cochrane apžvalga: pratimai mažina vyresnių žmonių griuvimus; metaanalizės rodo, kad treniruotė gerina pusiausvyrą ir jauniems.',
+        id: 'pusiausvyra', title: 'Pusiausvyra', sub: 'Stovėsenos, kurios pamažu sunkėja.', evidence: 'v',
+        evidenceWhy: 'Cochrane apžvalga rodo, kad pratimai mažina vyresnių žmonių griuvimus, o viena metaanalizė – kad treniruotė gerina jaunų suaugusiųjų pusiausvyrą. Tai skirtingi rezultatai skirtingoms grupėms, todėl aukščiausio įvertinimo neskiriame.',
         what: '<p>Pusiausvyra lavinama stovint vis siauresne atrama. Matuok, kiek sekundžių išlaikai, abiem pusėms.</p><p><b>Visada šalia turėk tvirtą atramą.</b> Jei esi vyresnis ar jau griuvai, pradėk su specialistu.</p>',
         steps: ['Atsistok prie stalviršio ar sienos.', 'Žiūrėk į nejudantį tašką.', 'Kvėpuok ramiai.', 'Įsikibk vos pajutęs, kad griūni.', 'Daryk abiem pusėms.'],
         games: [['reakcija', 'Reakcijos treniruotė']],
@@ -413,8 +439,8 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
         ex: { goal: 'Laikyk mygtuką tol, kol išlaikai pozą.', levels: ['pėdos kartu, 10 s.', 'pusiau viena prieš kitą, 15 s.', 'viena prieš kitą, 20 s.', 'ant vienos kojos, 20 s.', 'ant vienos kojos, 30 s.', 'viena prieš kitą užsimerkus, 20 s.'], run: runBalance }
       },
       {
-        id: 'miegas', title: 'Miego įpročiai', sub: 'Suskaičiuoti, pastebėti ir suplanuoti miegą.', evidence: 'v',
-        evidenceWhy: 'Miego trukmės svarba gerai pagrįsta; atskirų „miego higienos“ patarimų poveikis bendrai populiacijai mažai ištirtas.',
+        id: 'miegas', title: 'Miego įpročiai', sub: 'Suskaičiuoti, pastebėti ir suplanuoti miegą.', evidence: 'l',
+        evidenceWhy: 'Miego trukmė svarbi sveikatai, bet ar skaičiavimas ir planavimas pagerina miegą, cituojami šaltiniai netyrė. Atskirų „miego higienos“ patarimų poveikis bendrai populiacijai mažai patikrintas.',
         what: '<p>Šis pratimas padeda pamatyti tikrus skaičius: kiek laiko praleidi lovoje, kiek miegi ir ar keliesi panašiu metu.</p><p>Tai <b>ne nemigos gydymas</b>.</p>',
         steps: ['Ryte įrašyk apytikslius laikus (nežiūrėk į laikrodį naktį).', 'Pildyk bent savaitę.', 'Pasirink pastovų kėlimosi laiką.', 'Vakare pritemdyk šviesą ir atidėk ekranus.', 'Kofeino turinčius gėrimus gerk pirmoje dienos pusėje.', 'Jei problema tęsiasi – gydytojas.'],
         plan: ['1 lygis.', '2 lygis.', '3 lygis.', '6 lygis: pradėk dienoraštį.', '6 lygis (dienoraštis).', '4 lygis.', '6 lygis.', '5 lygis: vakaro planas.', '6 lygis; laikykis plano.', '6 lygis.', 'Be ekrano 30 min. prieš miegą; 6 lygis.', '6 lygis.', '4 lygis: palygink su 6 diena.', '6 lygis: peržiūrėk vidurkius.'],

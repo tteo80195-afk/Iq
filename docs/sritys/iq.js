@@ -395,8 +395,8 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
         ex: { goal: 'Penkios 3×3 matricos. Rask, kas tinka vietoj klaustuko.', levels: ['vienas požymis (figūra).', 'du požymiai: figūra pagal eilutę, skaičius pagal stulpelį.', 'figūros išdėstytos be pasikartojimų.', 'figūros ir skaičius – be pasikartojimų.', 'trys požymiai, pridėtas užpildymas.', 'skaičių sudėtis ir dar du požymiai.'], run: runMatrix }
       },
       {
-        id: 'sukimas', title: 'Mintinis sukimas', sub: 'Figūrą pasukti galvoje ir atskirti nuo veidrodinės.', evidence: 's',
-        evidenceWhy: 'Didelė metaanalizė rodo, kad erdviniai įgūdžiai treniruojami, poveikis išlieka ir persikelia į kitas erdvines užduotis. Tai nereiškia poveikio visam IQ.',
+        id: 'sukimas', title: 'Mintinis sukimas', sub: 'Figūrą pasukti galvoje ir atskirti nuo veidrodinės.', evidence: 'v',
+        evidenceWhy: 'Didelė metaanalizė rodo, kad erdviniai įgūdžiai treniruojami ir pagerėjimas persikelia į kitas erdvines užduotis. Antros tokios apžvalgos čia necituojame, todėl vertiname atsargiai; poveikio visam IQ tai nereiškia.',
         what: '<p>Erdvinis mąstymas – gebėjimas įsivaizduoti, kaip daiktas atrodys pasuktas, apverstas ar perpjautas. Jo reikia skaitant brėžinį, surenkant baldus, orientuojantis žemėlapyje, inžinerijoje ir chirurgijoje.</p><p>Šiame pratime matai figūrą iš kvadratėlių ir jos kopiją: kartais tik pasuktą, kartais veidrodinę. Veidrodinės jokiu pasukimu plokštumoje nesutapdinsi su pavyzdžiu.</p>',
         steps: ['Rask figūroje „žymę“: ilgą kotą, kampą, išsikišimą.', 'Įsimink, į kurią pusę nuo koto žiūri išsikišimas (kairėn ar dešinėn).', 'Mintyse suk visą figūrą, kol kotas atsidurs kaip pavyzdyje.', 'Patikrink išsikišimo pusę.', 'Jei nesiseka, pirma patyrinėk su popierine iškarpa: pasuk tikrą daiktą, paskui bandyk mintyse.', 'Pirma siek tikslumo, greitį didink tik vėliau.'],
         games: [['rotacija', 'Pasukimai'], ['isklotine', 'Kubo išklotinė'], ['kitapuse', 'Vaizdas iš kitos pusės'], ['tangramas', 'Tangramas']],
@@ -445,8 +445,8 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
         ex: { goal: 'Seka 3×3 lentelėje. Spausk „Sutampa“, kai vieta kartojasi po n žingsnių (apie 1 min.).', levels: ['1-atgal, lėtai.', '1-atgal, greičiau.', '2-atgal, lėtai.', '2-atgal, greičiau.', '3-atgal, lėtai.', '3-atgal, greitai.'], run: runNback }
       },
       {
-        id: 'prisiminimas', title: 'Prisiminimo praktika', sub: 'Mokytis tikrinant save, o ne skaitant dar kartą.', evidence: 's',
-        evidenceWhy: 'Daug eksperimentų ir apžvalgų: savęs tikrinimas pagerina ilgalaikį įsiminimą labiau nei pakartotinis skaitymas.',
+        id: 'prisiminimas', title: 'Prisiminimo praktika', sub: 'Mokytis tikrinant save, o ne skaitant dar kartą.', evidence: 'v',
+        evidenceWhy: 'Eksperimentas ir didelė mokymosi būdų apžvalga rodo, kad savęs tikrinimas padeda ilgiau prisiminti nei pakartotinis skaitymas. Metaanalizių čia necituojame, todėl aukščiausio įvertinimo neskiriame.',
         what: '<p>Kai pats ištrauki informaciją iš atminties (užsimerkęs, užversta knyga), ji išlieka geriau, nei perskaičius dar kartą. Tai vadinama <b>testavimo efektu</b>.</p><p>Spąstai: pakartotinis skaitymas <i>jaučiasi</i> veiksmingesnis, nes tekstas atrodo pažįstamas. Po kelių dienų paaiškėja priešingai.</p><p>Tinka egzaminams, kalboms, vardams, darbo procedūroms.</p>',
         steps: ['Perskaityk trumpą dalį (puslapį, sąrašą).', 'Užversk ir surašyk arba garsiai pasakyk viską, ką prisimeni.', 'Atsiversk ir pažymėk, ko trūko ar kas klaidinga.', 'Perskaityk tik tai, ko trūko.', 'Vėl atgamink viską nuo pradžios.', 'Grįžk po dienos ir po savaitės.', 'Vietoj pabraukimų rašyk sau klausimus paraštėje.'],
         games: [['istorija', 'Istorijos detalės'], ['pirkiniai', 'Pirkinių sąrašas'], ['veidai', 'Veidai ir vardai']],
@@ -461,8 +461,8 @@ lemputė kambaryje dega|jungiklis įjungtas|Lemputė dega|Lemputė nedega|Jungik
         ex: { goal: 'Įsimink žodžius, atgamink, peržiūrėk praleistus ir atgamink dar kartą.', levels: ['6 žodžiai.', '9 žodžiai.', '12 žodžių.', '12 abstrakčių žodžių.', '15 žodžių ir trukdis prieš atgaminimą.', '18 mišrių žodžių ir trukdis.'], run: runRecall }
       },
       {
-        id: 'kartojimas', title: 'Paskirstytas kartojimas', sub: 'Kartoti su tarpais: dažniau tai, kas nesiseka.', evidence: 's',
-        evidenceWhy: 'Mokymosi išskaidymas laike – vienas geriausiai ištirtų reiškinių (šimtai eksperimentų). Tai apie įsiminimą, ne apie IQ.',
+        id: 'kartojimas', title: 'Paskirstytas kartojimas', sub: 'Kartoti su tarpais: dažniau tai, kas nesiseka.', evidence: 'v',
+        evidenceWhy: 'Didelė eksperimentų sintezė ir mokymosi būdų apžvalga rodo, kad kartojimas su tarpais padeda įsiminti; antros metaanalizės čia necituojame. Atskiro dažnesnio nesisekančių kortelių kartojimo poveikio šis įvertinimas neapima.',
         what: '<p>Ta pati valanda mokymosi, padalyta į kelias dienas, paprastai duoda daugiau nei vienas ilgas prisėdimas. Kuo ilgiau reikia prisiminti, tuo ilgesni gali būti tarpai.</p><p><b>Leitnerio dėžutės</b> – paprasta sistema: žinomą kortelę perkeli į tolimesnę dėžutę (kartosi rečiau), nežinomą grąžini į pirmą.</p><p>Atskiras dalykas – formalus mokslas: didelė metaanalizė papildomus mokslo metus sieja su aukštesniais intelekto testų rezultatais. Tai ne kortelių ar paskirstyto kartojimo poveikis.</p>',
         steps: ['Pasidaryk korteles: viename šone klausimas, kitame – trumpas atsakymas.', 'Pirmiausia atsakyk pats, tik tada atversk.', 'Vertink sąžiningai: „beveik“ = nežinojau.', 'I dėžutę kartok kasdien, II – kas 2–3 dienas, III – kartą per savaitę.', 'Kasdien pridėk nedaug naujų kortelių (pvz., 5–10).', 'Ilgas korteles skaidyk į kelias trumpas.'],
         games: [['trukdziai', 'Poros su trukdžiais'], ['vietos', 'Kur kas buvo?'], ['zodle', 'Žodlė']],

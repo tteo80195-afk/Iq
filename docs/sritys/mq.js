@@ -194,8 +194,16 @@
         const sum = x.el('p', { class: 'note', role: 'status' });
         const ins = roles.map(r => { const i = x.el('input', { type: 'number', min: '0', max: String(total), step: String(v.step), inputmode: 'numeric', 'aria-label': r[0] }); x.add(x.el('label', { class: 'f' }, r[0] + (L >= 4 ? ' – ' + r[1] : ''), i)); return i; });
         const draw = () => { const s = ins.reduce((a, i) => a + (+i.value || 0), 0); sum.textContent = `Paskirstyta ${s} iš ${total} ${v.unit}`; return s; };
-        ins.forEach(i => i.oninput = draw); draw(); x.add(sum);
-        const ok = x.btn('Patvirtinti', () => { if (ins.some(i => i.value === '' || +i.value < 0) || draw() !== total) { sum.textContent += ' – suma turi būti lygiai ' + total + '.'; return; } res(ins.map(i => +i.value)); }); x.row(ok);
+        const warn = x.el('p', { class: 'note sr-ask', role: 'alert' }); warn.hidden = true;
+        ins.forEach(i => i.oninput = () => { warn.hidden = true; draw(); }); draw(); x.add(sum, warn);
+        const ok = x.btn('Patvirtinti', () => {
+          const bad = ins.some(i => i.value === '') ? 'Įrašyk skaičių prie kiekvieno dalyvio (0, jei nieko netenka).'
+            : ins.some(i => +i.value < 0) ? 'Skaičiai negali būti neigiami.'
+            : ins.some(i => !Number.isInteger(+i.value)) ? 'Rašyk sveikus skaičius, be kablelio.'
+            : draw() !== total ? `Suma turi būti lygiai ${total} ${v.unit}.` : '';
+          if (bad) { warn.textContent = bad; warn.hidden = false; return; }
+          res(ins.map(i => +i.value));
+        }); x.row(ok);
         x.auto(() => { const j = ins.findIndex(i => i.value === ''); if (j < 0) return ok; const base = Math.floor(total / n / v.step) * v.step; return { fill: ins[j], value: String(j === n - 1 ? total - base * (n - 1) : base) }; });
       });
       let parts = await share();
@@ -454,8 +462,8 @@
         ex: { goal: 'Pasverk svarstymus ir nuspręsk.', levels: ['3 svarstymai.', '4 svarstymai.', '5 svarstymai.', '6 ir naujas faktas.', '2 dilemos su naujais faktais.', 'pridedi savo svarstymą.'], run: runDilemma }
       },
       {
-        id: 'priesinga', title: 'Stipriausias priešingas argumentas', sub: 'Sąžiningai apginti tai, su kuo nesutinki.', evidence: 'v',
-        evidenceWhy: 'Eksperimentai rodo, kad raginimas apsvarstyti priešingybę mažina šališką vertinimą; ilgalaikis treniruotės poveikis mažiau aiškus.',
+        id: 'priesinga', title: 'Stipriausias priešingas argumentas', sub: 'Sąžiningai apginti tai, su kuo nesutinki.', evidence: 'l',
+        evidenceWhy: 'Dviejuose eksperimentuose raginimas apsvarstyti priešingą galimybę sumažino šališką vertinimą, tačiau kitame tyrime panašus paraginimas filosofams nepadėjo. Priešingos pusės argumento kūrimo šie šaltiniai netyrė.',
         what: '<p>Savo nuomonę lengva ginti, o priešingą – lengva iškraipyti. Pratime kuri tokį priešingą argumentą, kurį kitaip manantis pripažintų savu.</p>',
         steps: ['Užrašyk teiginį ir savo poziciją.', 'Paklausk: kodėl protingas, geras žmogus manytų kitaip?', 'Parašyk jo argumentą be pašaipos.', 'Patikrink: ar jis sutiktų su tavo aprašymu?', 'Įvardyk, kas pakeistų tavo nuomonę.'],
         plan: ['1 lygis.', '2 lygis.', '2 lygis.', 'Pokalbyje pakartok kito mintį prieš atsakydamas.', '3 lygis.', '3 lygis.', 'Poilsis.', '4 lygis.', '4 lygis.', '5 lygis.', 'Perskaityk tekstą, su kuriuo nesutinki, ir užrašyk geriausią jo mintį.', '5 lygis.', '6 lygis.', 'Peržiūrėk, ar kurioje temoje pasikeitė tikrumas.'],

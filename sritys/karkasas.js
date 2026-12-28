@@ -5,10 +5,11 @@
   const KEY = 'iq-sritys-v1';
   const SPEED = Number(window.SR_SPEED) || 1;           // testai pagreitina laikmačius
   const EV = {
-    s: ['stiprūs', 'Kelios metaanalizės ar didelės apžvalgos nuosekliai rodo poveikį tam, ką šis būdas treniruoja.'],
-    v: ['vidutiniai', 'Yra kontroliuotų tyrimų ar metaanalizių, bet poveikis nedidelis, nevienodas arba tirtas siauriau.'],
-    l: ['silpni', 'Tyrimų mažai, jie netiesioginiai arba prieštaringi. Išbandyk, bet daug nesitikėk.']
+    s: ['stiprūs', 'Bent dvi nepriklausomos metaanalizės ar sisteminės kontroliuotų tyrimų apžvalgos nuosekliai rodo ne menką poveikį būtent tam, ką būdas žada.'],
+    v: ['vidutiniai', 'Bent viena metaanalizė ar keli kontroliuoti tyrimai rodo poveikį, bet jis nedidelis ar nevienodas, tyrimų kokybė ribota arba tirta kiek kitokia forma ar kiti žmonės.'],
+    l: ['silpni', 'Tyrimai pavieniai, netiesioginiai, koreliaciniai ar prieštaringi, arba poveikis už pačios užduoties neparodytas. Išbandyk, bet daug nesitikėk.']
   };
+  const EVRULE = 'Abejojant parenkama žemesnė žyma. Vertinami tik puslapyje nurodyti šaltiniai ir pats būdas: nė vienas šios svetainės pratimas atskirai netirtas. Žymas priskyrė svetainę kūręs dirbtinis intelektas, žmogus ekspertas jų neperžiūrėjo; tai nėra oficiali klasifikacija.';
   let store = load();
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { } }
@@ -67,13 +68,28 @@
   }
   const ASK = { empty: 'Laukelis dar beveik tuščias.', odd: 'Panašu, kad tai dar ne žodžiai.', repeat: 'Panašu, kad kartojasi tas pats žodis.', dup: 'Tą patį jau rašei.' };
 
+  // kai ekranas perpiešiamas, fokusas lieka pratime, o ne dingsta į puslapio pradžią (klaviatūrai)
+  const keepFocus = box => { box.setAttribute('tabindex', '-1'); box.focus({ preventScroll: true }); };
+
   function makeCtx(page, m, level, box) {
     const me = { dead: false, timers: [], cleanup: [], forced: false, touched: false };
     run = me;
     const said = []; let asked = '';
     // ar šiame ekrane žmogus jau ką nors spaudė (tada naujai atsiradusius mygtukus prisukame į matomą vietą)
-    const touch = () => { me.touched = true; };
-    box.addEventListener('click', touch, true); box.addEventListener('keydown', touch, true);
+    // me.kb – ar paskutinį kartą veikta klaviatūra (klaviatūros sukeltas „click“ turi detail = 0)
+    // klaviatūra paspaustas mygtukas gali išnykti ar tapti neaktyvus – tada fokusą perkeliame į gretimą
+    const controls = () => [...box.querySelectorAll('button, input, textarea, select, a[href]')];
+    const restore = t => {
+      const at = Math.max(0, controls().indexOf(t));
+      setTimeout(() => {
+        const a = document.activeElement;
+        if (me.dead || (a && a !== document.body && a !== box && !a.disabled)) return;
+        const all = controls(), next = all.slice(at).find(e => !e.disabled) || all.find(e => !e.disabled);
+        if (next) next.focus({ preventScroll: true }); else keepFocus(box);
+      }, 0);
+    };
+    box.addEventListener('click', e => { me.touched = true; if (e.detail) me.kb = false; else restore(e.target); }, true);
+    box.addEventListener('keydown', () => { me.touched = true; me.kb = true; }, true);
     const x = {
       level, box, el, esc, rnd, shuffle, sample, form, speed: SPEED,
       // traukia n užduočių kaip iš kaladės: nesikartoja, kol neišdalytas visas bankas
@@ -103,11 +119,23 @@
       },
       get forced() { return me.forced; },
       // naujas ekranas: jei pratimo viršus liko aukščiau matomos srities, grąžiname į jį
-      clear() { box.textContent = ''; me.touched = false; if (box.getBoundingClientRect().top < 0) box.scrollIntoView(); return box; },
+      clear() {
+        const had = me.touched || box.contains(document.activeElement);
+        box.textContent = ''; me.touched = false; if (box.getBoundingClientRect().top < 0) box.scrollIntoView();
+        if (had) keepFocus(box); return box;
+      },
       add(...n) { box.append(...n.flat().filter(Boolean)); return n[0]; },
       p(html, cls) { return x.add(el('p', { class: cls, html })); },
       btn(label, fn, cls) { return el('button', { type: 'button', class: 'btn ' + (cls || ''), onclick: fn }, label); },
-      row(...b) { const d = x.add(el('div', { class: 'sr-row' }, ...b)); if (me.touched) d.scrollIntoView({ block: 'nearest' }); return d; },
+      row(...b) {
+        const d = x.add(el('div', { class: 'sr-row' }, ...b));
+        if (me.touched) {
+          d.scrollIntoView({ block: 'nearest' });
+          // fokusą perkeliame po to, kai baigtas klavišo paspaudimas, kad tas pats „Enter“ nepaspaustų ir naujo mygtuko
+          if (me.kb) setTimeout(() => { const first = d.querySelector('button:not(:disabled)'); if (first && !me.dead) first.focus({ preventScroll: true }); }, 0);
+        }
+        return d;
+      },
       after(ms, fn) { const t = setTimeout(() => { if (!me.dead) fn(); }, ms / SPEED); me.timers.push(t); return t; },
       every(ms, fn) { const t = setInterval(() => { if (!me.dead) fn(); else clearInterval(t); }, ms / SPEED); me.timers.push(t); return t; },
       cancel(t) { clearTimeout(t); clearInterval(t); },
@@ -183,16 +211,17 @@
   function openExercise(page, m, level, autostart) {
     stopRun();
     store.lvl = store.lvl || {}; store.lvl[page.id + '.' + m.id] = level; save();
-    const host = exBox; host.textContent = '';
+    const host = exBox, had = host.contains(document.activeElement); host.textContent = '';
     const chips = el('div', { class: 'sr-levels', role: 'group', 'aria-label': 'Lygis' },
       [1, 2, 3, 4, 5, 6].map(n => el('button', { type: 'button', class: 'sr-lv' + (n === level ? ' on' : ''), 'aria-pressed': String(n === level), 'aria-label': n + ' lygis', onclick: () => openExercise(page, m, n) }, String(n))));
     const box = el('div', { class: 'sr-box' });
     host.append(el('p', { class: 'note sr-lvn' }, 'Pasirink lygį (1 – lengviausias):'), chips, el('p', { class: 'sr-lvd' }, el('b', null, level + ' lygis: '), m.ex.levels[level - 1]), box);
     const go = el('button', { type: 'button', class: 'btn sr-start' }, 'Pradėti');
-    const begin = () => { const { x } = makeCtx(page, m, level, box); box.textContent = ''; m.ex.run(x); if (!box.contains(document.activeElement)) box.scrollIntoView({ block: 'nearest' }); };
+    const begin = () => { const focused = had || box.contains(document.activeElement); const { x } = makeCtx(page, m, level, box); box.textContent = ''; if (focused) keepFocus(box); m.ex.run(x); if (!box.contains(document.activeElement) || document.activeElement === box) box.scrollIntoView({ block: 'nearest' }); };
     go.onclick = begin;
     box.append(el('div', { class: 'sr-row' }, go), el('p', null, m.ex.goal));
     if (autostart) begin();
+    else if (had) chips.children[level - 1].focus({ preventScroll: true });
   }
 
   /* ---------- atvaizdavimas ---------- */
@@ -228,7 +257,7 @@
     if (page.howto) w.append(el('section', { class: 'sr-sec', html: page.howto }));
     w.append(el('section', { class: 'sr-sec' }, el('h2', null, 'Ką reiškia įrodymų stiprumas'),
       el('ul', null, Object.values(EV).map(v => el('li', null, el('b', null, v[0] + ' – '), v[1]))),
-      el('p', { class: 'note' }, 'Įvertinimą priskyrė šios svetainės kūrėjai, perskaitę nurodytus šaltinius (dažniausiai – tik santraukas). Tai nėra oficiali klasifikacija.')));
+      el('p', { class: 'note' }, EVRULE + ' Šaltiniai dažniausiai skaityti tik santraukomis.')));
     w.append(el('p', null, el('a', { class: 'sr-link', href: 'index.html' }, '← Į pradžią: visos sritys ir žaidimai')));
   }
 
@@ -247,6 +276,8 @@
     exBox = el('div', { class: 'sr-ex' });
     w.append(sec('pratimas', 'Pratimas', exBox));
     w.append(el('p', null, badge(m.evidence), ' ', m.evidenceWhy));
+    w.append(el('details', { class: 'sr-evrule' }, el('summary', null, 'Kaip priskiriama įrodymų žyma?'),
+      el('ul', null, Object.values(EV).map(v => el('li', null, el('b', null, v[0] + ' – '), v[1]))), el('p', { class: 'note' }, EVRULE)));
     const jump = el('div', { class: 'sr-jump' });
     w.append(el('details', { class: 'sr-toc' }, el('summary', null, 'Turinys: visi šio būdo skyriai'), jump));
     w.append(sec('kas', 'Kas tai ir kodėl', el('div', { html: m.what })));

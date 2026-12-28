@@ -736,7 +736,7 @@ Supratai, kad ilgai klydai gindamas savo nuomonę.|Nesmagu pripažinti.|Klysti, 
     methods: [
       {
         id: 'veidai', title: 'Emocijų atpažinimas iš veido', sub: 'Pastebėti antakius, akis, burną – ir prisiminti, kad tai tik užuomina.', evidence: 'l',
-        evidenceWhy: 'Nedideli tyrimai rodo, kad kompiuterinės užduotys pagerina išraiškų atpažinimą testuose. Ar tai pagerina bendravimą – neaišku, o pats ryšys tarp veido ir emocijos nėra vienareikšmis.',
+        evidenceWhy: 'Viename nedideliame tyrime po kompiuterinės treniruotės dalis atpažinimo rodiklių pagerėjo, bet tiesiogiai lyginant grupes reikšmingai skyrėsi tik neutralių veidų atpažinimo greitis. Ar tai padeda bendrauti – netirta, o ryšys tarp veido ir emocijos nėra vienareikšmis.',
         what: '<p>Veido išraiška – vienas iš signalų, ką žmogus gali jausti. Šiame pratime mokaisi atkreipti dėmesį į tris sritis: <b>antakius, akis ir burną</b>.</p><p>Svarbu: mokslininkų apžvalga rodo, kad <b>vien iš veido emocijos patikimai nustatyti negalima</b>. Žmonės šypsosi ne tik iš džiaugsmo, raukiasi ne tik iš pykčio, o raiška skiriasi tarp kultūrų ir situacijų. Todėl gerai atpažinta išraiška – spėjimas, kurį verta patikrinti klausimu.</p>',
         steps: ['Pirmiausia pažiūrėk į antakius: pakelti, suraukti ar įprasti?', 'Tada akys: plačios, primerktos?', 'Burna: kampučiai aukštyn ar žemyn, atverta ar įtempta?', 'Įvardyk spėjimą ir tai, kas jį paneigtų.', 'Gyvenime pridėk kontekstą: kas ką tik nutiko, koks balsas, poza.', 'Paklausk: „Atrodai susirūpinęs – ar aš teisingai matau?“'],
         games: [['emocijos', 'Emocijos'], ['zvilgsnis', 'Žvilgsnis'], ['veidai', 'Veidai ir vardai']],

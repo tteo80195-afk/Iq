@@ -145,7 +145,7 @@ sodas|obelys, suoliukas, gėlynas`.split('\n').filter(Boolean).map(l => { const 
             x.p(ok ? '<b>Taip.</b>' : `Sumanytas žodis: <b>${a}</b>. Jei tavo žodis irgi sieja visus tris – ir tai gera asociacija.`, 'sr-fb');
             const nx = x.btn('Toliau', res); x.row(nx); x.auto(() => nx);
           });
-          inp.onkeydown = e => { if (e.key === 'Enter' && !inp.disabled) check.click(); };
+          inp.onkeydown = e => { if (e.key === 'Enter' && !inp.disabled) { e.preventDefault(); check.click(); } };
           x.row(check); x.auto(() => inp.value ? check : { fill: inp, value: a });
         });
       }

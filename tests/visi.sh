@@ -13,6 +13,8 @@ echo "== 7 sričių puslapiai"; node tests/sritys-logika.js | tail -1; node test
 echo "== teksto įvestys"; node tests/sritys-tekstas.js | tail -1
 echo "== pradžios puslapis"; node tests/sritys-pradzia.js | tail -1
 echo "== naujoko kelias"; node tests/sritys-naujokas.js | tail -1
+echo "== ribinės įvestys"; node tests/sritys-ribos.js | tail -1
+echo "== klaviatūra"; node tests/sritys-klaviatura.js | tail -1
 echo "== telpa"; node tests/telpa.js | tail -1
 echo "== liecimas"; node tests/liecimas.js | tail -1
 echo "== visi žaidimai"; node test.js | grep -v '^ok' || true
