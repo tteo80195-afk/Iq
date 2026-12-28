@@ -6,6 +6,10 @@
 
 **Svetainė:** https://tteo80195-afk.github.io/iq/
 
+## 7 lavinimo puslapiai
+
+`iq.html`, `eq.html`, `sq.html`, `aq.html`, `cq.html`, `pq.html`, `mq.html`: kiekviename 6 treniravimo būdai su pratimu (6 lygiai), 14 dienų planu, įrodymų įvertinimu ir šaltiniais. Turinys – `sritys/<id>.js`, bendras karkasas – `sritys/karkasas.js`, stilius – `sritys/stilius.css`. Pažanga saugoma atskirai (localStorage `iq-sritys-v1`), senų rekordų (`iq-v1`) neliečia. Testai: `node tests/sritys.js [iq eq …]` (`ALL=0` – tik 1 lygis) ir `node tests/sritys-logika.js`.
+
 ## Struktūra
 
 - `index.html`, `core.js`, `style.css`, `games/*.js` – šaltinis (be kūrimo žingsnio, atsidaro naršyklėje).
