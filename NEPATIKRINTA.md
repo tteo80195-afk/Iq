@@ -6,7 +6,8 @@ Sudaryta 2026-12-28. Šis sąrašas galioja šakai `claude/7-puslapiai`.
 
 - Visą 7 puslapių turinį (tekstus, pratimus, užduočių bankus, įrodymų žymas) parašė dirbtinis intelektas. Tikrino kiti dirbtinio intelekto tikrintojai ir automatiniai testai.
 - Nė vienas psichologas, gydytojas, kineziterapeutas, pedagogas ar etikos specialistas turinio neperžiūrėjo.
-- Lietuvių kalbos neredagavo gimtakalbis redaktorius.
+- Lietuvių kalbos neredagavo gimtakalbis redaktorius. Visus 7 puslapius perskaitė dirbtinio intelekto korektoriai.
+- Faktus su šaltiniais antrą kartą sutikrino dirbtinio intelekto tikrintojai (rastos klaidos pataisytos). Tai ne specialisto recenzija.
 - Piešti veidai, emocijų atsakymai, dilemos, „teisingi“ socialinių situacijų atsakymai nėra patikrinti su žmonėmis.
 - Nė vienas šios svetainės pratimas netirtas: nežinoma, ar jis ką nors pakeičia. Įrodymų žyma sako apie metodą, ne apie šią svetainę.
 
@@ -27,13 +28,13 @@ Sudaryta 2026-12-28. Šis sąrašas galioja šakai `claude/7-puslapiai`.
 
 ## 4. Senoji svetainės dalis (110 žaidimų)
 
-- Ši užduotis jos turinio netikrino.
+- Peržiūrėti tik teiginiai apie poveikį, matavimą ir palyginimus su kitais žmonėmis (neįrodyti išimti). Žaidimų užduočių teisingumo ir moksliškumo iš naujo netikrinome.
 - Lygiai vadinami 1–6 (anksčiau „IQ 90–150“). Tai tik užduočių sunkumo eilė: ji nepatikrinta su žmonėmis ir nėra IQ matas. „Vidutinis lygis iš 6“ ir gebėjimų profilis skaičiuojami iš įveiktų užduočių ir irgi nėra joks testas.
 - Šeštojo lygio paantraštė „Meistras“ yra tik sunkumo pavadinimas, ne žmogaus įvertinimas.
 
 ## 5. Šaltiniai, kurių viso teksto neskaitėme
 
-Iš viso puslapiuose nurodyta 95 šaltinių įrašų (tas pats straipsnis gali kartotis), iš jų 28 skaityta visu tekstu (straipsnis PMC ar institucijos tinklalapis). Žemiau – likę 67: skaityta tik santrauka ar įžanga, todėl viso straipsnio turinys nepatikrintas.
+Iš viso puslapiuose nurodyta 95 šaltinių įrašų (tas pats straipsnis gali kartotis), iš jų 28 skaityta visu tekstu (straipsnis PMC ar institucijos tinklalapis). Žemiau – likę 67: skaityta tik santrauka ar įžanga, todėl viso straipsnio turinys nepatikrintas. Per antrą faktų patikrą kelių šių straipsnių visas tekstas buvo gautas, bet skaitytos tik su teiginiais susijusios vietos, todėl sąrašo nekeičiame.
 
 ### IQ: Induktyvus samprotavimas
 - Nisbett ir kt. (1987), Science – skaityta: santrauka (PubMed) (https://pubmed.ncbi.nlm.nih.gov/3672116/)
