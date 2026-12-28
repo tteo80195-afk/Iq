@@ -166,7 +166,7 @@ const ZONES = {
   galvosukiai:{n:'Galvosūkiai', c:'#1d3ec7', d:'Kryžiažodžiai, žodžių paieška, kakuro, sudoku ir kiti galvosūkiai – spręsk savo tempu.',
     f:g=>!g.kids && (g.zone==='galvosukiai' || ['logika','skaiciai','zodziai','erdve'].includes(g.cat)),
     ic:'<rect x="6" y="6" width="28" height="28" rx="3"/><path d="M6 15h28M6 24h28M15 6v28M24 6v28"/><path d="M8 8l5 5" stroke-width="1.6"/>'},
-  pvp:{n:'Žmogus prieš žmogų', c:'#ff5a3c', d:'Šachmatai, šaškės, barikada ir kiti stalo žaidimai dviem žaidėjams viename įrenginyje – arba prieš kompiuterį.',
+  pvp:{n:'Žmogus prieš žmogų', c:'#c4381c', d:'Šachmatai, šaškės, barikada ir kiti stalo žaidimai dviem žaidėjams viename įrenginyje – arba prieš kompiuterį.',
     f:g=>!!g.pvp,
     ic:'<circle cx="13" cy="13" r="5"/><circle cx="27" cy="13" r="5"/><path d="M4 33c1-7 5-10 9-10s8 3 9 10M18 33c1-7 5-10 9-10s8 3 9 10"/>'},
   kortu:{n:'Kortos', c:'#17714d', d:'Durnius, pokeris, pasjansai ir kiti – su tikimybių skydeliu mokymuisi. Tik mokomieji taškai, jokių pinigų.',
@@ -181,8 +181,9 @@ function zoneTiles(){
 }
 function areaTiles(){
   const A = window.IQ_SRITYS||[]; if(!A.length) return '';
-  return `<h2 class="zt">Ką nori lavinti?</h2><p class="note">7 sritys, kiekvienoje po 6 skirtingus būdus su pratimais, 14 dienų planais ir šaltiniais. SQ, AQ, CQ, PQ ir MQ nėra tokie pripažinti matai kaip IQ – čia tai tik sričių pavadinimai.</p>
-   <section class="areas" aria-label="Lavinimo sritys">${A.map(a=>`<a class="area" href="${a.id}.html" style="--zc:${a.c}"><i>${a.k}</i><b>${a.n}</b><span>${a.d}</span></a>`).join('')}</section>`;
+  const W = window.IQ_SAVAITE;
+  return `<h2 class="zt">Ką nori lavinti?</h2>${W?W.searchHtml():''}<p class="note">7 sritys, kiekvienoje po 6 skirtingus būdus su pratimais, 14 dienų planais ir šaltiniais. SQ, AQ, CQ, PQ ir MQ nėra tokie pripažinti matai kaip IQ – čia tai tik sričių pavadinimai.</p>
+   <section class="areas" aria-label="Lavinimo sritys">${A.map(a=>`<a class="area" href="${a.id}.html" style="--zc:${a.c}"><i>${a.k}</i><b>${a.n}</b><span>${a.d}</span></a>`).join('')}</section>${W?W.weekHtml():''}`;
 }
 function zonePage(k){
   const z = ZONES[k]; document.title = z.n+' · Proto treniruoklis';
@@ -240,6 +241,7 @@ function home(){
    </div>
    <div id="list"></div>
   </div>`;
+  if(window.IQ_SAVAITE) IQ_SAVAITE.bind(app);
   app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ filter=b.dataset.f; home(); });
   const q = app.querySelector('#q');
   q.oninput = ()=>{ query=q.value; renderList(); };

@@ -12,7 +12,7 @@
       x.clear(); if (head) x.p(head, 'sr-head'); x.p(q, 'sr-q'); if (o.help) x.p(o.help, 'note');
       const t = x.el('textarea', { rows: '3', 'aria-label': o.label || 'Atsakymas' }); x.add(t);
       const msg = x.p('', 'note');
-      const ok = x.btn('Toliau', () => { if (words(t.value) < (o.min || 4)) { msg.textContent = `Parašyk bent ${o.min || 4} žodžius.`; return; } res(t.value.trim()); }); x.row(ok);
+      const ok = x.btn('Toliau', () => { if (words(t.value) < (o.min || 4)) { msg.textContent = `Parašyk bent ${o.min || 4} žodžius.`; return; } if (x.unsure(t.value, msg)) return; res(t.value.trim()); }); x.row(ok);
       x.auto(() => t.value ? ok : { fill: t, value: 'taip manau dėl kelių svarbių priežasčių, kurias galima patikrinti' });
     });
   }

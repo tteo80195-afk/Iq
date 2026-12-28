@@ -238,3 +238,14 @@ Kiekvienam iš 42 būdų ~1500 žodžių (7 suskleidžiami skyriai, pratimas vir
 - 10:09 UTC – SQ/AQ/CQ atskiro tikrintojo patikra: pataisytos visos 59 rastos tikros klaidos (faktai pertikrinti pilnuose tekstuose: Olson r = 0,13, Yeager 33→36 % žvalgomoji analizė, Kapur ribos, „aš“ pavyzdžio citata; kalba, bankų dviprasmybės, saugos frazės) ir dauguma sprendimo klausimų; pridėtos „visas tekstas“ žymos AQ ir SQ šaltiniams. Testai: sritys-logika, sritys.js sq aq cq praėjo.
 - 10:19 UTC – MQ: ilgas turinys (1508–1524 žodžių būdui) ir didesni bankai (26 dilemos, 42 teiginiai, 22 dalybos, 84 poelgių poros, 33 pagalbos scenarijai, 30 ginčų); stebėtojo lygiai dabar trys temų grupės su spaudimu lyginiuose lygiuose. Atversti pilni tekstai: 31719198 (PMC); kiti MQ šaltiniai – santraukos. Testai: sritys-logika, sritys.js mq praėjo. Atskiro tikrintojo patikra PQ ir MQ – vykdoma.
 - 10:32 UTC – PQ ir MQ atskiro tikrintojo patikra: pataisytos visos 77 rastos klaidos (faktų patikslinimai: PSO senjorams, NHLBI >9 val., aklinimo sakinys; 112 bandomųjų skambučių nekviesti; MQ dalybų vaidmenys – žmonės, ne daiktai; kalba) ir dalis sprendimo klausimų. Testai: sritys-logika, sritys.js pq mq praėjo.
+- 11:00 UTC – Pilnas `sh tests/visi.sh` praėjo (EXIT 0, 110 žaidimų) su 018eacb kopija; vėlesnius PQ/MQ teksto taisymus (f790785) patikrino sritys-logika ir sritys.js.
+
+## Užduotis Nr. 3 (10:45 UTC): naujoko akimis
+- [ ] Naujoko perėjimas: atskiras tikrintojas 360×640 pereina 42 pratimus, svarbiausios vietos pataisytos
+- [x] Teksto pratimai nebegiria už beprasmį tekstą (testas tests/sritys-tekstas.js)
+- [x] Pradžioje „Mano savaitė“ ir paieška per 42 būdus (testas tests/sritys-pradzia.js)
+
+Sprendimai:
+- Beprasmis tekstas: pirmą kartą švelniai perklausiama, antrą kartą tas pats tekstas priimamas (žmogus neblokuojamas), o rezultatas pasako, kad toks bandymas nieko nerodo. Atpažinimas paprastas (tuščia, raidžių kratinys, kartojimasis), todėl kai kurį kratinį praleis.
+- „Mano savaitė“: kiekvienai sričiai parenkamas seniausiai ar dar niekada bandytas būdas; planas 7 dienas nesikeičia ir saugomas atskirai (iq-savaite-v1). iq-sritys-v1 tik skaitomas, iq-v1 neliečiamas.
+- Pradžioje patamsinta „Žmogus prieš žmogų“ kortelės spalva: baltas tekstas turėjo tik 3,1 kontrastą.
