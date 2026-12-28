@@ -1,0 +1,136 @@
+# Proto treniruoklis — plėtros planas
+
+Tikslas: aiškios zonos pradžioje, nauji žodžių galvosūkiai, žmogus prieš žmogų, pokeris su tikimybių skydeliu,
+kasdienė smegenų treniruotė ir protų dvikovos. Telefonas pirmiausia. Esami 81 žaidimas ir rekordai turi likti veikiantys.
+Sąžiningumas: niekur nežadama, kad žaidimai didina IQ ar gydo; „IQ lygiai“ – tik sunkumo skalė.
+
+Kiekvieno etapo pabaigoje: `node test.js` visiems žaidimams + etapo testai → commit → push → svetainė atnaujinama tik jei testai praeina.
+
+## 0. Pagrindas
+- [x] PLANAS.md (šis failas)
+- [x] Branduolys: maršrutai `#galvosukiai`, `#pvp`, `#kortu`, `#treniruote`, `#dvikovos`; meniu nuorodos
+- [x] Pradžios puslapyje trys aiškios zonos: **Galvosūkiai**, **Žmogus prieš žmogų**, **Kortos** (+ nuorodos į treniruotę ir dvikovas)
+- [x] Žaidimų režimas „2 žaidėjai šiame įrenginyje“ branduolyje (`api.pvp`), be įtakos rekordams ir XP
+
+## A. Zonos
+### Galvosūkiai
+- [x] Kryžiažodis (`kryziazodis`): lietuviškas žodynas su apibrėžimais, generatorius, 6 lygiai × 10 užduočių
+- [x] Žodžių paieška / išbraukymai (`zodziupaieska`): teminiai žodžių sąrašai, 8 kryptys aukštesniuose lygiuose
+- [x] Žodyno tikrinimas: rašyba, ilgiai, dublikatai, apibrėžimai neatskleidžia atsakymo
+### Žmogus prieš žmogų (PvP)
+- [x] Režimas „2 žaidėjai“: šachmatai, šaškės, barikada, reversi, keturi iš eilės, penki iš eilės, super kryžiukai, mankala, taškai ir langeliai, hex, nimas
+- [x] Testai: legalūs ėjimai abiem žaidėjams, partija baigiasi, rezultatas be XP/rekordų
+### Kortos
+- [x] Pokeris (Texas Hold'em) prieš kompiuterius – tik mokomieji taškai, jokių pinigų
+- [x] Išjungiamas tikimybių skydelis: laimėjimo tikimybė (equity), „outs“ – kiek kortų padeda, pot odds, ką verta daryti ir kodėl
+- [x] Po partijos – klaidų apžvalga (sprendimai, prieštaraujantys tikimybėms)
+- [x] Tikimybės: tikslus perrinkimas (turn/river) ir Monte Karlo (preflop/flop); testai su žinomomis reikšmėmis (pvz. AA prieš KK ≈ 81–82 %)
+- [x] Durniaus tikimybių skydelis: likusios kortos ir koziriai, tikimybė, kad priešininkas gali mušti, patarimas; klaidos po partijos
+
+## B. Smegenų treniruotė visiems
+- [x] 5 sritys: atmintis, erdvinis mąstymas, skaičiavimas, logika, dėmesys ir greitis
+- [x] Kiekvienai – trumpa kasdienė treniruotė (~3 min), prisitaikantis sunkumas (laiptelių metodas)
+- [x] Pažangos grafikas pagal sritį ir dieną; sąžiningas paaiškinimas, ką tai rodo ir ko ne
+
+## C. Protų dvikovos
+- [x] Abu gauna tą patį uždavinį, laimi pirmas teisingai atsakęs; bent po vieną dvikovą kiekvienai iš 5 sričių
+- [x] Lygio išlyginimas (vaikas prieš suaugusįjį): kiekvienam žaidėjui atskiras lygis, pradžios pranašumas ir taškų tikslas
+- [x] 1 etapas: viename telefone (ekranas padalytas pusiau, viršutinė pusė apversta) ir prieš kompiuterį
+- [x] 2 etapas: dviem įrenginiais su kambario kodu per artefaktų `room` galimybę
+  - Apribojimas (sąžiningai): veikia tik prisijungusiems „Claude“ naudotojams, su kuriais artefaktu pasidalinta kvietimu;
+    lankytojai per viešą nuorodą prisijungti negali – jiems rodomas aiškus pranešimas ir siūlomas vieno telefono režimas.
+
+## Išleidimų žurnalas
+- 2026-12-21 (6): telefono juostos pataisos (pavadinimas ir būsena visi, patarimas tik kartą) – visas `sh tests/visi.sh` praėjo, svetainė atnaujinta, `dist/` perrinktas.
+- 2026-12-21 (5): 110 žaidimų (26 nauji), 18 dvikovų tipų, kortų ženklai ≥ 12 px, lietimo plotai ≥ 28 px – visas `sh tests/visi.sh` praėjo, svetainė atnaujinta, `dist/` perrinktas (viešai netalpintas).
+- 2026-12-21 (4): savarankiška versija `dist/` su WebRTC dvikova ir šachmatais, šaškėmis, barikada dviem telefonais (patikrinta dviem naršyklės kontekstais); Claude svetainėje atnaujinti dvikovų ir PvP failai (tinklo režimas ten nerodomas) – visi testai praėjo. `dist/` viešai netalpinta.
+- 2026-12-21 (3): vieta žaidimui telefone (viena juosta ≤ 56 px + lapas iš apačios; šachmatai, pokeris, kryžiažodis telpa 390×800 ir 360×640) – visi testai praėjo, svetainė atnaujinta.
+- 2026-12-21 (2): kryžiažodis, žodžių paieška, 2 žaidėjų režimas 11 žaidimų, protų dvikovos; deklaruota `room` galimybė – visi testai praėjo (`sh tests/visi.sh`), svetainė atnaujinta.
+- 2026-12-21 (1): zonos, pokeris su tikimybių skydeliu, durniaus skydelis, smegenų treniruotė – visi testai praėjo (`sh tests/visi.sh`), svetainė atnaujinta.
+
+## Testai ir išleidimas
+- [x] `node test.js` – visi žaidimai be JS klaidų
+- [x] Etapų testai (žodynas, PvP, tikimybės, treniruotė, dvikovos) ir ekrano nuotraukos 360 px / tamsus režimas
+- [x] Esamų rekordų (localStorage `iq-v1`) suderinamumo testas
+- [x] Commit + push po kiekvieno etapo; svetainė atnaujinama tik po sėkmingų testų
+
+## Liko / žinomi apribojimai
+- Dvikova dviem įrenginiais išbandyta tik su imituotu kambariu (`tests/dvikovos-net.js`); tikrame „room“ kanale dar nepatikrinta – reikia dviejų pakviestų prisijungusių naudotojų.
+- Viešos nuorodos lankytojai dviem įrenginiais žaisti negali (platformos apribojimas) – jiems siūlomas vieno telefono režimas.
+- Lygių sunkumas ir handicap'o laikai įvertinti simuliacijomis, ne su žmonėmis.
+
+# Antra iteracija (valandinės patikros prašymai)
+
+## D. Vieta žaidimui telefone
+- [x] Žaidžiant telefone viršus ≤ 110 px: viena eilutė (atgal, pavadinimas, būsena, meniu mygtukas); svetainės antraštė paslepiama
+- [x] Lygis, užduotys 1–10, režimas, taisyklės, „Iš naujo“ – lape iš apačios (bottom sheet)
+- [x] Šachmatų lenta, pokerio stalas (su veiksmų mygtukais) ir kryžiažodis su klaviatūra telpa be slinkimo 390×800 ir 360×640
+- [x] Testas `tests/telpa.js` (viršaus aukštis visiems žaidimams + trijų žaidimų tilpimas) įtrauktas į `tests/visi.sh`
+
+## E. Dvikova dviem telefonais visiems (savarankiška versija)
+- [x] `dist/` – savarankiška statinė versija (bet kuriam statiniam talpinimui), surenkama `build-dist.sh`
+- [x] Tiesioginis WebRTC ryšys be serverio ir paskyrų: pasiūlymas ir atsakymas perduodami nuoroda arba QR (QR kuriamas vietoje)
+- [x] Dvikovos per WebRTC (tas pats protokolas kaip „room“)
+- [x] Testas su dviem atskirais naršyklės kontekstais
+- [x] Sąžiningai aprašyta, kuriuose tinkluose be tarpinio (TURN) serverio gali neveikti
+- [x] Viešai nieko netalpinama – sprendžia savininkas
+
+## F. PvP per tą patį ryšį
+- [x] Šachmatai, šaškės, barikada – kiekvienas savo telefone (ėjimai siunčiami tiesioginiu ryšiu)
+- [x] Testai: pilna partija per du kontekstus, atsijungimo ir prisijungimo atvejai
+
+## G. Užbaigimas (valandinė patikra Nr. 2)
+- [x] Tinklo režimu ryšio juosta sumažinta: šachmatų, šaškių ir barikados lentos telpa be slinkimo 390×800 ir 360×640 (`tests/p2p-puse-telpa.js`, kviečiamas iš `tests/telpa.js`)
+- [x] Šeimininkas renkasi pusę arba „Atsitiktinai“; svečias gauna priešingą (žinutė perduodama net jei ateina anksčiau, nei svečias pasiruošęs)
+- [x] `dist/README.md`: savininko patikros sąrašas dviem tikriems telefonams (iPhone Safari ir Android Chrome)
+- Talpinimo vietą renkasi savininkas; `dist/` viešai netalpinta.
+
+# Trečia iteracija: klaidos, aukštesni reikalavimai, 84 → 110 žaidimų
+
+## Klaidos
+- [x] Kortų kampų ženklai ≥ 12 px visuose kortų žaidimuose (buvo 7,7–10,8 px), kontrastas ≥ 4,5
+- [x] Kryžiažodžio klavišai ir krypties mygtukas, Nimo degtukai – lietimo plotas ≥ 28 px
+- [x] Testas `tests/liecimas.js` (visi žaidimai, 360×640): mygtukai ≥ 28 px, kortų ženklai ≥ 12 px
+- [x] Nauja kategorija „Erdvinis mąstymas“ (rotacija, labirintas perkelti iš „Žodžių“)
+
+## Nauji žaidimai (partijomis; po kiekvienos – testai, commit, push)
+Kiekvienam: 6 lygiai × 10 užduočių, taisyklės, tilpimo testas (360×640 ir 390×800), išsprendžiamumo testas.
+- [x] A. Atmintis +6: vietos, veidai, istorija, trukdziai, marsrutas, pirkiniai
+- [x] B. Erdvinis mąstymas +4: isklotine, pjuvis, kitapuse, tangramas; Žodžiai +2: grandine, sinonimai
+- [x] C. Klausa +2: garsokryptis, akordai; Judesys +2: sekimas, takelis
+- [x] D. Dėmesys +3: paieska, pokyciai, perjungimas; Skaičiai +3: skaiciutiese, trupmenos, graza
+- [x] E. PvP +4: go (9×9), nardai (be statymų), kinsaskes (kiniškos šaškės), vilkas (vilkas ir avys)
+- [x] F. Protų dvikovos: užduočių tipų +30 % ir bent 3 tipai kiekvienai iš 5 sričių; per 20 raundų iš eilės užduotys nesikartoja
+
+## Kuo skiriasi nauji žaidimai (po vieną sakinį)
+- **vietos (Kur kas buvo?)** – atkuri ne raštą ar seką, o konkrečių daiktų vietas kambaryje; vertinama pagal atstumą nuo tikrosios vietos.
+- **veidai (Veidai ir vardai)** – susieji sugeneruotus (ne tikrų žmonių) veidus su vardais ir profesijomis, teste reikia atskirti naujus labai panašius veidus.
+- **istorija (Istorijos detalės)** – skaitai rišlų lietuvišką tekstą ir atsakai, kas, ką, kada, kiek ir kokia tvarka; aukštuose lygiuose – po trukdžio.
+- **trukdziai (Poros su trukdžiais)** – išmoksti du porų sąrašus su tais pačiais pirmaisiais žodžiais (A–B, A–C) ir neturi jų supainioti.
+- **marsrutas (Maršrutas)** – pakartoji kelią gatvių tinkle žingsnis po žingsnio; IQ 150 lygyje žemėlapis pasuktas ar apverstas, orientuojiesi pagal orientyrus.
+- **pirkiniai (Pirkinių sąrašas)** – prekes atsimeni laisvai, rinkdamasis iš lentynos su prasme artimais masalais; nuo IQ 135 svarbi ir tvarka.
+- **isklotine (Kubo išklotinė)** – mintyse sulanksti plokščią išklotinę į kubą ir seki, kur atsiduria kiekviena siena ir kaip pasisuka jos piešinys.
+- **pjuvis (Pjūvis)** – užuot sukus figūrą, įsivaizduoji, kokia tikrosios formos figūra lieka perpjovus kūną plokštuma.
+- **kitapuse (Vaizdas iš kitos pusės)** – kubelių statinį „apeini“ mintyse ir randi projekciją iš priekio, šono, galo ar viršaus, arba atkuri statinį iš trijų vaizdų.
+- **tangramas (Tangramas)** – laisvas dėliojimas: 7 dalis tempi, suki po 45° ir apverti, kol jos tiksliai užpildo siluetą.
+- **grandine (Žodžių grandinė)** – keiti žodį po vieną raidę per tikrus žodžius iki tikslinio, planuodamas kelią žodyne.
+- **sinonimai (Sinonimai ir antonimai)** – tikrinamos reikšmės: sinonimai, antonimai, netinkantis žodis ir žodžio reikšmė sakinyje.
+- **garsokryptis (Garso kryptis)** – erdvinė klausa: su ausinėmis nustatai, iš kurios pusės sklido garsas, o aukštesniuose lygiuose – iš kur į kur jis judėjo.
+- **akordai (Akordai ir intervalai)** – atpažįsti vienu metu skambančių garsų santykius (mažoras, minoras, intervalai, septakordai), ne vieno tono aukštį ar melodiją.
+- **sekimas (Sekimas)** – nepertraukiamai seki judantį taikinį pirštu 20–30 s; vertinamas laikas ant taikinio, ne pavieniai paspaudimai.
+- **takelis (Takelis)** – vedi tašką vingiuotu tuneliu neliesdamas sienų (vairavimo dėsnis); tunelis kaskart naujas ir visada pravažiuojamas.
+- **paieska (Vizualinė paieška)** – taikinys skiriasi tik požymių deriniu, atsakai „yra / nėra“ (pusėje bandymų jo nėra) ir pamatai savo paieškos nuolydį ms/objektą.
+- **pokyciai (Pokyčių aklumas)** – dvi scenos versijos mirksi su tuščiu kadru tarp jų, o tu randi vienintelį pasikeitusį objektą.
+- **perjungimas (Užduočių perjungimas)** – tą patį skaičių vertini pagal užuominos taisyklę, o žaidimas matuoja perjungimo kainą milisekundėmis.
+- **skaiciutiese (Skaičių tiesė)** – skaičiaus neskaičiuoji, o padedi žymeklį ant tiesės, kurioje pažymėti tik galai; vertinama klaida procentais.
+- **trupmenos (Trupmenos)** – lygini, suprastini, rikiuoji trupmenas, mišriuosius skaičius, dešimtaines ir procentus; kiekvienas klausimas turi vieną teisingą atsakymą.
+- **graza (Grąža)** – sumą sudedi mažiausiu eurų monetų ir banknotų skaičiumi iš ribotos kasos, kur „didžiausias pirmiausia“ kartais neveikia.
+- **Protų dvikovos:** 18 užduočių tipų (buvo 8): Skaičiavimas 4 (mintinis, trūkstamas skaičius, kuris didžiausias, kiek kainuos), Atmintis 4 (skaičių seka, langelių raštas, kurio nebuvo, kur buvo), Erdvinis 3 (pasukta figūra, veidrodis, kubo išklotinė), Logika 3 (kas toliau, kuris netinka, matrica), Dėmesys 4 (suskaičiuok, spalvų spąstai, kryptis, rask kitokį); per 20 raundų iš eilės uždavinys nesikartoja (patikrinta 48 800 raundų).
+- **go (Go 9×9)** – vienintelis žaidimas, kuriame laimima apsupant plotą: kertamos grupės be kvėpavimų, pabaigoje žaidėjai pažymi negyvas grupes ir skaičiuojamas plotas.
+- **nardai (Nardai)** – stalo žaidimas su kauliukais, kur kiekvienas ėjimas – rizikos ir tikimybių vertinimas (lenktynės, kirtimas, baras, išvedimas); be dvigubinimo kauliuko ir be statymų.
+- **kinsaskes (Kiniškos šaškės)** – nieko nekertama: laimi tas, kas geriau naudojasi visų figūrėlių „laiptais“ šuolių grandinėms žvaigždės lentoje.
+- **vilkas (Vilkas ir avys)** – nelygių jėgų žaidimas (4 avys prieš 1 vilką su skirtingomis taisyklėmis), išspręstas iki galo; galima rinktis pusę.
+
+## Juostos pataisos (patikra)
+- [x] Patarimas „Lygis, užduotys ir taisyklės – mygtuke ☰“ rodomas tik vieną kartą per visą naudojimą ir juostos viduje (neuždengia klausimo ar lentos)
+- [x] Telefono juosta: pavadinimas visas pirmoje eilutėje, būsena – antroje mažoje (iki 2 eilučių), juosta ≤ 56 px; `tests/telpa.js` tikrina visus 110 žaidimų prieš ir po pradžios
