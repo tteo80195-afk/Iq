@@ -16,4 +16,12 @@ ok(!CHECKS.other[1]('Kaip aš atrodau?'), '„aš“ klausimas turi būti atpaž
 eval(block(src('iq.js'), "const T = (rule", 'async function runCards'));
 RULES.forEach((set, i) => { ok(set.length >= 4, 'IQ lygiui ' + (i + 1) + ' reikia ≥ 4 taisyklių'); set.forEach(t => ok(t.cards.length === 4 && t.need.length >= 2 && t.need.every(k => k >= 0 && k < 4) && t.why, 'IQ taisyklė: ' + t.rule)); });
 
+// AQ: uždavinių atsakymai perskaičiuojami nepriklausomai
+eval(block(src('aq.js'), 'const PUZZLES', 'function number'));
+const pairs = n => n * (n - 1) / 2, squares = n => Array.from({ length: n }, (_, i) => (i + 1) ** 2).reduce((a, b) => a + b, 0);
+const snail = (h, up, down) => { let d = 0, y = 0; for (;;) { d++; y += up; if (y >= h) return d; y -= down; } };
+const half = days => days - 1;
+const want = [[pairs(6), pairs(10)], [(110 - 100) / 2, (12 - 10) / 2], [half(30), 12 - 2], [snail(10, 3, 2), snail(12, 4, 3)], [100 / 10 + 1, (6 - 1) * 4], [squares(3), squares(5)]];
+PUZZLES.forEach((p, i) => ok(p.a === want[i][0] && p.a2 === want[i][1], 'AQ uždavinys ' + (i + 1) + ': ' + [p.a, p.a2] + ' ≠ ' + want[i]));
+
 console.log(fails ? 'NEPAVYKO: ' + fails : 'TURINIO PATIKROS PRAĖJO'); process.exit(fails ? 1 : 0);

@@ -107,3 +107,10 @@ body.sr header.top .nav{width:auto;margin-left:auto;padding-bottom:0}
 
 /* SQ */
 .sq-bubble{background:var(--card2);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:16px;text-align:left}
+
+/* AQ */
+.aq-bar{height:12px;background:var(--card2);border-radius:8px;overflow:hidden;margin:8px 0}
+.aq-bar i{display:block;height:100%;width:0;background:var(--p2l)}
+.aq-check{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0}
+.aq-check input{width:28px;height:28px;flex:none;margin:0}
+.aq-sum{font-size:30px}
