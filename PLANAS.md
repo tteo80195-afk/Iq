@@ -319,3 +319,4 @@ Pilnas tests/visi.sh (kopija 12:57 UTC, prieš veidų pataisymą), tarpinė būs
 - [x] Apžvalgos „treniruočių IQ lygis“ → vidutinis lygis iš 6 (skaičiuojamas iš tų pačių duomenų)
 - [x] Sena klaida: apžvalgos rekordų lentelė 360 px slinko visą puslapį į šoną – dabar slenka tik lentelė
 - Paantraštė „Genijus“ 6 lygyje palikta (savininko sprendimui). Kodo komentaruose „IQ 90“ liko – naudotojas jų nemato.
+- [x] Ant pervadinto kodo (9c77b44) praėjo telpa, liecimas, test.js (110 žaidimų), sritys-pradzia – 13:33 UTC
