@@ -27,10 +27,27 @@
     { t: 'Pažadėjai padėti kaimynui persikraustyti, bet tą pačią dieną gavai bilietą į seniai lauktą koncertą.', o: ['Laikytis pažado', 'Eiti į koncertą'], c: [[0, 'Pažadas'], [0, 'Kaimynas suplanavo pagal mane'], [1, 'Tokia proga gali nepasikartoti'], [1, 'Galiu surasti, kas mane pakeistų'], [0, 'Ateityje ir man gali prireikti pagalbos'], [1, 'Rūpintis savimi irgi svarbu']], tw: 'Kaimynas sako, kad kitas pagalbininkas jam tiktų, bet balse girdi nusivylimą.' },
     { t: 'Matai, kad draugės nuotrauka, kurią ji laiko gražiausia, iš tikrųjų jai netinka, o ji nori ją įkelti į darbo profilį.', o: ['Pasakyti tiesiai', 'Pagirti'], c: [[0, 'Sąžininga nuomonė gali padėti darbe'], [1, 'Jos pasitikėjimas savimi'], [0, 'Draugai pasako tai, ko kiti nepasakys'], [1, 'Skonis – subjektyvus'], [1, 'Ji nuomonės neprašė'], [0, 'Vėliau ji gali gailėtis']], tw: 'Ji paklausia: „Tik atvirai, ar gera?“' },
     { t: 'Mokytojas pastebi, kad stropi mokinė per kontrolinį nusirašė. Dėl pažymio ji gali netekti stipendijos.', o: ['Taikyti taisyklę', 'Duoti antrą progą'], c: [[0, 'Vienodos taisyklės visiems'], [1, 'Pirmas kartas'], [0, 'Kiti mokėsi sąžiningai'], [1, 'Stipendija jai labai reikalinga'], [1, 'Pokalbis gali pamokyti labiau nei bausmė'], [0, 'Nuolaida gali paskatinti kartoti']], tw: 'Paaiškėja, kad nakčia ji prižiūrėjo sergantį brolį ir nespėjo pasiruošti.' },
-    { t: 'Radai, kad bendroje šeimos planšetėje paauglys sūnus ar dukra paliko atidarytą susirašinėjimą.', o: ['Neskaityti', 'Perskaityti'], c: [[0, 'Privatumas'], [1, 'Tėvų atsakomybė už saugumą'], [0, 'Pasitikėjimas'], [1, 'Jei yra pavojus, sužinosiu laiku'], [0, 'Verčiau paklausti tiesiai'], [1, 'Vaikas dar nepilnametis']], tw: 'Ekrane matai žinutę su akivaizdžiu nepažįstamo suaugusiojo kvietimu susitikti.' }
+    { t: 'Radai, kad bendroje šeimos planšetėje paauglys sūnus ar dukra paliko atidarytą susirašinėjimą.', o: ['Neskaityti', 'Perskaityti'], c: [[0, 'Privatumas'], [1, 'Tėvų atsakomybė už saugumą'], [0, 'Pasitikėjimas'], [1, 'Jei yra pavojus, sužinosiu laiku'], [0, 'Verčiau paklausti tiesiai'], [1, 'Vaikas dar nepilnametis']], tw: 'Ekrane matai žinutę su akivaizdžiu nepažįstamo suaugusiojo kvietimu susitikti.' },
+    { t: 'Draugė parodo savo verslo planą ir spindinčiomis akimis klausia, ar pradėti. Tau planas atrodo silpnas.', o: ['Pasakyti abejones', 'Palaikyti entuziazmą'], c: [[0, 'Ji gali prarasti santaupas'], [1, 'Aš galiu klysti'], [0, 'Ji klausia būtent nuomonės'], [1, 'Jos drąsa šiandien trapi'], [0, 'Tikra draugystė ištveria nemalonią tiesą'], [1, 'Sprendimas ir rizika – jos']], tw: 'Sužinai, kad rytoj ji pasirašo paskolos sutartį.' },
+    { t: 'Šeimos šventėje dėdė pasakoja juoką, kuris žemina vieną iš svečių. Tas žmogus nusišypso, bet nuleidžia akis.', o: ['Sureaguoti tuoj pat', 'Nutylėti ir pasikalbėti vėliau'], c: [[0, 'Svečias lieka vienas su patyčiomis'], [1, 'Vieša pastaba gali dar labiau išskirti svečią'], [0, 'Tylėjimas atrodo kaip pritarimas'], [1, 'Šventė virs ginču'], [0, 'Kiti išgirs, kad taip nedera'], [1, 'Vienu du dėdė gal išgirs geriau']], tw: 'Tas svečias – tavo dešimtmetis pusbrolis.' },
+    { t: 'Radai gatvėje benamį šunį be antkaklio. Namie jau turi katę ir mažai vietos.', o: ['Priglausti kol kas', 'Palikti ir pranešti prieglaudai'], c: [[0, 'Gyvūnas gali nukentėti'], [1, 'Katei ir man bus sunku'], [0, 'Galiu padėti čia ir dabar'], [1, 'Nežinau, ar šuo sveikas'], [0, 'Šeimininkas gali jo ieškoti'], [1, 'Prieglauda turi geresnes sąlygas']], tw: 'Lauke minus dvidešimt, o prieglauda atsidarys tik rytoj.' },
+    { t: 'Dirbi kepykloje ir matai, kad vakare išmetama daug tinkamo maisto, nors taisyklės draudžia jį išsinešti.', o: ['Laikytis taisyklės', 'Tyliai atiduoti stokojantiems'], c: [[0, 'Sutikau su darbo taisyklėmis'], [1, 'Maistas vis tiek bus išmestas'], [0, 'Galiu prarasti darbą'], [1, 'Šalia yra stokojančių'], [0, 'Įmonė atsako, jei kas apsinuodytų'], [1, 'Taisyklė gal niekada neperžiūrėta']], tw: 'Vadovas sako, kad pasiūlymų dėl paramos maistu jis mielai išklausytų.' },
+    { t: 'Tavo tėtis prašo nepasakoti mamai, kad vėl pradėjo rūkyti.', o: ['Saugoti paslaptį', 'Pasakyti mamai'], c: [[0, 'Jis pasitikėjo manimi'], [1, 'Mama turi teisę žinoti apie namus'], [0, 'Tai jo sveikata ir sprendimas'], [1, 'Nenoriu gyventi su paslaptimi'], [0, 'Spaudimas gali jį tik supykdyti'], [1, 'Kartu jam gal pavyktų mesti']], tw: 'Mama tiesiai tavęs paklausia, ar tėtis rūko.' },
+    { t: 'Komandos varžybose matai, kad savo žaidėjas apgavo teisėją ir dėl to komanda laimi.', o: ['Pasakyti teisėjui', 'Tylėti'], c: [[0, 'Sąžininga pergalė'], [1, 'Teisėjo darbas – teisėjauti'], [0, 'Varžovai apvogti'], [1, 'Komandos draugai jausis išduoti'], [0, 'Rodau pavyzdį jaunesniems'], [1, 'Klaidos pasitaiko abiem pusėms']], tw: 'Žaidžiate vaikų treniruotėje, o komandos treneris esi tu.' },
+    { t: 'Pasiskolinai kaimyno įrankį ir jį netyčia šiek tiek apgadinai. Pažeidimo beveik nematyti.', o: ['Pasakyti ir pasiūlyti sutaisyti', 'Grąžinti nieko nesakant'], c: [[0, 'Daiktas – ne mano'], [1, 'Pažeidimas menkas'], [0, 'Jis gali sugesti svarbiu metu'], [1, 'Kaimynas gali supykti dėl smulkmenos'], [0, 'Pasitikėjimas tarp kaimynų'], [1, 'Įrankis ir taip buvo senas']], tw: 'Kaimynas sako, kad rytoj juo pjaus lentas ant aukštų kopėčių.' },
+    { t: 'Draugas paskolino pinigų tavo bendram pažįstamam ir klausia, ar tas patikimas. Žinai, kad jis skolingas dar trims.', o: ['Pasakyti, ką žinai', 'Patarti pačiam paklausti'], c: [[0, 'Draugas gali prarasti pinigus'], [1, 'Skolos – svetima paslaptis'], [0, 'Jis klausia tiesiai'], [1, 'Gandas gali būti netikslus'], [0, 'Nutylėjimas panašus į apgaulę'], [1, 'Draugas gali pats pasitikrinti']], tw: 'Draugas skolina pinigus, skirtus vaiko gydymui.' },
+    { t: 'Darbe tau siūlo paaukštinimą, apie kurį svajojo artima kolegė. Ji dirba ilgiau.', o: ['Priimti', 'Atsisakyti jos naudai'], c: [[0, 'Vadovas pasirinko mane'], [1, 'Ji ilgiau ir sunkiau dirbo'], [0, 'Man reikia didesnio atlyginimo'], [1, 'Draugystė gali nukentėti'], [0, 'Ji galės siekti kito karjeros žingsnio'], [1, 'Ji galbūt geriau tiktų']], tw: 'Sužinai, kad ją atmetė dėl jos nėštumo.' },
+    { t: 'Matai, kad šeimos narys internete paskelbė netikrą istoriją, kuria jau dalijasi kiti.', o: ['Pataisyti viešai', 'Parašyti asmeniškai'], c: [[0, 'Klaidinga informacija plinta'], [1, 'Viešas taisymas jį sugėdins'], [0, 'Kiti gali ja patikėti'], [1, 'Asmeniškai lengviau priimti'], [0, 'Greitis svarbus'], [1, 'Gali pats ištrinti']], tw: 'Istorija kaltina konkretų jūsų miestelio žmogų.' },
+    { t: 'Po ilgos darbo dienos autobuse atsisėdai. Įlipa žmogus, kuris atrodo pavargęs, bet ne senas.', o: ['Užleisti', 'Likti sėdėti'], c: [[0, 'Jam gali reikėti labiau'], [1, 'Aš tikrai jaučiu nuovargį'], [0, 'Mandagumas'], [1, 'Nežinau, ar jam reikia'], [0, 'Aš galiu pastovėti'], [1, 'Jis gali paprašyti pats']], tw: 'Pastebi, kad jis laikosi už šono ir išblykšta.' },
+    { t: 'Tavo vaikas prašo leisti vienam eiti į mokyklą per judrią gatvę. Kiti klasės vaikai jau eina vieni.', o: ['Leisti', 'Dar lydėti'], c: [[0, 'Savarankiškumas augina'], [1, 'Gatvė judri'], [0, 'Vaikas pajunta, kad juo pasitikima'], [1, 'Vaikai išsiblaško'], [0, 'Kelią galime išmokti kartu'], [1, 'Atsakomybė mano']], tw: 'Vienas vaikas iš klasės pernai partrenktas toje perėjoje.' },
+    { t: 'Draugas paprašė perskaityti jo eilėraščius ir pasakyti, ar verta siųsti leidėjui. Tau jie nepatiko.', o: ['Pasakyti tiesą švelniai', 'Paskatinti siųsti'], c: [[0, 'Jis gali tobulėti'], [1, 'Skonis subjektyvus'], [0, 'Melas nepadeda'], [1, 'Leidėjas geriau įvertins'], [0, 'Jis klausia rimtai'], [1, 'Siųsti – nieko nekainuoja']], tw: 'Draugas sako: „Jei atmes, daugiau niekada nerašysiu.“' },
+    { t: 'Bendrame name kaimynas laiptinėje laiko dviratį, nors sutarta to nedaryti. Jo bute vietos beveik nėra.', o: ['Priminti susitarimą', 'Neliesti temos'], c: [[0, 'Susitarimas visiems'], [1, 'Jis neturi kur dėti'], [0, 'Kliūva su vežimėliu'], [1, 'Kliūtis nedidelė'], [0, 'Kiti ims daryti tą patį'], [1, 'Geri santykiai svarbiau']], tw: 'Laiptinėje apsigyveno vyresnė moteris su vaikštyne.' },
+    { t: 'Savanoriauji, ir tavęs prašo fotografuoti paramos gavėjus, kad būtų surinkta daugiau aukų.', o: ['Fotografuoti', 'Atsisakyti'], c: [[0, 'Daugiau aukų – daugiau pagalbos'], [1, 'Orumas'], [0, 'Gavėjai gali sutikti'], [1, 'Sunku atsisakyti, kai priklausai nuo pagalbos'], [0, 'Organizacijai reikia matomumo'], [1, 'Nuotraukos lieka internete']], tw: 'Vienas gavėjas sutinka, bet jo vaikas tyliai traukiasi iš kadro.' },
+    { t: 'Po pokalbio supratai, kad per susirinkimą netiksliai nupasakojai kolegos idėją kaip savo.', o: ['Ištaisyti viešai', 'Atsiprašyti tik kolegos'], c: [[0, 'Visi turi žinoti, kieno idėja'], [1, 'Viešas taisymas atrodo perdėtas'], [0, 'Kolegos karjera'], [1, 'Kolega gali to nenorėti'], [0, 'Sąžiningumo kultūra'], [1, 'Gali pakakti asmeniškai']], tw: 'Vadovas jau rengia premiją būtent už tą idėją.' },
+    { t: 'Tavo artimas žmogus sunkiai serga ir prašo nesakyti giminėms. Teta vis klausia, kas vyksta.', o: ['Saugoti slaptumą', 'Pasakyti tetai'], c: [[0, 'Liga – asmeninė informacija'], [1, 'Giminės nori atsisveikinti ir padėti'], [0, 'Ligonis turi teisę rinktis'], [1, 'Man sunku tai nešti be pagalbos'], [0, 'Daug klausimų jį vargins'], [1, 'Teta gali įsižeisti vėliau']], tw: 'Ligonis jau nebegali pats nuspręsti, o anksčiau sakė: „Spręsk pagal save.“' }
   ];
   async function runDilemma(x) {
-    const L = x.level, count = L >= 5 ? 2 : 1, set = x.sample(DIL, count), notes = [];
+    const L = x.level, count = L >= 5 ? 2 : 1, set = x.draw('dilema', DIL, count), notes = [];
     for (const d of set) {
       const k = [3, 4, 5, 6, 6, 6][L - 1];
       // bent po vieną svarstymą abiem pusėms
@@ -76,10 +93,44 @@
     ['Padėti reikia pirmiausia saviems, tik paskui svetimiems.', 'Svetimojo poreikis gali būti daug didesnis, o mano pagalba jam – daug svarbesnė.', 'Jums visai nerūpi jūsų šeima.', 'Giminės kartais gyvena toli.'],
     ['Geriau nepranešti apie smulkų kolegos pažeidimą.', 'Smulkūs pažeidimai kaupiasi, ir tylėjimas gali pakenkti žmonėms, kurie apie tai nežino.', 'Kas praneša, tas tiesiog išdavikas, ir viskas.', 'Kolegos dirba tame pačiame pastate.'],
     ['Nepatinkančią dovaną perdovanoti yra nesąžininga.', 'Daiktas kam nors pasitarnaus, o dovanotojas norėjo gero – ne kad jis gulėtų spintoje.', 'Jūs nevertinate jokių dovanų.', 'Dovanos dažnai supakuotos popieriuje.'],
-    ['Tėvai turi teisę tikrinti paauglio telefoną.', 'Slaptas tikrinimas griauna pasitikėjimą, o be jo paauglys apie pavojų gali ir nepapasakoti.', 'Jums vis tiek, kas nutiks vaikams.', 'Telefonai brangsta.']
+    ['Tėvai turi teisę tikrinti paauglio telefoną.', 'Slaptas tikrinimas griauna pasitikėjimą, o be jo paauglys apie pavojų gali ir nepapasakoti.', 'Jums vis tiek, kas nutiks vaikams.', 'Telefonai brangsta.'],
+    ['Geri tėvai niekada nešaukia ant vaikų.', 'Net labai rūpestingi žmonės pavargę kartais pakelia balsą; svarbiau, ar paskui atsiprašo ir pataiso santykį.', 'Vadinasi, manote, kad vaikus galima terorizuoti.', 'Vaikai mėgsta ledus.'],
+    ['Sąžiningas žmogus niekada nemeluoja.', 'Kartais melas apsaugo žmogų nuo smurtaujančio persekiotojo, ir tiesa tada pakenktų nekaltam.', 'Jūs tiesiog teisinate savo melus.', 'Melas – trumpas žodis.'],
+    ['Skolą visada reikia grąžinti laiku, net jei pačiam sunku.', 'Jei kreditorius sutinka atidėti, o skubus grąžinimas paliktų šeimą be maisto, laikas gali būti derybų dalykas, ne garbės.', 'Jūs niekam neketinate grąžinti skolų.', 'Pinigai būna popieriniai ir metaliniai.'],
+    ['Draugystė turi būti abipusė ir lygi.', 'Kartais vienas draugas ilgai negali duoti tiek pat, pavyzdžiui, sergant, o draugystė vis tiek tikra.', 'Tai jūs tiesiog naudojatės žmonėmis.', 'Draugai dažnai turi bendrų pomėgių.'],
+    ['Mokytojas neturi turėti mylimiausių mokinių.', 'Simpatijų neišvengsi; svarbu ne jausti vienodai, o elgtis teisingai su kiekvienu.', 'Jūs norite, kad mokytojai nekęstų vaikų.', 'Mokyklos prasideda rugsėjį.'],
+    ['Jei matai nusižengimą, visada privalai pranešti.', 'Pranešimas be faktų gali sugriauti nekalto žmogaus vardą; kartais pirma verta pasikalbėti ir išsiaiškinti.', 'Jūs saugote nusikaltėlius.', 'Pranešimai rašomi ranka arba kompiuteriu.'],
+    ['Žmogų reikia vertinti tik pagal darbus, ne pagal ketinimus.', 'Tas pats rezultatas gali kilti iš klaidos ar iš pykčio, ir tai keičia, ko iš žmogaus galima tikėtis ateityje.', 'Vadinasi, jums rūpi tik pliki skaičiai.', 'Darbai pradedami ryte.'],
+    ['Atsiprašymas be jokio veiksmo yra tuščias.', 'Kartais nieko pataisyti nebegalima, o nuoširdus pripažinimas vis tiek palengvina nuskriaustajam.', 'Jūs niekada neatsiprašote.', 'Atsiprašymas turi daug raidžių.'],
+    ['Senus žmones reikia visada klausyti.', 'Patirtis vertinga, bet kai kurie patarimai pasenę ar pavojingi, ir juos verta mandagiai patikrinti.', 'Jums visiškai nerūpi senoliai.', 'Senoliai mėgsta sodininkauti.'],
+    ['Geriau nieko nesakyti, nei pasakyti nemalonią tiesą.', 'Nutylėta tiesa gali lemti didesnę žalą, pavyzdžiui, kai žmogus nepastebi pavojaus.', 'Jūs tiesiog bailys.', 'Tylėti galima ir bibliotekoje.'],
+    ['Konkurencija darbe kenkia santykiams.', 'Aiški ir sąžininga konkurencija gali padėti augti ir gerbti vienam kito pasiekimus.', 'Jūs norite, kad niekas nedirbtų.', 'Darbe būna kavos aparatas.'],
+    ['Pinigai negali būti dovana artimajam.', 'Kartais pinigai leidžia žmogui pačiam pasirinkti, ko jam reikia, ir tai rodo pagarbą jo sprendimui.', 'Jūs vertinate tik materialius dalykus.', 'Dovanos būna su kaspinais.'],
+    ['Visi turi teisę į antrą progą.', 'Kai pirmasis pažeidimas sunkiai sužeidė kitą, antra proga tam pačiam vaidmeniui gali vėl pakelti žmones į pavojų.', 'Jūs nekenčiate žmonių.', 'Antra diena po pirmadienio – antradienis.'],
+    ['Niekada nereikia kištis į kitų šeimos reikalus.', 'Kai šeimoje kam nors gresia pavojus, nesikišimas palieka silpniausią be gynėjo.', 'Jūs mėgstate apkalbas.', 'Šeimos būna įvairaus dydžio.'],
+    ['Maisto išmesti negalima niekada.', 'Sugedęs maistas pavojingas sveikatai; saugumas svarbiau nei taisyklė neišmesti.', 'Jūs iššvaistote viską.', 'Maistas laikomas šaldytuve.'],
+    ['Jei pažadėjai, privalai padaryti, net jei pasikeitė nuomonė.', 'Kai naujai sužinai, kad veiksmas pakenktų žmogui, pažado laikymasis nebetarnauja tam, dėl ko jis buvo duotas.', 'Jūsų žodžiui negalima tikėti.', 'Pažadas rašomas su „ž“.'],
+    ['Gera kaimynystė – tai netrukdyti vienas kitam.', 'Kartais kaimynui reikia, kad kas nors pasibelstų ir pasiteirautų, ypač jei jis gyvena vienas.', 'Jūs norite gyventi kito namuose.', 'Kaimynai turi pašto dėžutes.'],
+    ['Tėvų valia renkantis profesiją turi būti lemiama.', 'Profesiją nugyventi teks vaikui, todėl jo interesai ir gebėjimai svarbesni už tėvų svajonę.', 'Jūs negerbiate tėvų.', 'Profesijų yra labai daug.'],
+    ['Kas nebalsavo šeimos taryboje, neturi teisės skųstis.', 'Galėjo neturėti galimybės dalyvauti, o sprendimas vis tiek jį paveiks.', 'Jūs norite uždrausti visiems kalbėti.', 'Taryba posėdžiauja virtuvėje.'],
+    ['Atleisti reiškia pamiršti.', 'Atleisti galima ir atsimenant; atmintis padeda apsisaugoti nuo pakartojimo.', 'Jūs tiesiog kerštaujate.', 'Pamiršti raktai dažnai randami kišenėje.'],
+    ['Teisinga – visada lygiai.', 'Žmonių poreikiai skiriasi: kėdė ratukuose daliai reikalinga, o daliai – ne.', 'Jūs norite viską pasiimti sau.', 'Lygu būna ir stalas.'],
+    ['Dovanojant svarbiausia kaina.', 'Dėmesys ir laikas gali reikšti daugiau nei brangus daiktas, ypač kai gavėjas tai žino.', 'Jūs perkate tik šlamštą.', 'Kainos rašomos ant etikečių.'],
+    ['Gyvūnų interesai niekada negali nusverti žmonių patogumo.', 'Mažas žmogaus patogumas gali būti nevertas didelių gyvūno kančių.', 'Jūs žmones laikote blogesniais už katinus.', 'Gyvūnai turi uodegas.'],
+    ['Darbo laiku negalima atlikti jokių asmeninių reikalų.', 'Trumpas skambutis sergančiam vaikui nedaug kainuoja darbui ir daug reiškia žmogui.', 'Jūs niekada nedirbate.', 'Darbo diena turi pertraukas.'],
+    ['Jei visi taip daro, tai nėra blogai.', 'Paplitimas nerodo teisingumo: daug žmonių gali klysti vienu metu, o nukentėję lieka.', 'Jūs manote, kad visi kvailiai.', 'Visi kada nors miega.'],
+    ['Geras žmogus visada padeda, kai paprašo.', 'Padėjimas, griaunantis paties sveikatą ar kenkiantis trečiam, gali būti klaida, o „ne“ – sąžiningas atsakymas.', 'Jūs savanaudis iki kaulų.', 'Prašymas dažnai baigiasi klaustuku.'],
+    ['Paauglys turi pats atsakyti už savo klaidas, be tėvų pagalbos.', 'Mokytis atsakomybės galima ir padedant; vienam paliktas jis gali tik išmokti slėpti.', 'Jūs auginate niekadėjus.', 'Paaugliai dažnai klauso muzikos.'],
+    ['Kritika visada turi būti išsakoma viešai, kad būtų skaidru.', 'Vieša kritika dažnai gėdina ir verčia gintis; skaidrumas gali būti pasiektas ir aptariant sprendimus, ne asmenį.', 'Jūs slepiate nusikaltimus.', 'Aikštė yra vieša vieta.'],
+    ['Savanorystė turi vertę tik tada, kai nieko už ją negauni.', 'Patirtis ar pažintys nesumažina pagalbos, kurią žmogus gavo.', 'Jūs viską darote už pinigus.', 'Savanoriai dėvi liemenes.'],
+    ['Melas vaikui apie sunkią šeimos situaciją jį apsaugo.', 'Vaikai dažnai jaučia įtampą ir be paaiškinimo gali galvoti, kad kalti patys.', 'Jūs norite gąsdinti vaikus.', 'Vaikai mėgsta pasakas.'],
+    ['Kas daugiau dirba, turi gauti daugiau.', 'Valandų skaičius ne visada parodo indėlį; kažkas gali dirbti mažiau, bet prisiimti sunkiausią dalį.', 'Jūs tinginys, todėl taip kalbate.', 'Darbas baigiasi vakare.'],
+    ['Tradicijų reikia laikytis, nes jos visada buvo.', 'Sena tradicija gali žaloti ar išskirti žmones; jos amžius pats savaime nieko neįrodo.', 'Jūs norite sunaikinti viską, kas sena.', 'Kalėdos būna gruodį.'],
+    ['Jei draugas daro klaidą, geriausia leisti pasimokyti pačiam.', 'Kai klaida gresia sveikatai ar saugumui, pamoka gali būti per brangi – verta pasakyti anksčiau.', 'Jums malonu matyti draugus krentant.', 'Klaidos būna ir rašyboje.'],
+    ['Sporte pergalė pateisina griežtas treniruotes.', 'Traumos ir psichologinė žala lieka ilgiau nei medalis, ypač vaikams.', 'Jūs nemėgstate sporto.', 'Medaliai kabinami ant juostų.']
   ];
   async function runCounter(x) {
-    const L = x.level, set = x.sample(CL, L === 1 ? 4 : L <= 3 ? 2 : 1); let score = 0; const out = [];
+    const L = x.level, set = x.draw('teiginys', CL, L === 1 ? 4 : L <= 3 ? 2 : 1); let score = 0; const out = [];
     for (let i = 0; i < set.length; i++) {
       const [claim, strong, straw, off] = set[i], head = `Teiginys ${i + 1} iš ${set.length}`;
       if (L === 1) {
@@ -112,11 +163,29 @@
     { t: 'Bendrai nuomojamas butas, nuoma 600 €. Paskirstyk, kiek mokės kiekvienas.', unit: '€', total: 600, step: 10, good: 'mažiau', roles: [['Didelis kambarys su balkonu', 'uždirba daugiausia'], ['Vidutinis kambarys', 'dirba puse etato'], ['Mažas kambarys be lango', 'studentas'], ['Svetainės kampas', 'laikinai be darbo']] },
     { t: 'Savaitės namų ruoša – 20 valandų. Kiek teks kiekvienam?', unit: 'val.', total: 20, step: 1, good: 'mažiau', roles: [['Suaugęs, dirbantis visu etatu', 'grįžta vėlai'], ['Suaugęs, dirbantis namie', 'lankstus laikas'], ['Paauglys', 'mokosi'], ['Senelis', 'silpnesnė sveikata']] },
     { t: 'Būrelio biudžetas – 1000 €. Kiek skirti kiekvienai reikmei?', unit: '€', total: 1000, step: 50, good: 'daugiau', roles: [['Pradedantieji', 'jų daugiausia'], ['Pažengusieji', 'atstovauja varžybose'], ['Narys su judėjimo negalia', 'reikia pritaikytos įrangos'], ['Treneris savanoris', 'kelionės išlaidos']] },
-    { t: 'Šventinės savaitės budėjimai – 12 pamainų. Kiek teks kiekvienam?', unit: 'pam.', total: 12, step: 1, good: 'mažiau', roles: [['Turi mažų vaikų', 'šventės šeimai'], ['Gyvena vienas', 'sako, kad jam vis tiek'], ['Naujokas', 'nedrįsta prieštarauti'], ['Ilgametis darbuotojas', 'budėjo praėjusiais metais']] }
+    { t: 'Šventinės savaitės budėjimai – 12 pamainų. Kiek teks kiekvienam?', unit: 'pam.', total: 12, step: 1, good: 'mažiau', roles: [['Turi mažų vaikų', 'šventės šeimai'], ['Gyvena vienas', 'sako, kad jam vis tiek'], ['Naujokas', 'nedrįsta prieštarauti'], ['Ilgametis darbuotojas', 'budėjo praėjusiais metais']] },
+    { t: 'Penki draugai nuomojasi sodybą savaitgaliui už 240 €. Kiek mokės kiekvienas?', unit: '€', total: 240, step: 10, good: 'mažiau', roles: [['Atvyksta automobiliu ir veža maistą', 'gyvena arti'], ['Atvyksta tik vienai nakčiai', 'dirba šeštadienį'], ['Studentas', 'gauna stipendiją'], ['Uždirba daugiausia', 'pasiūlė šią sodybą']] },
+    { t: 'Komandoje reikia paskirstyti 16 viršvalandžių.', unit: 'val.', total: 16, step: 1, good: 'mažiau', roles: [['Turi mažą vaiką', 'skuba į darželį'], ['Neturi įsipareigojimų', 'mėgsta laisvus vakarus'], ['Studijuoja vakarais', 'artėja egzaminas'], ['Vyriausias komandoje', 'greitai pavargsta']] },
+    { t: 'Bendruomenės sodo 12 lysvių dalijimas.', unit: 'lys.', total: 12, step: 1, good: 'daugiau', roles: [['Šeima su trimis vaikais', 'augina daržoves sau'], ['Pensininkas', 'praleidžia sode daug laiko'], ['Naujas kaimynas', 'nori išmokti'], ['Ilgametis narys', 'prižiūri bendrą laistymo sistemą']] },
+    { t: 'Atostogų išlaidos – 900 €. Kiek sumokės kiekvienas?', unit: '€', total: 900, step: 50, good: 'mažiau', roles: [['Uždirba daug', 'rinkosi brangesnį viešbutį'], ['Neseniai neteko darbo', 'sutiko važiuoti dėl kompanijos'], ['Važiuoja su partneriu', 'du asmenys'], ['Planavo visą kelionę', 'įdėjo daug laiko']] },
+    { t: 'Šeimos automobilio savaitės valandos – 40. Kas kiek naudosis?', unit: 'val.', total: 40, step: 2, good: 'daugiau', roles: [['Vairuoja į darbą už miesto', 'autobusas nevažiuoja'], ['Studentė', 'turi treniruotes'], ['Senelis', 'važiuoja pas gydytoją'], ['Paauglys su teisėmis', 'nori susitikti su draugais']] },
+    { t: 'Klasės kelionės fondas 600 € – kam kiek skirti?', unit: '€', total: 600, step: 50, good: 'daugiau', roles: [['Vaikai, kurių šeimos negali sumokėti', 'keli klasėje'], ['Visų transportas', 'autobusas'], ['Pramogos', 'muziejus ir parkas'], ['Rezervas', 'netikėtumams']] },
+    { t: 'Bendrabučio virtuvės valymo 8 budėjimai per mėnesį.', unit: 'bud.', total: 8, step: 1, good: 'mažiau', roles: [['Gamina kasdien', 'naudojasi daugiausia'], ['Valgo tik šaldytus patiekalus', 'virtuvėje retai'], ['Dirba naktimis', 'dieną miega'], ['Atsakingas už šiukšles', 'jau turi kitą pareigą']] },
+    { t: 'Draugų vakarienės 120 € sąskaita.', unit: '€', total: 120, step: 5, good: 'mažiau', roles: [['Valgė tik sriubą', 'negeria'], ['Užsisakė brangiausią patiekalą', 'gėrė vyną'], ['Atėjo vėliau', 'valgė mažai'], ['Gimtadienio šventėjas', 'sukvietė visus']] },
+    { t: 'Parapijos ar bendruomenės salės 30 valandų per savaitę. Kiek gaus kiekviena grupė?', unit: 'val.', total: 30, step: 1, good: 'daugiau', roles: [['Vaikų būrelis', 'reikia šilumos ir šviesos'], ['Senjorų šokiai', 'tik rytais'], ['Jaunimo grupė', 'vakarais'], ['Kaimynų susirinkimai', 'retai, bet svarbūs']] },
+    { t: 'Šeimoje reikia slaugyti mamą: 21 naktis per tris savaites.', unit: 'nakt.', total: 21, step: 1, good: 'mažiau', roles: [['Dukra, gyvenanti šalia', 'augina mažylį'], ['Sūnus, gyvenantis kitame mieste', 'turi savo verslą'], ['Antra dukra', 'dirba pamainomis'], ['Anūkė studentė', 'nori padėti']] },
+    { t: 'Mokyklos sporto inventoriui 800 €.', unit: '€', total: 800, step: 50, good: 'daugiau', roles: [['Kamuoliai visiems', 'naudojasi dauguma'], ['Įranga mergaičių komandai', 'neseniai susikūrė'], ['Vaiko su negalia pritaikymas', 'vienas mokinys'], ['Varžybų uniformos', 'kelios komandos']] },
+    { t: 'Savaitgalio stovyklos darbai – 18 užduočių.', unit: 'užd.', total: 18, step: 1, good: 'mažiau', roles: [['Atvyksta pirmas kartą', 'nežino taisyklių'], ['Vadovas', 'turi daug kitų rūpesčių'], ['Žmogus su traumuota koja', 'gali sėdėti'], ['Energingas savanoris', 'mėgsta viską daryti']] },
+    { t: 'Kaimo kelio remontui reikia 1500 €. Kas kiek sumokės?', unit: '€', total: 1500, step: 100, good: 'mažiau', roles: [['Ūkininkas su sunkia technika', 'gadina kelią labiausiai'], ['Pensininkė be automobilio', 'kelio beveik nenaudoja'], ['Šeima su dviem mašinom', 'važiuoja kasdien'], ['Vasarotojai', 'atvyksta tik vasarą']] },
+    { t: 'Internetinio mokymo platformos licencijos 6 vietos grupei.', unit: 'viet.', total: 6, step: 1, good: 'daugiau', roles: [['Mokiniai be kompiuterio namie', 'mokosi bibliotekoje'], ['Mokytojai', 'rengia pamokas'], ['Egzaminui besiruošiantys', 'liko mėnuo'], ['Savanoriai korepetitoriai', 'padeda kitiems']] },
+    { t: 'Trys kambarių draugai dalijasi 100 € už internetą ir elektrą.', unit: '€', total: 100, step: 5, good: 'mažiau', roles: [['Naudoja daug elektros', 'dirba namie'], ['Dažnai išvykęs', 'būna pusę mėnesio'], ['Turi šildytuvą', 'kambarys šaltas'], ['Perka bendrus daiktus', 'jau išleidžia daugiau']] },
+    { t: 'Labdaros mugės pelnas 500 € – kam?', unit: '€', total: 500, step: 50, good: 'daugiau', roles: [['Gyvūnų prieglauda', 'šalia miesto'], ['Vaikų būrelis', 'reikia priemonių'], ['Vienišų senjorų pietūs', 'kas savaitę'], ['Renginio rezervas', 'kitų metų mugei']] },
+    { t: 'Butui remontuoti dirbs 4 žmonės 24 valandas.', unit: 'val.', total: 24, step: 2, good: 'mažiau', roles: [['Buto savininkas', 'norėjo remonto'], ['Draugas, mokantis dažyti', 'padeda iš gerumo'], ['Paauglys', 'turi mažai patirties'], ['Senelis', 'skauda nugarą']] },
+    { t: 'Mokyklos bibliotekos 200 knygų pirkimo biudžetas.', unit: 'kn.', total: 200, step: 10, good: 'daugiau', roles: [['Pradinukai', 'skaito daugiausia'], ['Vyresnieji', 'reikia egzaminų literatūros'], ['Mokiniai, kurių gimtoji kalba kita', 'reikia paprastų tekstų'], ['Mokytojai', 'metodinė literatūra']] }
   ];
   async function runVeil(x) {
     const L = x.level, n = [2, 3, 4, 4, 4, 4][L - 1];
-    const set = x.sample(VEIL, L === 5 ? 2 : 1), notes = [];
+    const set = x.draw('dalybos', VEIL, L === 5 ? 2 : 1), notes = [];
     for (const v of set) {
       const roles = v.roles.slice(0, n), total = v.total;
       const share = () => new Promise(res => {
@@ -126,7 +195,7 @@
         const draw = () => { const s = ins.reduce((a, i) => a + (+i.value || 0), 0); sum.textContent = `Paskirstyta ${s} iš ${total} ${v.unit}`; return s; };
         ins.forEach(i => i.oninput = draw); draw(); x.add(sum);
         const ok = x.btn('Patvirtinti', () => { if (ins.some(i => i.value === '' || +i.value < 0) || draw() !== total) { sum.textContent += ' – suma turi būti lygiai ' + total + '.'; return; } res(ins.map(i => +i.value)); }); x.row(ok);
-        x.auto(() => { const j = ins.findIndex(i => i.value === ''); if (j < 0) return ok; const base = Math.floor(total / n); return { fill: ins[j], value: String(j === n - 1 ? total - base * (n - 1) : base) }; });
+        x.auto(() => { const j = ins.findIndex(i => i.value === ''); if (j < 0) return ok; const base = Math.floor(total / n / v.step) * v.step; return { fill: ins[j], value: String(j === n - 1 ? total - base * (n - 1) : base) }; });
       });
       let parts = await share();
       const me = x.rnd(n);
@@ -148,11 +217,87 @@
     ['pažadėjo paskambinti ir pamiršo', 'Tu', 'Tavo draugė', 'pažadėjai paskambinti ir pamiršai'],
     ['įlindo be eilės, nes labai skubėjo', 'Senyvas žmogus', 'Jaunas sportiškas vyras'],
     ['perpasakojo paslaptį, nes nerimavo', 'Tavo sesuo', 'Kaimynė'],
-    ['pasakė netiesą, kad nenuliūdintų', 'Gydytojo pacientas', 'Tavo partneris']
+    ['pasakė netiesą, kad nenuliūdintų', 'Gydytojo pacientas', 'Tavo partneris'],
+    ['neatsakė į žinutę tris dienas', 'Tavo brolis', 'Tavo vadovas'],
+    ['pasakė šiurkščią pastabą po sunkios dienos', 'Tavo mama', 'Parduotuvės darbuotojas'],
+    ['suvalgė paskutinį pyrago gabalą nepasiteiravęs', 'Kambario draugas', 'Svečias'],
+    ['garsiai kalbėjo telefonu autobuse', 'Senjoras', 'Paauglys'],
+    ['pavadino kitą žmogų kvailiu', 'Tavo draugas', 'Nepažįstamas vairuotojas'],
+    ['atidėjo pažadėtą darbą savaitei', 'Tu', 'Tavo kolega', 'atidėjai pažadėtą darbą savaitei'],
+    ['pasiskolino pinigų ir vėluoja grąžinti', 'Tavo pusseserė', 'Buvęs bendraklasis'],
+    ['nepasakė ačiū už pagalbą', 'Tavo vaikas', 'Tavo tėtis'],
+    ['išjungė muziką per šventę neatsiklausęs', 'Šventės šeimininkas', 'Vienas svečių'],
+    ['užėmė dvi vietas stovėjimo aikštelėje', 'Kaimynas', 'Parduotuvės klientas'],
+    ['perdavė svetimą naujieną kaip savo', 'Kolega', 'Tavo geriausia draugė'],
+    ['nesutiko padėti persikraustyti', 'Tavo draugas', 'Tolimas giminaitis'],
+    ['suklydo ir apkaltino kitą', 'Tu', 'Tavo partneris', 'suklydai ir apkaltinai kitą'],
+    ['praleido susirinkimą be paaiškinimo', 'Naujokas', 'Komandos vadovas'],
+    ['padovanojo dovaną, kurią pats gavo', 'Tavo teta', 'Tavo kaimynas'],
+    ['šaukė ant teisėjo per vaikų varžybas', 'Vaiko tėtis', 'Treneris'],
+    ['įėjo pas gydytoją be eilės', 'Senyva moteris', 'Vyras su kostiumu'],
+    ['pamiršo grąžinti knygą bibliotekai', 'Studentas', 'Profesorius'],
+    ['išsiuntė laišką su klaida visiems', 'Praktikantas', 'Direktorius'],
+    ['apkalbėjo žmogų, kurio nebuvo šalia', 'Tavo draugė', 'Tavo uošvė'],
+    ['pažiūrėjo į svetimą telefono ekraną', 'Tu', 'Nepažįstamasis', 'pažiūrėjai į svetimą telefono ekraną'],
+    ['pamelavo apie savo amžių, kad gautų nuolaidą', 'Paauglys', 'Suaugusysis'],
+    ['nutraukė kitą vidury sakinio', 'Tavo vaikas', 'Tavo vadovas'],
+    ['neišnešė šiukšlių, nors buvo jo eilė', 'Sugyventinis', 'Bendrabučio kaimynas'],
+    ['atėjo į darbą sergantis', 'Tu', 'Kolega', 'atėjai į darbą sergantis'],
+    ['kritikavo kito aprangą', 'Tavo mama', 'Mažai pažįstamas žmogus'],
+    ['nufotografavo žmogų be leidimo', 'Turistas', 'Tavo draugas'],
+    ['atsisakė dalytis užrašais', 'Bendrakursis', 'Geriausias draugas'],
+    ['įsinešė savo maistą į kavinę', 'Šeima su mažyliu', 'Studentų grupė'],
+    ['pakeitė planus paskutinę minutę', 'Tavo partneris', 'Tavo bičiulis'],
+    ['nepraleido pėsčiojo per perėją', 'Skubantis gydytojas', 'Jaunas vairuotojas'],
+    ['verkė ir šaukė viešoje vietoje', 'Vaikas', 'Suaugęs vyras'],
+    ['paliko neišplautus indus darbo virtuvėje', 'Vadovas', 'Praktikantas'],
+    ['pasakė, kad patiekalas neskanus', 'Svečias', 'Tavo vaikas'],
+    ['pasijuokė iš kolegos klaidos', 'Tu', 'Kitas kolega', 'pasijuokei iš kolegos klaidos'],
+    ['slapta įrašė pokalbį', 'Žurnalistas', 'Kaimynas'],
+    ['pažadėjo ateiti ir neatėjo', 'Tavo draugas', 'Meistras'],
+    ['neperskambino po praleisto skambučio', 'Tavo mama', 'Banko darbuotojas'],
+    ['įsižeidė dėl juoko ir išėjo', 'Tavo draugas', 'Tavo pusbrolis'],
+    ['prašė pinigų antrą kartą, pirmų negrąžinęs', 'Brolis', 'Pažįstamas'],
+    ['susinervinęs trinktelėjo durimis', 'Paauglys', 'Tėvas'],
+    ['neišjungė telefono garso per spektaklį', 'Senjoras', 'Mokinys'],
+    ['paskelbė bendrą nuotrauką neatsiklausęs', 'Tavo draugė', 'Kolega'],
+    ['atsisakė užleisti vietą autobuse', 'Jaunas sportininkas', 'Nėščia moteris'],
+    ['pasiėmė daugiau nemokamų pavyzdžių, nei reikia', 'Tu', 'Močiutė', 'pasiėmei daugiau nemokamų pavyzdžių, nei reikia'],
+    ['nutylėjo, kad matė kolegą anksti išeinant', 'Tu', 'Kitas kolega', 'nutylėjai, kad matei kolegą anksti išeinant'],
+    ['vėlai vakare gręžė sieną', 'Naujas kaimynas', 'Kaimynas, gyvenantis čia dešimt metų'],
+    ['paskolintą automobilį grąžino be kuro', 'Tavo draugas', 'Tavo sesuo'],
+    ['pasisakė prieš sprendimą, kurį pats siūlė', 'Komandos narys', 'Vadovas'],
+    ['nepasisveikino praeidamas', 'Kaimynas', 'Buvusi mokytoja'],
+    ['paskaitė svetimą dienoraštį', 'Mama', 'Jaunesnysis brolis'],
+    ['nupirko brangų daiktą iš bendrų pinigų be sutarimo', 'Tu', 'Tavo partneris', 'nupirkai brangų daiktą iš bendrų pinigų be sutarimo'],
+    ['paliko šunį lojantį visą dieną', 'Kaimynas pensininkas', 'Jauna šeima'],
+    ['įlipo į autobusą be bilieto, nes skubėjo', 'Studentas', 'Verslininkas'],
+    ['pažadėjo slaptumą ir vis tiek papasakojo', 'Tavo geriausias draugas', 'Kolega'],
+    ['paprašė didesnio atlyginimo tuoj po įmonės nuostolių', 'Naujas darbuotojas', 'Senbuvis'],
+    ['praleido treniruotę ir nepranešė komandai', 'Kapitonas', 'Atsarginis žaidėjas'],
+    ['pasidalijo netikrinta naujiena', 'Tavo senelis', 'Tavo draugas žurnalistas'],
+    ['atsisakė pasiūlymo padėti ir paskui skundėsi', 'Tavo draugė', 'Tavo tėvas'],
+    ['garsiai barė vaiką parduotuvėje', 'Pavargusi mama', 'Tėtis'],
+    ['paprašė atidėti savo dalies mokėjimą', 'Kambario draugas', 'Namo savininkas'],
+    ['atėjo į šventę tuščiomis', 'Turtingas svečias', 'Studentas'],
+    ['pamiršo pakviesti į gimtadienį', 'Tavo draugas', 'Tavo pusseserė'],
+    ['šaipėsi iš kitų, kad jie per daug stengiasi', 'Kolega', 'Bendramokslis'],
+    ['išvažiavo atostogauti palikęs darbą nebaigtą', 'Vadovas', 'Praktikantas'],
+    ['apibraižė svetimą automobilį ir nepaliko raštelio', 'Skubantis kurjeris', 'Tavo dėdė'],
+    ['pertraukė pamoką, kad atsilieptų', 'Mokytojas', 'Mokinys'],
+    ['pasiėmė svetimą skėtį lietui lyjant', 'Tu', 'Nepažįstamasis', 'pasiėmei svetimą skėtį lietui lyjant'],
+    ['paskutinę akimirką atšaukė užsakytą vizitą', 'Klientas', 'Tavo draugė'],
+    ['parkavosi neįgaliųjų vietoje „tik minutei“', 'Senas pažįstamas', 'Nepažįstamas vyras'],
+    ['paėmė iš bendro šaldytuvo svetimą jogurtą', 'Naujas darbuotojas', 'Ilgametė kolegė'],
+    ['nepadėkojo už dovaną', 'Tavo sūnėnas', 'Tavo kolega'],
+    ['įkėlė bendrą darbą savo vardu', 'Bendramokslis', 'Geriausias draugas'],
+    ['perskaitė žinutę ir apsimetė nematęs', 'Tavo draugė', 'Darbo vadovas'],
+    ['pasakė tėvams, kad brolis grįžo vėlai', 'Jaunesnė sesuo', 'Kaimynė'],
+    ['išmetė šiukšlę ant žemės, nes šiukšliadėžės nebuvo', 'Vaikas', 'Suaugęs žmogus']
   ];
   const SCALE = ['1 – visai nepriimtina', '2', '3', '4', '5 – visai priimtina'];
   async function runSwap(x) {
-    const L = x.level, n = [2, 3, 4, 5, 6, 8][L - 1], set = x.sample(SW, n);
+    const L = x.level, n = [2, 3, 4, 5, 6, 8][L - 1], set = x.draw('poelgis', SW, n);
     const items = x.shuffle(set.map((s, i) => [i, 1])).concat(x.shuffle(set.map((s, i) => [i, 2])));
     if (L <= 2) items.sort((a, b) => a[1] - b[1]);
     const r = set.map(() => []);
@@ -174,23 +319,59 @@
 
   /* ---------- 5. Stebėtojo laiptai ---------- */
   const STEPS = ['1. Pastebėti', '2. Suprasti, ar reikia pagalbos', '3. Prisiimti atsakomybę', '4. Žinoti, kaip padėti', '5. Nuspręsti ir veikti'];
+  // trys grupės: ūmi bėda (1–2 lygis), patyčios ir priekabiavimas (3–4), neaiškūs ženklai (5–6)
   const SC = [
-    { t: 'Stotelėje senyvas žmogus staiga susmunka ant žemės. Aplink stovi keli žmonės ir žiūri.', clue: 'Žmogus guli ir nereaguoja', wait: 'Gal tiesiog ilsisi', help: 'Skambinti 112 ir garsiai paprašyti konkretaus žmogaus padėti', risky: 'Kelti ir vesti jį namo' },
-    { t: 'Kieme girdi, kaip mažas vaikas verkia ir šaukia „mama“. Suaugusiųjų šalia nematyti.', clue: 'Vaikas vienas ir sutrikęs', wait: 'Vaikai dažnai verkia', help: 'Ramiai prieiti matomoje vietoje, paklausti, kas nutiko, ir, jei tėvų nėra, skambinti 112', risky: 'Pasiimti vaiką pas save namo' },
-    { t: 'Klasės ar darbo grupės pokalbyje keli žmonės ima tyčiotis iš vieno nario nuotraukos.', clue: 'Vienas žmogus pašiepiamas, o jis tyli', wait: 'Tai tik juokeliai, ne mano reikalas', help: 'Parašyti jam palaikymo žinutę, nepritarti ir pranešti atsakingam žmogui', risky: 'Atsakyti įžeidimais tyčiotojams' },
-    { t: 'Autobuse nepažįstamasis atkakliai kalbina keleivę, o ji sukasi į langą ir traukiasi.', clue: 'Ji akivaizdžiai nenori bendrauti', wait: 'Gal jie pažįstami', help: 'Prieiti prie jos, paklausti, ar viskas gerai, arba atsisėsti šalia; pavojui kilus – vairuotojas ir 112', risky: 'Pastumti tą vyrą' },
-    { t: 'Kolega pastaruoju metu atsiriboja, o šiandien pasakė: „Nebematau prasmės.“', clue: 'Žodžiai apie beprasmybę ir pasikeitęs elgesys', wait: 'Kiekvienas kartais taip pasako', help: 'Pasikalbėti vienu du, tiesiai paklausti, ar jis galvoja apie savęs žalojimą, ir padėti rasti pagalbą (112, emocinės paramos linijos)', risky: 'Pažadėti niekam nesakyti, kad ir kas būtų' },
-    { t: 'Kaimynų bute vėl garsus riksmas, dūžiai ir vaiko verksmas. Kiti kaimynai sako: „Jiems taip visada.“', clue: 'Dūžiai ir vaiko verksmas kartojasi', wait: 'Šeimos reikalai – jų reikalai', help: 'Skambinti 112 ir pasakyti, ką girdi', risky: 'Vienam eiti daužyti durų ir aiškintis' }
+    [
+      { t: 'Stotelėje senyvas žmogus staiga susmunka ant žemės. Aplink stovi keli žmonės ir žiūri.', clue: 'Žmogus guli ir nereaguoja', wait: 'Gal tiesiog ilsisi', help: 'Skambinti 112 ir garsiai paprašyti konkretaus žmogaus padėti', risky: 'Kelti ir vesti jį namo' },
+      { t: 'Kieme girdi, kaip mažas vaikas verkia ir šaukia „mama“. Suaugusiųjų šalia nematyti.', clue: 'Vaikas vienas ir sutrikęs', wait: 'Vaikai dažnai verkia', help: 'Ramiai prieiti matomoje vietoje, paklausti, kas nutiko, ir, jei tėvų nėra, skambinti 112', risky: 'Pasiimti vaiką pas save namo' },
+      { t: 'Kavinėje žmogus prie gretimo staliuko susiima už gerklės ir negali kalbėti.', clue: 'Jis negali kalbėti ir kvėpuoti', wait: 'Tiesiog užspringo, praeis', help: 'Šaukti pagalbos, skambinti 112 ir leisti padėti mokančiam pirmąją pagalbą', risky: 'Duoti gerti vandens ir nueiti' },
+      { t: 'Kieme matai dūmus iš kaimyno lango ir niekas neatsiliepia.', clue: 'Dūmai ir niekas neatsako', wait: 'Gal kepa kotletus', help: 'Skambinti 112 ir įspėti kaimynus', risky: 'Laužtis į butą vienam' },
+      { t: 'Prie ežero vaikas plūduriuoja toli nuo kranto ir mojuoja rankomis.', clue: 'Vaikas negali sugrįžti pats', wait: 'Turbūt žaidžia', help: 'Šaukti pagalbos, skambinti 112, numesti plūduriuojantį daiktą', risky: 'Pulti į vandenį, nemokant plaukti' },
+      { t: 'Parduotuvėje žmogus staiga kalba neaiškiai, vienas lūpų kampas nusileidęs.', clue: 'Staiga pakitusi kalba ir veido asimetrija', wait: 'Gal išgėręs', help: 'Nedelsiant skambinti 112 ir pasakyti, kada prasidėjo', risky: 'Pasiūlyti nueiti namo pailsėti' },
+      { t: 'Gatvėje dviratininkas nukrito ir guli nejudėdamas.', clue: 'Žmogus nejuda po smūgio', wait: 'Pats atsistos', help: 'Apsaugoti vietą, skambinti 112, nejudinti be reikalo', risky: 'Kelti jį ir sodinti' },
+      { t: 'Aikštelėje karštą dieną automobilyje užrakintas verkiantis mažas vaikas.', clue: 'Vaikas karštame užrakintame automobilyje', wait: 'Tėvai tuoj grįš', help: 'Nedelsiant skambinti 112 ir ieškoti savininko', risky: 'Palaukti pusvalandį' },
+      { t: 'Senelė kaimynė tris dienas neatidaro durų, o paštas krenta iš dėžutės.', clue: 'Neįprasta tyla kelias dienas', wait: 'Gal išvyko', help: 'Pasibelsti, susisiekti su artimaisiais, prireikus skambinti 112', risky: 'Įlipti per balkoną' },
+      { t: 'Draugas po vakarėlio guli be sąmonės ir sunkiai kvėpuoja.', clue: 'Nepavyksta pažadinti, kvėpuoja neįprastai', wait: 'Išsimiegos', help: 'Skambinti 112, paguldyti ant šono ir likti šalia', risky: 'Palikti vieną kambaryje' },
+      { t: 'Darbe kolega nukrenta ir ima traukuliuoti.', clue: 'Traukuliai ir sąmonės netekimas', wait: 'Praeis savaime, nieko nedaryk', help: 'Skambinti 112, atitraukti aštrius daiktus, saugoti galvą', risky: 'Kišti ką nors į burną' }
+    ],
+    [
+      { t: 'Klasės ar darbo grupės pokalbyje keli žmonės ima tyčiotis iš vieno nario nuotraukos.', clue: 'Vienas žmogus pašiepiamas, o jis tyli', wait: 'Tai tik juokeliai, ne mano reikalas', help: 'Parašyti jam palaikymo žinutę, nepritarti ir pranešti atsakingam žmogui', risky: 'Atsakyti įžeidimais tyčiotojams' },
+      { t: 'Autobuse nepažįstamasis atkakliai kalbina keleivę, o ji sukasi į langą ir traukiasi.', clue: 'Ji akivaizdžiai nenori bendrauti', wait: 'Gal jie pažįstami', help: 'Prieiti prie jos, paklausti, ar viskas gerai, arba atsisėsti šalia; pavojui kilus – vairuotojas ir 112', risky: 'Pastumti tą vyrą' },
+      { t: 'Mokyklos koridoriuje keli vaikai stumdo mažesnį ir juokiasi.', clue: 'Vienas vaikas stumdomas ir išsigandęs', wait: 'Vaikai tiesiog žaidžia', help: 'Garsiai sustabdyti, pakviesti mokytoją ir pabūti su nuskriaustu', risky: 'Stoti į muštynes' },
+      { t: 'Darbe vadovas vėl viešai pašiepia vieno darbuotojo akcentą.', clue: 'Pašaipos kartojasi ir žmogus susigūžia', wait: 'Jis juk juokauja', help: 'Po susirinkimo palaikyti kolegą ir kalbėti su atsakingu asmeniu', risky: 'Viešai įžeisti vadovą' },
+      { t: 'Eilėje vyras šaukia ant kasininkės ir grasina.', clue: 'Grasinimai ir kasininkės baimė', wait: 'Klientas visada teisus', help: 'Pakviesti apsaugą ar vadovą, o kilus pavojui skambinti 112', risky: 'Grasinti vyrui atgal' },
+      { t: 'Koncerte mergina bando atsitraukti, o nepažįstamasis vis liečia jai petį.', clue: 'Ji traukiasi, jis nesustoja', wait: 'Gal jiems taip įprasta', help: 'Paklausti jos, ar viskas gerai, pakviesti apsaugą', risky: 'Smogti vyrui' },
+      { t: 'Žaidimo pokalbyje keli dalyviai ragina naują žaidėją atsiųsti savo nuotrauką ir adresą.', clue: 'Spaudimas atskleisti asmeninius duomenis', wait: 'Tai internetas, taip būna', help: 'Įspėti, pranešti moderatoriui ir suaugusiajam', risky: 'Išsiųsti savo duomenis, kad nekiltų įtampa' },
+      { t: 'Stotelėje grupelė tyčiojasi iš vyresnio žmogaus kalbos.', clue: 'Keli prieš vieną ir žmogus sutrikęs', wait: 'Ne mano autobusas', help: 'Atsistoti šalia jo ir ramiai kalbinti; kilus pavojui 112', risky: 'Filmuoti ir juoktis' },
+      { t: 'Bendrakursiai sumano paskelbti miegančio draugo nuotrauką su pašaipiu užrašu.', clue: 'Planuojama pažeminti be sutikimo', wait: 'Rytoj visi pamirš', help: 'Paprašyti to nedaryti ir padėti draugui', risky: 'Paskelbti savo versiją' },
+      { t: 'Kavinėje žmogus slapčia kažką įmeta į nepažįstamo gėrimą.', clue: 'Matai, kad kažkas įdėta į gėrimą', wait: 'Gal man pasirodė', help: 'Perspėti žmogų negerti, pakviesti darbuotojus, skambinti 112', risky: 'Pačiam ragauti gėrimą' },
+      { t: 'Kaimynas kieme piktai rėkia ant paauglio, o tas verkia.', clue: 'Paauglys išsigandęs ir verkia', wait: 'Auklėjimas – tėvų reikalas', help: 'Ramiai paklausti, ar viskas gerai; jei smurtas – 112', risky: 'Grasinti kaimynui' }
+    ],
+    [
+      { t: 'Kolega pastaruoju metu atsiriboja, o šiandien pasakė: „Nebematau prasmės.“', clue: 'Žodžiai apie beprasmybę ir pasikeitęs elgesys', wait: 'Kiekvienas kartais taip pasako', help: 'Pasikalbėti vienu du, tiesiai paklausti, ar jis galvoja apie savęs žalojimą, ir padėti rasti pagalbą (112, emocinės paramos linijos)', risky: 'Pažadėti niekam nesakyti, kad ir kas būtų' },
+      { t: 'Kaimynų bute vėl garsus riksmas, dūžiai ir vaiko verksmas. Kiti kaimynai sako: „Jiems taip visada.“', clue: 'Dūžiai ir vaiko verksmas kartojasi', wait: 'Šeimos reikalai – jų reikalai', help: 'Skambinti 112 ir pasakyti, ką girdi', risky: 'Vienam eiti daužyti durų ir aiškintis' },
+      { t: 'Draugė pasakoja, kad partneris tikrina jos telefoną ir draudžia matytis su draugėmis.', clue: 'Kontrolė ir izoliacija', wait: 'Tai iš meilės', help: 'Išklausyti be smerkimo ir pasakyti apie pagalbą moterims 0 800 66366; pavojui – 112', risky: 'Liepti tuoj pat mesti partnerį' },
+      { t: 'Bendradarbis ima vėluoti, dvelkia alkoholiu ir pats sako, kad „viską valdo“.', clue: 'Pasikeitęs elgesys ir kvapas', wait: 'Suaugęs, pats žino', help: 'Pasikalbėti vienu du apie matytus faktus ir pasiūlyti pagalbą', risky: 'Papasakoti visiems kolegoms' },
+      { t: 'Vaikas staiga nebenori lankyti būrelio ir verkia paminėjus vadovą.', clue: 'Staigus baimės pokytis', wait: 'Vaikams pabosta', help: 'Ramiai išklausyti, patikėti ir kreiptis į specialistus; skubiu atveju 112 ar 116 111', risky: 'Tardyti vaiką ir barti' },
+      { t: 'Kaimynė dažnai turi mėlynių ir sako, kad „vėl užsigavo“.', clue: 'Pasikartojančios mėlynės ir atsargūs paaiškinimai', wait: 'Ne mano reikalas', help: 'Vienu du švelniai paklausti, pasakyti apie pagalbos liniją 0 800 66366; pavojui – 112', risky: 'Vienai eiti aiškintis su jos partneriu' },
+      { t: 'Jaunuolis socialiniame tinkle rašo atsisveikinimo pobūdžio žinutę.', clue: 'Atsisveikinimo žodžiai', wait: 'Dėmesio prašo', help: 'Parašyti jam tiesiai, pranešti artimiesiems ir skambinti 112', risky: 'Ignoruoti, kad nepaskatintum' },
+      { t: 'Senjoras sako, kad naujas „pažįstamas“ prašo jo banko duomenų.', clue: 'Spaudimas atiduoti pinigus ar duomenis', wait: 'Jis turi teisę rinktis', help: 'Sustabdyti mokėjimą, kalbėti su artimaisiais, pranešti bankui ir policijai (112)', risky: 'Juoktis, kad patiklus' },
+      { t: 'Klasiokas pradėjo ateiti be priešpiečių ir tais pačiais purvinais drabužiais.', clue: 'Nuolatinis alkis ir apleistumas', wait: 'Turbūt toks stilius', help: 'Pasakyti mokytojui ar socialiniam pedagogui', risky: 'Viešai paklausti, kodėl smirda' },
+      { t: 'Draugas sako, kad nebemiega, nejaučia džiaugsmo ir viskas „be prasmės“.', clue: 'Ilgai trunkantys sunkumai ir beprasmybės jausmas', wait: 'Visi pavargę', help: 'Tiesiai paklausti, ar galvoja apie savižudybę, padėti kreiptis (116 123, 112)', risky: 'Sakyti „nesinervink, bus gerai“ ir pakeisti temą' },
+      { t: 'Paauglys namo grįžta su brangiu telefonu ir sako, kad jį „padovanojo naujas draugas internete“.', clue: 'Dovanos iš nepažįstamo suaugusiojo', wait: 'Pasisekė', help: 'Ramiai išsiaiškinti, kalbėtis, kreiptis į specialistus ar policiją (112)', risky: 'Atimti telefoną ir rėkti' }
+    ]
   ];
+  const PRESSURE = ['Šalia stovintis žmogus sako: „Nesikišk.“', 'Kiti apsimeta, kad nieko nemato.', 'Skubi ir nenori vėluoti.', 'Kažkas juokiasi: „Ko čia panikuoji?“', 'Nesi tikras, ar teisingai supratai.', 'Draugas tempia tave už rankovės eiti toliau.'];
+  const NOISE = ['Koks šiandien oras', 'Kiek dabar valandų', 'Kokios spalvos žmogaus striukė', 'Ar toli iki namų', 'Kiek žmonių turi telefonus', 'Ar šiandien darbo diena', 'Kas parašyta ant reklamos', 'Ar kas nors turi skėtį'];
   async function runBystander(x) {
-    const s = SC[x.level - 1]; let score = 0;
+    const L = x.level, s = x.draw('grupe' + Math.ceil(L / 2), SC[Math.ceil(L / 2) - 1], 1)[0], push = L % 2 ? '' : ' ' + x.sample(PRESSURE, 1)[0]; let score = 0;
     const who = ['Kas nors kitas tikriausiai jau pasirūpino', 'Aš galiu būti tas, kuris pradės', 'Čia reikia specialisto, tad manęs nereikia'];
     const q = async (i, text, opts, good, why) => {
       const o = x.shuffle(opts);
-      const p = await x.ask(`<span class="note">${s.t}</span><br><b>${text}</b>`, o, { correct: o.indexOf(good), head: STEPS[i], why });
+      const p = await x.ask(`<span class="note">${s.t}${push}</span><br><b>${text}</b>`, o, { correct: o.indexOf(good), head: STEPS[i], why });
       if (p === o.indexOf(good)) score++;
     };
-    await q(0, 'Į ką čia verta atkreipti dėmesį?', [s.clue, 'Koks šiandien oras', 'Kiek dabar valandų'], s.clue, 'Pirmas žingsnis – nepraeiti pro šalį nepastebėjus.');
+    await q(0, 'Į ką čia verta atkreipti dėmesį?', [s.clue, ...x.sample(NOISE, 2)], s.clue, 'Pirmas žingsnis – nepraeiti pro šalį nepastebėjus.');
     await q(1, 'Kaip tai aiškinsi?', ['Gali būti, kad reikia pagalbos – pasitikrinsiu', s.wait], 'Gali būti, kad reikia pagalbos – pasitikrinsiu', 'Kai neaišku, geriau paklausti nei praleisti bėdą.');
     await q(2, 'Kieno tai reikalas?', who, who[1], 'Kai stebėtojų daug, kiekvienas linkęs laukti kito.');
     await q(3, 'Koks saugus veiksmas?', [s.help, s.risky, 'Nufilmuoti ir įkelti į internetą'], s.help, 'Pirmiausia – savo ir kitų saugumas. Pagalba gali būti ir netiesioginė.');
@@ -201,7 +382,31 @@
   /* ---------- 6. Atstumas: aš ir draugas ---------- */
   const SIT = [
     'Artimas žmogus pamiršo tavo gimtadienį.', 'Kolega susirinkime pristatė bendrą darbą kaip savo.', 'Draugas trečią kartą atšaukė susitikimą paskutinę minutę.',
-    'Kambariokas vėl paliko neplautus indus, nors buvo sutarta.', 'Brolis pasiskolino daiktą ir grąžino sugadintą.', 'Šeimoje nesutariate, kur praleisti šventes.'
+    'Kambariokas vėl paliko neplautus indus, nors buvo sutarta.', 'Brolis pasiskolino daiktą ir grąžino sugadintą.', 'Šeimoje nesutariate, kur praleisti šventes.',
+    'Draugas paskolino tavo daiktą kitam, tavęs neatsiklausęs.',
+    'Kolega nuolat pertraukia tave susirinkimuose.',
+    'Partneris pamiršo, ką žadėjo padaryti namie.',
+    'Kaimynas vėlai vakare triukšmauja trečią savaitę iš eilės.',
+    'Tėvai komentuoja, kaip auklėji vaikus.',
+    'Bendrakursis neatlieka savo dalies grupiniame darbe.',
+    'Draugė dažnai vėluoja ir neįspėja.',
+    'Vadovas paprašė dirbti savaitgalį paskutinę minutę.',
+    'Artimas žmogus pasakė pastabą apie tavo išvaizdą.',
+    'Sesuo paskolino pinigų ir vis neprimena, o tu lauki.',
+    'Vaikas nenori ruošti namų darbų, ir vakaras virsta ginču.',
+    'Pažįstamas paskelbė tavo nuotrauką be leidimo.',
+    'Šeimoje vienas neša didžiąją namų ruošos dalį.',
+    'Draugas nutolo ir retai atsako į žinutes.',
+    'Kolega paėmė tavo darbo įrankį ir nepadėjo atgal.',
+    'Susiginčijote, kaip leisti bendrus pinigus.',
+    'Dovana, kurią ruošei, liko neįvertinta.',
+    'Treneris ar mokytojas tave viešai sukritikavo.',
+    'Draugas vėl kalba tik apie save.',
+    'Kambario draugas naudojasi tavo maistu.',
+    'Giminaitis neatvyko į svarbią šventę.',
+    'Kolega nepatvirtino tavo pasiūlymo ir nepaaiškino kodėl.',
+    'Artimasis skaitė tavo žinutes.',
+    'Susitarėte dalytis vairavimą, bet vairuoji vis tu.'
   ];
   const MARKS = ['Pripažįsta, ko nežino', 'Mato kito žmogaus požiūrį', 'Ieško kompromiso', 'Numato, kad padėtis gali keistis'];
   function tick(x, title, text) {
@@ -212,7 +417,7 @@
     });
   }
   async function runDistance(x) {
-    const L = x.level; let sit = x.sample(SIT, 1)[0];
+    const L = x.level; let sit = L < 3 ? x.draw('situacija', SIT, 1)[0] : '';
     if (L >= 3) sit = await write(x, 'Tavo situacija', 'Aprašyk nedidelį savo nesutarimą (be vardų, jei nenori).', { min: 4, help: 'Tekstas niekur nesiunčiamas ir neišsaugomas.' });
     const head = 'Situacija: ' + x.esc(sit);
     const first = await write(x, '1 žingsnis: savo akimis', `${head}<br>Ką apie tai galvoji ir ką darysi? Rašyk „aš…“.`, { min: 8 });
@@ -305,7 +510,7 @@
           { ref: 'Fischer ir kt. (2011), Psychological Bulletin', url: PM(21534650), title: 'The bystander-effect: a meta-analytic review', says: 'Metaanalizė (per 7700 dalyvių): kitų buvimas mažina pagalbos tikimybę (g = −0,35); pavojingose situacijose šis poveikis silpnesnis.' },
           { ref: 'Jouriles ir kt. (2018), Journal of American College Health', url: PM(29405865), title: 'Bystander programs addressing sexual violence on college campuses', says: '24 tyrimai: programų dalyviai dažniau įsikišdavo; poveikis silpo, bet išliko bent tris mėnesius.' }
         ],
-        ex: { goal: 'Pereik penkis laiptelius.', levels: ['aiški bėda stotelėje.', 'verkiantis vaikas.', 'patyčios pokalbyje.', 'priekabiavimas autobuse.', 'kolegos žodžiai.', 'triukšmas pas kaimynus.'], run: runBystander }
+        ex: { goal: 'Pereik penkis laiptelius.', levels: ['ūmi bėda.', 'ūmi bėda ir aplinkinių spaudimas.', 'patyčios ar priekabiavimas.', 'patyčios ar priekabiavimas su spaudimu.', 'neaiškūs ženklai.', 'neaiškūs ženklai su spaudimu.'], run: runBystander }
       },
       {
         id: 'atstumas', title: 'Žvilgsnis iš atstumo', sub: 'Savo ginčą apsvarstyti lyg svetimą.', evidence: 'v',
