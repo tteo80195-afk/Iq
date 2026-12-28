@@ -15,7 +15,7 @@
       const draw = () => { ul.textContent = ''; list.forEach(t => ul.append(x.el('li', null, t))); msg.textContent = 'Idėjų: ' + list.length; };
       let timer = null, over = false;
       const finish = () => { if (over) return; over = true; if (timer) timer.stop(); res(list); };
-      const add = x.btn('Pridėti', () => { const v = inp.value.trim(); if (!v) return; if (list.some(t => low(t) === low(v))) { msg.textContent = 'Tokia jau yra.'; inp.value = ''; return; } list.push(v); inp.value = ''; draw(); inp.focus(); });
+      const add = x.btn('Pridėti', () => { const v = inp.value.trim(); if (!v) { msg.textContent = 'Įrašyk idėją į laukelį. Idėjų: ' + list.length; return; } if (list.some(t => low(t) === low(v))) { msg.textContent = 'Tokia jau yra.'; inp.value = ''; return; } if (x.unsure(v, msg)) return; list.push(v); inp.value = ''; draw(); inp.focus(); });
       inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add.onclick(); } };
       if (o.sec) timer = x.countdown(o.sec, finish, 'Liko');
       const end = x.btn('Baigti', finish, 'alt');
@@ -161,6 +161,7 @@ sodas|obelys, suoliukas, gėlynas`.split('\n').filter(Boolean).map(l => { const 
             const vs = ins.map(z => low(z.value));
             if (vs.some(v => !v || /\s/.test(v))) { msg.textContent = 'Kiekviename laukelyje – vienas žodis.'; return; }
             if (new Set(vs.concat(a, b)).size < k + 2) { msg.textContent = 'Žodžiai neturi kartotis.'; return; }
+            if (x.unsure(vs, msg)) return;
             chains.push([a].concat(vs, b).join(' → ')); res();
           });
           x.row(ok); x.auto(() => { const j = ins.findIndex(z => !z.value); return j < 0 ? ok : { fill: ins[j], value: 'žodis' + j }; });
@@ -191,7 +192,8 @@ sodas|obelys, suoliukas, gėlynas`.split('\n').filter(Boolean).map(l => { const 
         x.clear(); x.p(`${i + 1} iš 3`, 'sr-head'); x.p(t.q, 'sr-q'); x.p(`Tema (laisvai pasirinktina): apie <b>${topic}</b>.`, 'note');
         const inp = x.el('textarea', { rows: '3', 'aria-label': 'Tekstas' }); x.add(inp);
         const lis = t.rules.map(r => x.el('li', null, '✗ ' + r[0])); x.add(x.el('ul', { class: 'cq-rules' }, lis));
-        const ok = x.btn('Priimti', () => { out.push(inp.value.trim()); res(); }); ok.disabled = true;
+        const msg = x.p('', 'note');
+        const ok = x.btn('Priimti', () => { if (x.unsure(inp.value, msg)) return; out.push(inp.value.trim()); res(); }); ok.disabled = true;
         const skip = x.btn('Praleisti', res, 'alt');
         inp.oninput = () => { let all = true; t.rules.forEach((r, j) => { const v = inp.value.trim() !== '' && r[1](inp.value); all = all && v; lis[j].textContent = (v ? '✓ ' : '✗ ') + r[0]; }); ok.disabled = !all; };
         x.row(ok, skip);
@@ -307,7 +309,8 @@ Kaip surinkti bendruomenę bendrai talkai?`.split('\n').filter(Boolean);
         x.clear(); x.p(`Kortelė ${i + 1} iš ${n} · daiktas: <b>${obj}</b>`, 'sr-head');
         x.add(x.el('div', { class: 'cq-card' }, x.el('b', null, letter), x.el('span', null, name))); x.p(q, 'sr-q');
         const ins = Array.from({ length: per }, (_, j) => { const t = x.el('input', { type: 'text', autocomplete: 'off', 'aria-label': 'Idėja ' + (j + 1) }); x.add(t); return t; });
-        const ok = x.btn('Toliau', () => { if (ins.some(t => !t.value.trim())) return; ins.forEach(t => all.push(letter + ': ' + t.value.trim())); res(); });
+        const msg = x.p('', 'note');
+        const ok = x.btn('Toliau', () => { if (ins.some(t => !t.value.trim())) { msg.textContent = 'Užpildyk visus laukelius arba spausk „Praleisti kortelę“.'; return; } if (x.unsure(ins.map(t => t.value), msg)) return; ins.forEach(t => all.push(letter + ': ' + t.value.trim())); res(); });
         const skip = x.btn('Praleisti kortelę', res, 'alt'); x.row(ok, skip);
         x.auto(() => { const e = ins.find(t => !t.value); return e ? { fill: e, value: 'idėja' + i } : ok; });
       });
@@ -446,7 +449,8 @@ Aktorius pasižiūri į afišą.`.split('\n').filter(Boolean);
       note = await new Promise(res => {
         x.clear(); x.p('Sugalvok savo pavyzdį', 'sr-head'); x.p(`Principas: <b>${pr.p}</b>. Aprašyk situaciją iš savo gyvenimo, kur jis veikia.`, 'sr-q');
         const t = x.el('textarea', { rows: '3', 'aria-label': 'Mano pavyzdys' }); x.add(t);
-        const ok = x.btn('Įrašyti', () => { if (t.value.trim().split(/\s+/).length < 4) return; res('Tavo pavyzdys: ' + x.esc(t.value.trim())); }); x.row(ok);
+        const msg = x.p('', 'note');
+        const ok = x.btn('Įrašyti', () => { if (t.value.trim().split(/\s+/).length < 4) { msg.textContent = 'Parašyk bent 4 žodžius.'; return; } if (x.unsure(t.value, msg)) return; res('Tavo pavyzdys: ' + x.esc(t.value.trim())); }); x.row(ok);
         x.auto(() => t.value ? ok : { fill: t, value: 'mano namuose taip atsitinka kiekvieną savaitę' });
       });
     }

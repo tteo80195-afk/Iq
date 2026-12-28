@@ -102,7 +102,8 @@ laiptinėje trinktels durys`.split('\n').filter(Boolean);
       x.add(x.el('ul', null, plans.map(p => x.el('li', { html: `<b>Jei</b> ${x.esc(p[0])}, <b>tai</b> ${x.esc(p[1])}.` }))));
       const own = x.el('input', { type: 'text', autocomplete: 'off', 'aria-label': 'Mano planas', placeholder: 'Jei…, tai…', value: x.get('own') || '' });
       x.add(x.el('label', { class: 'f' }, 'Savo planas (nebūtina, išliks šioje naršyklėje)', own));
-      const go = x.btn('Pradėti treniruotę', () => { x.set('own', own.value.trim()); res(); }); x.row(go); x.auto(() => go);
+      const msg = x.p('', 'note');
+      const go = x.btn('Pradėti treniruotę', () => { if (own.value.trim() && x.unsure(own.value, msg)) return; x.set('own', own.value.trim()); res(); }); x.row(go); x.auto(() => go);
     });
     const spare = x.sample(PLANS.filter(p => !plans.includes(p)), Math.max(0, 3 - n));
     const opts = x.shuffle(plans.concat(spare).map(p => p[1])); if (irrelevant) opts.push('Planas netaikomas');
@@ -127,7 +128,7 @@ laiptinėje trinktels durys`.split('\n').filter(Boolean);
     return new Promise(res => {
       x.clear(); x.p(title, 'sr-q'); x.p(help, 'note');
       const t = x.el('input', { type: 'text', autocomplete: 'off', 'aria-label': title }); const msg = x.p('', 'note'); x.box.insertBefore(t, msg);
-      const ok = x.btn('Toliau', () => { const e = check(t.value.trim()); if (e) { msg.textContent = e; return; } res(t.value.trim()); }); x.row(ok);
+      const ok = x.btn('Toliau', () => { const e = check(t.value.trim()); if (e) { msg.textContent = e; return; } if (x.unsure(t.value, msg)) return; res(t.value.trim()); }); x.row(ok);
       x.auto(() => t.value ? ok : { fill: t, value: sample });
     });
   }
@@ -150,7 +151,7 @@ laiptinėje trinktels durys`.split('\n').filter(Boolean);
       obstacles.push(ob); plans.push(plan);
     }
     x.set('last', { plan: plans.join(' ') });
-    x.done({ label: 'Planas paruoštas', note: `<span><b>Noras:</b> ${x.esc(wish)}<br><b>Rezultatas:</b> ${x.esc(outcome)}<br><b>Kliūtis:</b> ${x.esc(obstacles.join('; '))}<br><b>Planas:</b> ${x.esc(plans.join(' '))}</span><br>Planas išsaugotas tik šioje naršyklėje – kitą kartą paklausiu, ar suveikė.` });
+    x.done({ label: x.forced ? 'Planas užrašytas, bet dar neaiškus' : 'Planas paruoštas', note: `<span><b>Noras:</b> ${x.esc(wish)}<br><b>Rezultatas:</b> ${x.esc(outcome)}<br><b>Kliūtis:</b> ${x.esc(obstacles.join('; '))}<br><b>Planas:</b> ${x.esc(plans.join(' '))}</span><br>Planas išsaugotas tik šioje naršyklėje – kitą kartą paklausiu, ar suveikė.` });
   }
 
   /* ---------- 3. Augimo nuostata: frazės perrašymas ---------- */
@@ -235,8 +236,10 @@ Negaliu išlaikyti tvarkos.|Sistema dar neveikia; kas vakarą padėsiu į vietą
           x.clear(); x.p(`Frazė ${i + 1} iš ${n}`, 'sr-head'); x.p(`Perrašyk savais žodžiais: <b>„${x.esc(fixed)}“</b>`, 'sr-q');
           const t = x.el('input', { type: 'text', autocomplete: 'off', 'aria-label': 'Perrašyta frazė' }); x.add(t);
           x.add(x.el('ul', { class: 'note' }, x.el('li', null, 'yra „dar“ arba „kol kas“'), x.el('li', null, 'yra veiksmas (…siu, …šiu)'), x.el('li', null, 'nėra „niekada“ ir „visada“')));
+          const msg = x.p('', 'note');
           const check = x.btn('Tikrinti', () => {
-            const v = t.value.trim().toLowerCase(); if (!v) return;
+            if (x.unsure(t.value, msg)) return;
+            const v = t.value.trim().toLowerCase();
             const c = [[/(?<![\p{L}])dar(?![\p{L}])|kol kas/u.test(v), '„dar“ / „kol kas“'], [/[\p{L}](siu|šiu|sim|šim)(?![\p{L}])/u.test(v), 'konkretus veiksmas'], [!/niekada|visada/.test(v), 'be „niekada“ / „visada“']];
             const ok = c.every(z => z[0]); if (ok) score++; t.disabled = true; check.remove();
             x.add(x.el('ul', { class: 'sr-fb' }, c.map(z => x.el('li', null, (z[0] ? '✓ ' : '✗ ') + z[1]))));
@@ -339,7 +342,7 @@ Susikurti dar vieną sąrašų sąrašą`.split('\n').filter(Boolean);
         const g = x.el('input', { type: 'text', 'aria-label': 'Tikslas' }); x.add(x.el('label', { class: 'f' }, 'Tikslas', g));
         const ss = [1, 2, 3, 4].map(k => { const i = x.el('input', { type: 'text', 'aria-label': k + ' žingsnis' }); x.add(x.el('label', { class: 'f' }, k + ' žingsnis', i)); return i; });
         const msg = x.p('', 'note');
-        const ok = x.btn('Išsaugoti', () => { if (!g.value.trim() || ss.some(s => !s.value.trim())) { msg.textContent = 'Užpildyk visus laukus.'; return; } res({ g: g.value.trim(), s: ss.map(s => ({ t: s.value.trim(), d: false })) }); }); x.row(ok);
+        const ok = x.btn('Išsaugoti', () => { if (!g.value.trim() || ss.some(s => !s.value.trim())) { msg.textContent = 'Užpildyk visus laukus.'; return; } if (x.unsure([g.value].concat(ss.map(s => s.value)), msg)) return; res({ g: g.value.trim(), s: ss.map(s => ({ t: s.value.trim(), d: false })) }); }); x.row(ok);
         x.auto(() => { const e = [g].concat(ss).find(i => !i.value); return e ? { fill: e, value: 'žingsnis' } : ok; });
       });
       x.set('own', data);

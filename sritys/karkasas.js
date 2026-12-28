@@ -47,9 +47,30 @@
     return { pick, used: recent.concat(pick) };
   }
 
+  /* Švelni teksto patikra: ar įrašyta panašu į lietuviškus ar angliškus žodžius.
+     Grąžina '' arba priežastį: 'empty' (nėra žodžių), 'odd' (raidžių kratinys), 'repeat' (kartojasi), 'dup' (jau rašyta). */
+  const SHORT = new Set(['dnr', 'sms', 'pdf', 'pvz', 'gps', 'dvd', 'mrt', 'ekg', 'psl', 'vnt', 'vsd', 'kpi', 'php', 'html']);
+  const oddWord = w => w.length >= 3 && !SHORT.has(w) && (!/[aąeęėiįyouųū]/.test(w) || /[^aąeęėiįyouųū]{6}/.test(w) ||
+    /(.)\1\1|^(.{2,3})\2{2,}.{0,2}$|^(asd|qwe|zxc|dsa)+$|asdf|sdfg|dfgh|fghj|ghjk|hjkl|qwer|wert|zxcv|xcvb|cvbn|vbnm|fdsa|lkjh|poiu/.test(w));
+  function textIssue(values, seen) {
+    const norm = s => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const before = new Set((seen || []).map(norm));
+    for (const v of values) {
+      const s = norm(v), w = s.match(/\p{L}+/gu) || [];
+      if (w.join('').length < 2) return 'empty';
+      if (w.filter(oddWord).length * 2 >= w.length) return 'odd';
+      if ((w.length > 1 && new Set(w).size === 1) || (w.length >= 5 && new Set(w).size / w.length < .35)) return 'repeat';
+      if (before.has(s)) return 'dup';
+      before.add(s);
+    }
+    return '';
+  }
+  const ASK = { empty: 'Laukelis dar beveik tuščias.', odd: 'Panašu, kad tai dar ne žodžiai.', repeat: 'Panašu, kad kartojasi tas pats žodis.', dup: 'Tą patį jau rašei.' };
+
   function makeCtx(page, m, level, box) {
-    const me = { dead: false, timers: [], cleanup: [] };
+    const me = { dead: false, timers: [], cleanup: [], forced: false };
     run = me;
+    const said = []; let asked = '';
     const x = {
       level, box, el, esc, rnd, shuffle, sample, form, speed: SPEED,
       // traukia n užduočių kaip iš kaladės: nesikartoja, kol neišdalytas visas bankas
@@ -67,6 +88,17 @@
         data[k] = seen.concat(String(key(v))).slice(-120); save(); return v;
       },
       get dead() { return me.dead; },
+      // true – dar nepriimti: parodytas klausimas. Tą patį tekstą pateikus antrą kartą, priimama.
+      unsure(values, msg) {
+        const list = [].concat(values).map(v => String(v).trim()), issue = textIssue(list, said), sig = list.join('\u0001');
+        if (issue && sig !== asked) {
+          asked = sig; msg.textContent = ASK[issue] + ' Pataisyk arba spausk dar kartą – priimsiu, kaip yra.';
+          msg.classList.add('sr-ask'); msg.setAttribute('role', 'status'); msg.scrollIntoView({ block: 'nearest' }); return true;
+        }
+        if (issue) me.forced = true;
+        asked = ''; said.push(...list); msg.classList.remove('sr-ask'); msg.textContent = ''; return false;
+      },
+      get forced() { return me.forced; },
       clear() { box.textContent = ''; return box; },
       add(...n) { box.append(...n.flat().filter(Boolean)); return n[0]; },
       p(html, cls) { return x.add(el('p', { class: cls, html })); },
@@ -124,7 +156,8 @@
         const res = el('div', { class: 'sr-result', role: 'status' },
           el('h3', null, 'Atlikta · ' + level + ' lygis'),
           r.label ? el('p', { class: 'sr-big' }, r.label) : null,
-          r.note ? el('p', { html: r.note }) : null);
+          r.note ? el('p', { html: r.note }) : null,
+          me.forced ? el('p', { class: 'sr-ask' }, 'Dalį atsakymų priėmiau tokius, kokie yra. Jei tai buvo tik bandymas, šis rezultatas nieko nesako – pratimas veikia, kai rašai savais žodžiais.') : null);
         x.add(res);
         x.row(x.btn('Dar kartą', () => start(level), 'alt'), level < 6 ? x.btn('Kitas lygis →', () => start(level + 1)) : null);
         const hist = document.querySelector('#sr-hist'); if (hist) drawHist(hist, key);
@@ -263,6 +296,7 @@
   }
 
   window.SR = {
+    textIssue,
     el, esc, rnd, shuffle, sample, form, deal,
     page(cfg) {
       PAGE = cfg;

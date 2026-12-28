@@ -182,8 +182,9 @@ Grįžau į darbą po vaiko priežiūros atostogų.|Kaip jautiesi grįžęs į d
         const inp = x.el('input', { type: 'text', autocomplete: 'off', 'aria-label': 'Tavo tęstinis klausimas', placeholder: 'Tavo klausimas…' });
         x.add(x.el('label', { class: 'f' }, 'Parašyk tęstinį klausimą', inp));
         x.add(x.el('ul', { class: 'note' }, rules.map(r => x.el('li', null, CHECKS[r][0]))));
+        const msg = x.p('', 'note');
         const check = x.btn('Tikrinti', () => {
-          if (!inp.value.trim()) return;
+          if (x.unsure(inp.value, msg)) return;
           const res2 = rules.map(r => [CHECKS[r][0], CHECKS[r][1](inp.value, said)]); const ok = res2.filter(z => z[1]).length; score += ok; total += rules.length;
           inp.disabled = true; check.remove();
           x.add(x.el('ul', { class: 'sr-fb' }, res2.map(z => x.el('li', null, (z[1] ? '✓ ' : '✗ ') + z[0]))));
@@ -371,7 +372,7 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
       await new Promise(res => {
         x.clear(); x.p(`Draugas sako: „${x.esc(x.draw('savas', NEWS, 1)[0][0])}“ Parašyk aktyvų ir palaikantį atsakymą su bent vienu klausimu.`, 'sr-q');
         const t = x.el('input', { type: 'text', 'aria-label': 'Tavo atsakymas' }); x.add(t); const msg = x.p('', 'note');
-        const ok = x.btn('Tikrinti', () => { if (!t.value.includes('?')) { msg.textContent = 'Pridėk klausimą (su klaustuku).'; return; } res(); }); x.row(ok);
+        const ok = x.btn('Tikrinti', () => { if (!t.value.includes('?')) { msg.textContent = 'Pridėk klausimą (su klaustuku).'; return; } if (x.unsure(t.value, msg)) return; res(); }); x.row(ok);
         x.auto(() => t.value ? ok : { fill: t, value: 'Puiku! Kaip tai nutiko?' });
       });
     }

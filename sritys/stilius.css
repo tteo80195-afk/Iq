@@ -70,6 +70,7 @@
 .sr-opt.sel{border-color:var(--p2l);box-shadow:inset 0 0 0 3px var(--p2l)}
 .sr-opt svg{max-width:100%;height:auto}
 .sr-fb{background:var(--card2);border-radius:10px;padding:10px 12px;font-size:15px}
+.sr-ask{background:var(--card2);border-left:4px solid currentColor;border-radius:6px;padding:8px 10px;font-size:15px;font-weight:600}
 .sr-clock{text-align:center;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
 .sr-big{font-size:22px;font-weight:700}
 .sr-result{text-align:center}

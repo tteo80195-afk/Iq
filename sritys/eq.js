@@ -78,7 +78,8 @@
       const tr = L >= 4 ? field('Tai atsirado, kai…') : null;
       const nd = L >= 4 ? field('Man čia svarbu… (pvz., ' + NEED.slice(0, 3).join(', ') + ')') : null;
       const ac = L >= 6 ? field('Vienas mažas žingsnis, kurį galiu padaryti:') : null;
-      const ok = x.btn('Užbaigti', () => { power = pw ? +pw.value : 0; trigger = tr ? tr.value.trim() : ''; need = nd ? nd.value.trim() : ''; action = ac ? ac.value.trim() : ''; res(); });
+      const msg = x.p('', 'note');
+      const ok = x.btn('Užbaigti', () => { const typed = fields.filter(f => f.type === 'text'), filled = typed.map(f => f.value.trim()).filter(Boolean); if (typed.length && x.unsure(filled.length ? filled : '', msg)) return; power = pw ? +pw.value : 0; trigger = tr ? tr.value.trim() : ''; need = nd ? nd.value.trim() : ''; action = ac ? ac.value.trim() : ''; res(); });
       x.row(ok);
       x.auto(() => { const empty = fields.find(f => f.type === 'text' && !f.value); return empty ? { fill: empty, value: 'bandymas' } : ok; });
     });
@@ -394,7 +395,8 @@ Jis pamiršo raktus, nes aš jam nepriminiau.`.trim().split('\n');
         x.clear(); x.p('Dabar savo pavyzdys. Parašyk vieną nemalonią mintį ir bent vieną kitą galimą paaiškinimą. Tekstas neišsaugomas.', 'sr-head');
         const a = x.el('input', { type: 'text', 'aria-label': 'Nemaloni mintis' }), b = x.el('input', { type: 'text', 'aria-label': 'Kitas paaiškinimas' });
         x.add(x.el('label', { class: 'f' }, 'Mintis', a), x.el('label', { class: 'f' }, 'Kaip dar galima į tai pažiūrėti?', b));
-        const ok = x.btn('Baigti', () => { own = !!b.value.trim(); res(); }); x.row(ok);
+        const msg = x.p('', 'note');
+        const ok = x.btn('Baigti', () => { if (x.unsure([a.value, b.value], msg)) return; own = !!b.value.trim(); res(); }); x.row(ok);
         x.auto(() => !a.value ? { fill: a, value: 'mintis' } : !b.value ? { fill: b, value: 'kitas požiūris' } : ok);
       });
     }
@@ -537,7 +539,8 @@ Jis pamiršo raktus, nes aš jam nepriminiau.`.trim().split('\n');
       let ended = false; const finish = () => { if (ended) return; ended = true; count(); ta.value = ''; t.stop(); res(); };
       const t = x.countdown(mins * 60, finish, 'Liko');
       x.add(ta, cnt);
-      const end = x.btn('Baigiau', finish); x.row(end);
+      const msg = x.p('', 'note');
+      const end = x.btn('Baigiau', () => { if (x.unsure(ta.value, msg)) return; finish(); }); x.row(end);
       x.auto(() => ta.value ? end : { fill: ta, value: 'Šiandien jaučiuosi įvairiai ir bandau tai užrašyti' });
     });
     const after = await rate(x, 'O dabar kokia įtampa?');
@@ -703,7 +706,8 @@ Supratai, kad ilgai klydai gindamas savo nuomonę.|Nesmagu pripažinti.|Klysti, 
       await new Promise(res => {
         x.clear(); x.p('O dabar parašyk 2–3 sakinius sau apie tikrą savo situaciją. Tekstas neišsaugomas.', 'sr-q');
         const ta = x.el('textarea', { 'aria-label': 'Mano atsakymas sau' }); x.add(ta);
-        const ok = x.btn('Baigti', () => { ta.value = ''; res(); }); x.row(ok); x.auto(() => ta.value ? ok : { fill: ta, value: 'Man sunku, ir tai suprantama.' });
+        const msg = x.p('', 'note');
+        const ok = x.btn('Baigti', () => { if (x.unsure(ta.value, msg)) return; ta.value = ''; res(); }); x.row(ok); x.auto(() => ta.value ? ok : { fill: ta, value: 'Man sunku, ir tai suprantama.' });
       });
     }
     x.done({ score, total, label: `Atjaučiančių pasirinkimų: ${score} iš ${total}` });
