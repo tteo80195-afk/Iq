@@ -5,6 +5,7 @@
   const ER = id => 'https://eric.ed.gov/?id=' + id;
   const SEP = id => 'https://plato.stanford.edu/entries/' + id + '/';
   const words = s => s.trim().split(/\s+/).filter(Boolean).length;
+  const dot = u => u.endsWith('.') ? '' : '.'; // „nakt.“ jau baigiasi tašku
   const next = (x, label) => new Promise(res => { const b = x.btn(label || 'Toliau', res); x.row(b); x.auto(() => b); });
   function write(x, head, q, o) {
     o = o || {};
@@ -53,7 +54,7 @@
       // bent po vieną svarstymą abiem pusėms
       let cons = [d.c.find(c => c[0] === 0), d.c.find(c => c[0] === 1)];
       cons = x.shuffle(cons.concat(x.sample(d.c.filter(c => !cons.includes(c)), k - 2)));
-      if (L === 6) { const own = await write(x, 'Tavo svarstymas', `${x.esc(d.t)}<br><br>Kas čia dar svarbu, ko gali nebūti sąraše?`, { min: 3 }); const side = await x.ask('Už kurį sprendimą kalba tavo svarstymas?', d.o, { grid: true }); cons.push([side, x.esc(own)]); }
+      if (L === 6) { const own = await write(x, 'Tavo svarstymas', `${x.esc(d.t)}<br><br>Kas čia dar svarbu, ko gali nebūti sąraše?`, { min: 3 }); const side = await x.ask('Už kurį sprendimą kalba tavo svarstymas?', d.o, { grid: true }); cons.push([side, x.esc(own.replace(/\.+$/, ''))]); }
       const w = await new Promise(res => {
         x.clear(); x.p(x.esc(d.t), 'sr-q'); x.p('Kiek svarbus kiekvienas svarstymas? 0 – visai nesvarbus, 3 – labai svarbus.', 'note');
         const vals = cons.map(() => null); const msg = x.el('p', { class: 'note', role: 'status' });
@@ -190,7 +191,7 @@
       const roles = v.roles.slice(0, n), total = v.total;
       const share = () => new Promise(res => {
         x.clear(); x.p(v.t, 'sr-q'); x.p('<b>Kol kas nežinai, kuris būsi.</b>' + (n < 4 ? ` Šiame lygyje dalyvauja ${n}.` : ''), 'note');
-        x.p(`Paskirstyk: įrašyk skaičių prie kiekvieno dalyvio. Iš viso turi būti ${total} ${v.unit}.`, 'note');
+        x.p(`Paskirstyk: įrašyk skaičių prie kiekvieno dalyvio. Iš viso turi būti ${total} ${v.unit}${dot(v.unit)}`, 'note');
         const sum = x.el('p', { class: 'note', role: 'status' });
         const ins = roles.map(r => { const i = x.el('input', { type: 'number', min: '0', max: String(total), step: String(v.step), inputmode: 'numeric', 'aria-label': r[0] }); x.add(x.el('label', { class: 'f' }, r[0] + (L >= 4 ? ' – ' + r[1] : ''), i)); return i; });
         const draw = () => { const s = ins.reduce((a, i) => a + (+i.value || 0), 0); sum.textContent = `Paskirstyta ${s} iš ${total} ${v.unit}`; return s; };
@@ -200,7 +201,7 @@
           const bad = ins.some(i => i.value === '') ? 'Įrašyk skaičių prie kiekvieno dalyvio (0, jei nieko netenka).'
             : ins.some(i => +i.value < 0) ? 'Skaičiai negali būti neigiami.'
             : ins.some(i => !Number.isInteger(+i.value)) ? 'Rašyk sveikus skaičius, be kablelio.'
-            : draw() !== total ? `Suma turi būti lygiai ${total} ${v.unit}.` : '';
+            : draw() !== total ? `Suma turi būti lygiai ${total} ${v.unit}${dot(v.unit)}` : '';
           if (bad) { warn.textContent = bad; warn.hidden = false; return; }
           res(ins.map(i => +i.value));
         }); x.row(ok);
