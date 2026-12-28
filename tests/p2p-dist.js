@@ -7,7 +7,7 @@ const T = L.harness(), ok = T.ok;
   const S = await L.start(); const D = S.dir;
   const files = []; (function walk(d){ for(const f of fs.readdirSync(d)){ const p=path.join(d,f); if(fs.statSync(p).isDirectory()) walk(p); else files.push(path.relative(D,p)); } })(D);
   ok(!files.some(f=>/^tests\/|^test\.js$|^test-compat\.js$|^zurnalas\.js$|^PLANAS\.md$|^build-dist\.sh$/.test(f)), 'į dist nepateko testai, test.js, test-compat.js, zurnalas.js, PLANAS.md');
-  ok(files.filter(f=>f.endsWith('.md')).join()==='README.md', 'vienintelis .md – README.md');
+  ok(files.filter(f=>f.endsWith('.md')).sort().join()==='NEPATIKRINTA.md,README.md', '.md tik README.md ir NEPATIKRINTA.md (sąrašas, kas netikrinta, skelbiamas tyčia)');
   ok(['index.html','style.css','core.js','p2p.js','qr.js','dvikovos.js','fonts/rubik.css','fonts/OFL.txt','games/sachmatai.js'].every(f=>files.includes(f)), `pagrindiniai failai yra (${files.length} failai)`);
   const html = fs.readFileSync(path.join(D,'index.html'),'utf8');
   ok(/window\.IQ_STANDALONE=true/.test(html) && !/zurnalas\.js/.test(html) && !/googleapis|gstatic/.test(html), 'index.html: IQ_STANDALONE, be zurnalas.js, be Google Fonts');
