@@ -46,6 +46,8 @@ IQ.register({
     for (const cb of combos) if (chosen.length < pairs && !usedS.has(cb[0]) && !usedC.has(cb[1])) { chosen.push(cb); usedS.add(cb[0]); usedC.add(cb[1]); }
     for (const cb of combos) if (chosen.length < pairs && !chosen.includes(cb)) chosen.push(cb);
     const deck = IQ.shuffle(chosen.flatMap((cb, i) => [i, i]));
+    const SN = ['apskritimas', 'kvadratas', 'trikampis', 'rombas', 'žvaigždė', 'šešiakampis', 'kryžius', 'žiedas', 'dvi juostos', 'širdis'];
+    const CN = ['raudona', 'mėlyna', 'žalia', 'oranžinė', 'violetinė', 'žydra', 'rožinė', 'ruda'];
 
     let open = [], moves = 0, found = 0, t0 = 0, lock = false, pend = null;
     const grid = h('div', { class: 'kortos-g', style: { gridTemplateColumns: `repeat(${cols},minmax(0,1fr))`, width: `min(94vw,${cols * 84}px)` } });
@@ -61,7 +63,7 @@ IQ.register({
 
     function resolve() { // užverčia nesutapusią porą
       if (!pend) return;
-      pend.forEach(j => cards[j].classList.remove('up', 'bad'));
+      pend.forEach(j => { cards[j].classList.remove('up', 'bad'); cards[j].setAttribute('aria-label', 'Korta ' + (j + 1)); });
       pend = null; open = []; lock = false;
     }
     const poros = k => k % 10 === 1 && k % 100 !== 11 ? 'pora' : (k % 10 === 0 || (k % 100 > 10 && k % 100 < 20) ? 'porų' : 'poros');
@@ -75,6 +77,7 @@ IQ.register({
       const b = cards[i];
       if (lock || b.classList.contains('up')) return;
       b.classList.add('up'); open.push(i);
+      const [s, col] = chosen[deck[i]]; b.setAttribute('aria-label', `Korta ${i + 1}: ${SN[s]}, ${CN[col]}`);
       if (open.length < 2) return;
       moves++;
       const [a, c] = open;

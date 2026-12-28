@@ -193,7 +193,7 @@
         x.clear(); x.p(v.t, 'sr-q'); x.p('<b>Kol kas nežinai, kuris būsi.</b>' + (n < 4 ? ` Šiame lygyje dalyvauja ${n}.` : ''), 'note');
         x.p(`Paskirstyk: įrašyk skaičių prie kiekvieno dalyvio. Iš viso turi būti ${total} ${v.unit}${dot(v.unit)}`, 'note');
         const sum = x.el('p', { class: 'note', role: 'status' });
-        const ins = roles.map(r => { const i = x.el('input', { type: 'number', min: '0', max: String(total), step: String(v.step), inputmode: 'numeric', 'aria-label': r[0] }); x.add(x.el('label', { class: 'f' }, r[0] + (L >= 4 ? ' – ' + r[1] : ''), i)); return i; });
+        const ins = roles.map(r => { const i = x.el('input', { type: 'number', min: '0', max: String(total), step: String(v.step), inputmode: 'numeric' }); x.add(x.el('label', { class: 'f' }, r[0] + (L >= 4 ? ' – ' + r[1] : ''), i)); return i; });
         const draw = () => { const s = ins.reduce((a, i) => a + (+i.value || 0), 0); sum.textContent = `Paskirstyta ${s} iš ${total} ${v.unit}`; return s; };
         const warn = x.el('p', { class: 'note sr-ask', role: 'alert' }); warn.hidden = true;
         ins.forEach(i => i.oninput = () => { warn.hidden = true; draw(); }); draw(); x.add(sum, warn);

@@ -1324,7 +1324,7 @@ html.dv-lock,html.dv-lock body{overflow:hidden}
 .dv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;align-items:start}
 .dv .panel h3{font-size:18px;margin-bottom:8px}
 .dv-lbl{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
-.dv-in{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);min-height:44px;font-weight:500}
+.dv-in{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);min-height:44px;font-weight:500;font-size:16px}
 .dv-chips{display:flex;flex-wrap:wrap;gap:6px}
 .dv-chips .chip{padding:8px 12px;font-size:14px}
 .dv-chip{display:inline-block;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac);font-weight:700;font-size:13px;justify-self:start}

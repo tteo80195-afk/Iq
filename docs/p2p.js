@@ -319,7 +319,7 @@ const CSS = `
 .p2p-qr svg{width:100%;height:auto;display:block}
 .p2p-row{display:flex;flex-wrap:wrap;gap:8px}
 .p2p-row .btn{flex:1 1 140px}
-.p2p-in{display:flex;gap:8px}.p2p-in input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;font:14px ui-monospace,monospace}
+.p2p-in{display:flex;gap:8px}.p2p-in input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;font:16px ui-monospace,monospace}
 .p2p-code{width:100%;min-height:70px;font:12px/1.35 ui-monospace,monospace;word-break:break-all;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
 .p2p-st{padding:10px 12px;border-radius:10px;background:var(--card2);font-weight:600}
 .p2p-st.ok{background:color-mix(in srgb,var(--good) 16%,var(--card));border:1px solid var(--good)}

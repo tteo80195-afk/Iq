@@ -30,6 +30,8 @@ function digitGame(root, api, o) {
     at[c.r + ',' + c.c] = i; R = Math.max(R, c.r + 1); W = Math.max(W, c.c + 1);
     c.v = c.given ? c.sol : 0; c.m = 0;
     c.el.classList.add(P + '-cell');
+    c.el.setAttribute('role', 'button');
+    c.el.addEventListener('focus', () => { if (sel !== i) { sel = i; paint(); } });
     c.el.addEventListener('click', () => { sel = i; paint(); });
   });
   const t0 = Date.now(), time = () => Date.now() - t0 + hints * HINT_MS;
@@ -52,6 +54,8 @@ function digitGame(root, api, o) {
       cl.toggle(P + '-giv', !!c.given); cl.toggle(P + '-hint', !!c.hint);
       cl.toggle(P + '-err', chk && !!c.v && c.v !== c.sol);
       (c.box || c.el).innerHTML = c.v ? String(c.v) : c.m ? '<span class="' + P + '-mk">' + marks(c.m) + '</span>' : '';
+      c.el.setAttribute('aria-label', `${c.r + 1} eilutė, ${c.c + 1} stulpelis: ${c.v || (c.m ? 'kandidatai' : 'tuščia')}${c.given ? ', duota' : ''}`);
+      c.el.tabIndex = i === sel ? 0 : -1;
     });
     btns.forEach((b, d) => b.classList.toggle(P + '-full', !!o.full && cnt[d + 1] >= o.full));
     if (bPen) bPen.classList.toggle('on', pen);
@@ -68,7 +72,7 @@ function digitGame(root, api, o) {
   }
   function move(dr, dc) {
     let r = C[sel].r, c = C[sel].c;
-    for (let s = 0; s < 40; s++) { r += dr; c += dc; if (r < 0 || c < 0 || r >= R || c >= W) return; const j = at[r + ',' + c]; if (j != null) { sel = j; return paint(); } }
+    for (let s = 0; s < 40; s++) { r += dr; c += dc; if (r < 0 || c < 0 || r >= R || c >= W) return; const j = at[r + ',' + c]; if (j != null) { const had = C.some(x => x.el === document.activeElement); sel = j; paint(); if (had) C[j].el.focus(); return; } }
   }
   function hint() {
     if (over) return;
@@ -195,7 +199,7 @@ IQ.register({
 .ft-b .ft-cell{aspect-ratio:1;border:2px solid var(--line);border-radius:8px}
 .ft-s{display:grid;place-items:center;color:var(--muted);font-weight:800;font-size:.8em;line-height:1;user-select:none}
 .ft-s.ft-bad{color:var(--bad)}`);
-    const board = h('div', { class: 'ft-b', role: 'grid', 'aria-label': 'Futoshiki lenta', style: `--fw:${W};--fu:${N + 0.4 * (N - 1)};grid-template-columns:${Array.from({ length: M }, (_, k) => k % 2 ? '.4fr' : '1fr').join(' ')}` });
+    const board = h('div', { class: 'ft-b', role: 'group', 'aria-label': 'Futoshiki lenta', style: `--fw:${W};--fu:${N + 0.4 * (N - 1)};grid-template-columns:${Array.from({ length: M }, (_, k) => k % 2 ? '.4fr' : '1fr').join(' ')}` });
     const cells = [], signs = [];
     for (let R = 0; R < M; R++) for (let Cc = 0; Cc < M; Cc++) {
       if (R % 2 === 0 && Cc % 2 === 0) {
