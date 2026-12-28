@@ -49,7 +49,7 @@ const audit = () => {
   const check = async (p, where) => { const r = await p.evaluate(audit); if (r.length) bad(where + ': ' + r.join(' | ')); };
   const p = await open(360, 640, 'light'), dark = await open(390, 800, 'dark');
   const links = new Set();
-  const collect = async (pg) => (await pg.$$eval('a[href]', a => a.map(x => x.getAttribute('href')))).forEach(h => { if (!/^https?:/.test(h)) links.add(pg.url().split('/').pop().split('#')[0] + ' ' + h); });
+  const collect = async (pg) => (await pg.$$eval('a[href]', a => a.map(x => x.getAttribute('href')))).forEach(h => { if (!/^(https?|tel|mailto):/.test(h)) links.add(pg.url().split('/').pop().split('#')[0] + ' ' + h); });
   const methods = {};
 
   await p.goto(url('index.html')); await p.waitForTimeout(400);
