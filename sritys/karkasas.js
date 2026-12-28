@@ -218,6 +218,7 @@
           me.forced ? el('p', { class: 'sr-ask' }, 'Dalį atsakymų priėmiau tokius, kokie yra. Jei tai buvo tik bandymas, šis rezultatas nieko nesako – pratimas veikia, kai rašai savais žodžiais.') : null);
         x.add(res); say(res.textContent);
         x.row(x.btn('Dar kartą', () => start(level), 'alt'), level < 6 ? x.btn('Kitas lygis →', () => start(level + 1)) : null);
+        x.add(el('p', null, el('a', { class: 'sr-link', href: 'index.html' }, '← Į pradžią: šiandienos planas')));
         const hist = document.querySelector('#sr-hist'); if (hist) drawHist(hist, key);
       }
     };

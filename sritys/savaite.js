@@ -58,12 +58,13 @@
     };
     const m = find(p.items[now]);
     const hist = history();
+    const done = (hist[p.items[now]] || []).some(r => r.d === today);
     const tried = (window.IQ_BUDAI || []).filter(m => (hist[m[0] + '.' + m[1]] || []).length);
     return `<section class="week" aria-label="Šiandien">
       <div class="todaycard">
         <h2>Pradėk šiandien · apie 10 min.</h2>
-        <p class="todayline"><a class="btn" href="${link(m)}">1. Pradėti: ${area(m[0]).k} · ${esc(m[2])}</a></p>
-        <p class="note">Pratimas · ${status(p.items[now], p.start)[1]}</p>
+        <p class="todayline"><a class="btn${done ? ' alt' : ''}" href="${link(m)}">${done ? '✓ 1. Atlikta' : '1. Pradėti'}: ${area(m[0]).k} · ${esc(m[2])}</a></p>
+        <p class="note">${done ? 'Pratimas šiandien atliktas. Toliau – 2 žingsnis ↓' : 'Pratimas · ' + status(p.items[now], p.start)[1]}</p>
         ${second}
       </div>
       <details class="weekall"${open ? ' open' : ''}><summary>Mano savaitė: visos 7 dienos</summary>
@@ -94,14 +95,17 @@
       return words.every(w => all.includes(w)) ? { g, rank: words.every(w => name.includes(w)) ? 0 : 1 } : null;
     }).filter(Boolean).sort((x, y) => x.rank - y.rank).map(x => x.g);
   }
+  // ieškant pagalbos – pirmiausia numeriai (patikrinti 2026-12-28, žr. pagalba.js)
+  const HELP = /savizud|nusizud|zudy|kriz|pagalb|^ *112|116 ?123|depres|noriu mirt|psicholog|terapij/;
+  const helpHtml = q => HELP.test(plain(q)) ? '<p class="homehelp">Jei pavojus gyvybei – <a href="tel:112">112</a>. Emocinė parama – <a href="tel:116123">116 123</a> (Vilties linija). Daugiau: <a href="https://pagalbasau.lt/" target="_blank" rel="noopener">pagalbasau.lt</a></p>' : '';
   function hitsHtml(q) {
-    const r = search(q);
-    if (!r) return '';
+    const r = search(q), help = helpHtml(q);
+    if (!r) return help;
     const games = gameSearch(q);
-    if (!r.length && !games.length) return '<p class="note">Nieko nerasta. Pabandyk kitą žodį, pvz., „miegas“, „stresas“ ar „ginčas“.</p>';
+    if (!r.length && !games.length) return help || '<p class="note">Nieko nerasta. Pabandyk kitą žodį, pvz., „miegas“, „stresas“ ar „ginčas“.</p>';
     const gameList = games.length ? `<p class="note">Žaidimai: ${games.length}${games.length > 8 ? ' (rodomi 8, visi – <a href="#zaidimai">žaidimų sąraše</a>)' : ''}</p><ul class="hits">${games.slice(0, 8).map(g => `<li><a href="${g.href}"><b>${esc(g.name)}</b><span>${esc(g.sub)}</span></a></li>`).join('')}</ul>` : '';
-    if (!r.length) return gameList;
-    return `<p class="note">Būdai: ${r.length}</p><ul class="hits">${r.map(({ m, a }) => `<li><a href="${link(m)}"><b>${esc(m[2])}</b><span>${a.k} · ${esc(m[3])}</span></a></li>`).join('')}</ul>` + gameList;
+    if (!r.length) return help + gameList;
+    return help + `<p class="note">Būdai: ${r.length}</p><ul class="hits">${r.map(({ m, a }) => `<li><a href="${link(m)}"><b>${esc(m[2])}</b><span>${a.k} · ${esc(m[3])}</span></a></li>`).join('')}</ul>` + gameList;
   }
 
   let query = '';

@@ -62,6 +62,27 @@ let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m); };
     if (!/321 XP/.test(await p.textContent('.mystats'))) bad(at + ': seni įrašai nerodomi pradiniame');
     if (await p.evaluate(() => JSON.parse(localStorage.getItem('iq-v1')).wins.kakuro) !== 2) bad(at + ': seni įrašai pakeisti');
 
+    // kategorijos mygtukas: rodo visą kategoriją net po paieškos, sąrašas matomas be slinkimo
+    await go('index.html#zaidimai'); await p.fill('#q', 'šachmatai');
+    await p.click('.chip[data-f="kortu"]');
+    const k = await p.evaluate(() => ({ cards: document.querySelectorAll('#list .card').length, want: IQ.games.filter(g => g.cat === 'kortu').length, q: document.querySelector('#q').value, top: document.querySelector('#list .card').getBoundingClientRect().top, h: innerHeight }));
+    if (k.cards !== k.want || k.q) bad(at + ': filtras po paieškos rodo ' + k.cards + ' iš ' + k.want);
+    if (k.top > k.h - 60) bad(at + ': paspaudus kategoriją sąrašo nematyti');
+
+    // pagalba randama paieška ir pradiniame
+    await go('index.html');
+    if (!await p.locator('.homehelp a[href="tel:112"]').count() || !await p.locator('.homehelp a[href="tel:116123"]').count()) bad(at + ': pradiniame nėra pagalbos numerių');
+    for (const q of ['krizė', 'savižudybė', '116 123', 'pagalba']) { await p.fill('#budaiq', q); if (!await p.locator('#budaihits a[href="tel:116123"]').count()) bad(at + ': paieška „' + q + '“ nerodo pagalbos'); }
+
+    // atlikus šiandienos pratimą kortelė tai parodo; iš žaidimo, atidaryto pradiniame, grįžtama į pradinį
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('iq-savaite-v1')), d = new Date(), t = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      localStorage.setItem('iq-sritys-v1', JSON.stringify({ hist: Object.fromEntries(s.items.map(key => [key, [{ d: t, l: 1, p: 100, t: '' }]])) })); });
+    await go('index.html');
+    if (!/✓ 1\. Atlikta/.test(await p.locator('.todaycard .todayline a').innerText())) bad(at + ': atliktas pratimas nepažymėtas');
+    await p.click('.today-game'); await p.waitForTimeout(400);
+    if (await p.getAttribute('.gback', 'href') !== '#') bad(at + ': iš šiandienos žaidimo „atgal“ turi vesti į pradžią');
+    await p.evaluate(() => localStorage.removeItem('iq-sritys-v1'));
+
     // visi 42 būdai: „Pradėti“ pirmame ekrane, pagalbos numeriai matomi
     const methods = await p.evaluate(() => IQ_BUDAI.map(m => [m[0], m[1]]));
     if (methods.length !== 42) bad(at + ': būdų ' + methods.length);

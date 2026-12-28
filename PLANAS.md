@@ -6,6 +6,39 @@ Sąžiningumas: niekur nežadama, kad žaidimai didina IQ ar gydo; lygiai 1–6 
 
 Kiekvieno etapo pabaigoje: `node test.js` visiems žaidimams + etapo testai → commit → push → svetainė atnaujinama tik jei testai praeina.
 
+## Apžvalga: aiški pradžia telefone (šaka `claude/aiski-pradzia`)
+
+Savininko pastaba: 390×800 ekrane pradinis puslapis buvo 36 ekranų, su dviem paieškomis, dviem „šiandien“ planais ir visu žaidimų sąrašu. Patikrinta versija lieka šakoje `claude/7-puslapiai`; `main` neliestas.
+
+| 390×800 | Prieš | Po |
+|---|---|---|
+| Pradinio puslapio ilgis | 36,4 ekrano | 3,2 ekrano (360×640 – 4,0) |
+| Paieškos laukai pradiniame | 2 | 1 (randa ir 42 būdus, ir žaidimus) |
+| „Šiandien“ planai | 2 | 1 („Pradėk šiandien“: būdas ir vienas trumpas žaidimas) |
+| Būdų puslapiai, kur „Pradėti“ matomas pirmame ekrane | `eq`, `aq`, `pq` – ne | visi 42 (ir 360×640) |
+
+Pradinis puslapis (kairėje – prieš, dešinėje – po):
+
+![Pradinis puslapis prieš ir po](vaizdai/pradzia.jpg)
+
+Būdo puslapis su pagalbos bloku:
+
+![Būdo puslapis prieš ir po](vaizdai/budas-eq.jpg)
+
+- [x] Pradinis: „Pradėk šiandien“, 7 sritys, keliai į visus žaidimus, galvosūkius, žaidimus dviese, kortas, treniruotę, dvikovas, vaikų skyrių ir apžvalgą
+- [x] Visų žaidimų sąrašas atskirame puslapyje `#zaidimai` (meniu „Žaidimai“)
+- [x] Vienas dienos planas ir viena paieška
+- [x] EQ ir AQ: 112 ir 116 123 matomi, kiti numeriai išskleidžiami. PQ: „Sustok, jei skauda…“, 112, „pirma pasitark su gydytoju“ ir „vaikams – tik su suaugusiuoju“ matomi visada, visos saugos taisyklės išskleidžiamos
+- [x] Senos nuorodos (`#kakuro`, `#kortu`, `#pvp`, `#galvosukiai`) ir seni įrašai (`iq-v1`, `iq-sritys-v1`, `iq-savaite-v1`) veikia
+- [x] Atskiras tikrintojas kaip naujas lankytojas (390×800 ir 360×640, šviesi ir tamsi tema) – rasta ir pataisyta: žaidimų sąrašo filtrai atrodė neveikiantys; sena paieška gadino filtrus; pradiniame ir paieškoje nebuvo pagalbos numerių; po pratimo nebuvo kelio į 2 žingsnį, kortelė nerodė „atlikta“; pirmu dienos žaidimu pasitaikydavo pokeris; „←“ iš žaidimo visada vedė į sąrašą; „1 dienų serija“, „per 6 dalių“; apžvalga skelbė „stipriausią sritį“ iš beveik nieko; po dvikovos „Baigti“ puslapis likdavo apačioje; meniu žodžiai 360 px sulipdavo
+
+Testai: naujas `tests/aiski.js` (įtrauktas į `tests/visi.sh`). Esamas testas pakeistas vienoje vietoje: `tests/sritys-pradzia.js` tikrino, kad šiandienos būdas rodomas atskira savaitės eilute, o dabar jis yra „Pradėk šiandien“ kortelėje; testas tikrina, kad ji viena ir joje vienas būdas. Daugiau testų nekeista.
+
+Sprendimai (savininkas gali pakeisti):
+- „Žaisti“ skiltyje palikti senieji zonų blokai; todėl pradinis yra 3,2, o ne 2 ekranų.
+- Šiandienos žaidimas parenkamas tik iš 8 trumpų (`schulte`, `stroop`, `seka`, `kitoks`, `sekos`, `flanker`, `taskeliai`, `matrica`).
+- „Apie 10 min.“ – apytikslis skaičius, su žmonėmis nematuotas.
+
 ## 0. Pagrindas
 - [x] PLANAS.md (šis failas)
 - [x] Branduolys: maršrutai `#galvosukiai`, `#pvp`, `#kortu`, `#treniruote`, `#dvikovos`; meniu nuorodos

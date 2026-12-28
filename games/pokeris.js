@@ -688,7 +688,7 @@ function startGame(root, api) {
     else if (k === 'p') bP.click();
   });
   const LIVE = ['tik banko šansai', 'padedančios kortos ir banko šansai', 'tikimybė, padedančios kortos ir banko šansai', 'viskas ir patarimas'];
-  fbTxt = 'Tikslas: ≥ ' + cfg.acc + ' % sprendimų pagal tikimybes per ' + cfg.hands + ' dalių ir neprarasti visų taškų. Priešininkų: ' + cfg.opp + '. Skydelis prieš sprendimą rodo: ' + LIVE[cfg.live] + '.';
+  fbTxt = 'Tikslas: ≥ ' + cfg.acc + ' % sprendimų pagal tikimybes per ' + cfg.hands + (cfg.hands % 10 === 1 && cfg.hands % 100 !== 11 ? ' dalį' : cfg.hands % 10 >= 2 && (cfg.hands % 100 < 11 || cfg.hands % 100 > 19) ? ' dalis' : ' dalių') + ' ir neprarasti visų taškų. Priešininkų: ' + cfg.opp + '. Ką skydelis rodo prieš sprendimą: ' + LIVE[cfg.live] + '.';
   say('Fiksuoto limito Texas Hold\'em. Jokių pinigų – tik mokomieji taškai.');
   const onR = () => { if (root.isConnected) render(); };
   window.addEventListener('resize', onR);

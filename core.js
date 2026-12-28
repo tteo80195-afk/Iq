@@ -201,21 +201,19 @@ function zonePage(k){
   if(k==='pvp') app.querySelectorAll('.card').forEach(a=>a.addEventListener('click',()=>{ const id=a.getAttribute('href').slice(1); S.mode[id]='pvp'; save(); }));
 }
 
-function dailyList(){
-  const r = seeded(hashStr(today()));
-  const cats = Object.keys(CATS).filter(c=>c!=='vaikai'); const out=[];
-  const order = cats.slice().sort(()=>r()-.5).slice(0,5);
-  for(const c of order){ const pool = games.filter(g=>g.cat===c); if(pool.length) out.push(pool[Math.floor(r()*pool.length)]); }
-  return out;
-}
+// šiandienos žaidimas: tik trumpi ir naujokui suprantami, kasdien kitas
+const QUICK = ['schulte','stroop','seka','kitoks','sekos','flanker','taskeliai','matrica'];
+function todayGame(){ const pool = QUICK.map(id=>byId[id]).filter(Boolean); return pool[Math.floor(seeded(hashStr(today()))()*pool.length)]; }
 
+// kur grįžti iš žaidimo: paskutinis ne žaidimo puslapis (tiesiogine nuoroda atėjus – žaidimų sąrašas)
+let lastList = 'zaidimai';
 let filter = 'visi', query = '';
 function home(){
   document.title = 'Proto treniruoklis';
   const lv = level(S.xp); const day = S.days[today()]||[];
   const totalWins = Object.values(S.wins).reduce((a,b)=>a+b,0);
   const A = adult(); const kidsN = games.length - A.length;
-  const g = dailyList()[0]; const W = window.IQ_SAVAITE;
+  const g = todayGame(); const W = window.IQ_SAVAITE;
   // antras šiandienos žingsnis – vienas žaidimas, kasdien kitas
   const step2 = g ? `<a class="today-game c-${g.cat}" href="#${g.id}">${icon(g)}<span><b>2. Žaidimas: ${esc(g.name)}</b><span>${day.includes(g.id)?'✓ šiandien laimėta':CATS[g.cat].n}</span></span></a>` : '';
   app.innerHTML = `
@@ -229,7 +227,8 @@ function home(){
    ${zoneTiles()}
    ${kidsN?`<a class="kidsban" href="#vaikams"><b>Vaikams 5–10 metų</b><span>${zaid(kidsN)} pagal amžių</span><span class="go">Atidaryti →</span></a>`:''}
    ${Object.entries(window.IQ_PAGES||{}).filter(([k,v])=>v.temp).map(([k,v])=>`<a class="pageban" href="#${k}"><b>${esc(v.title)}</b><span>${esc(v.note||'')}</span><span class="go">Atidaryti →</span></a>`).join('')}
-   <p class="stats mystats"><span>Patirties lygis ${lv.l} · ${S.xp} XP</span><span>serija: ${streak()} d.</span><span>pergalių: ${totalWins}</span><a href="#progresas">Apžvalga →</a></p>
+   <p class="homehelp">Labai sunku ar kyla minčių apie savęs žalojimą? <a href="tel:112">112</a> · <a href="tel:116123">116 123</a> Vilties linija</p>
+   <p class="stats mystats"><span>Patirties lygis ${lv.l} · ${S.xp} XP</span><span>žaidimų serija: ${streak()} d.</span><span>pergalių: ${totalWins}</span><a href="#progresas">Apžvalga →</a></p>
   </div>`;
   if(W) W.bind(app);
 }
@@ -239,16 +238,18 @@ function allGames(){
   app.innerHTML = `
   <div class="wrap">
    <h1 class="zt allh">Visi žaidimai</h1>
-   <p class="note">${zaid(A.length)}. Prie kiekvieno aprašyta, kokia tai užduotis; 6 lygiai nuo 1 (lengviausias) iki 6, kiekviename po 10 užduočių.</p>
+   <p class="note">${zaid(A.length)} po 6 lygius (1 – lengviausias).</p>
+   <input class="search" id="q" type="search" placeholder="Ieškoti žaidimo ar smegenų srities…" value="${esc(query)}" aria-label="Ieškoti žaidimo">
    <div class="bar" role="toolbar" aria-label="Kategorijos">
     ${[['visi','Visi']].concat(Object.entries(CATS).filter(([k])=>k!=='vaikai').map(([k,v])=>[k,v.n])).map(([k,n])=>`<button class="chip ${filter===k?'on':''}" data-f="${k}">${n} <span class="note">${k==='visi'?A.length:games.filter(g=>g.cat===k).length}</span></button>`).join('')}
-    <input class="search" id="q" type="search" placeholder="Ieškoti žaidimo ar smegenų srities…" value="${esc(query)}" aria-label="Ieškoti žaidimo">
    </div>
    <div id="list"></div>
   </div>`;
-  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ filter=b.dataset.f; allGames(); });
+  // kategorijos mygtukas visada rodo visą kategoriją (sena paieška išvaloma) ir parodo sąrašą
+  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ filter=b.dataset.f; query=''; allGames(); app.querySelector('.bar').scrollIntoView(); app.querySelector('.chip.on').focus({preventScroll:true}); });
   const q = app.querySelector('#q');
-  q.oninput = ()=>{ query=q.value; renderList(); };
+  // ieškoma visose kategorijose
+  q.oninput = ()=>{ query=q.value; if(filter!=='visi'){ filter='visi'; app.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on', b.dataset.f==='visi')); } renderList(); };
   renderList();
 }
 // bendrai pradžios paieškai: visi žaidimai (ir vaikų)
@@ -298,8 +299,10 @@ function review(){
     notes.push('Dar nėra duomenų apžvalgai. Įveik bent po kelias užduotis skirtingose srityse – apžvalga atsinaujins automatiškai.');
   } else {
     const best = tried[0], worst = tried[tried.length-1];
-    notes.push(`<b>Stipriausia sritis: ${esc(nm(best.k))} (~${num(best.v)} iš 6).</b> ${esc(AB[best.k].t[tierOf(best.v)])}`);
-    if(tried.length>1) notes.push(`<b>Daugiausia augimo galimybių: ${esc(nm(worst.k))} (~${num(worst.v)} iš 6).</b> ${esc(AB[worst.k].t[tierOf(worst.v)])}`);
+    // kol įvertinimas mažesnis už 1 lygį, „stipriausios“ srities neskelbiame
+    if(best.v<1) notes.push('Kol kas per mažai duomenų stipriosioms ir silpnosioms pusėms nustatyti – įveik daugiau užduočių.');
+    else notes.push(`<b>Stipriausia sritis: ${esc(nm(best.k))} (~${num(best.v)} iš 6).</b> ${esc(AB[best.k].t[tierOf(best.v)])}`);
+    if(tried.length>1 && best.v>=1) notes.push(`<b>Daugiausia augimo galimybių: ${esc(nm(worst.k))} (~${num(worst.v)} iš 6).</b> ${esc(AB[worst.k].t[tierOf(worst.v)])}`);
     const spread = r1(best.v - worst.v);
     if(tried.length>2) notes.push(spread>=2 ? `Tavo profilis netolygus (lygių skirtumas ${num(spread)}). Jei nori, išbandyk ir mažiau žaistas grupes.` : `Tavo profilis gana tolygus (lygių skirtumas ${num(spread)}).`);
   }
@@ -338,7 +341,8 @@ function review(){
   app.innerHTML = `<section class="hero"><div class="wrap">
     <div><h1>Proto apžvalga</h1>
      <p>${pr.all?`Tavo vidutinis lygis: <b>~${num(pr.all)}</b> iš 6. Įvertinta ${pr.tried.length} iš ${Object.keys(AB).length} žaidimų grupių. Grupės pavadintos pagal CHC modelio gebėjimus – tai tik grupavimas, ne gebėjimų matavimas.`:'Apžvalga atsiras, kai įveiksi pirmąsias užduotis. Joje matysi gebėjimų profilį, stipriąsias ir silpnąsias puses, tendencijas ir patarimus.'}</p>
-     <p class="note" style="color:#fff;opacity:.8">Patirties lygis ${lv.l} · ${S.xp} XP · ${streak()} dienų serija. Tai užduočių sunkumo skalė motyvacijai, ne standartizuotas IQ testas.</p></div>
+     <p class="note" style="color:#fff;opacity:.8">Patirties lygis ${lv.l} · ${S.xp} XP · ${streak()} ${streak()%10===1 && streak()%100!==11 ? 'dienos' : 'dienų'} serija. Tai užduočių sunkumo skalė motyvacijai, ne standartizuotas IQ testas.</p>
+     <p class="note" style="color:#fff;opacity:.8">Čia skaičiuojami tik žaidimai. 7 sričių pratimus matai <a href="#">pradžioje</a>, skiltyje „Jau bandyta“.</p></div>
     <div class="daily brainbox">${brainSVG(regionScore)}<div class="note">Spalvos ryškumas – kaip aukštai pakilai su ta sritimi siejamuose žaidimuose. Tai ne smegenų matavimas. Pilka – dar neišbandyta.</div></div>
    </div></section>
    <div class="wrap">
@@ -402,7 +406,7 @@ function play(g){
   let pvp = !!(g.pvp && (mode==='pvp' || mode==='net')), NET = null;
   document.body.classList.add('ingame');
   app.innerHTML = `<div class="gtop c-${g.cat}"><div class="wrap gbar">
-    <a class="btn alt gback" href="${g.kids?'#vaikams':'#zaidimai'}" aria-label="Atgal į sąrašą">←</a>
+    <a class="btn alt gback" href="${g.kids?'#vaikams':'#'+lastList}" aria-label="Atgal">←</a>
     ${icon(g)}<h1>${esc(g.name)}</h1>
     <span class="st" id="gst"></span>
     <button class="btn alt gmenu" id="gmenu" aria-label="Meniu: lygis, užduotys, taisyklės" aria-expanded="false" aria-controls="gctl">☰</button>
@@ -489,7 +493,8 @@ function play(g){
         h('div',{class:'row'}, nextBtn,
           won? h('button',{class:'btn alt',onclick:()=>{ov.remove(); start();}},'Kartoti'):null,
           h('button',{class:'btn alt',onclick:()=>{ov.remove();}},'Peržiūrėti'),
-          h('a',{class:'btn alt',href:g.kids?'#vaikams':'#'},'Visi žaidimai'))));
+          h('a',{class:'btn alt',href:g.kids?'#vaikams':'#zaidimai'},'Visi žaidimai'),
+          h('a',{class:'btn alt',href:'#'},'Į pradžią'))));
     document.body.append(ov);
     ov.querySelector('.btn').focus();
   }
@@ -528,6 +533,7 @@ function route(){
   clearRun();
   document.body.classList.remove('ingame');
   const id = decodeURIComponent(location.hash.slice(1));
+  if(!byId[id]) lastList = id;
   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+id || (!id && a.getAttribute('href')==='#')));
   document.querySelectorAll('.nav a').forEach(a=>{ const h=a.getAttribute('href').slice(1); if(['treniruote','dvikovos'].includes(h)) a.hidden = !(window.IQ_PAGES && IQ_PAGES[h]); });
   if(id==='progresas') review();

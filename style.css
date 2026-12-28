@@ -274,5 +274,8 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .mystats{display:flex;flex-wrap:wrap;gap:4px 14px;margin:18px 0 0;font-size:0.875rem;color:var(--muted)}
 .mystats a{font-weight:600;color:var(--p2l)}
 .allh{margin:18px 0 4px}
-@media(max-width:600px){header.top .nav{gap:0;justify-content:space-between;width:100%}header.top .nav a{padding:8px 1px}}
+@media(max-width:600px){header.top .wrap{padding-inline:10px}header.top .nav{gap:0;justify-content:space-between;width:100%}header.top .nav a{padding:8px 3px}
+.bar{gap:6px;margin:10px 0}.bar .chip{min-height:36px;padding:5px 10px;font-size:0.875rem}}
+#q{width:100%;margin:6px 0 0}
+.homehelp{font-size:0.875rem;margin:14px 0 0}.homehelp a{display:inline-flex;min-height:28px;align-items:center;font-weight:700}
 .todaycard .todayline .btn{text-decoration:none}
