@@ -42,9 +42,13 @@ eval(block(src('aq.js'), '  // kiekvienas lygis – uždavinių šeima', '  func
 eval(block(src('cq.js'), 'const low', '// Idėjų'));
 eval(block(src('cq.js'), 'const toks', 'async function runConstraint'));
 const rx = { sample: (a, n) => a.slice().sort(() => Math.random() - .5).slice(0, n) };
+rx.draw = (name, a, n) => rx.sample(a, n);
 TASKS.forEach((mk, i) => { for (let k = 0; k < 200; k++) { const t = mk(rx); const bad = t.rules.filter(r => !r[1](t.sample)); ok(!bad.length, 'CQ ' + (i + 1) + ' lygis: pavyzdys netenkina „' + (bad[0] || [''])[0] + '“: ' + t.sample); if (bad.length) break; } });
 eval(block(src('cq.js'), 'const TRIADS', 'async function runBridge'));
-ok(TRIADS.every(t => !DECOY.includes(t[1]) && !t[0].includes(t[1])), 'CQ trejetai: atsakymas tarp klaidinančių ar pačiame trejete');
+ok(TRIADS.every(t => !DECOY.includes(t[1]) && !t[0].includes(t[1]) && t[0].length === 3), 'CQ trejetai: atsakymas tarp klaidinančių ar pačiame trejete');
+ok(TRIADS.length >= 50 && new Set(TRIADS.map(t => t[1])).size === TRIADS.length, 'CQ trejetų bankas');
+eval(block(src('cq.js'), '  // principas|pavyzdys', '  async function runAnalogy'));
+ok(AN.length >= 50 && AN.every(a => a.p && a.base && a.deep && a.surf) && new Set(AN.map(a => a.deep)).size === AN.length, 'CQ analogijų bankas');
 
 // PQ: dienotvarkės uždavinys visada išsprendžiamas; miego skaičiai
 eval(block(src('pq.js'), 'const DAY', 'async function runBreaks').replace(/const slot[^\n]*\n/, ''));

@@ -224,7 +224,7 @@ Kiekvienam iš 42 būdų ~1500 žodžių (7 suskleidžiami skyriai, pratimas vir
 - [x] Gilinimas: EQ
 - [x] Gilinimas: SQ
 - [x] Gilinimas: AQ
-- [ ] Gilinimas: CQ
+- [x] Gilinimas: CQ
 - [ ] Gilinimas: PQ
 - [ ] Gilinimas: MQ
 - 09:09 UTC – 09:09 UTC: IQ gilinimas – 6 būdai po 1615–1887 žodžius (skaičiuota visas būdo puslapis); pilnai skaityti 2 šaltiniai; bankai: sąlygos 5–6 → 49 situacijos ir generatoriai, žodžiai 52 → 354, kortelės 52 → 423 + atvirkštinės; matricos ir figūros 10 kartų iš eilės nesikartoja. Pataisyta: „Pagal amžių“ ir „Klausimai“ buvo rodomi kaip [object…].
@@ -232,3 +232,4 @@ Kiekvienam iš 42 būdų ~1500 žodžių (7 suskleidžiami skyriai, pratimas vir
 - 09:37 UTC – SQ išplėstas (1504–1528 žodžiai būdui). Bankai: po 10 pokalbių lygiui, 60 teiginių, 32 konfliktai, 30 naujienų (120 atsakų), 60 užkalbinimo scenų, „Paklausk“ situacijos generuojamos iš 14 temų. Atversti pilni tekstai: PMID 29796350, 39268439; kitų – santraukos. IQ ir EQ tikrintojo pataisos pritaikytos (cc1173b).
 - 09:45 UTC – AQ išplėstas (≥1500 žodžių būdui). Bankai: 48 planai, 40 pašalinių signalų, 67 frazės, 26 tikslai, 30 tariamų žingsnių; uždaviniai generuojami (6 šeimos, tikrinami perrenkant). Atversti pilni tekstai: PMID 34054628, 31391586, 37188689, 38575696, 29903782; kitų – santraukos.
 - 09:46 UTC – AQ: „Pirma pabandyk“ tekstas papildytas iki 1500 žodžių ribos (ankstesnis commit išsiųstas su 1498).
+- 09:55 UTC – CQ išplėstas (≥1500 žodžių būdui). Bankai: 91+ daiktas, 79 žodžių trejetai, 40+40 tiltų žodžių, 90+ privalomų žodžių, temos, 60 inkubacijos klausimų, 41 SCAMPER daiktas, 52 analogijos ir 52 pašaliniai variantai. Atversti pilni tekstai: PMID 25400565, 34140408, 24782742; ERIC ir kiti – santraukos.

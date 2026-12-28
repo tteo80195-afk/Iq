@@ -34,10 +34,10 @@
   }
 
   /* ---------- 1. Alternatyvūs panaudojimai ---------- */
-  const THINGS = ['plyta', 'laikraštis', 'sąvaržėlė', 'plastikinis butelis', 'kojinė', 'kartoninė dėžė', 'šakutė', 'sena padanga', 'šaukštas', 'skėtis'];
+  const THINGS = `plyta, laikraštis, sąvaržėlė, plastikinis butelis, kojinė, kartoninė dėžė, šakutė, sena padanga, šaukštas, skėtis, pieštukas, stiklainis, virvė, segtukas drabužiams, kempinė, dantų šepetėlis, rankšluostis, pagalvė, kėdė, kopėčios, kibiras, sietelis, tarka, muilas, žvakė, degtukų dėžutė, pirštinė, kepurė, šalikas, diržas, batraištis, saga, adata, siūlų ritė, popierinis puodelis, kiaušinių dėklas, tualetinio popieriaus ritinėlis, kompaktinis diskas, sena klaviatūra, telefono pakrovimo laidas, akiniai, monetos, raktų žiedas, veidrodėlis, šukos, gumytė, lipni juosta, aliuminio folija, kepimo popierius, maisto plėvelė, puodo dangtis, keptuvė, kočėlas, samtis, piltuvas, ledukų formelė, arbatinukas, padėklas, staltiesė, užuolaida, pledas, maišas, kuprinė, lagaminas, vežimėlio ratas, dviračio grandinė, sodo žarna, laistytuvas, vazonas, grėblys, šluota, semtuvėlis, lentjuostė, vinis, kamštis, skardinė, medinė lentelė, žemėlapis, kalendorius, atvirukas`.split(', ');
   async function runUses(x) {
     const L = x.level, sec = [60, 90, 90, 90, 120, 120][L - 1];
-    const things = x.sample(THINGS, L === 6 ? 2 : 1), thing = things.join(' ir ');
+    const things = x.draw('daiktai' + L, THINGS, L === 6 ? 2 : 1), thing = things.join(' ir ');
     const ban = L >= 5 ? ' <b>Draudžiama:</b> įprastas daikto naudojimas ir „tiesiog išmesti“.' : '';
     const list = await ideas(x, { sec, q: L === 6 ? `Ką galima padaryti, kai po ranka yra: <b>${x.esc(thing)}</b>?` : `Kaip kitaip galima panaudoti daiktą: <b>${x.esc(thing)}</b>?`, help: (L >= 3 ? 'Stenkis sugalvoti ir neįprastų, bet įmanomų dalykų.' : 'Rašyk viską, kas šauna į galvą – dabar nevertink.') + ban });
     let note = 'Daugiau idėjų – ne visada geresnių. Kitą kartą pamėgink pakeisti daikto dydį, medžiagą ar vietą.';
@@ -52,18 +52,87 @@
   }
 
   /* ---------- 2. Asociacijų tiltai ---------- */
-  const TRIADS = [
-    [['medus', 'korys', 'dūzgia'], 'bitė'], [['bėgiai', 'stotis', 'vagonas'], 'traukinys'], [['puslapis', 'viršelis', 'biblioteka'], 'knyga'],
-    [['šaknys', 'lapai', 'kamienas'], 'medis'], [['bangos', 'druska', 'paplūdimys'], 'jūra'], [['snaigė', 'rogės', 'šaltis'], 'žiema'],
-    [['raktas', 'slenkstis', 'rankena'], 'durys'], [['pienas', 'ragai', 'pieva'], 'karvė'], [['rodyklė', 'valanda', 'tiksi'], 'laikrodis'],
-    [['sparnai', 'pilotas', 'oro uostas'], 'lėktuvas'], [['stygos', 'koncertas', 'akordas'], 'gitara'], [['miltai', 'mielės', 'krosnis'], 'duona']
-  ];
-  const DECOY = ['debesis', 'batas', 'lempa', 'tiltas', 'akmuo', 'veidrodis', 'sniegas', 'kėdė'];
-  const PAIRS = [['kava', 'vandenynas'], ['pieštukas', 'mėnulis'], ['katė', 'muzika'], ['batas', 'matematika'], ['lietus', 'biblioteka'], ['obuolys', 'kompiuteris'], ['kalnas', 'šaukštas'], ['dviratis', 'sapnas'], ['veidrodis', 'sodas']];
+  // atsakymas|trys žodžiai
+  const TRIADS = `
+bitė|medus, korys, dūzgia
+traukinys|bėgiai, stotis, vagonas
+knyga|puslapis, viršelis, biblioteka
+medis|šaknys, lapai, kamienas
+jūra|bangos, druska, paplūdimys
+žiema|snaigė, rogės, šaltis
+durys|raktas, slenkstis, rankena
+karvė|pienas, ragai, pieva
+laikrodis|rodyklė, valanda, tiksi
+lėktuvas|sparnai, pilotas, oro uostas
+gitara|stygos, koncertas, akordas
+duona|miltai, mielės, krosnis
+ugnis|dūmai, pelenai, liepsna
+lietus|skėtis, balos, debesis
+akis|blakstiena, vyzdys, regėjimas
+ranka|pirštai, riešas, alkūnė
+širdis|plakimas, kraujas, meilė
+dviratis|pedalai, vairas, grandinė
+mokykla|pamoka, klasė, skambutis
+ligoninė|gydytojas, palata, slaugytoja
+upė|krantas, srovė, tiltas
+kalnas|viršūnė, šlaitas, alpinistas
+paukštis|lizdas, plunksna, snapas
+žuvis|žvynai, pelekas, žiaunos
+arklys|pasagos, karčiai, balnas
+avis|vilna, kaimenė, bliauna
+šuo|būda, pavadėlis, loja
+katė|ūsai, murkia, pelė
+voras|tinklas, aštuonios kojos, kampas
+drugelis|vikšras, sparneliai, nektaras
+obuolys|sėklos, sidras, obelis
+bulvė|lupena, traškučiai, košė
+sūris|rūgpienis, rūsys, skylės
+kava|pupelės, puodelis, kofeinas
+arbata|maišelis, plikyti, žolelės
+cukrus|saldu, runkeliai, gabaliukas
+pinigai|piniginė, bankas, moneta
+paštas|vokas, ženklas, laiškanešys
+telefonas|skambutis, ekranas, numeris
+kompiuteris|klaviatūra, pelytė, monitorius
+fotoaparatas|objektyvas, blykstė, nuotrauka
+teatras|scena, aktorius, uždanga
+futbolas|vartai, teisėjas, įvartis
+krepšinis|lankas, tritaškis, driblingas
+šachmatai|karalienė, žirgas, matas
+slidės|lazdos, sniegas, trasa
+baseinas|takelis, chloras, akiniai
+virtuvė|viryklė, puodai, receptas
+miegas|pagalvė, sapnas, antklodė
+saulė|spinduliai, rytas, įdegis
+mėnulis|pilnatis, delčia, naktis
+žvaigždė|žvaigždynas, teleskopas, norai
+vėjas|burės, malūnas, gūsis
+sniegas|sniego senis, gniūžtė, pusnis
+ruduo|grybai, geltoni lapai, derlius
+pavasaris|pumpurai, gandras, atlydys
+vasara|atostogos, maudynės, braškės
+gimtadienis|tortas, žvakutės, dovana
+vestuvės|žiedai, jaunoji, puokštė
+kalėdos|eglutė, Kūčios, senelis
+namas|stogas, pamatai, kaminas
+automobilis|vairas, bakas, garažas
+laivas|inkaras, kapitonas, denis
+dantis|emalis, šepetėlis, odontologas
+akiniai|lęšiai, rėmeliai, dėklas
+batai|padai, raišteliai, kurpius
+siuvėjas|adata, matuoklis, raštas
+ūkininkas|traktorius, derlius, tvartas
+gaisrininkas|žarna, kopėčios, sirena
+muziejus|eksponatas, gidas, bilietas
+miškas|pušys, takas, samanos
+sodas|obelys, suoliukas, gėlynas`.split('\n').filter(Boolean).map(l => { const [a, w] = l.split('|'); return [w.split(', '), a]; });
+  const DECOY = `kopūstas, batonas, lempa, akmuo, veidrodis, kėdė, pieštukas, kamuolys, raktažolė, dėžė, virvė, šakutė, debesėlis, kilimas, lova, kibiras, puokštė drugių, spyna, varpas, siena, tvora, kamštis, plunksnakotis, skrybėlė, kopėtėlės, žemėlapis, vežimas, rankinė, vėduoklė, puodynė`.split(', ');
+  const FROM = `kava, pieštukas, katė, batas, lietus, obuolys, kalnas, dviratis, veidrodis, raktas, žvakė, laivas, sraigė, puodelis, kėdė, bitė, sniegas, traukinys, adata, skėtis, arbūzas, lempa, varlė, šukos, duona, pirštinė, kompasas, gitara, plunksna, kibiras, voras, pagalvė, žirklės, medis, kriauklė, balionas, degtukas, laikrodis, kriaušė, smėlis`.split(', ');
+  const TO = `vandenynas, mėnulis, muzika, matematika, biblioteka, kompiuteris, šaukštas, sapnas, sodas, teisingumas, vaikystė, parduotuvė, dykuma, teatras, ateitis, ligoninė, pasaka, kosmosas, paštas, tyla, istorija, draugystė, rinkimai, stadionas, orkestras, elektra, virtuvė, kalendorius, muziejus, ruduo, mokykla, kelionė, filosofija, debesys, ugnikalnis, pažadas, turgus, senovė, internetas, sėkmė`.split(', ');
   async function runBridge(x) {
     const L = x.level;
     if (L <= 3) {
-      const n = L === 3 ? 5 : 4, set = x.sample(TRIADS, n); let score = 0;
+      const n = L === 3 ? 5 : 4, set = x.draw('trejetai' + L, TRIADS, n); let score = 0;
       for (let i = 0; i < n; i++) {
         const [w, a] = set[i], q = `Kas sieja: <b>${w.map(x.esc).join(' · ')}</b>?`;
         if (L === 1) { const opts = x.shuffle([a].concat(x.sample(DECOY, 3))); if (await x.ask(q, opts, { grid: true, correct: opts.indexOf(a), head: `${i + 1} iš ${n}` }) === opts.indexOf(a)) score++; }
@@ -81,7 +150,7 @@
       }
       x.done({ score, total: n, label: `Rasta: ${score} iš ${n}` });
     } else {
-      const k = L - 2, pairs = x.sample(PAIRS, 3), chains = [];
+      const k = L - 2, from = x.draw('nuo' + L, FROM, 3), to = x.draw('iki' + L, TO, 3), pairs = from.map((a, i) => [a, to[i]]), chains = [];
       for (let i = 0; i < 3; i++) {
         const [a, b] = pairs[i];
         await new Promise(res => {
@@ -104,21 +173,22 @@
   /* ---------- 3. Rašymas su apribojimais ---------- */
   const toks = s => s.trim().split(/\s+/).map(w => w.replace(/[^\p{L}-]/gu, '')).filter(Boolean);
   const has = (s, w) => toks(s).some(t => t.toLowerCase() === w);
-  const GIVE = ['medis', 'lempa', 'katė', 'vanduo', 'debesis', 'laiškas', 'obuolys', 'tiltas'];
+  const GIVE = `medis, lempa, katė, vanduo, debesis, laiškas, obuolys, tiltas, langas, akmuo, miškas, paukštis, sniegas, laivas, kalnas, knyga, stalas, kėdė, duona, pienas, saulė, mėnulis, vėjas, lietus, upė, namas, stogas, batas, kepurė, pirštinė, šuo, pelė, bitė, žuvis, varlė, sapnas, daina, laikas, žiema, pavasaris, vasara, ruduo, gėlė, lapas, šaknis, sėkla, kelias, takas, stotis, bilietas, lagaminas, telefonas, žinia, draugas, kaimynas, senelis, mokytoja, gydytojas, kepėjas, piniginė, moneta, puodelis, šaukštas, peilis, skėtis, palaidinė, siūlas, adata, žvakė, veidrodis, paveikslas, sienos, vartai, tvora, suoliukas, fontanas, bokštas, kamuolys, aitvaras, švyturys, žiogas, ežys, medus, sviestas, kava, puodas, mokykla, stotelė, kiemas, suknelė, kojinė, šalikas, dangus, žvaigždė, sala, uostas, kaimas, miestas, aikštė, muzika, piešinys, pasaka, mįslė, lova, pagalvė, antklodė, spinta, vonia, muilas, šaldytuvas, laiptai, kaminas, palėpė, ledas, ugnis, dūmas, smėlis, molis, šienas, ąžuolas, liepa, eglė, pušis, obelis, slyva, uoga`.split(', ');
+  const TOPICS = `rytą, naktį, mišką, jūrą, kaimyną, pirmą sniegą, seną nuotrauką, virtuvės kvapą, autobusų stotelę, močiutės sodą, pamirštą skėtį, miestą be elektros, katės dieną, laišką iš praeities, mokyklos koridorių, turgų, vasaros audrą, tylą bibliotekoje, pasiklydusį šunį, gimtadienį, seną laikrodį, kelionę traukiniu, pirmą darbo dieną, rudens lapus, švyturį, skalbinius lauke, atostogas kaime, ledą ant upės, vakarienę dviese, rastą monetą, dviračio grandinę, teatro užkulisius, ilgą eilę, naują butą, žvejybą, kalnų taką, pirmąją meilę, seną kėdę, rytinę kavą, šventinę mugę, miegantį kūdikį, tuščią stadioną, sodininko rankas, lietingą sekmadienį, paštininką, lifto pokalbį, palėpę, gatvės muzikantą, žiemos vakarą, pavasario potvynį, draugystę, laukimą, netikėtą svečią, sulūžusį puodelį, kopėčias, žemėlapį, seną radiją, bandelių kepyklą, naktinę pamainą, mažą pergalę`.split(', ');
   const TASKS = [
     () => ({ q: 'Parašyk sakinį lygiai iš 5 žodžių.', rules: [['lygiai 5 žodžiai', s => toks(s).length === 5]], sample: 'Katė tyliai miega ant palangės' }),
     () => ({ q: 'Šešių žodžių istorija, kuri baigiasi klausimu.', rules: [['lygiai 6 žodžiai', s => toks(s).length === 6], ['baigiasi „?“', s => /\?\s*$/.test(s)]], sample: 'Kas paliko raktus ant mano stalo?' }),
     () => ({ q: 'Sakinys (bent 4 žodžiai), kurio visi žodžiai prasideda ta pačia raide.', rules: [['bent 4 žodžiai', s => toks(s).length >= 4], ['visi ta pačia raide', s => { const t = toks(s); return t.length > 0 && t.every(w => w[0].toLowerCase() === t[0][0].toLowerCase()); }]], sample: 'Senas sodininkas sodina saldžias slyvas' }),
-    x => { const g = x.sample(GIVE, 3); return { q: `Trumpa istorija, kurioje yra žodžiai: <b>${g.join(', ')}</b> (būtent tokios formos).`, rules: g.map(w => ['yra „' + w + '“', s => has(s, w)]).concat([['bent 8 žodžiai', s => toks(s).length >= 8]]), sample: 'Ten buvo ' + g.join(' ir ') + ' bei dar kažkas' }; },
+    x => { const g = x.draw('duoti', GIVE, 3); return { q: `Trumpa istorija, kurioje yra žodžiai: <b>${g.join(', ')}</b> (būtent tokios formos).`, rules: g.map(w => ['yra „' + w + '“', s => has(s, w)]).concat([['bent 8 žodžiai', s => toks(s).length >= 8]]), sample: 'Ten buvo ' + g.join(' ir ') + ' bei dar kažkas' }; },
     () => ({ q: 'Sakinys, kuriame kiekvienas žodis ilgesnis už ankstesnį (bent 5 žodžiai).', rules: [['bent 5 žodžiai', s => toks(s).length >= 5], ['kiekvienas ilgesnis', s => toks(s).every((w, i, a) => !i || w.length > a[i - 1].length)]], sample: 'O aš vis gerai dainuoju' }),
-    x => { const g = x.sample(GIVE, 2); return { q: `Lygiai 8 žodžiai, tarp jų – <b>${g.join('</b> ir <b>')}</b>, be raidės „r“.`, rules: [['lygiai 8 žodžiai', s => toks(s).length === 8], ...g.map(w => ['yra „' + w + '“', s => has(s, w)]), ['nėra raidės „r“', s => !/r/i.test(s)]], sample: g.join(' ') + ' ten buvo ilgai visai vienas naktį' }; }
+    x => { const g = x.draw('duotiBeR', GIVE.filter(w => !/r/i.test(w)), 2); return { q: `Lygiai 8 žodžiai, tarp jų – <b>${g.join('</b> ir <b>')}</b>, be raidės „r“.`, rules: [['lygiai 8 žodžiai', s => toks(s).length === 8], ...g.map(w => ['yra „' + w + '“', s => has(s, w)]), ['nėra raidės „r“', s => !/r/i.test(s)]], sample: g.join(' ') + ' ten buvo ilgai visai vienas naktį' }; }
   ];
   async function runConstraint(x) {
     const L = x.level, out = [];
     for (let i = 0; i < 3; i++) {
-      const t = TASKS[L - 1](x);
+      const t = TASKS[L - 1](x), topic = x.draw('tema' + L, TOPICS, 1)[0];
       await new Promise(res => {
-        x.clear(); x.p(`${i + 1} iš 3`, 'sr-head'); x.p(t.q, 'sr-q');
+        x.clear(); x.p(`${i + 1} iš 3`, 'sr-head'); x.p(t.q, 'sr-q'); x.p(`Tema (laisvai pasirinktina): apie <b>${topic}</b>.`, 'note');
         const inp = x.el('textarea', { rows: '3', 'aria-label': 'Tekstas' }); x.add(inp);
         const lis = t.rules.map(r => x.el('li', null, '✗ ' + r[0])); x.add(x.el('ul', { class: 'cq-rules' }, lis));
         const ok = x.btn('Priimti', () => { out.push(inp.value.trim()); res(); }); ok.disabled = true;
@@ -132,7 +202,67 @@
   }
 
   /* ---------- 4. Inkubacija: idėjos, pertrauka, vėl idėjos ---------- */
-  const PROBLEMS = ['Kaip padaryti, kad laukti eilėje būtų maloniau?', 'Kaip paskatinti kaimynus susipažinti?', 'Kaip nepamiršti laistyti augalų?', 'Kaip sumažinti maisto švaistymą namuose?', 'Kaip rytus padaryti ramesnius?', 'Kaip biblioteką padaryti patrauklią paaugliams?', 'Kaip patogiau susitvarkyti mažą kambarį?', 'Kaip švęsti gimtadienį be pirktų dovanų?'];
+  const PROBLEMS = `
+Kaip padaryti, kad laukti eilėje būtų maloniau?
+Kaip paskatinti kaimynus susipažinti?
+Kaip nepamiršti laistyti augalų?
+Kaip sumažinti maisto švaistymą namuose?
+Kaip rytus padaryti ramesnius?
+Kaip biblioteką padaryti patrauklią paaugliams?
+Kaip patogiau susitvarkyti mažą kambarį?
+Kaip švęsti gimtadienį be pirktų dovanų?
+Kaip paskatinti žmones rūšiuoti atliekas laiptinėje?
+Kaip vaikams padaryti dantų valymą smagesnį?
+Kaip nepamesti raktų?
+Kaip vyresniems kaimynams palengvinti apsipirkimą?
+Kaip autobuso stotelę padaryti jaukesnę?
+Kaip šeimai kartu pavakarieniauti dažniau?
+Kaip mokytis kalbos neturint laisvo laiko?
+Kaip sumažinti popierių krūvą ant stalo?
+Kaip kiemą padaryti draugišką ir vaikams, ir senjorams?
+Kaip naują darbuotoją greičiau supažindinti su komanda?
+Kaip susirinkimus padaryti trumpesnius?
+Kaip mieste turėti daugiau pavėsio vasarą?
+Kaip paskatinti vaiką padėti namuose?
+Kaip vakare lengviau atsitraukti nuo ekrano?
+Kaip panaudoti tuščią palangę?
+Kaip kaimo biblioteka galėtų pritraukti daugiau lankytojų?
+Kaip nepamiršti artimųjų gimtadienių?
+Kaip padaryti, kad pasivaikščiojimas su šunimi būtų įdomesnis?
+Kaip organizuoti daiktų mainus su kaimynais?
+Kaip išmokyti senelį siųsti nuotraukas?
+Kaip palengvinti persikraustymą?
+Kaip žiemą daugiau judėti namuose?
+Kaip paskatinti skaityti vyrus, kurie sako, kad neturi laiko?
+Kaip mokykloje sumažinti triukšmą per pertraukas?
+Kaip svečiams parodyti savo miestą be autobuso?
+Kaip sutvarkyti bendrą šaldytuvą darbe?
+Kaip pamaloninti kolegą, kuris viską daro tyliai?
+Kaip neišmesti senų drabužių?
+Kaip padaryti, kad vaistų priminimas būtų malonus?
+Kaip įtraukti paauglį į šeimos planus?
+Kaip paskatinti žmones užsukti į parką rytą?
+Kaip sumažinti vandens sunaudojimą sode?
+Kaip surengti šventę, į kurią ateitų ir drovūs?
+Kaip savaitgalį praleisti neišleidžiant pinigų?
+Kaip išlaikyti tvarką vaiko kuprinėje?
+Kaip palaikyti draugą, gyvenantį toli?
+Kaip lengviau atsiminti slaptažodžius saugiai?
+Kaip padaryti laiptus patrauklesnius už liftą?
+Kaip sutaupyti šilumos senuose namuose?
+Kaip vaikus sudominti gamta mieste?
+Kaip poliklinikos laukiamąjį padaryti ramesnį?
+Kaip paprasčiau pasidalyti namų darbus?
+Kaip išsaugoti šeimos receptus?
+Kaip rasti laiko pomėgiui?
+Kaip padėti naujiems atvykėliams miestelyje?
+Kaip sumažinti vienkartinių puodelių biure?
+Kaip turguje pritraukti jaunus pirkėjus?
+Kaip mokytis iš senų nuotraukų?
+Kaip žiemą pagelbėti paukščiams ir nepakenkti?
+Kaip po darbo greičiau pailsėti?
+Kaip padaryti kelią į mokyklą saugesnį?
+Kaip surinkti bendruomenę bendrai talkai?`.split('\n').filter(Boolean);
   function dots(x, sec) {
     return new Promise(res => {
       x.clear(); x.p('Pertrauka: ramiai bakstelėk taškus. Apie uždavinį tyčia negalvok.', 'sr-q');
@@ -149,7 +279,7 @@
   }
   async function runIncubate(x) {
     const L = x.level, prep = [40, 60, 60, 90, 90, 120][L - 1], rest = [30, 45, 60, 90, 120, 180][L - 1];
-    const q = x.sample(PROBLEMS, 1)[0];
+    const q = x.draw('klausimas' + L, PROBLEMS, 1)[0];
     const list = await ideas(x, { sec: prep, head: '1 dalis: pradžia', q: x.esc(q) });
     const before = list.length;
     await dots(x, rest);
@@ -167,10 +297,10 @@
     ['E', 'Pašalink (Eliminate)', 'Be kurios dalies jis vis dar veiktų?'],
     ['R', 'Apversk (Reverse)', 'O jeigu eiliškumą ar kryptį apsuktum?']
   ];
-  const OBJ = ['kuprinė', 'žadintuvas', 'parko suoliukas', 'pirkinių vežimėlis', 'pieštukinė', 'pietų dėžutė', 'autobusų stotelė', 'kambarinis vazonas'];
+  const OBJ = `kuprinė, žadintuvas, parko suoliukas, pirkinių vežimėlis, pieštukinė, pietų dėžutė, autobusų stotelė, kambarinis vazonas, skėtis, dviratis, šluota, virtuvės laikrodis, stalinė lempa, raktų pakabukas, lagaminas, vaikiškas vežimėlis, knygų lentyna, pašto dėžutė, šiukšliadėžė, laiptų turėklai, gertuvė, piniginė, kėdė, lova, rankšluostis, pjaustymo lentelė, arbatinukas, batų lentyna, akiniai, slidės, žaidimų aikštelės sūpynės, kalendorius, paketų dėžutė prie namo, šuns pavadėlis, viešas fontanas, bibliotekos vežimėlis, siuvimo krepšelis, laistytuvas, pirties kibiras, mokyklinis suolas`.split(', ');
   async function runScamper(x) {
     const L = x.level, n = [3, 4, 5, 7, 7, 7][L - 1], per = L >= 5 ? 2 : 1;
-    const obj = x.sample(OBJ, 1)[0], cards = SC.slice(0).filter((c, i) => i < n), all = [];
+    const obj = x.draw('daiktas' + L, OBJ, 1)[0], cards = SC.slice(0).filter((c, i) => i < n), all = [];
     for (let i = 0; i < cards.length; i++) {
       const [letter, name, q] = cards[i];
       await new Promise(res => {
@@ -188,26 +318,124 @@
   }
 
   /* ---------- 6. Analogijos: ta pati sandara, kitas paviršius ---------- */
-  const AN = [
-    { p: 'Daug silpnų srautų iš skirtingų pusių vietoj vieno stipraus', base: 'Kariuomenės vadas padalija kariuomenę į dalinius ir puola tvirtovę keliais siaurais keliais, nes vienu keliu visi netilptų.', deep: 'Gydytoja nukreipia kelis silpnus spindulius iš skirtingų kampų, kad stiprūs jie būtų tik ten, kur susikerta.', surf: 'Vadas įsako kareiviams sutvirtinti savo tvirtovės vartus.', other: 'Virėjas pagardina sriubą druska pabaigoje.' },
-    { p: 'Lėčiausia grandis riboja visą sistemą', base: 'Greitkelyje viena juosta uždaryta, ir visa kolona juda tokiu greičiu, kokį leidžia siauroji vieta.', deep: 'Virtuvėje yra viena orkaitė: kiek virėjų bepridėtum, pyragų iškepa tiek, kiek į ją telpa.', surf: 'Vairuotojas greitkelyje sustoja užsipilti degalų.', other: 'Sodininkas pavasarį pasėja morkas.' },
-    { p: 'Grįžtamasis ryšys palaiko pusiausvyrą', base: 'Termostatas įjungia šildymą, kai per šalta, ir išjungia, kai pakankamai šilta.', deep: 'Parduotuvė užsako daugiau duonos, kai jos lieka mažai, ir mažiau, kai lieka nupirktos.', surf: 'Žmogus žiemą įsigyja naują šildytuvą.', other: 'Mokinys nusipiešia žemėlapį.' },
-    { p: 'Atsarga sušvelnina svyravimus', base: 'Vandens bokštas prisipildo naktį, o rytą, kai visi prausiasi, atiduoda sukauptą vandenį.', deep: 'Šeima kas mėnesį atideda pinigų, kad netikėtas remontas nesugriautų biudžeto.', surf: 'Santechnikas pakeičia varvantį čiaupą.', other: 'Choras repetuoja antradieniais.' },
-    { p: 'Bendras išteklius išsenka, kai kiekvienas ima daugiau sau', base: 'Kiekvienas kaimo ūkininkas į bendrą ganyklą išleidžia dar vieną karvę, ir žolės nebelieka niekam.', deep: 'Biuro virtuvėje kiekvienas paima „tik truputį“ bendros kavos, o niekas nenuperka – kavos nebėra.', surf: 'Ūkininkas parduoda karvę turguje.', other: 'Muzikantas suderina smuiką.' },
-    { p: 'Išskaidyta rizika', base: 'Prekeivis siunčia prekes keliais laivais: nuskendus vienam, lieka kiti.', deep: 'Nuotraukos laikomos telefone, kompiuteryje ir atskirame diske.', surf: 'Prekeivis nudažo savo laivą.', other: 'Bėgikas nusiperka naujus batelius.' },
-    { p: 'Daug bandymų ir atranka', base: 'Gamtoje atsiranda daug įvairių palikuonių, o geriau prisitaikę palieka daugiau savo.', deep: 'Kepėja iškepa dešimt mažų bandelių pagal skirtingus receptus ir toliau kepa tas, kurios pasisekė.', surf: 'Biologas nufotografuoja drugelį.', other: 'Keleivis nusiperka bilietą.' },
-    { p: 'Pašalinti kliūtį, o ne stumti stipriau', base: 'Upė teka silpnai ne dėl vandens trūkumo: ištraukus nuvirtusį medį, srovė atsigauna.', deep: 'Mokinys pradeda mokytis daugiau ne po raginimų, o kai telefonas iškeliauja į kitą kambarį.', surf: 'Žvejys upėje užmeta didesnį tinklą.', other: 'Siuvėjas atsimatuoja audinį.' }
-  ];
+  // principas|pavyzdys|ta pati sandara|tik paviršiaus panašumas
+  const AN = `
+Daug silpnų srautų vietoj vieno stipraus|Vadas padalija kariuomenę į dalinius ir puola tvirtovę keliais siaurais keliais, nes vienu keliu visi netilptų.|Gydytoja nukreipia kelis silpnus spindulius iš skirtingų kampų, kad stiprūs jie būtų tik ten, kur susikerta.|Vadas įsako kareiviams sutvirtinti savo tvirtovės vartus.
+Daug silpnų srautų vietoj vieno stipraus|Sodininkas, kad neišplautų daigų, lysvę laisto ne viena stipria srove, o per smulkų laistytuvo sietelį.|Bėgikas krūvį išskaido per savaitę, o ne nubėga viską per vieną dieną.|Sodininkas nusiperka naują laistytuvą.
+Lėčiausia grandis riboja visumą|Greitkelyje viena juosta uždaryta, ir visa kolona juda tokiu greičiu, kokį leidžia siauroji vieta.|Virtuvėje yra viena orkaitė: kiek virėjų bepridėtum, pyragų iškepa tiek, kiek į ją telpa.|Vairuotojas greitkelyje sustoja užsipilti degalų.
+Lėčiausia grandis riboja visumą|Žygio grupė juda lėčiausio dalyvio greičiu, jei niekas nepaliekamas.|Dokumentai biure laukia vieno vadovo parašo, todėl spartesni kolegos darbo nepaspartina.|Žygio dalyvis pasiima naują kuprinę.
+Grįžtamasis ryšys palaiko pusiausvyrą|Termostatas įjungia šildymą, kai per šalta, ir išjungia, kai pakankamai šilta.|Parduotuvė užsako daugiau duonos, kai jos lieka mažai, ir mažiau, kai lieka nenupirktos.|Žmogus žiemą įsigyja naują šildytuvą.
+Grįžtamasis ryšys palaiko pusiausvyrą|Dviratininkas, pajutęs, kad svyra į kairę, šiek tiek pasuka vairą ir vėl išsilygina.|Mokytoja pagal trumpą testą pagreitina arba sulėtina pamokos tempą.|Dviratininkas pasikeičia padangą.
+Atsarga sušvelnina svyravimus|Vandens bokštas prisipildo naktį, o rytą, kai visi prausiasi, atiduoda sukauptą vandenį.|Šeima kas mėnesį atideda pinigų, kad netikėtas remontas nesugriautų biudžeto.|Santechnikas pakeičia varvantį čiaupą.
+Atsarga sušvelnina svyravimus|Voverė rudenį prikaupia riešutų, kad turėtų ko ėsti žiemą.|Kavinė laiko kelių dienų pieno atsargą, kad vėluojantis tiekėjas nesustabdytų darbo.|Voverė nušoka nuo šakos.
+Bendras išteklius išsenka, kai kiekvienas ima daugiau sau|Kiekvienas kaimo ūkininkas į bendrą ganyklą išleidžia dar vieną karvę, ir žolės nebelieka niekam.|Biuro virtuvėje kiekvienas paima „tik truputį“ bendros kavos, o niekas nenuperka – kavos nebėra.|Ūkininkas parduoda karvę turguje.
+Bendras išteklius išsenka, kai kiekvienas ima daugiau sau|Kiekvienas žvejys stengiasi sugauti daugiau, ir ežere žuvų vis mažėja.|Daugiabučio gyventojai vienu metu įsijungia galingus prietaisus, ir išmuša bendrus saugiklius.|Žvejys nusiperka naują meškerę.
+Išskaidyta rizika|Prekeivis siunčia prekes keliais laivais: nuskendus vienam, lieka kiti.|Nuotraukos laikomos telefone, kompiuteryje ir atskirame diske.|Prekeivis nudažo savo laivą.
+Išskaidyta rizika|Ūkininkas sėja kelių rūšių javus, kad netikusi vasara nesunaikintų viso derliaus.|Muzikantas uždirba iš pamokų, koncertų ir įrašų, ne vien iš vieno šaltinio.|Ūkininkas pasikinko arklį.
+Daug bandymų ir atranka|Gamtoje atsiranda daug įvairių palikuonių, o geriau prisitaikę palieka daugiau savo.|Kepėja iškepa dešimt mažų bandelių pagal skirtingus receptus ir toliau kepa tas, kurios pasisekė.|Biologas nufotografuoja drugelį.
+Daug bandymų ir atranka|Fotografas padaro šimtą kadrų ir pasilieka tris geriausius.|Redakcija surašo dvidešimt antraščių ir išrenka vieną aiškiausią.|Fotografas išsivalo objektyvą.
+Pašalinti kliūtį, o ne stumti stipriau|Upė teka silpnai ne dėl vandens trūkumo: ištraukus nuvirtusį medį, srovė atsigauna.|Mokinys pradeda mokytis daugiau ne po raginimų, o kai telefonas iškeliauja į kitą kambarį.|Žvejys upėje užmeta didesnį tinklą.
+Pašalinti kliūtį, o ne stumti stipriau|Stalčius nesidaro ne todėl, kad traukiama per silpnai, – užkliuvęs samtis: jį išėmus stalčius slysta.|Lankytojai dažniau baigia anketą, kai iš jos išmetami nereikalingi klausimai.|Šeimininkas nupirko naują samtį.
+Ankstyvas signalas leidžia suspėti|Dūmų detektorius supypsi, kol ugnis dar maža.|Gydytojo patikra kartais parodo problemą anksčiau, nei žmogus ją pajunta.|Gaisrininkas nuplauna mašiną.
+Ankstyvas signalas leidžia suspėti|Automobilio degalų lemputė užsidega dar tuomet, kai bake šiek tiek likę.|Mokytoja po pirmos savaitės paklausia, kas neaišku, kad nereikėtų taisyti egzamino išvakarėse.|Vairuotojas nusiplauna automobilį.
+Sudėtingą padalyti į nepriklausomas dalis|Laivo korpusas padalytas pertvaromis: prakiurus vienam skyriui, kiti lieka sausi.|Elektros instaliacija namuose suskirstyta į grupes, kad gedimas vienoje neišjungtų visų.|Laivo įgula pietauja.
+Sudėtingą padalyti į nepriklausomas dalis|Vadovėlis suskirstytas į skyrius, kuriuos galima mokytis atskirai.|Virtuvėje vienas pjausto, kitas verda, trečias dengia stalą ir vienas kitam netrukdo.|Mokinys apvynioja vadovėlį.
+Mažas pastovus indėlis susikaupia|Lašas po lašo iš varvančio čiaupo per parą pripildo kibirą.|Kasdien po dešimt minučių skaitant per metus perskaitoma ne viena knyga.|Santechnikas atneša naują kibirą.
+Mažas pastovus indėlis susikaupia|Upė per šimtmečius išgraužia gilų slėnį.|Kas mėnesį atidedama maža suma po kelerių metų tampa rimta santaupa.|Turistas nufotografuoja upę.
+Tinklas tuo vertingesnis, kuo daugiau dalyvių|Vienas telefonas nenaudingas; kai juos turi visi, kiekvienas gali susisiekti su kiekvienu.|Kaimynų daiktų mainų grupė tampa naudinga, kai joje daug žmonių.|Kažkas nusiperka telefono dėklą.
+Tinklas tuo vertingesnis, kuo daugiau dalyvių|Kalba tuo naudingesnė, kuo daugiau žmonių ja kalba.|Pavėžėjimo programėlė patogesnė, kai joje daug vairuotojų ir keleivių.|Mokinys nusiperka žodyną.
+Forma prisitaiko prie terpės|Žuvies kūnas pailgas ir glotnus, kad vanduo jį mažiau stabdytų.|Greitojo traukinio nosis ištęsta, kad mažiau priešintųsi oras.|Traukinio bilietas pabrango.
+Forma prisitaiko prie terpės|Kupranugario plačios pėdos neleidžia klimpti smėlyje.|Sniegbačiai išskirsto svorį, kad žmogus neįsmigtų į pusnį.|Kupranugaris geria vandenį.
+Sustoti ir patikrinti prieš negrįžtamą veiksmą|Siuvėjas du kartus išmatuoja audinį ir tik tada kerpa.|Programa prieš ištrindama failą paklausia, ar tikrai.|Siuvėjas pagalanda žirkles.
+Sustoti ir patikrinti prieš negrįžtamą veiksmą|Pilotai prieš pakildami pereina kontrolinį sąrašą.|Prieš išsiųsdamas svarbų laišką žmogus dar kartą perskaito gavėjo adresą.|Pilotas išgeria kavos.
+Ženklai, paliekami kitiems, koordinuoja be vado|Skruzdėlės palieka kvapų taką, ir kitos randa trumpiausią kelią prie maisto.|Parke išmintas takas rodo praeiviams, kur patogiau eiti.|Skruzdėlė neša lapą.
+Ženklai, paliekami kitiems, koordinuoja be vado|Turistai miške krauna akmenų krūveles, pagal kurias kiti randa taką.|Pirkėjų įvertinimai padeda kitiems pasirinkti, niekam jiems nevadovaujant.|Turistas apsiauna batus.
+Matas turi atitikti tikslą, kitaip optimizuojamas ne tas dalykas|Gamykla, mokama už vinių skaičių, ima daryti daugybę mažyčių, niekam netinkamų vinių.|Skambučių centre skaičiuojant tik pokalbio trukmę darbuotojai skuba padėti ragelį, nors klausimas neišspręstas.|Gamykla nusiperka naują presą.
+Matas turi atitikti tikslą, kitaip optimizuojamas ne tas dalykas|Mokiniai, vertinami tik už perskaitytų puslapių skaičių, renkasi knygas stambiu šriftu ir verčia lapus neįsigilinę.|Meistrai, kuriems atlyginama už uždarytų gedimų skaičių, ima registruoti vieną gedimą kaip tris.|Mokiniai gauna naujas knygas.
+Siauras butelio kaklelis saugo nuo perkrovos|Piltuvas su siauru galu neleidžia skysčiui užlieti butelio.|Registratūra priima po vieną pacientą, kad gydytojo kabinete nesusidarytų spūsties.|Piltuvas padėtas į stalčių.
+Siauras butelio kaklelis saugo nuo perkrovos|Užtvanka praleidžia ribotą vandens kiekį, kad žemiau esantys laukai nebūtų užtvindyti.|Darbuotojas pasilieka ne daugiau kaip tris nebaigtus darbus, o naują ima tik vieną baigęs.|Užtvankos sargas pietauja.
+Pirma patikrinti mažu mastu|Virėja prieš druskindama visą puodą paragauja šaukštą.|Parduotuvė naują prekę pirmiausia pardavinėja vienoje vietoje ir tik paskui visose.|Virėja nusiperka didesnį puodą.
+Pirma patikrinti mažu mastu|Dažytojas pirma nudažo mažą sienos lopinėlį ir palaukia, kaip atrodys išdžiūvęs.|Mokytoja naują užduotį pirma išbando su keliais mokiniais.|Dažytojas išsiplauna volelį.
+Apkrova paskirstoma per daug atramų|Arkinis tiltas svorį perduoda per akmenis į abu krantus.|Komandoje budėjimai paskirstyti keliems žmonėms, todėl vieno liga darbo nesustabdo.|Ant tilto stovi žvejys.
+Apkrova paskirstoma per daug atramų|Kėdė ant keturių kojų laiko žmogų, nors kiekviena koja plona.|Šventės išlaidas pasidalija penkios šeimos, ir nė vienai nėra per sunku.|Kėdė pastatyta prie lango.
+Atpažinimo kodas leidžia atsirinkti savą|Raktas atrakina tik tą spyną, kurios iškilimus atitinka.|Skalbykloje ant drabužio prisegtas numerėlis sutampa su kvito numeriu.|Raktas guli ant stalo.
+Atpažinimo kodas leidžia atsirinkti savą|Pingvinas tarp tūkstančių jauniklių savąjį randa pagal balsą.|Bibliotekos knygos kodas nurodo, į kurią lentyną ją grąžinti.|Pingvinas neria į vandenį.
+Sustiprinantis ratas: kuo daugiau, tuo dar daugiau|Sniego gniūžtė, riedėdama nuo kalno, limpa vis daugiau sniego ir auga vis greičiau.|Pilną kavinę praeiviai laiko gera, užeina, ir ji dar labiau prisipildo.|Vaikas numeta sniego gniūžtę į tvorą.
+Sustiprinantis ratas: kuo daugiau, tuo dar daugiau|Mikrofonas pagauna garsiakalbio garsą, šis sustiprinamas, vėl pagaunamas, ir kyla vis stipresnis cypimas.|Skola su palūkanomis auga, o nuo didesnės skolos priskaičiuojama dar daugiau palūkanų.|Dainininkas pasitaiso mikrofono stovą.
+Laikina atrama nuimama, kai konstrukcija laiko pati|Statant arką po ja laikomi mediniai ramsčiai, o įstačius paskutinį akmenį jie išimami.|Vaikas važiuoja su pagalbiniais ratukais, kol išmoksta laikyti pusiausvyrą.|Statybininkas neša lentą.
+Laikina atrama nuimama, kai konstrukcija laiko pati|Jaunas medelis pririšamas prie kuolo, kol sutvirtėja kamienas.|Naujas darbuotojas pirmas savaites dirba su globėju, o vėliau savarankiškai.|Sodininkas palaisto medelį.
+Vieninga sąsaja leidžia keisti dalis|Į tą patį lizdą galima įsukti bet kurio gamintojo tinkamo dydžio lemputę.|Vienodo dydžio maisto indų dangčiai tinka visiems indeliams, tad nereikia ieškoti poros.|Lemputė perdega.
+Vieninga sąsaja leidžia keisti dalis|Geležinkelio vienodas vėžės plotis leidžia įvairiems traukiniams važiuoti tais pačiais bėgiais.|Sutartas receptų lapo formatas leidžia bet kuriam šeimos nariui pridėti savo patiekalą į bendrą knygą.|Mašinistas pasižiūri į tvarkaraštį.
+Užmaskavimas: susilieti su aplinka|Chameleonas keičia spalvą ir tampa sunkiai pastebimas tarp lapų.|Telefono ryšio bokštas apipavidalinamas kaip medis, kad negadintų kraštovaizdžio.|Chameleonas pagauna musę.
+Užmaskavimas: susilieti su aplinka|Žiemą baltas kiškis sunkiai matomas sniege.|Elektros skydinė nudažoma sienos spalva, kad nekristų į akis.|Kiškis nugraužia žievę.
+Laisvos vietos paliekamos augti|Sodinant obelis tarpai paliekami dideli, nes suaugusių medžių vainikai išsiplės.|Kalendoriuje paliekama neužimtų valandų, kad netikėti darbai neišstumtų suplanuotų.|Sodininkas parduoda obuolius.
+Laisvos vietos paliekamos augti|Tilto plokštėse paliekami tarpeliai, kad vasarą įkaitęs metalas turėtų kur plėstis.|Lagaminas į kelionę kraunamas ne iki viršaus, kad tilptų lauktuvės.|Tiltas apšviečiamas naktį.
+Pastebimas skirtumas patraukia dėmesį|Ryški liemenė tamsoje leidžia vairuotojui pastebėti pėsčiąjį.|Vienintelis raudonai pažymėtas terminas kalendoriuje iškart krinta į akį.|Liemenė kabo spintoje.
+Pastebimas skirtumas patraukia dėmesį|Švyturio mirksėjimas išsiskiria iš pastovių kranto žiburių.|Telefono skambučio tonas, nustatytas vienam žmogui, leidžia iškart suprasti, kas skambina.|Švyturys nudažomas iš naujo.`.split('\n').filter(Boolean).map(l => { const [p, base, deep, surf] = l.split('|'); return { p, base, deep, surf }; });
+  const OTHER = `
+Virėjas pagardina sriubą druska pabaigoje.
+Sodininkas pavasarį pasėja morkas.
+Mokinys nusipiešia žemėlapį.
+Choras repetuoja antradieniais.
+Muzikantas suderina smuiką.
+Bėgikas nusiperka naujus batelius.
+Keleivis nusiperka bilietą.
+Siuvėjas atsimatuoja audinį.
+Kepėjas apsivelka prijuostę.
+Dailininkas išsiplauna teptukus.
+Kaimynas nudažo tvorą žaliai.
+Vaikas suskaičiuoja savo akmenėlius.
+Močiutė išsiverda uogienės.
+Vairuotojas įsijungia radiją.
+Bibliotekininkė išdėlioja žurnalus.
+Žvejys pasidaro arbatos.
+Mokytoja užrašo datą lentoje.
+Turistas įsigyja atviruką.
+Staliorius nušluoja pjuvenas.
+Pardavėja pakeičia kainų etiketes.
+Paštininkas užsiriša batraištį.
+Gydytojas atidaro langą.
+Šeimininkė pakabina užuolaidas.
+Sportininkas išsiskalbia marškinėlius.
+Fotografas įdeda nuotrauką į rėmelį.
+Ūkininkas pašeria šunį.
+Kirpėja išsivalo šukas.
+Programuotojas pasikeičia darbalaukio foną.
+Muziejaus sargas pasižiūri į laikrodį.
+Berniukas pasidaro sumuštinį.
+Kepėja pasveria miltus.
+Vaikas pasidaro popierinį lėktuvėlį.
+Dėdė nusiperka laikraštį.
+Šeimininkas pamaitina žuvytes.
+Sekretorė pasidrožia pieštuką.
+Žolės pjovėjas išsitraukia sumuštinį.
+Gidė pasitaiso skarelę.
+Vairuotoja nuvalo veidrodėlį.
+Bitininkas užsivelka kombinezoną.
+Mokinys pasidažo plaukus.
+Močiutė suskaičiuoja kiaušinius.
+Meistras įsikiša pieštuką už ausies.
+Pirkėja pasiima krepšelį.
+Sargas užrakina vartelius.
+Dainininkė išsirenka suknelę.
+Berniukas pakeičia dviračio skambutį.
+Valytoja išskalbia pašluostes.
+Senelis pasiklauso orų prognozės.
+Kirpėjas užsiplikė kavos puodelį.
+Studentė nusiperka segtuvą.
+Kiemsargis pasitaiso kepurę.
+Aktorius pasižiūri į afišą.`.split('\n').filter(Boolean);
   async function runAnalogy(x) {
-    const L = x.level, n = [3, 3, 4, 4, 5, 4][L - 1], set = x.sample(AN, n); let score = 0, total = 0;
+    const L = x.level, n = [3, 3, 4, 4, 5, 4][L - 1]; let score = 0, total = 0;
+    const set = x.draw('analogijos' + L, AN, n), others = x.draw('kita' + L, OTHER, n);
     for (let i = 0; i < n; i++) {
       const a = set[i];
-      const opts = L === 1 ? [a.deep, a.other] : L === 2 ? [a.deep, a.surf] : [a.deep, a.surf, a.other];
+      const opts = L === 1 ? [a.deep, others[i]] : L === 2 ? [a.deep, a.surf] : [a.deep, a.surf, others[i]];
       const s = x.shuffle(opts);
       const pick = await x.ask(`<span class="note">Pavyzdys:</span><br>${x.esc(a.base)}<br><b>Kuri situacija veikia tuo pačiu principu?</b>`, s.map(x.esc), { correct: s.indexOf(a.deep), head: `${i + 1} iš ${n}`, why: L <= 3 ? 'Principas: ' + a.p.toLowerCase() + '.' : 'Žiūrėk į ryšius tarp dalių, ne į bendrus žodžius.' });
       total++; if (pick === s.indexOf(a.deep)) score++;
       if (L === 4 || L === 5) {
-        const ps = x.shuffle([a.p].concat(x.sample(AN.filter(z => z !== a), 2).map(z => z.p)));
+        const ps = x.shuffle([a.p].concat(x.sample([...new Set(AN.map(z => z.p))].filter(q => q !== a.p), 2)));
         const pp = await x.ask(`Koks principas sieja šias dvi situacijas?<br><span class="note">${x.esc(a.base)}<br>${x.esc(a.deep)}</span>`, ps, { correct: ps.indexOf(a.p), head: `${i + 1} iš ${n} · principas` });
         total++; if (pp === ps.indexOf(a.p)) score++;
       }
