@@ -213,7 +213,7 @@ function home(){
   const lv = level(S.xp); const day = S.days[today()]||[];
   const totalWins = Object.values(S.wins).reduce((a,b)=>a+b,0);
   const A = adult(); const kidsN = games.length - A.length;
-  const g = todayGame(); const W = window.IQ_SAVAITE;
+  const pr = profile(); const g = todayGame(); const W = window.IQ_SAVAITE;
   // antras šiandienos žingsnis – vienas žaidimas, kasdien kitas
   const step2 = g ? `<a class="today-game c-${g.cat}" href="#${g.id}">${icon(g)}<span><b>2. Žaidimas: ${esc(g.name)}</b><span>${day.includes(g.id)?'✓ šiandien laimėta':CATS[g.cat].n}</span></span></a>` : '';
   app.innerHTML = `
@@ -228,7 +228,7 @@ function home(){
    ${kidsN?`<a class="kidsban" href="#vaikams"><b>Vaikams 5–10 metų</b><span>${zaid(kidsN)} pagal amžių</span><span class="go">Atidaryti →</span></a>`:''}
    ${Object.entries(window.IQ_PAGES||{}).filter(([k,v])=>v.temp).map(([k,v])=>`<a class="pageban" href="#${k}"><b>${esc(v.title)}</b><span>${esc(v.note||'')}</span><span class="go">Atidaryti →</span></a>`).join('')}
    <p class="homehelp">Labai sunku ar kyla minčių apie savęs žalojimą? <a href="tel:112">112</a> · <a href="tel:116123">116 123</a> Vilties linija</p>
-   <p class="stats mystats"><span>Patirties lygis ${lv.l} · ${S.xp} XP</span><span>žaidimų serija: ${streak()} d.</span><span>pergalių: ${totalWins}</span><a href="#progresas">Apžvalga →</a></p>
+   <p class="stats mystats"><span>Patirties lygis ${lv.l} · ${S.xp} XP</span><span>žaidimų serija: ${streak()} d.</span><span>pergalių: ${totalWins}</span><span><b>${pr.all?'~'+num(pr.all):'—'}</b> vidutinis sunkumo lygis (iš 6)</span><a href="#progresas">Apžvalga →</a></p>
   </div>`;
   if(W) W.bind(app);
 }
