@@ -6,13 +6,176 @@
   const sum = a => a.reduce((s, v) => s + v, 0);
   const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 
+  /* ---------- užuominų ir veiklų bankai ---------- */
+  const WALKTIPS = `
+Eidamas atleisk pečius ir leisk rankoms laisvai svyruoti.
+Žiūrėk kelis metrus į priekį, ne po kojomis.
+Pabandyk pajusti, kaip pėda rieda nuo kulno ant pirštų.
+Įsivaizduok, kad viršugalvį kas švelniai traukia aukštyn.
+Patikrink, ar nesukandai dantų.
+Suskaičiuok, per kiek žingsnių ramiai iškvepi.
+Lauke rask tris skirtingus žalius atspalvius.
+Lauke pasiklausyk ir atskirk du skirtingus garsus.
+Eik taip, tarsi niekur neskubėtum, bet ryžtingai.
+Alkūnes sulenk, jei norisi eiti žvaliau.
+Kas minutę įsivertink: ar dar galiu ištarti visą sakinį?
+Žingsnį trumpink, jei pradeda skaudėti blauzdas.
+Namie eidamas vietoje, laikykis toliau nuo kilimėlių kraštų.
+Prieš pradėdamas pasidėk vandens ten, kur grįši.
+Stebėk, ar abi kojos žengia vienodai.
+Pabandyk ramiai kvėpuoti per nosį, kol tai patogu.
+Sugalvok vieną dalyką, už kurį šiandien esi dėkingas.
+Lauke pakelk akis į medžių viršūnes, kai kelias lygus.
+Atkreipk dėmesį, kaip juda liemuo, kai žengi.
+Įsivaizduok maršrutą iki mėgstamos vietos.
+Jei eini su kuo nors, patikrinkite tempą pokalbiu.
+Pastebėk, ar kvėpavimas pats prisiderina prie ritmo.
+Rankas laikyk laisvas, telefoną – kišenėje.
+Sulėtink ties durimis, laiptais ir nelygiu paviršiumi.
+Po pirmos minutės paklausk savęs, ar batai niekur nespaudžia.
+Stenkis statyti pėdas tyliai.
+Galvok apie vieną klausimą, kurį norėtum apsvarstyti.
+Jei svaigsta galva, iškart sustok ir įsikibk.
+Eidamas lauke, rinkis šviesią ir pažįstamą vietą.
+Pabaigoje palygink savijautą su ta, kuri buvo pradžioje.`.split('\n').filter(Boolean);
+  const BALTIPS = `
+Žiūrėk į vieną nejudantį tašką akių aukštyje.
+Kvėpuok ramiai, nesulaikyk kvapo.
+Švelniai įtempk pilvą.
+Kelių neužrakink, palik minkštus.
+Pėdą jausk trimis taškais: kulnu ir dviem pagalvėlėmis.
+Pečius leisk žemyn.
+Jei svyri, pirma pasinaudok pirštais ir tik paskui visa ranka.
+Smakras lygiagretus grindims.
+Nusiauk, jei kojinės slysta, o grindys saugios.
+Prieš keldamas koją perkelk svorį ant kitos.
+Ranką laikyk prie pat atramos, kad nereikėtų siekti.
+Skaičiuok iškvėpimus, ne sekundes.
+Nekalbėk, kol laikai pozą.
+Pasitrauk nuo aštrių baldų kampų.
+Jei šiandien sekasi prasčiau, tai įprasta – neskubėk.
+Įsivaizduok, kad pėda įsišaknija grindyse.
+Atpalaiduok rankų pirštus.
+Liemenį laikyk tiesų, nelinkęs į šoną.
+Pradėk tada, kai jauti, kad stovi tvirtai.
+Įsitikink, kad po kojomis nėra laidų ar žaislų.
+Įjunk šviesą: tamsoje pusiausvyra prastesnė.
+Žvilgsnio nebėgiok po kambarį.
+Lengvai įtempk sėdmenis.
+Jei pavargo pėda, papurtyk ją prieš antrą pusę.
+Stovėk šonu į atramą, kad ją būtų lengva pasiekti.
+Nejudink galvos į šalis.
+Svorį jausk pėdos viduryje, ne ant krašto.
+Po bandymo atsisėsk, jei jauti nuovargį.
+Žandikaulį laikyk laisvą.
+Mintyse ramiai pasakyk „stoviu“.`.split('\n').filter(Boolean);
+  const EVENING = `
+Šįvakar pritemdyk ryškiausią lubų šviesą valanda anksčiau.
+Paruošk rytojaus drabužius prieš vakarienę, ne prieš pat miegą.
+Telefono įkroviklį perkelk toliau nuo lovos.
+Vakare užrašyk tris rytojaus darbus ir užversk sąsiuvinį.
+Prieš miegą paskaityk kelis popierinės knygos puslapius.
+Išvėdink miegamąjį prieš guldamasis.
+Susitark su namiškiais dėl ramios paskutinės valandos.
+Po pietų rinkis arbatą be kofeino.
+Ryte atitrauk užuolaidas, vos atsikėlęs.
+Rytą kelias minutes pabūk dienos šviesoje.
+Nustatyk priminimą ne keltis, o pradėti ruoštis miegui.
+Naktį laikrodį pasuk taip, kad nematytum skaičių.
+Jei neužmiegi ir erzina, atsikelk ir ramiai pabūk prislopintoje šviesoje.
+Lovoje neperžiūrinėk darbo laiškų.
+Vakarienę valgyk ne pačiu paskutiniu momentu.
+Suplanuok, kada išjungsi televizorių, ir laikykis to šį vakarą.
+Įrašyk dienoraštyje, kas vakar trukdė užmigti.
+Jei triukšminga, išbandyk ausų kištukus, jei tau tai saugu.
+Miegamajame patikrink, ar ne per šilta.
+Savaitgalį kelkis ne daugiau kaip valanda vėliau nei darbo dieną.
+Vietoj naujienų prieš miegą pasiklausyk ramaus įrašo su išjungimo laikmačiu.
+Skalbinius ir popierius nuo lovos perkelk kitur.
+Vakare trumpai pasimankštink švelniai, ne intensyviai.
+Susikurk trijų žingsnių ritualą ir kartok jį savaitę.
+Neramias mintis užrašyk ant lapelio ir palik kitame kambaryje.
+Pasitikrink, ar pagalvė patogi ir nespaudžia kaklo.
+Šiltas dušas vakare gali būti malonus ritualo pradžios ženklas.
+Alkoholio nelaikyk miego priemone.
+Jei dieną snūsti, snauduli ribok iki trumpo ir ne vėlų vakarą.
+Pastebėk, kurį vakarą užmigai lengviausiai ir kas tada buvo kitaip.`.split('\n').filter(Boolean);
+  const RELAXTIPS = `
+Šiandien du kartus patikrink, ar pečiai nepakelti link ausų.
+Prie kompiuterio pastebėk, ar nesukandai dantų.
+Laikydamas telefoną, atleisk nykštį.
+Stovėdamas eilėje atpalaiduok pilvą.
+Vairuodamas tik pastebėk suspaustas rankas ir švelniai atleisk, nenuleisdamas akių nuo kelio.
+Prieš sunkų skambutį lėtai iškvėpk ir nuleisk pečius.
+Skaitydamas pastebėk surauktą kaktą.
+Plaudamas rankas skirk kelias sekundes plaštakoms atleisti.
+Kiekvieną kartą atsisėdęs patikrink blauzdas.
+Vakare pastebėk, kur kūne liko daugiausia įtampos.
+Po susirinkimo pasukiok riešus.
+Rašydamas rašiklį laikyk lengviau.
+Sėdėdamas patikrink, ar nesusuki kojų į mazgą.
+Išgirdęs telefono garsą, pastebėk, kas įsitempia.
+Gamindamas nuleisk alkūnes ir pečius.
+Važiuodamas autobusu atleisk rankeną tiek, kiek saugu.
+Atsikėlęs ryte pasirąžyk neskubėdamas.
+Laukdamas, kol užvirs vanduo, tris kartus ramiai iškvėpk.
+Prie ekrano kartais pažvelk į tolį ir atleisk akis.
+Pastebėk, ar nesulaikai kvapo, kai susikaupi.
+Eidamas patikrink, ar rankos juda laisvai.
+Prieš miegą leisk liežuviui ramiai gulėti burnoje.
+Išgirdęs nemalonią žinią, pirmiausia atleisk žandikaulį.
+Sunkų krepšį perimk į abi rankas.
+Kai skubi, pastebėk, ar žingsnis netampa kietas.
+Atidaręs duris, sustok sekundei ir iškvėpk.
+Per pietus valgyk neįtempdamas pečių.
+Užsidėjęs ausines, patikrink kaklo padėtį.
+Sėsdamasis leisk atlošui paimti svorį.
+Dienos pabaigoje įvertink įtampą nuo 0 iki 10 ir užsirašyk.`.split('\n').filter(Boolean);
+  const BREAKIDEAS = `
+Atsistok ir lėtai pasirąžyk rankomis į viršų.
+Nueik atsinešti stiklinės vandens.
+Paeik koridoriumi ir grįžk.
+Pažiūrėk pro langą į tolimiausią matomą daiktą.
+Kelis kartus pakilk ant pirštų galų, laikydamasis stalo.
+Pasukiok pečius pirmyn ir atgal.
+Atsistok ir atsisėsk kelis kartus be rankų, jei tai lengva.
+Išvėdink kambarį ir pabūk prie lango.
+Palaistyk augalą.
+Telefono pokalbį atlik stovėdamas ar vaikščiodamas.
+Palipk kelias pakopas, laikydamasis turėklo.
+Lėtai pasuk galvą į vieną ir į kitą pusę, be staigių judesių.
+Ištiesk pirštus ir pasukiok riešus.
+Paeik iki kolegos, užuot rašęs žinutę.
+Sutvarkyk vieną lentyną stovėdamas.
+Atsistok ir perkelk svorį nuo vienos kojos ant kitos.
+Atlik kelis atsispaudimus nuo sienos.
+Išnešk šiukšles.
+Atsistojęs švelniai suglausk mentes ir atleisk.
+Paeik vietoje vieną minutę.
+Nueik iki pašto dėžutės ar durų.
+Pasistiebk ir nusileisk, tada pakelk kojų pirštus.
+Atsistojęs padaryk kelis lėtus liemens posūkius.
+Paruošk arbatos ir palauk jos stovėdamas.
+Pakabink ar sulankstyk vieną drabužį.
+Išeik trumpam į balkoną ar kiemą.
+Pamojuok rankomis, tarsi purtytum vandenį.
+Apeik stalą kelis ratus abiem kryptimis.
+Atsistojęs atsiremk delnais į stalą ir švelniai ištiesk nugarą.
+Pažymėk kalendoriuje kitą pertrauką ir nueik iki virtuvės.
+Pakeisk darbo vietą ir kelias minutes skaityk stovėdamas.
+Paeik lauke, jei oras leidžia.
+Padaryk kelis žingsnius kulnais, laikydamasis atramos.
+Atsistok ir lėtai iškėlęs rankas tris kartus iškvėpk.
+Nunešk puodelį į virtuvę ir jį išplauk.
+Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
+
   /* ---------- 1. Ėjimas pagal ritmą ---------- */
   const WALK = [[[1, 90]], [[2, 100]], [[3, 100]], [[1, 90], [2, 105], [1, 90]], [[1, 95], [3, 110], [1, 95]], [[1, 115], [1, 90], [1, 115], [1, 90], [1, 115], [1, 90], [1, 115], [1, 90]]];
   function click(ac) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.value = 0.15; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.04); }
   async function runWalk(x) {
     const phases = WALK[x.level - 1]; let ac = null, sound = false;
     await new Promise(res => {
-      x.clear(); x.p('Žingsniuok į taktą: vienas mirktelėjimas – vienas žingsnis. Galima ir vietoje.', 'sr-q');
+      x.clear(); x.p('Žingsniuok į taktą: vienas mirktelėjimas – vienas žingsnis. Galima ir vietoje.', 'sr-q'); x.p('Šio karto užuomina: ' + x.draw('ejimas' + x.level, WALKTIPS, 1)[0], 'note');
       x.add(x.el('ul', null, phases.map(p => x.el('li', null, `${p[0]} min. po ${x.form(p[1], 'žingsnį', 'žingsnius', 'žingsnių')} per minutę`))));
       const chk = x.el('input', { type: 'checkbox' }); x.add(x.el('label', { class: 'pq-check' }, chk, x.el('span', null, 'Su garsu')));
       const go = x.btn('Eiti', () => { sound = chk.checked; if (sound) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); x.onStop(() => ac.close()); } catch (e) { ac = null; } } res(); }); x.row(go); x.auto(() => go);
@@ -36,18 +199,18 @@
   }
 
   /* ---------- 2. Jėgos pratimai: serijos ir poilsis ---------- */
-  const MOVES = [
-    ['Stojimasis nuo kėdės', 'Sėdėk ant tvirtos, neslystančios kėdės. Atsistok ir lėtai atsisėsk. Jei reikia, padėk sau rankomis.'],
-    ['Atsispaudimai nuo sienos', 'Delnai ant sienos pečių aukštyje, kūnas tiesus. Lenk alkūnes artėdamas prie sienos ir atsistumk.'],
-    ['Pasistiebimai', 'Laikydamasis atramos pakilk ant pirštų galų ir lėtai nusileisk.'],
-    ['Tiltelis gulint', 'Gulėk ant nugaros sulenkęs kelius. Kelk dubenį, palaikyk sekundę ir nuleisk.']
-  ];
+  // judesiai pagal grupes; kaskart imamas kitas (judesiai tyčia kartojasi per kelis kartus)
+  const LEGS = [['Stojimasis nuo kėdės', 'Sėdėk ant tvirtos, neslystančios kėdės. Atsistok ir lėtai atsisėsk. Jei reikia, padėk sau rankomis.'], ['Pasistiebimai', 'Laikydamasis atramos pakilk ant pirštų galų ir lėtai nusileisk.'], ['Kojos kėlimas į šoną', 'Laikykis atramos. Tiesią koją kelk į šoną neaukštai ir lėtai nuleisk; liemens nelenk. Kartojimai – kiekvienai kojai.'], ['Kojos kėlimas atgal', 'Laikykis atramos. Tiesią koją kelk truputį atgal, nesiriesdamas per juosmenį. Kartojimai – kiekvienai kojai.'], ['Mažas pritūpimas', 'Laikykis tvirtos atramos. Truputį sulenk kelius, tarsi sėstumeisi, ir atsitiesk. Nesileisk giliau, nei patogu.'], ['Kelio tiesimas sėdint', 'Sėdėk tiesiai. Lėtai ištiesk vieną koją, palaikyk ir nuleisk. Kartojimai – kiekvienai kojai.']];
+  const ARMS = [['Atsispaudimai nuo sienos', 'Delnai ant sienos pečių aukštyje, kūnas tiesus. Lenk alkūnes artėdamas prie sienos ir atsistumk.'], ['Menčių suglaudimas', 'Stovėk ar sėdėk tiesiai. Švelniai suglausk mentes, palaikyk sekundę ir atleisk.'], ['Delnų spaudimas', 'Delnus suglausk prieš krūtinę ir lengvai spausk vieną į kitą kelias sekundes, ramiai kvėpuodamas.'], ['Rankų kėlimas su buteliukais', 'Paimk po mažą vandens buteliuką. Kelk rankas į šonus iki pečių aukščio arba žemiau ir lėtai nuleisk.']];
+  const TRUNK = [['Tiltelis gulint', 'Gulėk ant nugaros sulenkęs kelius. Kelk dubenį, palaikyk sekundę ir nuleisk.'], ['Žygiavimas sėdint', 'Sėdėk tiesiai ant kėdės krašto, neatsiremk. Pakaitomis kelk kelius, liemuo ramus.'], ['Kelių kėlimas stovint', 'Laikykis atramos. Pakaitomis kelk kelį iki patogaus aukščio.'], ['Pilvo įtempimas sėdint', 'Sėdėk tiesiai. Iškvėpdamas lengvai įtrauk ir įtempk pilvą, palaikyk kelias sekundes, kvėpuok toliau.']];
   const STR = [[1, 6, 3], [2, 6, 3], [2, 8, 3], [2, 10, 4], [3, 10, 4], [3, 12, 4]];
   async function runStrength(x) {
     const [sets, reps, k] = STR[x.level - 1], rest = 45; let done = 0; const total = sets * k;
+    const rot = x.get('rot') || 0; x.set('rot', rot + 1);
+    const moves = [LEGS[rot % LEGS.length], ARMS[rot % ARMS.length], TRUNK[rot % TRUNK.length], LEGS[(rot + 3) % LEGS.length]].slice(0, k);
     for (let s = 0; s < sets; s++) for (let i = 0; i < k; i++) {
       await new Promise(res => {
-        x.clear(); x.p(`Serija ${s + 1} iš ${sets} · pratimas ${i + 1} iš ${k}`, 'sr-head'); x.p(`<b>${MOVES[i][0]}</b> × ${reps}`, 'sr-q'); x.p(MOVES[i][1]); x.p('Kvėpuok, nesulaikyk kvapo. Judėk lėtai.', 'note');
+        x.clear(); x.p(`Serija ${s + 1} iš ${sets} · pratimas ${i + 1} iš ${k}`, 'sr-head'); x.p(`<b>${moves[i][0]}</b> × ${reps}`, 'sr-q'); x.p(moves[i][1]); x.p('Kvėpuok, nesulaikyk kvapo. Judėk lėtai.', 'note');
         const ok = x.btn('Atlikau', () => { done++; res(); }), skip = x.btn('Praleisti', res, 'alt'); x.row(ok, skip); x.auto(() => ok);
       });
       if (s === sets - 1 && i === k - 1) break;
@@ -83,7 +246,7 @@
   }
   async function runBalance(x) {
     const [name, how, target] = POSES[x.level - 1];
-    await new Promise(res => { x.clear(); x.p(`<b>${name}.</b> ${how}`, 'sr-q'); x.p('Stovėk prie sienos, stalviršio ar kito tvirto daikto, ant neslidžių grindų, kad bet kada galėtum įsikibti.', 'sr-fb'); const ok = x.btn('Atrama šalia', res); x.row(ok); x.auto(() => ok); });
+    await new Promise(res => { x.clear(); x.p(`<b>${name}.</b> ${how}`, 'sr-q'); x.p('Stovėk prie sienos, stalviršio ar kito tvirto daikto, ant neslidžių grindų, kad bet kada galėtum įsikibti.', 'sr-fb'); x.p('Šio karto užuomina: ' + x.draw('pusiausvyra' + x.level, BALTIPS, 1)[0], 'note'); const ok = x.btn('Atrama šalia', res); x.row(ok); x.auto(() => ok); });
     const res = [];
     for (const side of ['Pirma pusė (kairė koja priekyje ar atraminė)', 'Antra pusė (dešinė)']) res.push(await hold(x, side, target));
     const best = x.get('best' + x.level) || 0, now = sum(res); if (now > best) x.set('best' + x.level, now);
@@ -133,7 +296,7 @@
       label = `Naktų: ${list.length}; vidutiniškai miego ${hm(avg)}`;
       note = `Vidutinė miego dalis lovoje: ${Math.round(sum(list.map(z => z.eff)) / list.length)} %. Atsikėlimo skirtumas: ${hm(Math.max(...wakes) - Math.min(...wakes))}. Pildyk bent 7 naktis. ` + note;
     }
-    x.done({ label, note: note + ' Jei savaitėmis sunku užmigti, knarki su kvėpavimo pauzėmis ar dieną nenugalimai traukia į miegą – kreipkis į gydytoją.' });
+    x.done({ label, note: '<b>Vakaro idėja:</b> ' + x.draw('vakaras' + L, EVENING, 1)[0] + '<br>' + note + ' Jei savaitėmis sunku užmigti, knarki su kvėpavimo pauzėmis ar dieną nenugalimai traukia į miegą – kreipkis į gydytoją.' });
   }
 
   /* ---------- 5. Raumenų įtempimas ir atleidimas ---------- */
@@ -161,7 +324,7 @@
       await phase(x, name + ': atleisk', L < 6 ? 'Paleisk ir pajusk skirtumą.' : 'Neįtempk – tik nukreipk dėmesį ir leisk atsipalaiduoti.', key, L < 3 ? 10 : 15);
     }
     const after = await scale(x, 'O dabar? (0–10)');
-    x.done({ label: `Įtampa prieš ${before}, po ${after}`, note: after < before ? 'Įtampa sumažėjo. Įsimink pojūtį – vėliau jį pavyks susikurti greičiau.' : 'Šį kartą nesumažėjo – taip būna. Pabandyk ramesnėje vietoje.' });
+    x.done({ label: `Įtampa prieš ${before}, po ${after}`, note: (after < before ? 'Įtampa sumažėjo. Įsimink pojūtį – vėliau jį pavyks susikurti greičiau.' : 'Šį kartą nesumažėjo – taip būna. Pabandyk ramesnėje vietoje.') + '<br><b>Dienai:</b> ' + x.draw('itampa' + L, RELAXTIPS, 1)[0] });
   }
 
   /* ---------- 6. Sėdėjimo pertraukų dienotvarkė ---------- */
@@ -187,7 +350,7 @@
       }); x.row(ok);
       x.auto(() => { const i = [...sol].find(j => !mine.has(j)); return i == null ? ok : cells[i]; });
     });
-    await phase(x, 'Pertrauka dabar', 'Atsistok, paeik po kambarį, pasirąžyk. Jei gali – palipk laiptais keletą pakopų.', 'thighs', 120);
+    await phase(x, 'Pertrauka dabar', x.draw('pertrauka' + L, BREAKIDEAS, 3).join(' '), 'thighs', 120);
     x.done({ score: tries === 1 ? 1 : 0, total: 1, label: `Dienotvarkė: pertrauka bent kas ${lim * 30} min.; bandymų ${tries}`, note: 'Nusistatyk priminimą telefone tiems laikams, kuriuos pasirinkai.' });
   }
 
@@ -216,9 +379,9 @@
         ex: { goal: 'Eik į taktą ir įvertink savijautą.', levels: ['1 min., 90 per min.', '2 min., 100.', '3 min., 100.', '4 min.: 90 → 105 → 90.', '5 min.: 95 → 110 → 95.', '8 min. intervalai 115 ir 90.'], run: runWalk }
       },
       {
-        id: 'jega', title: 'Jėgos pratimai namuose', sub: 'Keturi paprasti judesiai be įrankių.', evidence: 's',
+        id: 'jega', title: 'Jėgos pratimai namuose', sub: 'Paprasti judesiai namuose, kaskart kiek kitokie.', evidence: 's',
         evidenceWhy: 'PSO rekomenduoja raumenų stiprinimą; stebėjimo tyrimai sieja jį su mažesne ligų ir mirties rizika (priežastingumas neįrodytas).',
-        what: '<p>Raumenų stiprinimas padeda kasdienybėje: atsistoti, panešti, lipti. Čia – stojimasis nuo kėdės, atsispaudimai nuo sienos, pasistiebimai ir tiltelis.</p>',
+        what: '<p>Raumenų stiprinimas padeda kasdienybėje: atsistoti, panešti, lipti. Čia – 14 paprastų judesių kojoms, rankoms ir liemeniui; kaskart parenkami trys ar keturi, todėl po kelių kartų išbandai visus.</p>',
         steps: ['Lengvai apšilk: paeik, pasuk pečius.', 'Judėk lėtai ir kontroliuojamai.', 'Iškvėpk įtempimo metu.', 'Tarp serijų pailsėk.', 'Didink krūvį tik kai dabartinis lengvas.'],
         plan: ['1 lygis.', 'Poilsis.', '1 lygis.', 'Poilsis.', '2 lygis.', 'Ėjimas.', 'Poilsis.', '2 lygis.', 'Poilsis.', '3 lygis.', 'Poilsis.', '3 ar 4 lygis pagal savijautą.', 'Poilsis.', 'Pakartok 1 dienos lygį ir palygink, kaip jautiesi.'],
         measure: '<p>Atliktų serijų dalis ir savijauta (lengva / vidutiniškai / sunku). Galima skaičiuoti, kiek kartų atsistoji nuo kėdės be rankų.</p>',

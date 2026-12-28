@@ -51,6 +51,11 @@ eval(block(src('cq.js'), '  // principas|pavyzdys', '  async function runAnalogy
 ok(AN.length >= 50 && AN.every(a => a.p && a.base && a.deep && a.surf) && new Set(AN.map(a => a.deep)).size === AN.length, 'CQ analogijų bankas');
 
 // PQ: dienotvarkės uždavinys visada išsprendžiamas; miego skaičiai
+eval(block(src('pq.js'), '  /* ---------- užuominų ir veiklų bankai ---------- */', '  /* ---------- 1. '));
+ok([WALKTIPS, BALTIPS, EVENING, RELAXTIPS].every(a => a.length >= 30 && new Set(a).size === a.length) && BREAKIDEAS.length >= 36 && new Set(BREAKIDEAS).size === BREAKIDEAS.length, 'PQ užuominų bankai');
+ok(![WALKTIPS, BALTIPS, EVENING, RELAXTIPS, BREAKIDEAS].flat().some(t => /kalorij|diet|svor[io] tiksl|numesti/i.test(t)), 'PQ: jokių dietų ar svorio tikslų');
+eval(block(src('pq.js'), '  // judesiai pagal grupes', '  const STR = ['));
+ok(LEGS.length + ARMS.length + TRUNK.length >= 12, 'PQ judesių bankas');
 eval(block(src('pq.js'), 'const DAY', 'async function runBreaks').replace(/const slot[^\n]*\n/, ''));
 for (let lv = 0; lv < 6; lv++) for (let k = 0; k < 2000; k++) {
   const busy = new Set(); while (busy.size < BUSY[lv]) { const i = 1 + Math.floor(Math.random() * (DAY - 2)); if (![i - 1, i, i + 1].some(j => busy.has(j))) busy.add(i); }
