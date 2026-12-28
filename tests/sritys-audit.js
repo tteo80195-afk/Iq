@@ -1,5 +1,5 @@
 // Bendra puslapio patikra: šoninis slinkimas, šriftas ≥ 14 px, kontrastas ≥ 4,5, lietimo plotai ≥ 28 px.
-module.exports = () => {
+module.exports = root => {
   const W = innerWidth, out = [];
   const vis = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && r.width > 0 && r.height > 0 && !e.closest('svg defs'); };
   const rgb = c => { const n = (c.match(/-?[\d.]+(e-?\d+)?/g) || []).map(Number); if (c.startsWith('color(srgb')) return [n[0] * 255, n[1] * 255, n[2] * 255, n[3] == null ? 1 : n[3]]; return [n[0], n[1], n[2], n[3] == null ? 1 : n[3]]; };
@@ -7,7 +7,7 @@ module.exports = () => {
   const bgOf = e => { const stack = []; for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c[3] > 0) { stack.push(c); if (c[3] >= 1) break; } }
     let base = matchMedia('(prefers-color-scheme: dark)').matches ? [15, 19, 32] : [255, 255, 255];
     while (stack.length) { const c = stack.pop(); base = [0, 1, 2].map(i => c[i] * c[3] + base[i] * (1 - c[3])); } return base; };
-  for (const e of document.querySelectorAll('body *')) {
+  for (const e of document.querySelectorAll((root || 'body') + ' *')) {
     if (!vis(e) || e.closest('svg')) continue;
     const r = e.getBoundingClientRect();
     if (r.right > W + 1 || r.left < -1) out.push('išlenda į šoną: ' + e.tagName + '.' + e.className + ' ' + Math.round(r.right) + '>' + W);

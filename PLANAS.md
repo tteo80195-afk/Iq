@@ -269,3 +269,4 @@ Sprendimai:
 - 12:06 UTC – Užduoties Nr. 4 pakeitimai įrašyti; testai paleisti.
 - 12:18 UTC – Ant galutinio kodo (594a87f) praėjo sritys-logika, sritys (7 puslapiai, 6 lygiai, 142 nuorodos), tekstas, pradžia, naujokas, ribos, klaviatūra (42) ir test-compat. Pilnas tests/visi.sh dar vyksta.
 - 12:47 UTC – Pilnas tests/visi.sh (kopija prieš 594a87f): 110 žaidimų ir visi blokai praėjo, išskyrus du: naujoko testą (3; tos klaidos pataisytos 594a87f ir testas praėjo) ir p2p-dist (leido tik vieną .md dist kopijoje; testas pritaikytas NEPATIKRINTA.md ir praėjo). Pastaba: visi.sh baigiasi EXIT 0 net nepavykus blokui, todėl skaityti kiekvieno bloko eilutę.
+- 12:54 UTC – Patikros kas pusvalandį (iki 13:45). Ratas 1: nauja tests/sritys-ekranai.js (pratimų vidiniai ekranai, abi temos) – pirmas ėjimas 2397 ekranų be klaidų; antro apsilankymo dalis dar tikrinama. tests/visi.sh dabar baigiasi klaida ir išvardija nepavykusius blokus (visas rinkinys su juo dar nepaleistas).
