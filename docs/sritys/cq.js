@@ -47,8 +47,8 @@
       const used = await mark(x, 'Kokių skirtingų rūšių idėjų turi? Pažymėk.', cats, 'Toliau');
       extra = `; rūšių: ${used.length}`;
     }
-    if (L < 3 && list.length) note = 'Tavo idėjos: ' + x.esc(list.join('; ')) + '.<br>' + note;
-    if (L >= 3 && list.length) { const best = await mark(x, 'Dabar įvertink: pažymėk iki 2 originaliausių ir naudingiausių.', list, 'Baigti', 2); if (best.length) note = 'Tavo atrinktos: ' + x.esc(best.join('; ')) + '.'; }
+    if (L < 3 && list.length) note = 'Tavo idėjos: ' + x.esc(list.join('; ').replace(/\.+$/, '')) + '.<br>' + note;
+    if (L >= 3 && list.length) { const best = await mark(x, 'Dabar įvertink: pažymėk iki 2 originaliausių ir naudingiausių.', list, 'Baigti', 2); if (best.length) note = 'Tavo atrinktos: ' + x.esc(best.join('; ').replace(/\.+$/, '')) + '.'; }
     x.done({ label: `Idėjų: ${list.length} per ${sec} s${extra}`, note });
   }
 

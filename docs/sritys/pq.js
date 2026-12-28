@@ -325,7 +325,7 @@ Pasisveikink su kuo nors gyvai.`.split('\n').filter(Boolean);
       list.push(n); while (list.length > 14) list.shift(); x.set('diary', list);
       const avg = sum(list.map(z => z.sleep)) / list.length, wakes = list.map(z => min(z.wake));
       label = `Naktų: ${list.length}; vidutiniškai miego ${hm(avg)}`;
-      note = `Vidutinė miego dalis lovoje: ${Math.round(sum(list.map(z => z.eff)) / list.length)} %. Atsikėlimo skirtumas: ${hm(Math.max(...wakes) - Math.min(...wakes))}. Pildyk bent 7 naktis. ` + note;
+      note = `Vidutinė miego dalis lovoje: ${Math.round(sum(list.map(z => z.eff)) / list.length)} %. Atsikėlimo skirtumas: ${hm(Math.max(...wakes) - Math.min(...wakes))} Pildyk bent 7 naktis. ` + note;
     }
     x.done({ label, note: '<b>Vakaro idėja:</b> ' + x.draw('vakaras' + L, EVENING, 1)[0] + '<br>' + note + ' Jei savaitėmis sunku užmigti, knarki su kvėpavimo pauzėmis ar dieną nenugalimai traukia į miegą – kreipkis į gydytoją.' });
   }
