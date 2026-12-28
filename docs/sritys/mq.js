@@ -353,7 +353,7 @@
       { t: 'Koncerte mergina bando atsitraukti, o nepažįstamasis vis liečia jai petį.', clue: 'Ji traukiasi, jis nesustoja', wait: 'Gal jiems taip įprasta', help: 'Paklausti jos, ar viskas gerai, pakviesti apsaugą', risky: 'Smogti vyrui' },
       { t: 'Žaidimo pokalbyje keli dalyviai ragina naują žaidėją atsiųsti savo nuotrauką ir adresą.', clue: 'Spaudimas atskleisti asmeninius duomenis', wait: 'Tai internetas, taip būna', help: 'Įspėti, pranešti moderatoriui ir suaugusiajam', risky: 'Išsiųsti savo duomenis, kad nekiltų įtampa' },
       { t: 'Stotelėje grupelė tyčiojasi iš vyresnio žmogaus kalbos.', clue: 'Keli prieš vieną ir žmogus sutrikęs', wait: 'Ne mano autobusas', help: 'Atsistoti šalia jo ir ramiai kalbinti; kilus pavojui 112', risky: 'Filmuoti ir juoktis' },
-      { t: 'Bendrakursiai sumano paskelbti miegančio draugo nuotrauką su pašaipiu užrašu.', clue: 'Planuojama pažeminti be sutikimo', wait: 'Rytoj visi pamirš', help: 'Paprašyti to nedaryti ir padėti draugui', risky: 'Paskelbti savo versiją' },
+      { t: 'Bendrakursiai sumano paskelbti miegančio draugo nuotrauką su pašaipiu užrašu.', clue: 'Ruošiamasi iš jo viešai pasijuokti be sutikimo', wait: 'Rytoj visi pamirš', help: 'Paprašyti to nedaryti ir padėti draugui', risky: 'Paskelbti savo versiją' },
       { t: 'Kavinėje žmogus slapčia kažką įmeta į nepažįstamo gėrimą.', clue: 'Matai, kad kažkas įdėta į gėrimą', wait: 'Gal man pasirodė', help: 'Perspėti žmogų negerti, pakviesti darbuotojus, skambinti 112', risky: 'Pačiam ragauti gėrimą' },
       { t: 'Kaimynas kieme piktai rėkia ant paauglio, o tas verkia.', clue: 'Paauglys išsigandęs ir verkia', wait: 'Auklėjimas – tėvų reikalas', help: 'Ramiai paklausti, ar viskas gerai; jei smurtas – 112', risky: 'Grasinti kaimynui' }
     ],

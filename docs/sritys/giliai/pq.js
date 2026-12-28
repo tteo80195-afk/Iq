@@ -136,7 +136,7 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kaip gali atrodyti mėnesio užrašas</h3><p><i>Išgalvotas pavyzdys.</i> „Pirma savaitė: 1 lygis antradienį ir penktadienį, viskas lengva, tik tiltelis keistas. Antra: 2 lygis, po jo kitą dieną truputį maudė šlaunis. Trečia: susirgau, praleidau. Ketvirta: grįžau į 1 lygį, paskui 2. Pastebėjau, kad nuo sofos atsikeliu be atsirėmimo.“ Svarbiausia čia ne lygių skaičius, o tai, kad pertrauka neužbaigė veiklos, ir kad pastebėtas kasdienis pokytis. Tokie pastebėjimai nėra įrodymas, bet jie padeda nuspręsti, ar verta tęsti.</p>
 <h3>Kaip spręsti, ar kelti lygį</h3><p>Po treniruotės užduok sau tris klausimus. Ar visi kartojimai buvo tvarkingi? Ar galėjai padaryti dar du ar tris? Ar kitą dieną niekas neskaudėjo aštriai? Jei visur „taip“ du kartus iš eilės, kelk vienu lygiu. Jei bent vienur „ne“, lik tame pačiame lygyje.</p>`,
     amziai: [
-      `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikams jėga ugdoma per žaidimą: laipiojimą, šuoliukus, „karučio“ ėjimą su suaugusiuoju. PSO gairės vaikams mini raumenis ir kaulus stiprinančią veiklą kelis kartus per savaitę. Sunkių svorių be specialisto nenaudokite.</p>`,
+      `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikams jėga ugdoma per žaidimą: laipiojimą, šuoliukus, „karučio“ ėjimą su suaugusiuoju. PSO gairės vaikams mini raumenis ir kaulus stiprinančią veiklą kelis kartus per savaitę. Sunkių svorių be specialisto nenaudok.</p>`,
       `<p><i>Praktinis patarimas.</i> Susiek su dienotvarke: serija prieš dušą arba pietų pertraukos metu. Dvi pastovios dienos per savaitę geriau nei „kada spėsiu“.</p>`,
       `<p><i>Praktinis patarimas.</i> Vyresniam žmogui stojimasis nuo kėdės – vienas naudingiausių judesių kasdienybei. Kėdė prie sienos, neslystanti, be ratukų. Jei griuvai ar svyri, pradėk su kineziterapeutu ir šalia turėk pagalbininką.</p>`
     ],
@@ -301,8 +301,8 @@ window.SR_DEEP = window.SR_DEEP || {};
 <h3>Kaip perskaityti savaitės skaičius</h3><p>Pirmiausia žiūrėk, kiek skiriasi kėlimosi laikas tarp dienų – tai dažnai aiškiausias signalas. Tada miego trukmę: ar ji artima 7–9 valandoms. Galiausiai miego dalį: jei ilgai guli nemiegodamas, gali būti, kad į lovą eini per anksti. Iš šių trijų pasirink tik vieną, kurį keisi kitą savaitę, ir užsirašyk, ko tikiesi. Po savaitės palygink su tuo lūkesčiu.</p>`,
     amziai: [
       `<p><i>Praktinis patarimas; miego trukmės – pagal NHLBI.</i> Vaikui padeda pastovus ritualas: vonia, pasaka, tas pats laikas. 6–12 m. vaikui rekomenduojama 9–12 val. per parą. Ekranai miegamajame dažnai vėlina miegą. Jei vaikas knarkia ar dieną vos laikosi neužmigęs – pediatras.</p>`,
-      `<p><i>Praktinis patarimas.</i> Pamaininį darbą dirbantiems ir kūdikius auginantiems šios skaičiuoklės taisyklės tinka tik iš dalies. Rinkitės, ką realiai galite: tamsų kambarį, ausų kištukus, naktinės priežiūros pasidalijimą.</p>`,
-      `<p><i>Praktinis patarimas.</i> Vyresniame amžiuje miegas dažnai lengvesnis, o rytas ankstesnis. Jei dėl to nesijaučiate blogai, tai nebūtinai problema. Staigius miego pokyčius, naktinį dusulį ar dažnus pabudimus aptarkite su gydytoju – gali lemti vaistai ar liga.</p>`
+      `<p><i>Praktinis patarimas.</i> Pamaininį darbą dirbantiems ir kūdikius auginantiems šios skaičiuoklės taisyklės tinka tik iš dalies. Rinkis, ką realiai gali: tamsų kambarį, ausų kištukus, naktinės priežiūros pasidalijimą.</p>`,
+      `<p><i>Praktinis patarimas.</i> Vyresniame amžiuje miegas dažnai lengvesnis, o rytas ankstesnis. Jei dėl to nesijauti blogai, tai nebūtinai problema. Staigius miego pokyčius, naktinį dusulį ar dažnus pabudimus aptark su gydytoju – gali lemti vaistai ar liga.</p>`
     ],
     uzduotys: [
       'Šį vakarą pritemdyk šviesą valanda prieš miegą',
@@ -388,7 +388,7 @@ window.SR_DEEP = window.SR_DEEP || {};
     amziai: [
       `<p><i>Praktinis patarimas, be atskiro šaltinio.</i> Vaikams – per vaizdus: „išspausk citriną“ (plaštaka), „būk vėžlys“ (pečiai), paskui „tirpstantis ledas“. Trumpai, 2–3 sritys.</p>`,
       `<p><i>Praktinis patarimas.</i> Darbe naudinga trumpa versija kelis kartus per dieną; visą seką – vakare. Vairuojant – tik pastebėti ir švelniai atleisti, neužmerkiant akių.</p>`,
-      `<p><i>Praktinis patarimas; apie amžiaus skirtumus žr. tyrimus.</i> Apžvalgoje 55 m. ir vyresniems reikšmingo miego pagerėjimo nerasta, tad lūkesčiai turėtų būti kuklūs. Sergant artritu ar po operacijų įtempkite silpnai arba darykite visai be įtempimo (6 lygis).</p>`
+      `<p><i>Praktinis patarimas; apie amžiaus skirtumus žr. tyrimus.</i> Apžvalgoje 55 m. ir vyresniems reikšmingo miego pagerėjimo nerasta, tad lūkesčiai turėtų būti kuklūs. Sergant artritu ar po operacijų įtempk silpnai arba daryk visai be įtempimo (6 lygis).</p>`
     ],
     uzduotys: [
       'Kaskart sustojęs prie šviesoforo pėsčiomis atleisk pečius',
