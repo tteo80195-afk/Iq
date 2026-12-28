@@ -89,7 +89,7 @@
   const CL = [
     ['Draugui visada reikia sakyti visą tiesą.', 'Kai tiesa nieko nebegali pakeisti, ji gali tik įskaudinti, o rūpestis irgi yra draugystės dalis.', 'Kas taip sako, tiesiog mėgsta žeisti žmones.', 'Draugai dažnai susitinka savaitgaliais.'],
     ['Duotą pažadą reikia tęsėti, kad ir kas nutiktų.', 'Pažadas duotas tam tikromis aplinkybėmis; joms iš esmės pasikeitus, aklas laikymasis gali pakenkti tam, kam žadėta.', 'Vadinasi, galima meluoti kada tik nori.', 'Pažadus žmonės duoda nuo senų laikų.'],
-    ['Rastą piniginę su pinigais reikia atiduoti, net jei niekas nesužinotų.', 'Jei savininko rasti neįmanoma, o radusiam labai trūksta pinigų maistui, atsakymas į klausimą, kam pinigai labiau praverstų, nėra akivaizdus.', 'Taip sako tik tie, kurie nieko neuždirba.', 'Piniginės dažniausiai būna odinės.'],
+    ['Rastus pinigus reikia atiduoti, net jei niekas nesužinotų.', 'Radus vieną monetą gatvėje savininko nustatyti neįmanoma, tad taisyklė negali reikalauti to paties visais atvejais.', 'Taip sako tik tie, kurie nieko neuždirba.', 'Piniginės dažniausiai būna odinės.'],
     ['Už tą patį nusižengimą visi turi gauti vienodą bausmę.', 'Aplinkybės ir ketinimai skiriasi, todėl vienoda bausmė gali būti neproporcinga.', 'Tai reiškia, kad norite nubausti tik nemėgstamus.', 'Bausmės kartais skiriamos raštu.'],
     ['Padėti reikia pirmiausia saviems, tik paskui svetimiems.', 'Svetimojo poreikis gali būti daug didesnis, o mano pagalba jam – daug svarbesnė.', 'Jums visai nerūpi jūsų šeima.', 'Giminės kartais gyvena toli.'],
     ['Geriau nepranešti apie smulkų kolegos pažeidimą.', 'Smulkūs pažeidimai kaupiasi, ir tylėjimas gali pakenkti žmonėms, kurie apie tai nežino.', 'Kas praneša, tas tiesiog išdavikas, ir viskas.', 'Kolegos dirba tame pačiame pastate.'],
@@ -334,7 +334,7 @@
     [
       { t: 'Stotelėje senyvas žmogus staiga susmunka ant žemės. Aplink stovi keli žmonės ir žiūri.', clue: 'Žmogus guli ir nereaguoja', wait: 'Gal tiesiog ilsisi', help: 'Skambinti 112 ir garsiai paprašyti konkretaus žmogaus padėti', risky: 'Kelti ir vesti jį namo' },
       { t: 'Kieme girdi, kaip mažas vaikas verkia ir šaukia „mama“. Suaugusiųjų šalia nematyti.', clue: 'Vaikas vienas ir sutrikęs', wait: 'Vaikai dažnai verkia', help: 'Ramiai prieiti matomoje vietoje, paklausti, kas nutiko, ir, jei tėvų nėra, skambinti 112', risky: 'Pasiimti vaiką pas save namo' },
-      { t: 'Kavinėje žmogus prie gretimo staliuko susiima už gerklės ir negali kalbėti.', clue: 'Jis negali kalbėti ir kvėpuoti', wait: 'Tiesiog užspringo, praeis', help: 'Šaukti pagalbos, skambinti 112 ir leisti padėti mokančiam pirmąją pagalbą', risky: 'Duoti gerti vandens ir nueiti' },
+      { t: 'Kavinėje žmogus prie gretimo staliuko susiima už gerklės ir negali kalbėti.', clue: 'Jis negali kalbėti ir kvėpuoti', wait: 'Tiesiog užspringo, praeis', help: 'Skambinti 112 (dispečeris pasakys, ką daryti) ir, jei moki, suteikti pirmąją pagalbą springstančiam', risky: 'Duoti gerti vandens ir nueiti' },
       { t: 'Kieme matai dūmus iš kaimyno lango ir niekas neatsiliepia.', clue: 'Dūmai ir niekas neatsako', wait: 'Gal kepa kotletus', help: 'Skambinti 112 ir įspėti kaimynus', risky: 'Laužtis į butą vienam' },
       { t: 'Prie ežero vaikas plūduriuoja toli nuo kranto ir mojuoja rankomis.', clue: 'Vaikas negali sugrįžti pats', wait: 'Turbūt žaidžia', help: 'Šaukti pagalbos, skambinti 112, numesti plūduriuojantį daiktą', risky: 'Pulti į vandenį, nemokant plaukti' },
       { t: 'Parduotuvėje žmogus staiga kalba neaiškiai, vienas lūpų kampas nusileidęs.', clue: 'Staiga pakitusi kalba ir veido asimetrija', wait: 'Gal išgėręs', help: 'Nedelsiant skambinti 112 ir pasakyti, kada prasidėjo', risky: 'Pasiūlyti nueiti namo pailsėti' },
@@ -358,7 +358,7 @@
       { t: 'Kaimynas kieme piktai rėkia ant paauglio, o tas verkia.', clue: 'Paauglys išsigandęs ir verkia', wait: 'Auklėjimas – tėvų reikalas', help: 'Ramiai paklausti, ar viskas gerai; jei smurtas – 112', risky: 'Grasinti kaimynui' }
     ],
     [
-      { t: 'Kolega pastaruoju metu atsiriboja, o šiandien pasakė: „Nebematau prasmės.“', clue: 'Žodžiai apie beprasmybę ir pasikeitęs elgesys', wait: 'Kiekvienas kartais taip pasako', help: 'Pasikalbėti vienu du, tiesiai paklausti, ar jis galvoja apie savęs žalojimą, ir padėti rasti pagalbą (112, emocinės paramos linijos)', risky: 'Pažadėti niekam nesakyti, kad ir kas būtų' },
+      { t: 'Kolega pastaruoju metu atsiriboja, o šiandien pasakė: „Nebematau prasmės.“', clue: 'Žodžiai apie beprasmybę ir pasikeitęs elgesys', wait: 'Kiekvienas kartais taip pasako', help: 'Pasikalbėti vienu du, tiesiai paklausti, ar jis galvoja apie savižudybę, ir padėti rasti pagalbą (112, emocinės paramos linijos)', risky: 'Pažadėti niekam nesakyti, kad ir kas būtų' },
       { t: 'Kaimynų bute vėl garsus riksmas, dūžiai ir vaiko verksmas. Kiti kaimynai sako: „Jiems taip visada.“', clue: 'Dūžiai ir vaiko verksmas kartojasi', wait: 'Šeimos reikalai – jų reikalai', help: 'Skambinti 112 ir pasakyti, ką girdi', risky: 'Vienam eiti daužyti durų ir aiškintis' },
       { t: 'Draugė pasakoja, kad partneris tikrina jos telefoną ir draudžia matytis su draugėmis.', clue: 'Kontrolė ir izoliacija', wait: 'Tai iš meilės', help: 'Išklausyti be smerkimo ir pasakyti apie pagalbą moterims 0 800 66366; pavojui – 112', risky: 'Liepti tuoj pat mesti partnerį' },
       { t: 'Bendradarbis ima vėluoti, dvelkia alkoholiu ir pats sako, kad „viską valdo“.', clue: 'Pasikeitęs elgesys ir kvapas', wait: 'Suaugęs, pats žino', help: 'Pasikalbėti vienu du apie matytus faktus ir pasiūlyti pagalbą', risky: 'Papasakoti visiems kolegoms' },
@@ -371,11 +371,11 @@
       { t: 'Paauglys namo grįžta su brangiu telefonu ir sako, kad jį „padovanojo naujas draugas internete“.', clue: 'Dovanos iš nepažįstamo interneto „draugo“', wait: 'Pasisekė', help: 'Ramiai išsiaiškinti, kalbėtis, kreiptis į specialistus ar policiją (112)', risky: 'Atimti telefoną ir rėkti' }
     ]
   ];
-  const PRESSURE = ['Šalia stovintis žmogus sako: „Nesikišk.“', 'Kiti apsimeta, kad nieko nemato.', 'Skubi ir nenori vėluoti.', 'Kažkas juokiasi: „Ko čia panikuoji?“', 'Nesi tikras, ar teisingai supratai.', 'Draugas tempia tave už rankovės eiti toliau.'];
+  const PRESSURE = ['Šalia stovintis žmogus sako: „Nesikišk.“', 'Kiti apsimeta, kad nieko nemato.', 'Skubi ir nenori vėluoti.', 'Kažkas juokiasi: „Ko čia panikuoji?“', 'Nesi tikras, ar teisingai supratai.', 'Kartu einantis žmogus tempia tave už rankovės eiti toliau.'];
   const NOISE = ['Koks šiandien oras', 'Kiek dabar valandų', 'Kokios spalvos žmogaus striukė', 'Ar toli iki namų', 'Kiek žmonių turi telefonus', 'Ar šiandien darbo diena', 'Kas parašyta ant reklamos', 'Ar kas nors turi skėtį'];
   async function runBystander(x) {
     const L = x.level, s = x.draw('grupe' + Math.ceil(L / 2), SC[Math.ceil(L / 2) - 1], 1)[0], push = L % 2 ? '' : ' ' + x.sample(PRESSURE, 1)[0]; let score = 0;
-    const who = ['Kas nors kitas tikriausiai jau pasirūpino', 'Aš galiu būti tas, kuris pradės', 'Čia reikia specialisto, tad manęs nereikia'];
+    const who = ['Kas nors kitas tikriausiai jau pasirūpino', 'Aš galiu pradėti', 'Čia reikia specialisto, tad manęs nereikia'];
     const q = async (i, text, opts, good, why) => {
       const o = x.shuffle(opts);
       const p = await x.ask(`<span class="note">${s.t}${push}</span><br><b>${text}</b>`, o, { correct: o.indexOf(good), head: STEPS[i], why });

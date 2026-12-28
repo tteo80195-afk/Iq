@@ -172,7 +172,7 @@ Aš ne techniškas žmogus.|Šios programos dar nepažįstu; išbandysiu vieną 
 Po šito atsiliepimo nebeverta stengtis.|Dar yra ką taisyti; pradėsiu nuo vienos pastabos.|Jie tiesiog nieko neišmano.|Jie teisūs – esu beviltiškas.
 Nemoku gaminti.|Dar nemoku; šią savaitę išvirsiu vieną paprastą sriubą.|Esu gimęs virėjas.|Virtuvė ne man.
 Piešti man niekada neišeis.|Kol kas piešiu nedrąsiai; kasdien nupaišysiu vieną daiktą.|Po rytojaus būsiu dailininkas.|Talento neturiu, ir viskas.
-Vairuoti aš turbūt neišmoksiu.|Stovėjimas dar nesiseka; paprašysiu instruktoriaus parodyti lėčiau.|Vairuoju puikiai, kiti kalti.|Kai kam tiesiog neduota.
+Vairuoti aš turbūt neišmoksiu.|Statyti automobilį dar nesiseka; paprašysiu instruktoriaus parodyti lėčiau.|Vairuoju puikiai, kiti kalti.|Kai kam tiesiog neduota.
 Mano atmintis beviltiška.|Vardų dar neįsimenu; pakartosiu juos balsu susipažindamas.|Mano atmintis tobula.|Su amžiumi nieko nepakeisi.
 Aš visada viską sugadinu.|Šįkart dar nepavyko; užsirašysiu, ką kitą kartą patikrinsiu.|Niekada nieko nesugadinu.|Man tiesiog nesiseka gyvenime.
 Sportas ne mano sritis.|Dar neturiu ištvermės; pradėsiu nuo trumpų pasivaikščiojimų.|Rytoj nubėgsiu maratoną.|Mano kūnas tam netinka.

@@ -121,12 +121,14 @@ laivas|inkaras, kapitonas, denis
 dantis|emalis, šepetėlis, odontologas
 akiniai|lęšiai, rėmeliai, dėklas
 batai|padai, raišteliai, kurpius
-siuvėjas|adata, matuoklis, raštas
+siuvėjas|adata, manekenas, iškarpos
 ūkininkas|traktorius, derlius, tvartas
 gaisrininkas|žarna, kopėčios, sirena
 muziejus|eksponatas, gidas, bilietas
 miškas|pušys, takas, samanos
 sodas|obelys, suoliukas, gėlynas`.split('\n').filter(Boolean).map(l => { const [a, w] = l.split('|'); return [w.split(', '), a]; });
+  // kiti žodžiai, kurie irgi aiškiai sieja tą patį trejetą
+  const ALSO = { paštas: ['laiškas'], žiema: ['sniegas'], gitara: ['smuikas', 'muzika', 'pianinas'], gaisrininkas: ['gaisras', 'gaisrinė'], virtuvė: ['virėjas', 'maistas'], slidės: ['slidinėjimas'], dantis: ['dantys'], siuvėjas: ['siuvimas', 'siuvėja'] };
   const DECOY = `kopūstas, ridikas, lempa, akmuo, veidrodis, kėdė, pieštukas, kubilas, raktažolė, dėžė, virvė, šakutė, debesėlis, kilimas, statinė, kibiras, šiaudas, spyna, varpas, siena, tvora, kamštis, plunksnakotis, skrybėlė, kopėtėlės, žemėlapis, vežimas, rankinė, vėduoklė, puodynė`.split(', ');
   const FROM = `kava, pieštukas, katė, batas, lietus, obuolys, kalnas, dviratis, veidrodis, raktas, žvakė, laivas, sraigė, puodelis, kėdė, bitė, sniegas, traukinys, adata, skėtis, arbūzas, lempa, varlė, šukos, duona, pirštinė, kompasas, gitara, plunksna, kibiras, voras, pagalvė, žirklės, medis, kriauklė, balionas, degtukas, laikrodis, kriaušė, smėlis`.split(', ');
   const TO = `vandenynas, mėnulis, muzika, matematika, biblioteka, kompiuteris, šaukštas, sapnas, sodas, teisingumas, vaikystė, parduotuvė, dykuma, teatras, ateitis, ligoninė, pasaka, kosmosas, paštas, tyla, istorija, draugystė, rinkimai, stadionas, orkestras, elektra, virtuvė, kalendorius, muziejus, ruduo, mokykla, kelionė, filosofija, debesys, ugnikalnis, pažadas, turgus, senovė, internetas, sėkmė`.split(', ');
@@ -141,7 +143,7 @@ sodas|obelys, suoliukas, gėlynas`.split('\n').filter(Boolean).map(l => { const 
           x.clear(); x.p(`${i + 1} iš ${n}`, 'sr-head'); x.p(q, 'sr-q'); if (L === 2) x.p(`Prasideda raide „${a[0].toUpperCase()}“.`, 'note');
           const inp = x.el('input', { type: 'text', autocomplete: 'off', 'aria-label': 'Siejantis žodis' }); x.add(inp);
           const check = x.btn('Tikrinti', () => {
-            const v = low(inp.value); if (!v) return; const ok = v === a; if (ok) score++; inp.disabled = true; check.remove();
+            const v = low(inp.value); if (!v) return; const ok = v === a || (ALSO[a] || []).includes(v); if (ok) score++; inp.disabled = true; check.remove();
             x.p(ok ? '<b>Taip.</b>' : `Sumanytas žodis: <b>${a}</b>. Jei tavo žodis irgi sieja visus tris – ir tai gera asociacija.`, 'sr-fb');
             const nx = x.btn('Toliau', res); x.row(nx); x.auto(() => nx);
           });
@@ -440,7 +442,7 @@ Aktorius pasižiūri į afišą.`.split('\n').filter(Boolean);
       const pick = await x.ask(`<span class="note">Pavyzdys:</span><br>${x.esc(a.base)}<br><b>Kuri situacija veikia tuo pačiu principu?</b>`, s.map(x.esc), { correct: s.indexOf(a.deep), head: `${i + 1} iš ${n}`, why: L <= 3 ? 'Principas: ' + a.p.toLowerCase() + '.' : 'Žiūrėk į ryšius tarp dalių, ne į bendrus žodžius.' });
       total++; if (pick === s.indexOf(a.deep)) score++;
       if (L === 4 || L === 5) {
-        const ps = x.shuffle([a.p].concat(x.sample([...new Set(AN.map(z => z.p))].filter(q => q !== a.p && ![['Lėčiausia grandis','Siauras butelio'],['Išskaidyta rizika','Sudėtingą padalyti'],['Pirma patikrinti','Sustoti ir patikrinti']].some(c => c.some(s => q.startsWith(s)) && c.some(s => a.p.startsWith(s)))), 2)));
+        const ps = x.shuffle([a.p].concat(x.sample([...new Set(AN.map(z => z.p))].filter(q => q !== a.p && ![['Lėčiausia grandis','Siauras butelio'],['Išskaidyta rizika','Sudėtingą padalyti'],['Pirma patikrinti','Sustoti ir patikrinti'],['Ženklai, paliekami','Sustiprinantis ratas'],['Daug silpnų srautų','Apkrova paskirstoma']].some(c => c.some(s => q.startsWith(s)) && c.some(s => a.p.startsWith(s)))), 2)));
         const pp = await x.ask(`Koks principas sieja šias dvi situacijas?<br><span class="note">${x.esc(a.base)}<br>${x.esc(a.deep)}</span>`, ps, { correct: ps.indexOf(a.p), head: `${i + 1} iš ${n} · principas` });
         total++; if (pp === ps.indexOf(a.p)) score++;
       }

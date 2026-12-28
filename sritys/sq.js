@@ -33,7 +33,7 @@
     ],
     [
       ["Kaimynė Ona", "Anūkai žadėjo atvažiuoti, bet vėl atšaukė.|Jūs tikriausiai labai laukėte. Ką buvote suplanavusi?", "Iškepiau pyragą, lovas paklojau…|Tiek pasiruošimo… Turbūt namai dabar atrodo ypač tylūs?", "Taip, tyla didelė. Anksčiau čia būdavo pilna.|Pasiilgstate to šurmulio. Kokį laiką prisimenate šilčiausiai?", "Vasaras, kai jie būdavo maži ir bėgiodavo sode.|Kokios gražios vasaros. Gal norėtumėte jiems parašyti, kad prisimenate?"],
-      ["Andrius", "Persikrausčiau, o mieste nieko nepažįstu.|Nauja vieta be savų. Kada tai jaučiasi stipriausiai?", "Penktadienio vakarais.|Kai kiti kažkur eina, o tu namie?", "Bandžiau nueiti į renginį, bet stovėjau kamputyje.|Reikėjo drąsos vien nueiti. Kaip ten jauteisi?", "Nejaukiai. Visi jau su savo kompanijom.|Atrodė, kad nėra kur įsiterpti? Ko norėtum iš naujų pažinčių?"],
+      ["Andrius", "Persikrausčiau, o mieste nieko nepažįstu.|Nauja vieta be savų. Kada tai jauti stipriausiai?", "Penktadienio vakarais.|Kai kiti kažkur eina, o tu namie?", "Bandžiau nueiti į renginį, bet stovėjau kamputyje.|Reikėjo drąsos vien nueiti. Kaip ten jauteisi?", "Nejaukiai. Visi jau su savo kompanijom.|Atrodė, kad nėra kur įsiterpti? Ko norėtum iš naujų pažinčių?"],
       ["Danutė", "Po išėjimo į pensiją dienos tokios ilgos.|Pasikeitė visas ritmas. Ko labiausiai trūksta?", "Kolegių. Net jų niurzgėjimo.|Trūksta žmonių aplink, su kuriais galima persimesti žodžiu?", "Vyras visą dieną prie televizoriaus.|Kartu, bet vis tiek viena?", "Taip. Nežinojau, kad taip bus.|Netikėta ir liūdna. Ar yra kas nors, ką seniai norėjote pabandyti?"],
       ["Edvinas", "Visi draugai sukūrė šeimas, o aš vienas.|Atrodo, lyg jų gyvenimas nuėjo į priekį be tavęs?", "Susitikti su jais dabar beveik neįmanoma.|Pasiilgsti to, kaip buvo anksčiau?", "Kai susitinkam, kalbos tik apie vaikus.|Ir jauti, kad neturi ką pridėti?", "Kartais galvoju, kad su manim kažkas ne taip.|Skaudu taip galvoti. Vienatvė nereiškia, kad su tavimi kas negerai. Ko tau dabar norėtųsi?"],
       ["Vytautas", "Žmonos nebėra jau metai.|Labai užjaučiu. Kaip jums šie metai?", "Sunkiausia vakarais, kai nėra kam papasakoti dienos.|Trūksta žmogaus, kuriam rūpėtų smulkmenos?", "Vaikai skambina, bet trumpai.|Norėtųsi ilgesnio pokalbio?", "Nenoriu jų apsunkinti.|Rūpinatės jais. Kaip manote, ką jie pasakytų, jei žinotų, kad laukiate?"],
@@ -60,7 +60,7 @@
       ["Vilius", "Siūlo pirkti butą su didele paskola.|Rimtas žingsnis. Ko labiausiai dvejoji?", "Nuomoti man ramiau, bet tėvai sako, kad švaistau.|Spaudžia jų nuomonė ir tavo paties ramybės poreikis?", "Trisdešimt metų mokėti – baisu.|Ilgas įsipareigojimas neramina. Kaip įsivaizduoji save po penkerių metų?", "Gal norėčiau daugiau laisvės.|Panašu, kad laisvė tau svarbi. Ką ji tau reiškia kasdien?"],
       ["Neringa", "Galvoju mesti studijas.|Skamba kaip sunkiai brandinta mintis. Kas prie jos privedė?", "Nebematau savęs toje profesijoje.|O ar yra tokia, kurioje save matai?", "Traukia medžio darbai. Visi juoksis.|Bijai aplinkinių reakcijos labiau nei pačio pokyčio?", "Turbūt. Ir pinigų klausimas.|Du skirtingi rūpesčiai. Nuo kurio norėtum pradėti?"],
       ["Aurimas", "Tėvai nori, kad perimčiau ūkį.|O tu pats ko nori?", "Nežinau. Mėgstu kaimą, bet ne tokį gyvenimą be laisvadienių.|Dalis tavęs traukia, dalis – stabdo?", "Tėtis pasens, kas kitas?|Jauti atsakomybę už jį?", "Labai. Bet nenoriu paaukoti visko.|Ar yra tarpinis variantas, kurį galėtum su juo aptarti?"],
-      ["Jolita", "Siūlo vadovauti skyriui, o aš dvejoju.|Sveikintinas pasiūlymas, bet matau dvejonę. Dėl ko ji?", "Tektų vertinti buvusius bendraamžius.|Neramu, kad pasikeis santykiai?", "Ir vakarai nebebūtų mano.|Laikas sau tau svarbus?", "Taip, bet augti irgi noriu.|Abu norai tikri. Kas padėtų suprasti, ko nori labiau?"],
+      ["Jolita", "Siūlo vadovauti skyriui, o aš dvejoju.|Geras pasiūlymas, bet matau, kad dvejoji. Dėl ko?", "Tektų vertinti buvusius bendraamžius.|Neramu, kad pasikeis santykiai?", "Ir vakarai nebebūtų mano.|Laikas sau tau svarbus?", "Taip, bet augti irgi noriu.|Abu norai tikri. Kas padėtų suprasti, ko nori labiau?"],
       ["Karolis", "Mergina nori gyventi kartu, o aš nesu tikras.|Kas kelia daugiausia abejonių?", "Myliu ją, bet man reikia savo erdvės.|Bijai, kad gyvendamas kartu neteksi savo erdvės?", "Jei pasakysiu, ji pagalvos, kad nemyliu.|Sunku, kai nori atvirumo ir bijai įskaudinti.", "Gal verta pasakyti būtent tai.|Atrodo, jau randi žodžius. Kaip tai pradėtum?"],
       ["Birutė", "Ar parduoti sodybą? Vaikai nebevažiuoja.|Ta sodyba jums turbūt daug reiškia?", "Vyras ją statė savo rankomis.|Parduoti atrodytų kaip atsisveikinti su juo?", "O išlaikyti vis sunkiau.|Spaudžia ir jausmai, ir jėgos. Ką vaikai apie tai sako?", "Neklausiau. Bijau, kad jiems nerūpės.|Suprantama baimė. O jei rūpi – ką tada norėtumėte jiems pasiūlyti?"],
       ["Marija", "Gavau stipendiją pusei metų svetur.|Puiku! Ir vis dėlto girdžiu dvejonę?", "Senelė serga, bijau nespėti.|Rūpi būti šalia jos?", "O ji sako: „Važiuok.“|Jos žodžiai ir tavo širdis traukia skirtingai?", "Nenoriu gailėtis nei vienu, nei kitu atveju.|Nelengva. Kas padėtų išlikti arti, jei išvažiuotum?"],
@@ -332,27 +332,27 @@ Kolega kalba garsiai telefonu bendrame kabinete.|Suprantu, kad klientai skambina
   const Q = ['Aktyviai ir palaikančiai', 'Pasyviai ir palaikančiai', 'Aktyviai ir menkinančiai', 'Pasyviai ir menkinančiai'];
   const NEWS = `
 Gavau paaukštinimą!|Oho! Sveikinu! Kaip sužinojai? Kas labiausiai džiugina?|Šaunu.|O viršvalandžių neprisidės? Ar tikrai susitvarkysi?|Aha. Žinai, mano mašina vėl sugedo.
-Mano piešinį priėmė į parodą.|Tavo piešinį! Kurį? Noriu pamatyti. Kada atidarymas?|Gerai tau.|Į tas parodas turbūt visus priima.|Ką šiandien valgysim?
+Mano piešinį priėmė į parodą.|Tavo piešinį! Kurį? Noriu pamatyti. Kada atidarymas?|O, gerai.|Į tas parodas turbūt visus priima.|Ką šiandien valgysim?
 Nubėgau dešimt kilometrų be sustojimo!|Dešimt! Kaip jauteisi finiše? Kiek laiko tam ruošeisi?|Puiku.|Atsargiai, keliai to nemėgsta.|O aš šiandien taip neišsimiegojau…
-Vaikas pirmą kartą pats perskaitė knygelę.|Kaip smagu! Kokią knygelę? Kaip jis atrodė perskaitęs?|Oi, gražu.|Mūsiškis skaitė dar anksčiau.|Aha. Ar matei mano raktus?
+Vaikas pirmą kartą pats perskaitė knygelę.|Kaip smagu! Kokią knygelę? Kaip jis atrodė perskaitęs?|Oi, gražu.|Tokio amžiaus jau seniai turėjo mokėti.|Aha. Ar matei mano raktus?
 Išlaikiau egzaminą!|Valio! Kuris klausimas buvo sunkiausias? Reikia atšvęsti!|Sveikinu.|Na, teorija lengva, pamatysi praktikoje.|Gerai. Išnešk šiukšles.
 Sutaupiau kelionei į Italiją.|Pagaliau! Į kurį miestą pirmiausia? Ko labiausiai lauki?|Šaunu, važiuok.|Italijoje dabar viskas brangu, neužteks.|O aš galvoju apie naują telefoną.
 Mane pakvietė dėstyti kursuose.|Puiku! Apie ką dėstysi? Kaip jautiesi gavęs kvietimą?|Smagu.|Ar tikrai moki kalbėti prie žmonių?|Rytoj žadėjo lietų.
 Pagaliau baigiau remontą.|Įsivaizduoju palengvėjimą! Kuri vieta dabar mėgstamiausia?|Gerai.|Plytelės kampe turbūt kreivos.|Mūsų kaimynas perka naują šunį.
 Mano receptą išspausdino žurnale.|Oho, koks receptas? Kada galėsiu paragauti?|Įdomu.|Tie žurnalai spausdina ką papuola.|Ar sumokėjai už internetą?
 Sūnus įstojo ten, kur norėjo.|Kaip džiugu! Ką jis pasakė sužinojęs? Kaip jautiesi tu?|Sveikinimai.|O kaip mokėsite už bendrabutį?|Aš tai šiandien skubu.
-Pradėjau savo mažą verslą.|Drąsu! Ką gaminsi? Kas buvo smagiausia pradžioje?|Na, sėkmės.|Dauguma verslų žlunga per metus.|Turiu tau parodyti savo nuotraukas.
+Pradėjau savo mažą verslą.|Drąsu! Ką gaminsi? Kas buvo smagiausia pradžioje?|Šaunu, sėkmės.|Dauguma verslų žlunga per metus.|Turiu tau parodyti savo nuotraukas.
 Pirmą kartą išviriau tobulą sultinį.|Mmm! Kas padarė skirtumą? Kada pakviesi?|Skanu turbūt.|Sultinį bet kas išverda.|Kur mano įkroviklis?
-Gavau stipendiją.|Puikiai! Už ką ją skyrė? Kam pirmiausia panaudosi?|Gerai tau.|Tik neišleisk niekams.|Aš irgi kažkada galėjau gauti.
+Gavau stipendiją.|Puikiai! Už ką ją skyrė? Kam pirmiausia panaudosi?|Sveikinu.|Tik neišleisk niekams.|Ar žinai, kur mano įkroviklis?
 Užauginau pirmą arbūzą.|Tikrai? Kokio dydžio? Ar jau ragavai?|Smagu.|Parduotuvėje pigiau.|Žiūrėk, koks katinas už lango.
 Mano komanda laimėjo turnyrą.|Valio! Kuris momentas buvo lemiamas? Kaip šventėte?|Sveikinu komandą.|Varžovai turbūt buvo silpni.|O ką veiksim savaitgalį?
-Įsidarbinau!|Nuostabu! Kur? Ko labiausiai lauki pirmą dieną?|Na, pagaliau.|Žiūrėk, kad neatleistų per bandomąjį.|Man reikia paskambinti.
+Įsidarbinau!|Nuostabu! Kur? Ko labiausiai lauki pirmą dieną?|Gerai, šaunu.|Žiūrėk, kad neatleistų per bandomąjį.|Man reikia paskambinti.
 Išmokau virti kavą kaip kavinėje.|Parodysi? Kas buvo sunkiausia išmokti?|Šaunuolis.|Kava kenkia širdžiai.|Aš tai geriu arbatą.
 Gimė mano sesers dukrytė.|Sveikinu visą šeimą! Kaip sesuo jaučiasi? Ar jau matei mažylę?|Sveikinimai.|Na, dabar niekas nemiegos.|Girdėjai, benzinas pabrango?
 Manęs paprašė būti liudytoja vestuvėse.|Kokia garbė! Kieno vestuvės? Kaip jautiesi?|Gražu.|Tai bus daug išlaidų ir rūpesčių.|Reikėtų išplauti langus.
 Pirmą kartą perplaukiau ežerą.|Įspūdinga! Kiek laiko plaukei? Ką jautei pasiekęs krantą?|Puiku.|Pavojinga, galėjai paskęsti.|O aš šiandien radau dešimt eurų.
 Mano straipsnį pagyrė profesorė.|Sveikinu! Ką tiksliai ji pagyrė? Kaip tai nuskambėjo?|Smagu.|Profesoriai visus giria.|Ar pirkai pieno?
-Jau mėnesį nerūkau!|Didelis dalykas! Kaip sekėsi sunkiausiomis dienomis? Kuo galiu padėti?|Gerai.|Pamatysim, ar ilgai.|Aš tai niekada nerūkiau, man lengva.
+Jau mėnesį nerūkau!|Didelis dalykas! Kaip sekėsi sunkiausiomis dienomis? Kuo galiu padėti?|Gerai.|Pamatysim, ar ilgai.|Beje, ar matei, kiek dabar kainuoja kava?
 Priglaudėm šuniuką.|Oi! Kuo vardu? Kaip jis jaučiasi namuose?|Mielas.|Šunys graužia baldus, pamatysit.|Turiu eiti.
 Suremontavau seną radiją.|Veikia? Kaip radai gedimą? Ką per jį klausysi?|Neblogai.|Dabar telefone viskas yra.|O ką šiandien rodo per televiziją?
 Gavau leidimą statyti namą.|Pagaliau! Kada pradėsite? Kuris kambarys labiausiai lauktas?|Sveikinu.|Statybos suės visus pinigus.|Man skauda nugarą.
@@ -372,7 +372,7 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
     });
     for (let i = 0; i < n; i++) {
       const it = items[i];
-      const q = x.el('div', null, x.el('p', { class: 'sq-bubble' }, x.el('b', null, 'Naujiena: '), it.news), L < 5 ? null : x.el('p', { class: 'note' }, 'Įsivaizduok šį atsakymą ramiu balsu, be šypsenos ženklų.'), x.el('p', { class: 'sr-q' }, '„' + it.r + '“'));
+      const q = x.el('div', null, x.el('p', { class: 'sq-bubble' }, x.el('b', null, 'Naujiena: '), it.news), L < 5 ? null : x.el('p', { class: 'note' }, 'Toną atmesk: spręsk tik iš to, kas pasakyta ir ko paklausta.'), x.el('p', { class: 'sr-q' }, '„' + it.r + '“'));
       const pick = await x.ask(q, Q, { correct: it.k, grid: true, head: `Atsakas ${i + 1} iš ${n}`, why: ['Susidomi, klausia, džiaugiasi kartu.', 'Palaiko, bet trumpai ir be susidomėjimo.', 'Įsitraukia, bet ieško trūkumų.', 'Praleidžia naujieną pro ausis.'][it.k] });
       if (pick === it.k) score++;
     }
@@ -390,10 +390,10 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
   /* ---------- 6. Pirmas žingsnis pokalbyje: prognozė, repeticija, užduotis ---------- */
   // lygis|situacija|pradžia|tęsinys|pabaiga|tikra užduotis (po 10 situacijų lygiui)
   const SCENES = `\n1|Kaimynas laiptinėje, kurį matai kasdien.|Labas rytas! Atrodo, šiandien pagaliau šilčiau?|O kaip jums šitas kiemo remontas?|Geros dienos!|Šiandien pasisveikink su kaimynu ir pridėk vieną sakinį.
-1|Kaimynė kieme laisto gėles.|Kokios gražios gėlės, laba diena!|Kokios čia veislės, jei ne paslaptis?|Sėkmės joms augti, iki!|Pagirk kaimynui ar kaimynei ką nors konkretaus.
+1|Kaimynė kieme laisto gėles.|Kokios gražios gėlės, laba diena!|Kokios čia veislės, jei ne paslaptis?|Tegu gerai auga. Iki!|Pagirk kaimynui ar kaimynei ką nors konkretaus.
 1|Kaimynas prie pašto dėžučių.|Laba diena, ir jums šiandien šūsnis sąskaitų?|Seniai šiame name gyvenate?|Malonu buvo, iki pasimatymo.|Sužinok vieno kaimyno vardą.
 1|Kaimynė su šunimi prie lauko durų.|Labas, koks linksmas šuo! Kuo jis vardu?|Kiek jam metų?|Gero pasivaikščiojimo!|Pasisveikink su žmogumi, kurį matai su šunimi.
-1|Kaimynas lifte.|Sveiki, liftas šiandien bent jau veikia.|Ar dažnai jis stringa jūsų pusėje?|Iki, geros dienos.|Lifte ar laiptinėje pasakyk vieną draugišką sakinį.
+1|Kaimynas lifte.|Sveiki, liftas šiandien bent jau veikia.|Ar dažnai jis čia stringa?|Iki, geros dienos.|Lifte ar laiptinėje pasakyk vieną draugišką sakinį.
 1|Kaimynas nešasi sunkias dėžes.|Laba diena, gal palaikyti duris?|Kraustotės ar gavote siuntą?|Sėkmės su dėžėmis!|Pasiūlyk kam nors mažą pagalbą.
 1|Naujas kaimynas prie konteinerių.|Labas, atrodo, esate naujas? Aš iš antro aukšto.|Kaip sekasi įsikurti?|Jei ko reikės, pasibelskite.|Prisistatyk vienam kaimynui.
 1|Kaimynė valo sniegą nuo automobilio.|Šiandien tikrai prisnigo, sveiki!|Ar toli tokiu oru važiuoti?|Atsargaus kelio!|Pasakyk kaimynui ką nors apie dienos orą ir palauk atsakymo.
@@ -403,7 +403,7 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
 2|Naujas kolega ieško puodelio.|Puodeliai viršutinėje spintelėje. Aš iš antro kabineto, o tu?|Kaip sekasi pirmosios dienos?|Jei ko neberasi, užsuk.|Padėk naujam ar mažai pažįstamam žmogui susiorientuoti.
 2|Kolegė grįžta po atostogų.|Sveika sugrįžusi! Kaip pailsėjai?|Kas labiausiai įsiminė?|Džiaugiuosi, sėkmės su laiškais.|Paklausk kolegos apie atostogas ar savaitgalį.
 2|Kolega laukia prie kavos aparato.|Šitas aparatas šiandien ypač lėtas, ar ne?|Be kavos diena neprasideda?|Gero ryto, iki susirinkimo.|Prie kavos ar arbatos pradėk trumpą pokalbį.
-2|Po susirinkimo liekate dviese su kolege.|Įdomi buvo tavo mintis apie terminus.|Kaip ją sugalvojai?|Ačiū, kad paaiškinai.|Pasakyk kolegai, kuri jo mintis buvo naudinga.
+2|Po susirinkimo liekate dviese su kolege.|Įdomi buvo tavo mintis apie terminus.|Kaip kilo ta mintis?|Ačiū, kad paaiškinai.|Pasakyk kolegai, kuri jo mintis buvo naudinga.
 2|Kolega ant stalo turi augalą.|Koks vešlus augalas! Kaip jam čia sekasi?|Namie irgi auginate?|Tegul žaliuoja, grįžtu prie darbų.|Paklausk apie daiktą ant kolegos stalo.
 2|Kitos komandos žmogus lauke per pertrauką.|Labas, irgi išėjai įkvėpti oro?|O kuo jūsų komanda dabar užsiėmusi?|Gerai pasikalbėjom, iki.|Užkalbink žmogų iš kitos komandos.
 2|Kolega neša dviračio šalmą.|Dviračiu atvažiavai? Kaip kelias?|Ar ištisus metus taip važinėji?|Saugaus kelio namo!|Paklausk, kaip kolega atvyksta į darbą.
@@ -418,10 +418,10 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
 3|Bėgimo klube šalia daro tempimą naujokas.|Labas, pirmas kartas su mumis?|Koks tavo tikslas bėgiojant?|Smagu, kad prisijungei.|Pasveikink naują grupės narį.
 3|Savanorių talkoje dirbate greta.|Du maišai jau pilni, neblogai! Aš Gintas, o jūs?|Ar dažnai dalyvaujate talkose?|Gera buvo kartu padirbėti.|Bendrame darbe prisistatyk kaimynui.
 3|Bibliotekos skaitytojų klube kėdė šalia.|Kaip jums patiko ši knyga?|Kuri vieta labiausiai įstrigo?|Įdomu buvo išgirsti, ačiū.|Paklausk kito nuomonės apie bendrą temą.
-3|Tėvų susirinkime sėdi nepažįstamas tėtis.|Sveiki, mano dukra penktokė. O jūsiškis?|Kaip jam sekasi šiemet?|Sėkmės mokslo metais.|Užkalbink vieną kitą tėvą ar globėją.
+3|Tėvų susirinkime sėdi nepažįstamas tėtis.|Sveiki, mano dukra penktokė. O jūsiškis?|Kaip jūsiškiui sekasi šiemet?|Sėkmės mokslo metais.|Užkalbink vieną kitą tėvą ar globėją.
 4|Eilė kavinėje, šalia stovintis žmogus žiūri į meniu.|Gal jau bandėte – kas čia skaniausia?|O, verta pabandyti. Dažnai čia užsukate?|Ačiū už patarimą, gero vakaro!|Pasakyk ką nors draugiško pardavėjui ar kasininkei.
 4|Turguje eilėje prie to paties prekystalio.|Šios braškės atrodo puikiai, ar imdavote čia?|Ką iš jų gaminsite?|Skanaus!|Turguje ar parduotuvėje paklausk patarimo.
-4|Pašte laukiate savo numerio.|Atrodo, teks palaukti – koks jūsų numeris?|Siunčiate ar atsiimate?|Greitos eilės!|Laukdamas pasakyk vieną draugišką sakinį šalia esančiam.
+4|Pašte laukiate savo numerio.|Atrodo, teks palaukti – koks jūsų numeris?|Siunčiate ar atsiimate?|Kad eilė greitai judėtų!|Laukdamas pasakyk vieną draugišką sakinį šalia esančiam.
 4|Vaistinėje už tavęs stovi pagyvenęs žmogus.|Prašom eiti pirmiau, man neskubu.|Šiandien slidu, ar lengvai atėjote?|Saugiai grįžkite.|Užleisk vietą ir pasakyk gerą žodį.
 4|Kepyklos eilė, kvepia šviežia duona.|Nuo tokio kvapo sunku išsirinkti, ar ne?|Kurią duoną patartumėte?|Ačiū, pabandysiu!|Padėkok pardavėjui konkrečiu sakiniu.
 4|Stotelėje vėluoja autobusas.|Gal matėte, ar septintas jau pravažiavo?|Dažnai jis taip vėluoja?|Štai ir atvažiuoja – gero kelio.|Stotelėje mandagiai paklausk informacijos.
@@ -447,7 +447,7 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
 6|Parke ant to paties suolo senyvas žmogus lesina balandžius.|Kaip jie jus pažįsta! Dažnai čia ateinate?|Ar nuo seno mėgstate paukščius?|Gražios dienos jums.|Skirk dvi minutes vyresniam žmogui, jei jis to nori.
 6|Žygyje prie apžvalgos bokšto sutinki porą keliautojų.|Kaip viršuje – verta lipti?|Iš kur šiandien pradėjote maršrutą?|Gero kelio!|Žygyje ar parke paklausk kelio ar patarimo.
 6|Keltu keliantis žmogus stovi greta prie turėklų.|Vėjas šiandien rimtas, ar ne?|Dažnai keliatės į tą pusę?|Gero poilsio!|Trumpam pradėk pokalbį apie tai, kas vyksta aplink.
-6|Dviratininkas sustojo taisyti grandinės.|Gal reikia rankos ar įrankio?|Toli dar važiuoti?|Sėkmingai nuriedėti!|Pasiūlyk pagalbą ir priimk atsisakymą be nuoskaudos.
+6|Dviratininkas sustojo taisyti grandinės.|Gal reikia rankos ar įrankio?|Toli dar važiuoti?|Gero kelio!|Pasiūlyk pagalbą ir priimk atsisakymą be nuoskaudos.
 6|Turistas miesto aikštėje varto žemėlapį.|Gal padėti ką nors rasti?|Kiek dienų praleisite mieste?|Gero viešėjimo!|Pasiūlyk kryptį žmogui su žemėlapiu.`.split('\n').filter(Boolean).map(l => l.split('|'));
   const RUDE = [
     ["Kiek uždirbate?", "Jūs visada taip triukšmaujate.", "Atsitraukit, trukdot.", "Atrodote apgailėtinai.", "Ar galiu pasiskolinti pinigų?", "Kodėl taip keistai atrodote?", "Jums turbūt labai nesiseka.", "Kiek kainavo tie batai?", "Greičiau, ne visą dieną laukti.", "(atsistoti labai arti ir spoksoti)"],
@@ -567,7 +567,7 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
           { ref: 'Gable ir kt. (2004), Journal of Personality and Social Psychology', url: PM(15301629), title: 'What do you do when things go right? The intrapersonal and interpersonal benefits of sharing positive events', says: 'Keturi tyrimai: dalijimasis gerais įvykiais siejamas su geresne savijauta, ypač kai kiti atsako aktyviai ir palaikančiai; tokios poros nurodo geresnius santykius.' },
           { ref: 'Kumar, Epley (2018), Psychological Science', url: PM(29949445), title: 'Undervaluing Gratitude', says: 'Gretima tema: žmonės nuvertina, kiek džiaugsmo suteikia išsakytas įvertinimas.' }
         ],
-        ex: { goal: 'Atpažink, kokio tipo atsakas į naujieną.', levels: ['4 atsakai.', '6 atsakai.', '8 atsakai.', '8 atsakai.', '10, be šypsenos ženklų.', '10 ir savo atsakymas.'], run: runNews }
+        ex: { goal: 'Atpažink, kokio tipo atsakas į naujieną.', levels: ['4 atsakai.', '6 atsakai.', '8 atsakai.', '8 atsakai.', '10, be užuominų iš tono.', '10 ir savo atsakymas.'], run: runNews }
       },
       {
         id: 'uzkalbink', title: 'Pirmas žingsnis pokalbyje', sub: 'Spėjimas, repeticija ir tikra maža užduotis.', evidence: 'l',

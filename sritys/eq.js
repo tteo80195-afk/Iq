@@ -101,8 +101,8 @@ Autobusas vėluoja dvylika minučių.|Visa diena sugadinta.|Turiu kelias minutes
 Kolegė pataisė mano skaičiavimą.|Ji nori parodyti, kad nieko neišmanau.|Gerai, kad klaida rasta dabar.
 Negavau kvietimo į gimtadienį.|Niekas manęs nemėgsta.|Gal šventė tik šeimai; pasveikinsiu atskirai.
 Parduotuvės darbuotoja atsakė trumpai.|Jai aš nepatikau.|Galbūt jai buvo sunki pamaina.
-Lietus prasidėjo per išvyką.|Man niekada nesiseka.|Pakeisime planą ir eisime į muziejų.
-Vaikas nevalgė pietų.|Esu prasta virėja ar prastas virėjas.|Gal nebuvo alkanas; paklausiu, kas nepatiko.
+Lietus prasidėjo per išvyką.|Man niekada nesiseka.|Galime pakeisti planą: per lietų tinka muziejus.
+Vaikas nevalgė pietų.|Aš visiškai nemoku gaminti.|Gal nebuvo alkanas; paklausiu, kas nepatiko.
 Telefonas išsikrovė kelyje.|Viskas griūva vienu metu.|Kitą kartą pasiimsiu įkroviklį.
 Viršininkas paprašė pataisyti ataskaitą.|Jis mano, kad dirbu blogai.|Pataisymai parodo, ko iš tikrųjų reikia.
 Draugė atšaukė susitikimą.|Ji ieško priežasties manęs vengti.|Pasiūlysiu kitą dieną ir paklausiu, ar viskas gerai.
@@ -111,7 +111,7 @@ Sporto klube pakėliau mažiau nei praėjusį kartą.|Visos pastangos veltui.|Vi
 Sąsiuvinyje dukra parašė su klaidomis.|Ji nieko neišmoks.|Matau, kurias dvi taisykles pakartoti.
 Banko sąskaitoje liko mažiau, nei tikėjausi.|Niekada nesusitvarkysiu su pinigais.|Šį mėnesį užsirašysiu išlaidas.
 Pašnekovas pokalbio metu žiūrėjo į telefoną.|Aš nuobodus žmogus.|Galiu paklausti, ar jam dabar patogu kalbėti.
-Mano nuotrauka surinko mažai reakcijų.|Žmonėms neįdomu, kaip gyvenu.|Reakcijų skaičius priklauso nuo daugelio dalykų.
+Mano nuotrauka surinko mažai reakcijų.|Žmonėms neįdomu, kaip gyvenu.|Gal įkėliau netinkamu metu; kitą kartą pabandysiu vakare.
 Gydytojas paprašė pakartoti tyrimą.|Tikrai rado kažką baisaus.|Pakartojimai dažnai tikslina rezultatą; paklausiu, kodėl.
 Kepamas pyragas sukrito.|Man viskas krenta iš rankų.|Kitą kartą neatidarysiu orkaitės per anksti.
 Egzaminuotojas suraukė antakius.|Atsakiau visiškai blogai.|Gal jis susikaupęs; tęsiu atsakymą.
@@ -120,14 +120,14 @@ Siunta neatėjo pažadėtą dieną.|Mane apgavo.|Patikrinsiu siuntos būseną ir
 Mama paklausė, ar pavalgiau.|Ji laiko mane vaiku.|Gal taip ji rodo rūpestį.
 Pamiršau kolegos vardą.|Jis pamanys, kad man žmonės nerūpi.|Atsiprašysiu ir paklausiu dar kartą.
 Mano pasiūlymą atidėjo kitam ketvirčiui.|Pasiūlymas palaidotas visam laikui.|Turiu laiko jį sustiprinti skaičiais.
-Grupės pokalbyje po mano žinutės stojo tyla.|Visi mane smerkia.|Žmonės gali būti darbe ir atsakys vėliau.
+Grupės pokalbyje po mano žinutės stojo tyla.|Visi mane smerkia.|Gal žmonės darbe; atsakys vėliau.
 Šuo nuplėšė gėles balkone.|Namuose niekada nebus tvarkos.|Perkelsiu vazonus aukščiau.
 Darbo pokalbyje paklausė apie pertrauką karjeroje.|Jie jau nusprendė manęs nepriimti.|Galiu ramiai paaiškinti, ką tuo metu dariau.
 Partneris grįžo vėliau, nei sakė.|Jam namai nesvarbūs.|Paklausiu, kas nutiko, prieš darydamas išvadas.
 Mokytoja paskambino dėl sūnaus.|Nutiko kažkas siaubingo.|Išklausysiu ir tik tada spręsiu.
 Kursų užduotis pareikalavo dvigubai daugiau laiko.|Šis dalykas ne man.|Pirmą kartą visada lėčiau; kitą planuosiu daugiau laiko.
 Vairuojant kažkas signalizavo.|Aš siaubingai vairuoju.|Patikrinsiu veidrodėlius ir važiuosiu toliau ramiai.
-Bičiulis nepaminėjo mano naujos šukuosenos.|Ji atrodo baisiai.|Daug kas tokių dalykų tiesiog nepastebi.
+Bičiulis nepaminėjo mano naujos šukuosenos.|Ji atrodo baisiai.|Gal ji tiesiog nepastebėjo – tokie dalykai dažnai praslysta pro akis.
 Projekto terminą sutrumpino savaite.|Neįmanoma, viskas žlugs.|Susirašysiu, kas būtina, o ką galima atidėti.
 Kaimynė paprašė nutildyti muziką.|Ji manęs nekenčia.|Sumažinsiu garsą ir paklausiu, kada jai trukdo labiausiai.
 Draugai susitiko be manęs.|Esu jiems nereikalingas.|Galiu pats pakviesti juos kitą savaitę.
@@ -138,7 +138,7 @@ Vadovas pasakė: „Ši dalis silpna“.|Vadovas mano, kad aš silpnas darbuotoj
 Draugas pasakė, kad šiandien nenori kalbėtis.|Draugystė baigta.|Jis paprašė laiko; paklausiu po poros dienų.
 Per tris savaites gavau du atsisakymus dėl darbo.|Manęs niekur nepriims.|Peržiūrėsiu savo gyvenimo aprašymą ir paprašysiu nuomonės.
 Kolega susirinkime sakė: „Mes tai jau bandėme“.|Jis specialiai mane menkina.|Paklausiu, kas tada nepavyko.
-Vaikas pasakė: „Tu nieko nesupranti“.|Praradau su juo ryšį.|Jam dabar sunku; grįšiu prie pokalbio vakare.
+Vaikas pasakė: „Tu nieko nesupranti“.|Vadinasi, praradau su juo ryšį.|Jam dabar sunku; grįšiu prie pokalbio vakare.
 Partnerė atsiduso, kai paklausiau apie savaitgalį.|Jai su manimi nuobodu.|Gal ji pavargusi; paklausiu, ko norėtų.
 Gydytoja skubėjo ir pertraukė mane.|Jai mano sveikata nerūpi.|Užsirašysiu klausimus ir paprašysiu minutės jiems.
 Mano darbą įvertino „patenkinamai“.|Esu vidutinybė visame kame.|Įvertinimas skirtas šiam darbui; paklausiu kriterijų.
@@ -151,7 +151,7 @@ Mokytojas grąžino rašinį su daugybe raudonų žymų.|Rašyti nemoku.|Žymos 
 Draugė pasidalijo gera žinia apie paaukštinimą.|Mano gyvenimas stovi vietoje.|Galiu džiaugtis už ją ir atskirai pagalvoti apie savo tikslus.
 Svečiai išėjo anksčiau.|Vakaras buvo nevykęs.|Gal rytoj jiems anksti keltis.
 Kambariokas nesuplovė indų.|Jis manęs visiškai negerbia.|Aptarsime aiškią tvarką.
-Per pamoką vienas mokinys žiovavo.|Mano pamoka niekam tikusi.|Vienas žiovulys nėra visos klasės įvertinimas.
+Per pamoką vienas mokinys žiovavo.|Mano pamoka niekam tikusi.|Gal jis neišsimiegojo; vienas žiovulys – ne visos klasės įvertinimas.
 Užsakovas tris dienas tyli po pasiūlymo.|Jis rado geresnį ir iš manęs juokiasi.|Penktadienį mandagiai pasiteirausiu.
 Įstrigau kamštyje prieš skrydį.|Viskas, kelionė žuvusi.|Paskambinsiu ir sužinosiu, kiek dar turiu laiko.
 Šeimos nariai aptarė planą be manęs.|Mano nuomonė šeimoje nieko nereiškia.|Pasakysiu, kad noriu dalyvauti.
@@ -159,7 +159,7 @@ Instruktorius pakartojo tą pačią pastabą trečią kartą.|Manęs neįmanoma 
 Pardavimai šį mėnesį krito dešimtadaliu.|Verslas pasmerktas.|Patikrinsiu, ar tai sezonas, ar pokytis.
 Vyresnysis brolis pasiūlė pagalbą.|Jis mano, kad pats nesusitvarkau.|Gal jis tiesiog nori prisidėti.
 Kaimynas pastatė tvorą.|Jis nenori manęs matyti.|Priežasčių gali būti daug; galiu paklausti.
-Per vaizdo skambutį man neveikė mikrofonas.|Visi mane laiko nevykėliu.|Tai nutinka daugeliui; parašiau į pokalbį.
+Per vaizdo skambutį man neveikė mikrofonas.|Visi mane laiko nevykėliu.|Gal niekas to nesureikšmino; parašysiu į pokalbį, kad neveikia mikrofonas.
 Draugas pavėluoja trečią kartą.|Jis tyčiojasi iš mano laiko.|Pasakysiu, kaip dėl to jaučiuosi, ir susitarsime.
 Atlyginimo šiemet nepakėlė.|Esu niekam nereikalingas.|Paklausiu, ką reikėtų pasiekti, ir apsvarstysiu galimybes.
 Naujoje grupėje sunkiai įsiterpiu į pokalbį.|Manęs čia nenori.|Pradėsiu nuo vieno žmogaus ir vieno klausimo.
@@ -197,7 +197,7 @@ Vėlavimas erzina, bet dabar turiu laiko paskaityti.
 Tai viena diena iš daugelio.`.trim().split('\n');
   const L_SU = `
 „Nieko nejaučiu, nieko nejaučiu“ – ir šypsausi pro sukąstus dantis.
-Priverčiu save apie tai negalvoti, bet mintis grįžta.
+Stumiu tą mintį šalin ir apsimetu, kad jos nėra.
 Nuryju ašaras ir apsimetu, kad viskas puiku.
 Sakau „man nesvarbu“, nors viduje verda.
 Juokiuosi kartu su visais, kad niekas nepamatytų, jog užgavo.
@@ -278,9 +278,9 @@ Jei nepatinku visiems, nepatinku niekam.
 Sugadinau vieną patiekalą – gaminti nemoku visai.
 Arba kalbu nepriekaištingai, arba tyliu.
 Šiandien pykau – vadinasi, kantrybės neturiu nė kiek.
-Jei planas pasikeitė, visa diena niekais.
+Arba diena eina tiksliai pagal planą, arba ji niekam tikusi.
 Nesupratau vienos pastraipos – vadinasi, visai nesuprantu šio dalyko.
-Jis pamiršo mano vardadienį, vadinasi, niekada nesirūpino.
+Vienas pamirštas vardadienis – ir visa draugystė nieko verta.
 Arba uždirbu daug, arba esu nevykėlis.
 Viena dėmė ant marškinių – atrodau kaip apsileidėlis.
 Jei reikia pagalbos, vadinasi, visai nesugebu.
@@ -307,7 +307,7 @@ Gydytojas mano, kad išsigalvoju.
 Kolegos žino, kad nesusitvarkau, tik nesako.
 Jis nepaspaudė „patinka“, nes pavydi.
 Ji pažiūrėjo į laikrodį – norėjo, kad baigčiau.
-Uošvė galvoja, kad esu prasta šeimininkė ar prastas šeimininkas.
+Uošvė galvoja, kad nemoku tvarkyti namų.
 Jie nusprendė, kad aš per senas šiam darbui.
 Draugas mano, kad jį apleidau.
 Klientė tikrai įsižeidė, nors nieko nesakė.
@@ -347,12 +347,12 @@ Jei pasakysiu nuomonę, visi nuo manęs nusisuks.
 Gavau pastabą – netrukus būsiu pirmas atleidžiamųjų sąraše.
 Kompiuteris užstrigo – praradau viską, ką kūriau metus.
 Ji paprašė pasikalbėti – vadinasi, skyrybos, ir liksiu be namų ir šeimos.
-Suklydau pirmame klausime – egzaminas jau neišlaikytas.
+Suklydau pirmame klausime – egzamino tikrai neišlaikysiu.
 Susirgau prieš atostogas – poilsio nebus visus metus.
 Jei nespėsiu šiandien, viskas sugrius.`.trim().split('\n');
   const L_AS = `
 Komanda pralaimėjo tik dėl manęs.
-Vaikas gavo pastabą – esu blogas tėvas ar bloga mama.
+Vaikas gavo pastabą – tai vien mano kaltė.
 Draugas liūdnas – turbūt aš kažką padariau.
 Vakarėlis buvo vangus, nes aš nemoku palaikyti pokalbio.
 Tėvai susipyko – tai mano kaltė.
@@ -387,8 +387,8 @@ Jis pamiršo raktus, nes aš jam nepriminiau.`.trim().split('\n');
     [F]: 'Faktas – tai, ką galėtų užfiksuoti kamera.', [A]: 'Aiškinimas – tai, ką apie įvykį manai ar spėji.',
     [R]: 'Naudingesnis požiūris – kitas tikėtinas paaiškinimas, kuris neneigia faktų ir padeda veikti.',
     [SU]: 'Slopinimas – jausmo slėpimas ar stūmimas šalin.', [RU]: 'Malimas ratu – ta pati mintis sukasi, o sprendimo nėra.',
-    [PK]: 'Perkainojimas – į tą patį įvykį pažiūrima kitaip.', [TN]: 'Viskas arba nieko – vertinimas be vidurio.',
-    [MS]: 'Minčių skaitymas – spėjimas, ką galvoja kitas, lyg tai būtų žinoma.', [KT]: 'Katastrofizavimas – laukiama blogiausios baigties.',
+    [PK]: 'Perkainojimas – į tą patį įvykį pažiūrima kitaip.', [TN]: 'Viskas arba nieko – vertinimas be vidurio: visiška sėkmė arba visiška nesėkmė.',
+    [MS]: 'Minčių skaitymas – spėjimas, ką galvoja kitas, lyg tai būtų žinoma.', [KT]: 'Katastrofizavimas – spėjama, kad ateityje bus blogiausia.',
     [AS]: 'Kaltės prisiėmimas – sau priskiriama kaltė už tai, kas priklauso ne tik nuo tavęs.'
   };
   async function runReappraise(x) {
@@ -396,7 +396,7 @@ Jis pamiršo raktus, nes aš jam nepriminiau.`.trim().split('\n');
     const items = x.shuffle(s.mix.flatMap(([cat, n, bank], k) => x.draw('k' + x.level + '-' + k, bank, n).map(t => [t, cat])));
     for (let i = 0; i < items.length; i++) {
       const [text, cat] = items[i];
-      const p = await x.ask(`<span class="eq-thought">${x.esc(text)}</span>`, s.cats, { correct: s.cats.indexOf(cat), head: `Kortelė ${i + 1} iš ${items.length}: kam priskirtum?`, why: CAT[cat] });
+      const p = await x.ask(`<span class="eq-thought">${x.esc(text)}</span>`, s.cats, { correct: s.cats.indexOf(cat), head: `Kortelė ${i + 1} iš ${items.length}: kam priskirtum?` + (s.cats.includes(R) ? ' Aiškinimas – spėjimas, priimtas kaip tiesa; naudingesnis požiūris – kita tikėtina galimybė ar žingsnis.' : ''), why: CAT[cat] });
       if (p === s.cats.indexOf(cat)) score++;
     }
     let own = false;
