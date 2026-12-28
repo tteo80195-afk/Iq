@@ -503,14 +503,14 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
         limits: '<p>Klausymasis nereiškia sutikti su viskuo ir nėra terapija. Išgirdęs apie pavojų gyvybei – kviesk pagalbą (112).</p>',
         sources: [
           { ref: 'Itzchakov ir kt. (2018), Personality and Social Psychology Bulletin', url: PM(29347879), title: 'The Listener Sets the Tone: High-Quality Listening Increases Attitude Clarity and Behavior-Intention Consequences', says: 'Penki eksperimentai: kokybiškas (atidus, empatiškas, nevertinantis) klausymasis padėjo kalbančiajam aiškiau suprasti savo nuostatą.' },
-          { ref: 'Itzchakov ir kt. (2024), Journal of Personality and Social Psychology', url: PM(37917499), title: 'Listening to understand: The role of high-quality listening on speakers’ attitude depolarization during disagreements', says: 'Keturi eksperimentai: nesutariant, gerai klausomas kalbėtojas mažiau gynėsi, o jo nuomonė tapo ne tokia kraštutinė.' },
+          { ref: 'Itzchakov ir kt. (2024), Journal of Personality and Social Psychology', url: PM(37917499), title: 'Listening to understand: The role of high-quality listening on speakers’ attitude depolarization during disagreements', says: 'Keturi eksperimentai: nesutariant, gerai klausomas kalbėtojas jautė daugiau ryšio su klausytoju; dviejuose paskutiniuose mažiau gynėsi, o jo nuomonė tapo šiek tiek mažiau kraštutinė.' },
           { ref: 'Gilligan ir kt. (2021), Cochrane Database of Systematic Reviews', url: PM(33559127), title: 'Interventions for improving medical students’ interpersonal communication in medical consultations', says: '76 tyrimai su medicinos studentais: bendravimo mokymai dažniausiai davė teigiamą, bet paprastai nedidelį poveikį; įrodymų kokybė – nuo vidutinės iki labai žemos.' }
         ],
         ex: { goal: 'Šakotas pokalbis: rink atsakymą ir stebėk, kaip kinta atvirumas.', levels: ['darbo ir buities rūpesčiai.', 'nesėkmės.', 'vienišumas.', 'nuoskaudos.', 'sunkūs sprendimai.', 'labai bloga savijauta.'], run: runListen }
       },
       {
-        id: 'klausimai', title: 'Tęstiniai klausimai', sub: 'Klausti apie tai, ką žmogus ką tik pasakė.', evidence: 'v',
-        evidenceWhy: 'Gyvų pokalbių tyrimai: daugiau klausiantys, ypač tęstinių klausimų, labiau patinka pašnekovams. Autoriai 2025 m. paskelbė nedidelę skaičių pataisą; išvados nesikeitė.',
+        id: 'klausimai', title: 'Tęstiniai klausimai', sub: 'Klausti apie tai, ką žmogus ką tik pasakė.', evidence: 'l',
+        evidenceWhy: 'Gyvų pokalbių tyrimai: daugiau klausiantys, ypač tęstinių klausimų, labiau patinka pašnekovams. Autoriai 2025 m. paskelbė nedidelę skaičių pataisą; išvados nesikeitė. Kadangi tai vienas straipsnis, žyma žema.',
         what: '<p>Tęstinis klausimas remiasi ką tik išgirstu dalyku: „Pradėjau šokti“ → „Kaip sekėsi pirmą kartą?“ Jis parodo, kad klausei ir kad tau įdomu.</p><p>Žmonės dažnai nenuspėja, kad klausimai didina simpatiją, ir vietoj to pasakoja apie save.</p>',
         steps: ['Išgirsk vieną konkretų žodį ar faktą.', 'Paklausk apie jį atviru klausimu (kaip, ką, kas).', 'Atsakymo klausykis – kitas klausimas kyla iš jo.', 'Po dviejų trijų klausimų pridėk trumpą savo dalį, kad nebūtų tardymas.', 'Jei atsakoma trumpai – nespausk.'],
         plan: ['1 lygis.', '2 lygis.', 'Šiandien užduok 3 tęstinius klausimus vienam žmogui.', '3 lygis.', 'Pokalbyje nepasakok apie save, kol neuždavei 2 klausimų.', '4 lygis: apie jausmą ar prasmę.', 'Vakare prisimink 3 dalykus, kuriuos sužinojai.', '4 lygis.', '5 lygis.', 'Paklausk vyresnio žmogaus apie jo vaikystę.', '5 lygis.', '6 lygis.', 'Susirinkime vietoj nuomonės pirma užduok klausimą.', 'Pakartok 2 lygį ir palygink, kiek lengviau sugalvojasi.'],
@@ -518,7 +518,7 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
         mistakes: ['Klausimų virtinė be jokios reakcijos – tardymas.', 'Uždari „ar“ klausimai, į kuriuos atsakoma „taip“.', 'Klausimas, kuriame paslėptas patarimas („o ar negalvojai…?“).'],
         limits: '<p>Simpatija pokalbyje dar nėra draugystė. Pratimas tikrina tik formą, ne šilumą.</p>',
         sources: [
-          { ref: 'Huang ir kt. (2017), Journal of Personality and Social Psychology', url: PM(28447835), title: 'It doesn’t hurt to ask: Question-asking increases liking', says: 'Trys gyvų pokalbių tyrimai ir greitųjų pasimatymų duomenys: daugiau (ypač tęstinių) klausimų uždavę žmonės labiau patiko.' },
+          { ref: 'Huang ir kt. (2017), Journal of Personality and Social Psychology', url: PM(28447835), title: 'It doesn’t hurt to ask: Question-asking increases liking', says: 'Trys gyvų pokalbių tyrimai (vienas jų – greitieji pasimatymai): daugiau (ypač tęstinių) klausimų uždavę žmonės labiau patiko.' },
           { ref: 'Huang ir kt. (2025), pataisa (Correction), Journal of Personality and Social Psychology', url: PM(40111841), title: 'Correction to “It doesn’t hurt to ask”', says: 'Nepriklausomas auditas rado smulkių rezultatų pateikimo klaidų; visos hipotezių išvados patvirtintos.' }
         ],
         ex: { goal: 'Parašyk tęstinį klausimą – patikrinsime jo formą.', levels: ['atviras klausimas.', 'susietas su pasakytu žodžiu.', 'apie pašnekovą, ne apie save.', 'apie jausmą ar prasmę.', '+ be „kodėl“; 4 teiginiai.', 'visos taisyklės, 5 teiginiai.'], run: runQuestions }
@@ -540,7 +540,7 @@ Išėjo mano pirmas eilėraščių rinkinėlis.|Nuostabu! Kuris eilėraštis tau
       },
       {
         id: 'as-teiginiai', title: '„Aš“ teiginiai konflikte', sub: 'Faktas, jausmas, kas svarbu, prašymas – be „tu visada“.', evidence: 'l',
-        evidenceWhy: 'Tyrime žmonės tokias pradžias vertino kaip mažiau sukeliančias gynybą, bet tai vertinimai apie įsivaizduojamas situacijas, ne stebėti tikri konfliktai.',
+        evidenceWhy: 'Tyrime „aš“ kalba ir abiejų pusių požiūrio įvardijimas pradiniame sakinyje vertinti kaip mažiau sukeliantys gynybą. Visa „faktas–jausmas–prašymas“ schema netirta, o vertinimai – apie įsivaizduojamas situacijas, ne stebėtus tikrus konfliktus.',
         what: '<p>Vietoj „tu niekada neišplauni indų“ sakai: „Kai randu pilną kriauklę, nusiviliu, nes man svarbu dalytis darbais. Gal susitarkime…?“ Kaltinimas virsta informacija ir prašymu.</p><p>Dar geriau – pirma pripažinti kito pusę: „Suprantu, kad grįžti pavargęs.“</p>',
         steps: ['Nurimk prieš kalbėdamas.', 'Apibūdink konkretų faktą (kada, kas), be „visada“ ir „niekada“.', 'Įvardyk savo jausmą.', 'Pasakyk, kas tau svarbu.', 'Pateik konkretų, įvykdomą prašymą.', 'Išklausyk atsakymą ir derėkis.'],
         plan: ['1 lygis.', '2 lygis.', 'Užrašyk vieną savo priekaištą „aš“ teiginiu.', '3 lygis.', 'Pasakyk smulkų prašymą keturiomis dalimis.', '4 lygis: su kito pusės supratimu.', 'Pastebėk savo „visada/niekada“.', '4 lygis.', '5 lygis.', 'Padėką suformuluok tomis pačiomis dalimis.', '5 lygis.', '6 lygis.', 'Vieną rimtesnį pokalbį pasiruošk raštu.', 'Įvertink, ar pokalbiai tapo ramesni.'],
